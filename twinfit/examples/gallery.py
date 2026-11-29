@@ -279,7 +279,7 @@ EXAMPLES = {
         "field": "atomic clock resonance at five probe powers",
         "truth": {"width": 1.5, "clock frequency": 0.12, "light shift": 0.025},
         "do": {"words": "write the light shift that the physics gives, the center moving in proportion to the power read through its calibration, which the description holds within 2 per cent, so that the model measures the frequency at no power and the light shift carries the bar of that calibration", "model": CLOCK_MODEL},
-        "dont": {"words": "free the center of each curve: the fit is right, and the frequency of the clock is then in no parameter, the shift hidden in five centers", "model": OWN_CENTRE_MODEL}},
+        "dont": {"words": "stop at the center of each curve freed: the fit is right, but the frequency of the clock is then in no parameter until a line through the five centers against the power, a second step, gives it", "model": OWN_CENTRE_MODEL}},
     "gel": {
         "source": "gallery",
         "field": "gel electrophoresis band at four voltages",

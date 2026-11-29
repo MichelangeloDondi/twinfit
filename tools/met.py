@@ -109,7 +109,7 @@ def readings(key: str, crit: dict, table: dict) -> dict:
         return {k: share(s[k] * n, n) for k in ("reached_the_fifth", "refused_the_absent") if isinstance(s.get(k), (int, float)) and n}
     if key == "C7":          # each arm of the table, named: the bar of the collisions held the truth on 0.20 of 20 draws with the noise read from neighbouring samples and on 0.82 of 100 with the toy's law, and the page read the first alone (review 102, moderate 1)
         out = {}
-        for s, arm in (((table.get("summary") or {}).get("within_one_bar") or {}, "the noise from neighbouring samples"), ((((table.get("law") or {}).get("summary")) or {}).get("within_one_bar") or {}, "the toy's law of the noise")):
+        for s, arm in (((table.get("summary") or {}).get("within_one_bar") or {}, "the noise from neighboring samples"), ((((table.get("law") or {}).get("summary")) or {}).get("within_one_bar") or {}, "the toy's law of the noise")):
             out.update({f"one bar holds the truth, {p}, {arm}": s[p] if isinstance(s.get(p), dict) else {"share": None, "of": 0} for p in crit.get("parameters", [])})          # a parameter that the table does not score is not met: two of four were (the red team of his message 331, severe 4). An arm not counted reads as not counted, and met nothing alone (review 103, minor 8)
         return out
     if key == "C8":

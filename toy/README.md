@@ -44,14 +44,14 @@ The power sweep is 25, 75, 125, 175 and 225 mW at 130 °C, the temperature sweep
 
 |program|what it counts, criteria of `thresholds.toml`|draws and sets|table, kept rows|cost|
 |---|---|---|---|---|
-|`pointing.py`|where the report points for each hidden term, and the false alarm of each right model: C1, C4, C5, C5c|100 draws on each hidden case at the size of the twin and at a half. Right 200 against the twin of the case, 50 against its own at 30 sets. Twin of a case 100 sets|`pointing.json`. `../runs/pointing_*`|504 waves, 99426.4 s in `pointing.json`|
+|`pointing.py`|where the report points for each hidden term, and the false alarm of each right model: C1, C4, C5, C5c|100 draws on each hidden case at the size of the twin and at a half. Right 400 against the twin of the case, 50 against its own at 30 sets. Twin of a case 100 sets|`pointing.json`. `../runs/pointing_*`|504 waves, 99426.4 s in `pointing.json`|
 |`power.py`|12 of those cases, no right model of detail 5: how often the package says something is missing: C5b|hidden 30, right 50, cut window 30 (width read on the whole window and parts of it). 200 sets|`power.json`, its rows counted again at 0.1.1 and leaving with this release in `runs/`|35 waves, 13199.5 s in `power.json`|
 |`benchmark.py`|the package, the usual checks, the chi square and the package with them, on the draws of `power.py`, all but the package at a false alarm of 5 per cent: C10|those of `power.py`|`benchmark.json`|not recorded|
 |`scoreboard.py`|the blind report (no term named) on 36 questions in five groups (bench 8, held out 6, toy 13, field 8, waist 1): C2, C2b|5 draws a question in bench and toy, 20 in the rest. 100 sets|`scoreboard.json`. Readings not shipped|1602 units, not recorded|
 |`chosen.py`|the loop offered the toy's four terms in order, then a pedestal that the toy lacks and it should refuse: C6, C7|100 draws with the noise read from neighbouring samples, 100 with the toy's law, and 6 single runs on one draw and on the recorded traces. 30 sets|`chosen.json`. Units not shipped|203 waves, 206 units, 140237.2 s in `chosen.json`|
 |`gallery_count.py`|another field, the 11 projects of [`../twinfit/examples`](../twinfit/examples): C11|40 draws a project, 30 sets|`gallery.json`. `../runs/gallery_count_*`|not recorded|
 
-The cost is the sum of the seconds of the queue's waves, not the elapsed time. The author drafted the thresholds, and some were set again after tables were read (`../docs/DECISIONS.md`). Of the 250 right draws read against their own twin, 47 stand beyond it at 30 sets (`pointing.json`) and 19 at 100 sets (`../runs/pointing_own100_*`, made at 0.1.0 by no program here and not shipped at this release).
+The cost is the sum of the seconds of the queue's waves, not the elapsed time. The author drafted the thresholds, and some were set again after tables were read (`../docs/DECISIONS.md`). Of the 250 right draws read against their own twin, 20 stand beyond it at 30 sets (`pointing.json`) and 19 at 100 sets (`../runs/pointing_own100_*`, made at 0.1.0 by no program here and not shipped at this release).
 
 ## 6. Checking and reproducing
 

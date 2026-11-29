@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.1.3"
+__version__ = "0.2.0"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was taken from the repository twin-moments at its commit 2a55db6",)},
@@ -497,6 +497,14 @@ VERSIONS = {
         "the code and the pages of 0.1.3rc4, stamped on a reading with no mislead, with its number moved to 0.1.3, which the two tutorials print in their section 2",
         "the shares of 0.1.3 written from the tables of its counts, row M573, in the README and in CONTINUING.md: three criteria below their thresholds, the place of a width that grows steeply along a setting, the setting named first, pooled, and what the report puts first on a bench of planted shapes, and the false alarm at the default of 30 sets met, its twin drawn from the records",
         "the two sentences of the tutorials on the false alarm at the default of 30 sets, which said a count of 0.1.2 with the count of 0.1.3 to come, say 0.1.3's own count",
+    )},
+    "0.2.0": {"digest": "802298ceed6f21d2795b97db0c07a267ff97668b0858c4e99d653998c03bb6cc", "changes": (
+        "the code of 0.1.3 and one module added, opt in, `twinfit/groups.py`: a covariate that the description marks `group = true` is read even where it takes two values, a numeric code of two groups of curves, such as two series of recordings. It changes no file that four of the counts ran, so their counts of 0.1.3 stand, their digests and their check unchanged, and the gallery's count, which reads every file of the package, was made again on the code of 0.2.0, but for the table of the benchmark, made at 0.1.1, whose criterion is not read",
+        "the count of the grouping reading, `toy/grouping.py` and its rows `toy/grouping.json`, in docs/VALIDATION.md of the repository",
+        "the first screen of README.md: what the package does, a figure, the installation, an example in Python and on the command line, and a section on what it cannot do",
+        "the history of the versions moved from README.md to CHANGELOG.md of the repository, and the citation to CITATION.cff",
+        "two public datasets, the cavity ring-down spectra of four lines of CO2 and the rotation curves of twelve galaxies, each fitted against pass marks committed before the fits and draws that they mark, but for the SPARC mark of the inclination, which came after the real curves' fit. No third party attests the times of the marks, and earlier analyses of both datasets with other models preceded them. The CO2 mark is not met on any line: docs/ANALYSES.md of the repository, named from the first screen",
+        "the number 0.2.0, which the two tutorials print in their section 2, and the criterion not read at it named again in CONTINUING.md",
     )},
 }
 
