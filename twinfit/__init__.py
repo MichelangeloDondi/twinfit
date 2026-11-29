@@ -11,6 +11,7 @@ The path of a researcher:
     loop.py        the loop: each model fitted, read against its twin, reported, and each term file fitted and kept or
                    refused. `python -m twinfit loop DIR`
     where.py       the report of where to search: the place, the kind, the setting and the family that sees it
+    groups.py      the opt-in grouping: a covariate that the description marks `group = true`, read even with two values
     proposals.py   three proposals for the model and three for the experiment, each measured on the twin
     best.py        the best model after the iterations, and five parts of the uncertainty of each parameter
     unsuspected.py what can be said of the known parameters before the missing term is known

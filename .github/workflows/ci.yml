@@ -1,0 +1,37 @@
+name: the five-minute example on Python 3.12
+
+on:
+  push:
+    branches: [main, next]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  five-minutes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install the package from this repository
+        run: python -m pip install .
+      - name: the number of the package
+        run: python -m twinfit --version
+      - name: the example in Python of the README, and its first answers
+        run: |
+          mkdir -p ../ci && cd ../ci
+          python - <<'PY'
+          import json
+          from twinfit import loop
+          from twinfit.examples import gallery
+
+          gallery.write("clock", "clock")
+          loop.run("clock", n=0, sets=30)
+          first = json.load(open("clock/loop/model_0.json"))["where"]["first_of_each_question"]
+          print(first["where"], "|", first["changes along"])
+          assert (first["where"], first["changes along"], first["what"]) == ("the asymmetry", "the core along power", "a noise that grows with the signal"), first          # what the first screen of README.md prints and says
+          PY
+      - name: the page of the criteria against the tables of the counts
+        run: python docs/validation.py --check

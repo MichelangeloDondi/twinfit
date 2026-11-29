@@ -518,6 +518,23 @@ def visual_log(folder: Path, quiet: bool = False) -> str:
 
 
 def main(argv: list) -> int:
+    """Each command, and for a folder whose description marks a covariate `group = true`, the command inside
+    `twinfit.groups.reading`, which reads that covariate as a grouping even where it takes two values.
+    A description that marks none runs the package's own code alone."""
+    if len(argv) > 1 and Path(argv[1]).is_dir():
+        from . import groups
+        try:
+            names = groups.marked(Path(argv[1]))
+        except ValueError as why:
+            print(f"REFUSED: {why}")
+            return 1
+        if names:
+            with groups.reading(names):
+                return _main(argv)
+    return _main(argv)
+
+
+def _main(argv: list) -> int:
     if argv in (["--version"], ["-V"]):          # printed the usage and ended 1 (the critic of the red team of his message 436)
         from .version import __version__
         print(__version__)

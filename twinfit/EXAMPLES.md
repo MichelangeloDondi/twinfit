@@ -320,7 +320,7 @@ def start_own(record):
     return [float(record.y.max() - base), base]
 ```
 
-**What not to do**: free the center of each curve: the fit is right, and the frequency of the clock is then in no parameter, the shift hidden in five centers.
+**What not to do**: stop at the center of each curve freed: the fit is right, but the frequency of the clock is then in no parameter until a line through the five centers against the power, a second step, gives it.
 
 **At other noises**: the first model, then what to do. Its own noise is white, and its second kind correlated over neighbouring samples. The rows are written by `--noise 3`, `--noise 0`, `--kind correlated` and `--noise 3 --kind correlated`.
 
