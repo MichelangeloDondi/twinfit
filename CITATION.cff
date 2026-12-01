@@ -10,6 +10,14 @@ authors:
     affiliation: "University of Bologna"
 version: "0.2.1"
 date-released: "2026-12-01"
+doi: "10.5281/zenodo.24731495"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24731495"
+    description: "Every version of twinfit on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.24731496"
+    description: "Version 0.2.1 on Zenodo"
 license: MIT
 repository-code: "https://github.com/MichelangeloDondi/twinfit"
 url: "https://pypi.org/project/twinfit/"
