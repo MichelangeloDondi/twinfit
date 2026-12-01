@@ -11,6 +11,8 @@ Each version of the package carries the digest of its code and pages in `twinfit
 
 ## 0.2.0
 
+Not released on PyPI.
+
 - One module added, opt in, `twinfit/groups.py`: a covariate that the description marks `group = true` is read even where it takes two values, a numeric code of two groups of curves, such as two series of recordings. It changes no file that four of the counts ran, and the gallery's count, which reads every file of the package, was made again on the code of 0.2.0. Its own count is in [`docs/VALIDATION.md`](docs/VALIDATION.md).
 - The code of 0.1.3 otherwise, and its counts: the criteria of [`docs/VALIDATION.md`](docs/VALIDATION.md) that are read come from the tables counted on that code, and C10, whose table was made at 0.1.1, is not read.
 - Two public datasets, [`docs/ANALYSES.md`](docs/ANALYSES.md), each fitted against pass marks committed to git before the fits and draws that they mark, but for the SPARC mark of the inclination, which came after the real curves' fit, and with earlier analyses of both datasets before the marks, whose times no third party attests: the cavity ring-down spectra of four lines of CO2 in air of Zenodo record 7687926, set against their authors' own Table 2, and the rotation curves of twelve galaxies of SPARC, with four twins of 30 draws each, among them a negative control and a halo.
