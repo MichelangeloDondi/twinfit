@@ -32,7 +32,7 @@ def from_fit(b: float, its_bar: float, const: dict) -> dict:
     """The fixed values of const.toml that give a fitted rate at the reference temperature: the radius of the beam,
     w = u / (2 pi b), with the uncertainty that the one of the rate gives it, each at the decimals of that uncertainty.
     The other way of `true_of`: when the joint fit of the recorded traces prefers another rate, it is the radius of the
-    beam that moves (the owner's message 126)."""
+    beam that moves."""
     units = const["units"]
     kelvin = const["conditions"]["reference"][1] + units["celsius_to_kelvin"]
     speed = np.sqrt(2.0 * units["boltzmann_J_per_K"] * kelvin / (const["atom"]["mass_u"] * units["kg_per_atomic_mass_unit"]))          # m / s

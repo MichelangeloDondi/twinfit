@@ -111,7 +111,7 @@ unit = "1"
 known = "assumed"
 
 [setup.beam_radius]
-words = "the radius of the beam at its waist, at the atoms, his ansatz"
+words = "the radius of the beam at its waist, at the atoms, the author's ansatz"
 value = 43.0
 uncertainty = 1.0
 unit = "um"

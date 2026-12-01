@@ -1,5 +1,4 @@
-"""The small term in the core: which statistic of the whole line sees the collisions at the size of the twin (row M504,
-toward 0.1.1, his message 402 and `runs/reports/release-0.1.0rc22/C1_SIZES.md`).
+"""The small term in the core: which statistic of the whole line sees the collisions at the size of the twin.
 
 The collisions are a Lorentzian width that grows with the density, steep along the temperature, and the model that lacks
 them holds one width for every trace. The fit takes the mean of that broadening into its width, and what it leaves is
@@ -43,17 +42,17 @@ from twinfit.linear import Linear  # noqa: E402
 
 from toy import analysis, draws, fits, model, pointing, power  # noqa: E402
 
-TERM = "collisions"          # the term the count was made for, row M504: the one the report misses at the size of the twin. Since row M506 every term is counted
+TERM = "collisions"          # the term the count was made for: the one the report misses at the size of the twin. Later counts count every term
 LINE = 0.95          # the quantile of a statistic on the sets of the twin that is its line, as the report's (where.where)
 SETS = pointing.SETS          # the twin of a case: as many sets as the pointing count reads
 PARTS = pointing.PARTS          # made in as many units of the queue as the pointing count makes its twin
 MAX_ITER = 80          # the iterations of the fit of a set of the twin, as where._one_set gives them
-OWN = pointing.OWN          # the draws of a right model read each against the twin of its own fit, row M507
+OWN = pointing.OWN          # the draws of a right model read each against the twin of its own fit
 OWN_SETS = pointing.OWN_SETS          # at the loop's default of sets, the false alarm a researcher sees
-MISFIT_SEED = 24          # the seed of the twin that carries the misfit, row M508, apart from the twin of the case
-OWN_MORE_SETS = pointing.SETS          # row M513: the hidden cases of the release against the twin of each draw's own fit at the sets of a case too, as `OWN_MORE_SETS` of the work copy's toy/pointing.py named it, which the release copy's does not hold: this program came from that copy and was never run in the release copy (2026-11-01)
-STORED_SIZES = (2.0, 3.0)          # the sizes of the twin at which each hidden term is drawn for 0.1.1, his message 402, as the work copy's toy/pointing.py named them
-STORED_DRAWS = pointing.SECOND          # a stored case counted to the second stage, his message 402, as the work copy's toy/pointing.py counted it
+MISFIT_SEED = 24          # the seed of the twin that carries the misfit, apart from the twin of the case
+OWN_MORE_SETS = pointing.SETS          # the hidden cases of the release against the twin of each draw's own fit at the sets of a case too, as `OWN_MORE_SETS` of the work copy's toy/pointing.py named it, which the release copy's does not hold: this program came from that copy and was never run in the release copy (2026-11-01)
+STORED_SIZES = (2.0, 3.0)          # the sizes of the twin at which each hidden term is drawn for 0.1.1, as the work copy's toy/pointing.py named them
+STORED_DRAWS = pointing.SECOND          # a stored case counted to the second stage, as the work copy's toy/pointing.py counted it
 
 
 
@@ -107,8 +106,8 @@ def statistics(lin) -> dict:
 
 def cases(config: dict) -> list:
     """The cases of this count: every case of the pointing count, kept and stored, each hidden term at every size and
-    each model right on its own traces (row M506, the small term on every term). Until 2026-10-27 the cases of TERM alone
-    and the right model that lacks it, row M504, whose rows stand under the same names."""
+    each model right on its own traces. Until 2026-10-27 the cases of TERM alone
+    and the right model that lacks it, whose rows stand under the same names."""
     return pointing.cases(config) + stored_cases(config)
 
 
@@ -161,12 +160,12 @@ def own_kept(root: Path, name: str) -> Path:
 
 def own_more_kept(root: Path, name: str) -> Path:
     """The rows of a hidden case of the release whose draws are each read against the twin of their own fit at
-    OWN_MORE_SETS sets, row M513, kept apart from those at the default, with the sets in the name."""
+    OWN_MORE_SETS sets, kept apart from those at the default, with the sets in the name."""
     return Path(root) / "runs" / f"broad_own{OWN_MORE_SETS}_{name.replace(' ', '_').replace(',', '')}_{digest(root)[:12]}.jsonl"
 
 
 def one_own_more(job: tuple) -> tuple:
-    """One row of row M513: a draw read against the twin of its own fit at OWN_MORE_SETS sets. The body of `one_own` with
+    """One row: a draw read against the twin of its own fit at OWN_MORE_SETS sets. The body of `one_own` with
     the sets changed, and not `one_own` with a parameter, because `one_own` is in MAKES and the digest of every row kept,
     so a change of it would move the name of every row of every case, as `pointing.one_more` says of `pointing.one`."""
     name, made, d, free, sizes, draw, const, config = job
@@ -188,7 +187,7 @@ def one_own_more(job: tuple) -> tuple:
 
 
 def one_own(job: tuple) -> tuple:
-    """One row of row M507: a draw of a right model read against the twin of its own fit at the loop's default of OWN_SETS
+    """One row: a draw of a right model read against the twin of its own fit at the loop's default of OWN_SETS
     sets, as a researcher runs the loop: the statistics of the draw against their line on those sets."""
     name, made, d, free, sizes, draw, const, config = job
     try:
@@ -214,7 +213,7 @@ def misfit_path(root: Path, name: str, part: int | None = None) -> Path:
 
 
 def misfit_part(case: tuple, part: int, const: dict, config: dict, root: Path = ROOT) -> list:
-    """One unit of the twin that carries the misfit, row M508: the sets of the first draw's fit with what the fit leaves,
+    """One unit of the twin that carries the misfit: the sets of the first draw's fit with what the fit leaves,
     averaged over neighbouring samples, added to their mean, as `where.misfit` gives it and the tie's twin is made, each
     fitted again, and the statistics on each. Kept in runs/ as it ends. A set whose fit does not end is None."""
     name, made, d, free, sizes, _ = case
@@ -318,19 +317,19 @@ def units(root: Path = ROOT) -> list:
         out.append({"condition": "twin|" + c[0], "units": parts, "after": [], "kind": "twin"})
         kept_rows = power.read(kept(root, c[0]))
         out.append({"condition": c[0], "units": [k for k in range(1, most_of(c) + 1) if k not in kept_rows], "after": ["twin|" + c[0]] if parts else [], "kind": "right" if c[5] is None else "hidden"})
-        if c[5] is None:          # a right model: its draws read each against the twin of its own fit at the default too, row M507
+        if c[5] is None:          # a right model: its draws read each against the twin of its own fit at the default too
             own = power.read(own_kept(root, c[0]))
             out.append({"condition": "own|" + c[0], "units": [k for k in range(1, OWN + 1) if k not in own], "after": [], "kind": "own"})
-            more = power.read(own_more_kept(root, c[0]))          # row M514: and at the sets of a case, the false alarm of the statistic that the one level of 0.1.1 reads at decision 13's sets
+            more = power.read(own_more_kept(root, c[0]))          # and at the sets of a case, the false alarm of the statistic that the one level of 0.1.1 reads at the 100 sets of a case
             out.append({"condition": f"own{OWN_MORE_SETS}|" + c[0], "units": [k for k in range(1, OWN + 1) if k not in more], "after": [], "kind": "own_more"})
-        else:          # a hidden case: the twin that carries the misfit, and its draws read against that line, row M508
+        else:          # a hidden case: the twin that carries the misfit, and its draws read against that line
             whole_m = misfit_path(root, c[0]).exists()
             parts_m = [] if whole_m else [k for k in range(1, PARTS + 1) if not misfit_path(root, c[0], k).exists()]
             out.append({"condition": "misfit|" + c[0], "units": parts_m, "after": [], "kind": "twin"})
             vs = power.read(vs_misfit_kept(root, c[0]))
             out.append({"condition": "vs_misfit|" + c[0], "units": [k for k in range(1, most_of(c) + 1) if k not in vs], "after": ["misfit|" + c[0]] if parts_m else [], "kind": "hidden"})
-            size = "half" if "at 0.5" in c[0] else "2" if "at 2 of" in c[0] else "3" if "at 3 of" in c[0] else "1"          # row M513: a hidden case against the twin of each draw's own fit, at the default and at the sets of a case, the reading a researcher makes with the statistic, which row M507 made of the right models alone, and row M517 the stored cases at 2 and 3 times the size. A kind per term and size (lesson 71)
-            draws = 2 * OWN if c[5] == TERM and not c[4] else OWN          # the collisions at the size of the twin on the 100 draws C1's line of 0.60 is read on, which decides whether 0.1.1 holds the small term (review 128, moderate 4)
+            size = "half" if "at 0.5" in c[0] else "2" if "at 2 of" in c[0] else "3" if "at 3 of" in c[0] else "1"          # a hidden case against the twin of each draw's own fit, at the default and at the sets of a case, the reading a researcher makes with the statistic, which a first count made of the right models alone, and a second the stored cases at 2 and 3 times the size. A kind per term and size
+            draws = 2 * OWN if c[5] == TERM and not c[4] else OWN          # the collisions at the size of the twin on the 100 draws C1's line of 0.60 is read on, which decides whether 0.1.1 holds the small term
             own = power.read(own_kept(root, c[0]))
             out.append({"condition": "own|" + c[0], "units": [k for k in range(1, draws + 1) if k not in own], "after": [], "kind": f"own_hidden_{c[5]}_{size}"})
             more = power.read(own_more_kept(root, c[0]))
@@ -363,7 +362,7 @@ def slice_of(condition: str, first: int, last: int, limit: float = float("inf"),
             name, draw, row = one_own((case[0], case[1], case[2], case[3], case[4], k, const, config))
             with path.open("a") as fh:
                 fh.write(json.dumps(dict(row, draw=draw)) + "\n")
-        elif condition.startswith(f"own{OWN_MORE_SETS}|"):          # row M513: the same at the sets of a case
+        elif condition.startswith(f"own{OWN_MORE_SETS}|"):          # the same at the sets of a case
             path = own_more_kept(root, case[0])
             if k in power.read(path):
                 continue
@@ -442,18 +441,18 @@ def counted(root: Path = ROOT) -> dict:
         rows = [{"draw": r["draw"], "beyond": r["beyond"]} for r in kept_rows if "failed" not in r]
         if rows:
             out["cases"][name] = {"term": term, "failed": sum(1 for r in kept_rows if "failed" in r), "statistics": shares(rows), "package": beside(root, name, term), "rows": rows}
-        if term is None:          # row M507: the right model's draws against the twin of its own fit at the default, and row M514 at the sets of a case
+        if term is None:          # the right model's draws against the twin of its own fit at the default, and, since a later count, at the sets of a case
             for part, sets, path in (("own_twin", OWN_SETS, own_kept(root, name)), ("own_twin_more", OWN_MORE_SETS, own_more_kept(root, name))):
                 own_rows = [r for _, r in sorted(power.read(path).items())]
                 rows = [{"draw": r["draw"], "beyond": r["beyond"]} for r in own_rows if "failed" not in r]
                 if rows:
                     out.setdefault(part, {})[name] = {"term": None, "sets": sets, "failed": sum(1 for r in own_rows if "failed" in r), "statistics": shares(rows), "rows": rows}
-        else:          # row M508: the hidden case's draws against the twin that carries the misfit
+        else:          # the hidden case's draws against the twin that carries the misfit
             vs_rows = [r for _, r in sorted(power.read(vs_misfit_kept(root, name)).items())]
             rows = [{"draw": r["draw"], "beyond": r["beyond"]} for r in vs_rows if "failed" not in r]
             if rows:
                 out.setdefault("against_the_misfit", {})[name] = {"term": term, "failed": sum(1 for r in vs_rows if "failed" in r), "statistics": shares(rows), "rows": rows}
-            for part, path, sets in (("own_twin", own_kept(root, name), OWN_SETS), ("own_twin_more", own_more_kept(root, name), OWN_MORE_SETS)):          # rows M513 and M517: every hidden case against the twin of each draw's own fit, at the default and at the sets of a case
+            for part, path, sets in (("own_twin", own_kept(root, name), OWN_SETS), ("own_twin_more", own_more_kept(root, name), OWN_MORE_SETS)):          # every hidden case against the twin of each draw's own fit, at the default and at the sets of a case
                 got_rows = [r for _, r in sorted(power.read(path).items())]
                 rows = [{"draw": r["draw"], "beyond": r["beyond"]} for r in got_rows if "failed" not in r]
                 if rows:
@@ -485,14 +484,14 @@ if __name__ == "__main__":
         print(json.dumps(units()))
     elif args[:1] == ["slice"] and len(args) >= 4:
         if not os.environ.get("TOY_QUEUE"):
-            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/broad.py` (his message 147)")
+            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/broad.py`")
         print(json.dumps(slice_of(args[1], int(args[2]), int(args[3]), float(args[5]) if args[4:5] == ["--for"] else float("inf"))))
     elif args == ["progress"]:
         print(progress())
     elif args == ["digest"]:
         print(digest())
     elif args[:1] == ["run"]:
-        sys.exit("REFUSED: the count runs through the queue: `python3 tools/autoqueue.py add toy/broad.py` (his message 147)")
+        sys.exit("REFUSED: the count runs through the queue: `python3 tools/autoqueue.py add toy/broad.py`")
     elif args[:1] == ["table"]:
         print(f"written: {write().relative_to(ROOT)}")
     elif args[:1] == ["--check"]:

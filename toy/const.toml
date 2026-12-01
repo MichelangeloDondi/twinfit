@@ -1,7 +1,7 @@
-# The values that the toy model holds fixed (the owner's message 114: "a const file (for the fixed ones)").
-# First written 2026-10-12 20:11:15 in the repository twin-moments, from its held values, and carried here on his message 117.
+# The values that the toy model holds fixed.
+# First written 2026-10-12 20:11:15 in the repository twin-moments, from its held values, and carried here.
 # To make a value free in the fits, move its entry to config.toml. Each value: what it is, its uncertainty, its unit,
-# its kind (measured by him, theory, literature, adopted, guess) and its source.
+# its kind (measured by the author, theory, literature, adopted, guess) and its source.
 
 [axis]          # the frequency axis of a trace: the distance from the centre of the line, in MHz of the transition
 points = 1177
@@ -55,7 +55,7 @@ source = "Gomez 2005, as the analysis repository holds it"
 waist_um = 43.0
 uncertainty_um = 1.0
 kind = "given"
-source = "his value, message 133 of 2026-10-14: For the waist use always w_0 = 43 +-1 um. No fit moves it. Before: 45.8 +- 1.1, from a fit of the recorded traces with the transit time free"
+source = "the author's value of 2026-10-14. No fit moves it. Before: 45.8 +- 1.1, from a fit of the recorded traces with the transit time free"
 
 [atom]          # the isotope of the line at 993.4192 nm
 mass_u = 84.912

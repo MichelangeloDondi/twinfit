@@ -27,7 +27,7 @@ for lam in filters:
     t = x - centre
     inside = 1.0 / (1.0 + np.exp(-(half - np.abs(t)) / edge))
     mu = np.sqrt(np.clip(1.0 - (t / half) ** 2, 0.0, 1.0))
-    y = base - depth * inside * (1.0 - u * (1.0 - mu)) / (1.0 - u / 3.0) + noise(rng, 0.0004, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives, his message 194
+    y = base - depth * inside * (1.0 - u * (1.0 - mu)) / (1.0 - u / 3.0) + noise(rng, 0.0004, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives
     name = f"traces/f{int(lam)}.csv"
     (home / name).write_text("time,flux\n" + "".join(f"{a:g},{b:.7f}\n" for a, b in zip(x, y)))
     text += ['[[trace]]', f'file = "{name}"', 'columns = ["time", "flux"]', f'wavelength = {lam:g}', '']

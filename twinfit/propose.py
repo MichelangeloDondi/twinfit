@@ -135,7 +135,7 @@ POWERS = (0.5, 0.8, 0.95)       # the probabilities of being seen at which the b
 def propose(lin, candidates: list, draws: int = 4000, seed: int | None = None, similar: float = 0.9, symmetric_only: bool = False) -> dict:
     """The table of the candidates on the residuals of a fit. `symmetric_only`: the candidates that are odd about the centre
     of a curve are read as alarms and none of them is proposed as a term."""
-    seed = seed_of(lin.problem, 7) if seed is None else seed          # propose: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(lin.problem, 7) if seed is None else seed          # propose: drawn from the records, the old seed its salt
     entries = [_one(lin, c) for c in candidates]
     levels, threshold = family_levels(entries, draws, seed)
     names = lin.problem.shared
@@ -238,7 +238,7 @@ def lines(table: dict, top: int = 8, show=()) -> str:
         out.append("The bias at which the most absorbed term of this list is seen on half of the sets, in standard deviations, and on 95 per cent of them: "
                    + ". ".join(f"{n} {a['in_its_standard_deviations']:.1f} and {a['the_same_seen_with_probability']['0.95']:.1f}, from {a['from']}" for n, a in allowance.items())
                    + ". It is not a bound: a term of the first size is missed on half of the sets.")
-    signed = [c["name"] for c in table["candidates"] if c["status"] == "of the sign that it cannot have"]          # refused for their sign, not absorbed (the code review of 0.1.0rc2, minor 7)
+    signed = [c["name"] for c in table["candidates"] if c["status"] == "of the sign that it cannot have"]          # refused for their sign, not absorbed
     gone = [c["name"] for c in table["candidates"] if c["status"] not in ("ranked", "of the sign that it cannot have")]
     if gone:
         out.append("Absorbed whole by the model, so that no statistic of these records sees them: " + ", ".join(gone) + ".")

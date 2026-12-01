@@ -1,7 +1,6 @@
-"""The scoreboard of the core feature, rows M150 and M151, his messages 142 and 165: "the core feature of the package
-should be to use the machinery of the generalized moments ... to tell to a senior researcher where to search new terms
-of the model (in the core? in the wings? in the asymmetry? adding a polynomial? adding a periodic function? changing the
-noise model? adding glitches? etc, with a temperature behavior? with a power behavior? with a waist behavior? etc)".
+"""The scoreboard of the core feature, to tell a senior researcher where to search new terms of the model by the machinery
+of the generalized moments: in the core, in the wings, in the asymmetry, a polynomial, a periodic function, the noise,
+glitches, along a temperature, a power or a waist.
 
 Each question is a set of noiseless traces with something that its model lacks, and the answers that the report of the
 package should put first, written in this file before any reading: where, the core, the wings or the asymmetry, of
@@ -27,7 +26,7 @@ nothing beyond the twin is right on no question, but where nothing is missing.
     python toy/scoreboard.py table                     writes toy/scoreboard.json from the readings kept
     python toy/scoreboard.py --check                   ends without error when toy/scoreboard.json was made from the files as they are
 
-Each question is asked again on `DRAWS` draws of noise on its records, row M259: the report on one set of records is
+Each question is asked again on `DRAWS` draws of noise on its records: the report on one set of records is
 one draw, and a share of how often it puts the right answer first needs several. A draw is read against the twin of
 the noiseless records, made once, so the parts of every twin are kept.
 """
@@ -64,7 +63,7 @@ def blind_key(where=None, shape=None, what=None, along=None) -> dict:
 
 
 TREND, PERIODIC = "a slow trend over the span of each curve", "a periodic structure along the abscissa"
-BENCH = {          # a shape planted on the traces of the fifth detail, and what the blind report should put first, written again from the physics of each shape before any count of the blind report (the red team of his message 343, S1)
+BENCH = {          # a shape planted on the traces of the fifth detail, and what the blind report should put first, written again from the physics of each shape before any count of the blind report
     "nothing": blind_key(),
     "polynomial": blind_key("the wings", TREND),
     "ripple": blind_key(None, PERIODIC),
@@ -80,8 +79,8 @@ BENCH = {          # a shape planted on the traces of the fifth detail, and what
     "noise that grows": blind_key(what="a noise that grows with the signal"),
     "dispersive part": blind_key("the asymmetry"),
 }
-HELD_OUT = ("ripple of 0.7 widths", "ripple of 3.1 widths", "cubic",          # written 2026-10-15 at 20:45, after the repair of version 0.0.4.dev8 and before any reading of it: shapes that the repair never saw (the red team of his message 167)
-            "correlated noise", "noise that grows", "dispersive part")          # written 2026-10-23 at 01:44, before the count at 0.1.0rc14: what his message 327 asks and the bench lacked, a change of the noise model and an asymmetry of the line itself (row M439)
+HELD_OUT = ("ripple of 0.7 widths", "ripple of 3.1 widths", "cubic",          # written 2026-10-15 at 20:45, after the repair of version 0.0.4.dev8 and before any reading of it: shapes that the repair never saw
+            "correlated noise", "noise that grows", "dispersive part")          # written 2026-10-23 at 01:44, before the count at 0.1.0rc14: what a reading asked and the bench lacked, a change of the noise model and an asymmetry of the line itself
 NOISE_OF = {"correlated noise": ("correlated", 0.5), "noise that grows": ("grows", 1.0)}          # a question of the noise: the lines hold nothing, and each draw is drawn with neighbouring samples correlated at 0.5, or with a deviation that grows to twice its own at the top of the line
 FIELD = {          # a term of the example of another field, inside the package's dictionary or outside it, and what the blind report should put first, from the physics of each term
     "none": dict(blind_key(), inside=True),
@@ -94,10 +93,10 @@ FIELD = {          # a term of the example of another field, inside the package'
     "narrow dip": dict(blind_key("the core"), inside=False),
 }
 WAIST = blind_key("the core", along="waist")          # the transit time is a width in the core, and its rate goes as one over the waist
-DRAWS = 5          # the draws of noise on the records of each question, row M259: the slides said of one draw what a share must say
-DRAWS_IN = {"field": 20, "held out": 20, "waist": 20}          # the groups asked at 20 draws a question, row M412 and the red team of his message 308, R8: 5 left a share of a group of one question a fifth wide
+DRAWS = 5          # the draws of noise on the records of each question: the slides said of one draw what a share must say
+DRAWS_IN = {"field": 20, "held out": 20, "waist": 20}          # the groups asked at 20 draws a question: 5 left a share of a group of one question a fifth wide
 DRAWN = ("DRAWS", "DRAWS_IN", "NOISE_OF", "draws_of", "drawn", "agreed", "draw_report")          # what makes a draw: its rows hang on these and on the digest of the twins, which do not read them
-LATER = {"waist": "counted in 0.1.4, its draw made units of about 30 minutes first, his message 628: no draw of it ended in the queue, which kills a unit at 720 minutes"}          # the questions set aside from this version's count: no unit owed and no report in its table, outside MAKES and DRAWN so that no digest moves
+LATER = {"waist": "counted in 0.1.4, its draw made units of about 30 minutes first: no draw of it ended in the queue, which kills a unit at 720 minutes"}          # the questions set aside from this version's count: no unit owed and no report in its table, outside MAKES and DRAWN so that no digest moves
 
 
 def questions(config: dict) -> list:
@@ -263,7 +262,7 @@ def digest(root: Path = ROOT) -> str:
     h = hashlib.sha256(power.sources((root / "toy" / "scoreboard.py").read_text(), MAKES))
     h.update(power.sources((root / "toy" / "pointing.py").read_text(), ("cases", "EXPECTED")))
     toy = ["toy/analysis.py", "toy/model.py", "toy/fits.py", "toy/traces.py", "toy/power.py", "toy/const.toml", "toy/config.toml"] + sorted(str(p.relative_to(root)) for p in (root / "toy" / "terms").glob("*.py"))
-    draws.hashed(h, root, toy + draws.package_of(root, RUNS))          # the files of the package that a reading imports, as code (rule 16, his message 175)
+    draws.hashed(h, root, toy + draws.package_of(root, RUNS))          # the files of the package that a reading imports, as code
     return h.hexdigest()
 
 
@@ -303,7 +302,7 @@ def report_of(question: str, weight: str, const: dict, config: dict, root: Path 
         agrees = {}
     elif missing(expected):
         agrees = {q: bool(beyond) and first.get(q) == e for q, e in expected.items() if e is not None}
-        if expected["changes along"] is None:          # a setting named where the planted shape changes along none is a false answer (the red team of his message 167)
+        if expected["changes along"] is None:          # a setting named where the planted shape changes along none is a false answer
             agrees["unmoved"] = first.get("changes along") is None
     else:
         agrees = {"silent": not beyond}
@@ -384,7 +383,7 @@ def draw_report(question: str, weight: str, draw: int, const: dict, config: dict
         beyond = [[a["question"], a["answer"], power.said(a["excess"])] for a in report["answers"] if a["beyond_the_twin"]]
         out.update(first=first, beyond=beyond, agrees=agreed(first, beyond, next(q["expected"] for q in questions(config) if q["name"] == question)))
         from twinfit import twin
-        out["correlation"] = [power.said(phi) for phi in twin.correlation_of(records, got)]          # row M592, his message 579: the coefficient of each record's noise that the twin reads from the residuals, against the one the draw was drawn with
+        out["correlation"] = [power.said(phi) for phi in twin.correlation_of(records, got)]          #the coefficient of each record's noise that the twin reads from the residuals, against the one the draw was drawn with
     path = draw_path(root, question, weight, draw)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out))
@@ -392,7 +391,7 @@ def draw_report(question: str, weight: str, draw: int, const: dict, config: dict
 
 
 def correlation_read(draws: dict) -> dict:
-    """Row M592, his message 579: on the draws of each question at each weight, the coefficient of correlation that the
+    """On the draws of each question at each weight, the coefficient of correlation that the
     twin reads from the residuals of each record against the one that the draw was drawn with, 0 but for the question of
     a correlated noise: the share of records read as correlated, the false alarm where the noise is white and the power
     where it is not, and the median coefficient read. A draw kept before the reading holds none, and counts in none."""
@@ -528,7 +527,7 @@ def table(root: Path = ROOT) -> Path:
         raise SystemExit(f"REFUSED: {held} draws of {asked} are kept: the queue has not ended")
     from twinfit.version import __version__
     board = {"digest": digest(root), "package": __version__, "weights": WEIGHTS, "seen": SEEN, "questions": owed, "later": LATER, "reports": reports, "counted": counted(reports, config), "seen_by": seen_by(reports)}
-    if held:          # each report with its draws, and the count over them (row M259)
+    if held:          # each report with its draws, and the count over them
         for key, paths in kept.items():
             reports[key]["draws"] = [json.loads(p.read_text()) for p in paths]
         board.update(draw_digest=draw_digest(root), counted_draws=counted_draws({key: r["draws"] for key, r in reports.items()}, config), correlation=correlation_read({key: r["draws"] for key, r in reports.items()}))
@@ -560,11 +559,11 @@ if __name__ == "__main__":
         print(json.dumps(units()))
     elif args[:1] == ["slice"] and len(args) >= 4:
         if not os.environ.get("TOY_QUEUE"):
-            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/scoreboard.py` (his message 147)")
+            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/scoreboard.py`")
         print(json.dumps(slice_of(args[1], int(args[2]), int(args[3]), float(args[5]) if args[4:5] == ["--for"] else float("inf"))))
     elif args == ["progress"]:
         print(progress())
-    elif args == ["digest"]:          # the digest of the twins, which the gate and the builder compare with the table's: a draw of another reading is kept under another folder, which `units` lists as missing, so the queue needs no second digest (row M259)
+    elif args == ["digest"]:          # the digest of the twins, which the gate and the builder compare with the table's: a draw of another reading is kept under another folder, which `units` lists as missing, so the queue needs no second digest
         print(digest())
     elif args == ["table"]:
         print(f"written: {table().relative_to(ROOT)}")

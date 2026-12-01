@@ -44,9 +44,9 @@ def from_neighbours(values, span: int = 9) -> list:
     """The standard deviation of each sample of each record from the samples themselves, before any fit: the law in the
     height of `from_residuals`, read from the second differences of the samples, which a curve smooth over three samples
     barely reaches, the height of each sample from the samples averaged over `span` of them. On 160 traces of the twin of
-    his 8, whose noise grows with the signal, it reads the noise 4.4 per cent off at the median and 5.2 at the peak, where
+    the eight traces of RUBIDIUM.md, whose noise grows with the signal, it reads the noise 4.4 per cent off at the median and 5.2 at the peak, where
     one value a record, `flat`, read it 32 and 70 per cent off, and left the bar of a width 2.4 times too narrow on the
-    draws of the loop (row M492, `runs/rc21/noise_neighbours.py` of the work copy it is made in)."""
+    draws of the loop."""
     ys, curves = [np.asarray(y, dtype=float) for y in values], []
     for y in ys:
         n = max(1, min(span, y.size))
@@ -63,20 +63,18 @@ def from_residuals(residuals, curves, bins: int = 12) -> list:
     """The standard deviation of each sample of each record from what a fit leaves, as a law of the variance in the
     height h of the curve above its foot, a_k + b h + c h^2: a floor of each record k, and the terms of a noise of
     counting and of a noise in proportion to the signal shared by every record, fitted on every record together. A trace
-    recorded at another gain has a floor of its own: on 400 traces of the twin of his eight, one law for every record
-    read the noise at their foot 43 per cent off at the median, a floor for each 4.1, and a whole law for each 3.9 (the
-    fresh red team of 0.1.0rc18, mislead 4, `runs/rc19/noise_per_record.py` of the work copy it is made in). The
+    recorded at another gain has a floor of its own: on 400 traces of the twin of the eight traces of RUBIDIUM.md, one law for every record
+    read the noise at their foot 43 per cent off at the median, a floor for each 4.1, and a whole law for each 3.9. The
     variance at each height is read from the second differences of the residuals, (r[i-1] - 2 r[i] + r[i+1]) / sqrt(6),
     whose square has the variance of the noise where it is independent from sample to sample and changes little over
     three samples: a misfit of the model that is smooth over three samples does not reach them, so a missing term is not
-    read as noise. `[noise] from = "residuals"` in a description asks it, after the first fit (his message 316 of the
-    repository it is made in: the agent of a blind run built this law by hand). The law keeps the terms whose variance
+    read as noise. `[noise] from = "residuals"` in a description asks it, after the first fit. The law keeps the terms whose variance
     stays above zero over the heights of every record: three, two or one. A noise correlated over neighbouring samples is
     read too small, and `python -m twinfit thin` is then the way."""
     levels, rows = [], []
     for k, (r, c) in enumerate(zip(residuals, curves)):
         r, c = np.asarray(r, dtype=float), np.asarray(c, dtype=float)
-        h = c - c.min()          # the height above the foot of the curve: above its median in absolute value, the foot of a curve that fills its window read as tall, and its noise as glitches (the blind red teams of 0.1.0rc13 and 0.1.0rc16)
+        h = c - c.min()          # the height above the foot of the curve: above its median in absolute value, the foot of a curve that fills its window read as tall, and its noise as glitches
         levels.append(h)
         if r.size < 3:
             continue

@@ -1,6 +1,5 @@
 """One draw of the count of where the report points, `toy/pointing.py`, made again from its seed and set beside the row
-that the count kept: the first reproduction of a reader of the public repository (his messages 441 and 442, the bus
-test). The row is made by the count's own function `one`, against the twin of its case that runs/ keeps, so nothing of
+that the count kept: the first reproduction of a reader of the public repository. The row is made by the count's own function `one`, against the twin of its case that runs/ keeps, so nothing of
 the count is written again here, and the count's digest and its table stay as they are.
 
     python toy/again.py                list the cases whose kept rows and twin runs/ holds, with their draws

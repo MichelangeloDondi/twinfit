@@ -1,20 +1,17 @@
-"""The convergence of each parameter turn after turn of refinement, his message 299: "I would like to see for each
-parameter the plot of its convergence turn after turn of refinement of the model [...] hopefully also a way to have a good
-bound to the biases of the parameters we are trying to estimate".
+"""The convergence of each parameter turn after turn of refinement of the model, and a bound on the bias of what is estimated.
 
-A turn is a model of the toy, details 1 to 5, each the last with one term more. At each turn the joint fit of his 8
+A turn is a model of the toy, details 1 to 5, each the last with one term more. At each turn the joint fit of the author's 8
 recorded traces, and of DRAWS sets of the twin's synthetic traces of the fifth detail in each of three arms, whose truth is
 the twin's values: so the bias of each parameter at each turn is measured on the twin and not assumed. The plain arm is
 the twin as it is, where the fifth turn holds every term and its bias is zero by construction. The two planted arms hold
-the structure that his traces leave under the fifth model and that the twin lacks (the red team of message 299, severe
-1): each trace with the laser noise that it takes alone, or with the stretch of its scan, as `toy/scale_asked.json` holds
-them for each of his traces, so the fifth turn too has a bias. Each turn is fitted as its model holds theory, the main
-fit, and with the values of theory freed as a test, the fit of `freed` (rule 10). The bound of a parameter at a turn is
-the largest of the biases of the three arms and of the moves of his value from that turn to each later turn: BOUND. The
-turns after the fifth wait for his word: this program reads the turns that `toy/config.toml` holds, so a sixth detail is
+the structure that the author's traces leave under the fifth model and that the twin lacks: each trace with the laser noise that it takes alone, or with the stretch of its scan, as `toy/scale_asked.json` holds
+them for each of the author's traces, so the fifth turn too has a bias. Each turn is fitted as its model holds theory, the main
+fit, and with the values of theory freed as a test, the fit of `freed`. The bound of a parameter at a turn is
+the largest of the biases of the three arms and of the moves of the recorded value from that turn to each later turn: BOUND. The
+turns after the fifth need nothing here: this program reads the turns that `toy/config.toml` holds, so a sixth detail is
 a sixth turn with no change here.
 
-    python3 tools/autoqueue.py add toy/convergence.py   the count through the queue: his traces and the draws of each turn
+    python3 tools/autoqueue.py add toy/convergence.py   the count through the queue: the author's traces and the draws of each turn
     python toy/convergence.py table                      writes toy/convergence.json from the kept units
     python toy/convergence.py plot OUT                   one slide a parameter and their PDF in OUT
     python toy/convergence.py --check                    ends without error when that table was made from the files as they are
@@ -36,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 from toy import fits, model, real  # noqa: E402
 
 TRUTH = 5          # the detail whose synthetic traces the twin draws: every term that the toy holds
-DRAWS = 400        # the third stage, his message 502 on decision 27, 200 at the second: the sets of the twin at each turn in each arm, as the check of each model on its own traces counts them: 5 seconds a set
+DRAWS = 400        # the third stage, 200 at the second: the sets of the twin at each turn in each arm, as the check of each model on its own traces counts them: 5 seconds a set
 FITS = ("main", "freed")
 ARMS = ("plain", "width", "stretch")          # the twin as it is, and planted with each trace's own laser noise or the stretch of its scan
 BOUND = "the largest of the three arms' biases, of the moves of his value to each later turn, and of its move between theory held and theory freed at the same turn. It covers the two structures planted, each trace's own laser noise and stretch, and no other"
@@ -62,20 +59,20 @@ def conditions(config: dict) -> list:
 
 
 def arm_of(u: int) -> tuple:
-    """Unit u, from 1: his 8 recorded traces at 1, then DRAWS draws of each arm in the order of ARMS."""
+    """Unit u, from 1: the author's 8 recorded traces at 1, then DRAWS draws of each arm in the order of ARMS."""
     return ("his", 0) if u == 1 else (ARMS[(u - 2) // DRAWS], (u - 2) % DRAWS + 1)
 
 
 def planted(arm: str, draw: int, const: dict, config: dict, root: Path = ROOT) -> list:
-    """The twin's 8 traces of the fifth detail on one draw, each with his height, his message 305, as an arm draws them:
-    `plain` with one laser noise for all 8, as the model holds it and the twin draws since his message 449, `width` each
-    trace with its own laser noise, which the twin carried from his message 307 to his message 449 and toy/twin.toml keeps as a record, `stretch` one laser noise and each trace with the stretch of its scan that his
-    trace takes alone, where his trace tells it from nothing, and `both` its own laser noise and its own stretch, all as
+    """The twin's 8 traces of the fifth detail on one draw, each with its height, as an arm draws them:
+    `plain` with one laser noise for all 8, as the model holds it and the twin now draws it, `width` each
+    trace with its own laser noise, which the twin once carried and toy/twin.toml keeps as a record, `stretch` one laser noise and each trace with the stretch of its scan that the
+    trace takes alone, where the trace tells it from nothing, and `both` its own laser noise and its own stretch, all as
     `toy/twin.py` draws them from toy/twin.toml. The draws of the arms share their noise, so their biases are compared
     draw by draw."""
     from toy import scale, twin
     mine = twin.load(Path(root) / "toy")
-    own = {k: v for k, v in mine.items() if k != "laser_noise"}          # the arm plants each trace's own value from the table, so the twin's one-for-all of his message 449 is left out
+    own = {k: v for k, v in mine.items() if k != "laser_noise"}          # the arm plants each trace's own value from the table, so the twin's one-for-all is left out
     rows = twin.synthetic(TRUTH, const, config, draw, own if arm in ("width", "both") else {"heights": mine.get("heights", {})})
     if arm in ("plain", "width"):
         return rows
@@ -90,7 +87,7 @@ def planted(arm: str, draw: int, const: dict, config: dict, root: Path = ROOT) -
 
 
 def unit(condition: str, u: int, root: Path = ROOT) -> dict:
-    """Unit u of a condition: his 8 recorded traces, or a draw of an arm of the twin, `arm_of`. The joint fit of the turn's
+    """Unit u of a condition: the author's 8 recorded traces, or a draw of an arm of the twin, `arm_of`. The joint fit of the turn's
     model with the free values of its fit, their bars, and the chi square."""
     const, config = model.load(Path(root) / "toy", root)
     _, k, which = next(c for c in conditions(config) if c[0] == condition)
@@ -120,7 +117,7 @@ def unit_code(root: Path = ROOT) -> bytes:
 
 def digest(root: Path = ROOT) -> str:
     """What a unit depends on: the code of this program that makes it, the model, the fits, the traces, the values of the
-    two files, his traces and the files of the package that the fits import."""
+    two files, the author's traces and the files of the package that the fits import."""
     from toy import draws
     h = hashlib.sha256()
     h.update(b"toy/convergence.py\0" + unit_code(root) + b"\0")
@@ -144,7 +141,7 @@ def kept(root: Path, condition: str, u: int, made_from: str):
 
 
 def units(root: Path = ROOT) -> list:
-    """What the queue asks: each condition with its units not yet kept, his traces first."""
+    """What the queue asks: each condition with its units not yet kept, the author's traces first."""
     made_from = digest(root)
     const, config = model.load(Path(root) / "toy", root)
     return [{"condition": name, "units": [u for u in range(1, len(ARMS) * DRAWS + 2) if kept(root, name, u, made_from) is None], "after": [], "kind": f"turn {k}"}
@@ -175,7 +172,7 @@ def slice_of(condition: str, first: int, last: int, limit: float = float("inf"),
 def summary(his: dict, draws: list, truth: dict) -> dict:
     """One arm of one condition read: for each parameter that its fit frees, over the twin's draws that ended and told
     their parameters apart, the mean, the spread, the bias from the truth with its error, in units of the spread too, and
-    the share of draws whose interval of one bar holds the truth. Beside them his value and bar."""
+    the share of draws whose interval of one bar holds the truth. Beside them the recorded value and its bar."""
     ended = [d for d in draws if "failed" not in d and d["told"]]
     out = {"draws": len(draws), "failed": sum("failed" in d for d in draws), "not_told_apart": sum("failed" not in d and not d["told"] for d in draws), "parameters": {}}
     names = list((his.get("values") or (ended[0]["values"] if ended else {})).keys())
@@ -193,9 +190,9 @@ def summary(his: dict, draws: list, truth: dict) -> dict:
 
 def bound(conditions_read: dict) -> None:
     """BOUND for each parameter of each condition, written into it: the largest of the absolute biases of the three arms,
-    of the moves of his value from the turn to each later turn of the same fit, and of its move between the fit that holds
+    of the moves of the recorded value from the turn to each later turn of the same fit, and of its move between the fit that holds
     theory and the fit that frees it at the same turn, which the bound of the fifth turn left out while it was five times
-    the bound of the laser noise (the red team of message 303, moderate 3). A parameter that no arm reads has no bound."""
+    the bound of the laser noise. A parameter that no arm reads has no bound."""
     for c in conditions_read.values():
         later = [d for d in conditions_read.values() if (d["fit"] == c["fit"] and d["turn"] > c["turn"]) or (d["turn"] == c["turn"] and d["fit"] != c["fit"])]
         for name, p in c["parameters"].items():
@@ -206,7 +203,7 @@ def bound(conditions_read: dict) -> None:
 
 
 def table(root: Path = ROOT, path: Path | None = None) -> dict:
-    """toy/convergence.json, or `path`, from the kept units: each condition with his values, each arm read and the bound of
+    """toy/convergence.json, or `path`, from the kept units: each condition with the recorded values, each arm read and the bound of
     each parameter. Refused while a unit is not kept."""
     made_from = digest(root)
     const, config = model.load(Path(root) / "toy", root)
@@ -235,9 +232,9 @@ def progress(root: Path = ROOT) -> str:
 
 
 def plot(out: Path, root: Path = ROOT, path: Path | None = None) -> list:
-    """One slide a parameter, and one for the beam radius that the transit gives: on his traces its value and bar turn
+    """One slide a parameter, and one for the beam radius that the transit gives: on the author's traces its value and bar turn
     after turn, filled for the main fit and open where the values of theory are freed, beside the mean of each arm of the
-    twin and the truth that the twin draws, and the bound of BOUND as a grey band about his value. Returns the paths of the
+    twin and the truth that the twin draws, and the bound of BOUND as a grey band about the recorded value. Returns the paths of the
     slides and of their PDF."""
     import matplotlib
     matplotlib.use("Agg")
@@ -251,13 +248,13 @@ def plot(out: Path, root: Path = ROOT, path: Path | None = None) -> list:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     figs, paths, drawn = [], [], {}
-    foot = f"His 8 recorded traces and {held['draws']} sets of each arm of the twin, toy/convergence.json."
+    foot = f"The 8 recorded traces and {held['draws']} sets of each arm of the twin, toy/convergence.json."
     marks = {"plain": "s", "width": "^", "stretch": "v"}
     for name in shown:
         source = "transit" if name == "w_0_um" else name
         scale_of = (lambda v, t: waist * t / v) if name == "w_0_um" else (lambda v, t: v)          # the radius that a transit rate gives, the rate going as one over the radius
         title = "the beam radius from the transit, turn after turn" if name == "w_0_um" else f"{name.replace('_', ' ')}, turn after turn"
-        fig = meeting.slide(title, "Colour: his traces, filled held, open freed. Grey: the twin's three arms. Band: the bound.", foot)
+        fig = meeting.slide(title, "Colour: the recorded traces, filled held, open freed. Grey: the twin's three arms. Band: the bound.", foot)
         ax = fig.add_axes([0.12, meeting.BASE, 0.84, fig.below - meeting.BASE - 0.08])
         drawn[name] = []
         for c in held["conditions"].values():
@@ -311,7 +308,7 @@ if __name__ == "__main__":
         print(json.dumps(units()))
     elif args[:1] == ["slice"] and len(args) >= 4:
         if not os.environ.get("TOY_QUEUE"):
-            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/convergence.py` (his message 147)")
+            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/convergence.py`")
         print(json.dumps(slice_of(args[1], int(args[2]), int(args[3]), float(args[5]) if args[4:5] == ["--for"] else float("inf"))))
     elif args == ["progress"]:
         print(progress())

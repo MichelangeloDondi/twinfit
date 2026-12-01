@@ -162,9 +162,8 @@ def fall_promised(problem, shared: np.ndarray, own: np.ndarray) -> float:
 
 def _inverse(M: np.ndarray) -> np.ndarray:
     """The inverse of a curvature, or its pseudo-inverse where it is exactly singular: two parameters that move the
-    curves alike then get a correlation of 1, which says that the records cannot tell them apart (rule 5). On Linux the
-    first fits of the toy raised numpy's "Singular matrix" here, where the library of the Mac gave a near inverse (the
-    red team of the cloud session, row M213)."""
+    curves alike then get a correlation of 1, which says that the records cannot tell them apart. On Linux the
+    first fits of the toy raised numpy's "Singular matrix" here, where the library of the Mac gave a near inverse."""
     try:
         return np.linalg.inv(M)
     except np.linalg.LinAlgError:
@@ -215,14 +214,14 @@ def fit(problem, shared0=None, own0=None, max_iter: int = 80, tol: float = 1e-4)
         want = cov @ g if p else np.zeros(0)
         sds = np.sqrt(np.diag(cov)) if p else np.zeros(0)
         fixed = _held(shared, g, lo_s, hi_s) if bounded and p else np.zeros(p, dtype=bool)
-        fixed = fixed | dead          # a parameter that moves no curve after a step, since another stands at a bound, as the spacing of a second line whose share the first step took to zero: held for this step and read again at the next. The whole fit was refused so, said to move no curve at its start, where a start near its truth was the start that failed (round 18 of the cold tests)
+        fixed = fixed | dead          # a parameter that moves no curve after a step, since another stands at a bound, as the spacing of a second line whose share the first step took to zero: held for this step and read again at the next. The whole fit was refused so, said to move no curve at its start, where a start near its truth was the start that failed
         if fixed.any():
             # A shared parameter at a bound whose chi square falls only beyond the bound is held for this step, and the
             # others are solved without it: left in the solve, its pull is cut at the bound while the others still move
             # as if it had moved, and the search creeps. The test is the slope of the chi square at this point and not
             # the step that the whole solve asks: with parameters that trade, the step of one can point out of its
             # bound while its slope points in, and to hold it then ends the search at a corner that is not the best
-            # point (review 41, moderate 1). The set is read again at every step, so a parameter is released when its
+            # point. The set is read again at every step, so a parameter is released when its
             # slope turns.
             free = ~fixed
             want, sds = np.zeros(p), np.ones(p)
@@ -268,7 +267,7 @@ def fit(problem, shared0=None, own0=None, max_iter: int = 80, tol: float = 1e-4)
             break
     by_the_arithmetic = False
     if not converged and np.isfinite(chi2) and fall_promised(problem, shared, own) < ARITHMETIC * max(chi2, 1e-300):
-        converged = by_the_arithmetic = True          # the second test of an end (his message 156): on records much cleaner than their noise, the step that the first test asks shrinks with the noise and the arithmetic does not, so a fit of a model that lacks a term stopped at its minimum and said that it had not ended
+        converged = by_the_arithmetic = True          # the second test of an end: on records much cleaner than their noise, the step that the first test asks shrinks with the noise and the arithmetic does not, so a fit of a model that lacks a term stopped at its minimum and said that it had not ended
     parts = reduced(problem, shared, own)
     H, g = np.zeros((p, p)), np.zeros(p)
     for r, A, B, Q, hold in parts:
@@ -294,7 +293,7 @@ def fit(problem, shared0=None, own0=None, max_iter: int = 80, tol: float = 1e-4)
         # A search with bounds that did not end is tried once with no bounds, from the same start. If that search ends at a
         # lower chi square with every parameter inside the bounds, its point is the fit, and the result says so in
         # `finished_without_bounds`. This finishes some stalls and does not trace them: the joint step of the shared and
-        # the own parameters can point uphill at every damping, with a bound active or with none (review 56). Found on
+        # the own parameters can point uphill at every damping, with a bound active or with none. Found on
         # traces of four lines with a kernel in the model, where the bounded search stopped 12 in chi square above that
         # point. Where the best point lies on a bound nothing changes and the search is reported as not ended, as before.
         # The second search calls the model outside the bounds, where a model may refuse: any refusal of the model or of

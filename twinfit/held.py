@@ -6,7 +6,7 @@ number reaches the term as it reaches the model, and its uncertainty becomes a b
 
 A term of the package takes its number when its file is read: `mechanisms.second(HELD["distance"])` keeps the distance
 of that moment, so the loop, which moves a held value one bar either way to read what it moves, moved nothing, and the
-bar of theory of every value read 0 (round 6 of the cold tests). `reading` builds the term again at each call of the
+bar of theory of every value read 0. `reading` builds the term again at each call of the
 model, from the value that HELD holds then. Its name and its parameter are those of the term as first built."""
 from __future__ import annotations
 

@@ -1,5 +1,4 @@
-"""The terms of the toy model, one file a term (the owner's message 119: "Are you ready to add further terms and details
-to the model?"). The line is the Fourier transform of a function C(t). A term gives one of two things, or both:
+"""The terms of the toy model, one file a term. The line is the Fourier transform of a function C(t). A term gives one of two things, or both:
 
     width(T_celsius, values, const)        a Lorentzian width in MHz, which adds to those of the other terms: together
                                            they are the factor exp(-pi Gamma |t|) of C(t)

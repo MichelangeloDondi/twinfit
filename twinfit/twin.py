@@ -33,7 +33,7 @@ from .propose import propose
 
 from .seeds import seed_of
 ENDED, BIAS, COVERAGE, SPREAD = 0.98, 0.25, (0.92, 0.98), (0.85, 1.15)
-HELD = 0.05              # a parameter held at a bound on more than one synthetic set in twenty is not admitted: until review 43 one held set refused a fit
+HELD = 0.05              # a parameter held at a bound on more than one synthetic set in twenty is not admitted
 Z = 1.959964
 NOMINAL = 0.95                  # the coverage that an interval of Z standard deviations says it has
 
@@ -55,8 +55,8 @@ def bands(sets: int) -> dict:
 
 
 def drawn(rng, x, correlation: float = 0.0) -> np.ndarray:
-    """A noise of unit deviation on the samples at `x`: white, the same draws as before row M592, where `correlation` is
-    0, else a stationary AR(1) process of that coefficient along the abscissa, its innovations those same draws."""
+    """A noise of unit deviation on the samples at `x`: white where `correlation` is
+    0, else a stationary AR(1) process of that coefficient along the abscissa, its innovations the draws of that white noise."""
     z = rng.standard_normal(np.asarray(x).size)
     phi = float(correlation or 0.0)
     if phi <= 0.0:
@@ -75,7 +75,7 @@ def correlation_at(correlation, x_of_the_record, x) -> float:
     """The AR(1) coefficient from sample to sample of a noise drawn at `x` that holds the correlation of a record over the
     same span of the abscissa: `correlation` to the power of the new step over the record's. Twice the samples over the
     same span take its square root, so that a lever of samples is not drawn with a correlation over half the span,
-    which bought more than such records do (the fourth reading of 0.1.3rc2, mislead 1). 0 stays 0."""
+    which bought more than such records do. 0 stays 0."""
     phi = float(correlation or 0.0)
     if phi <= 0.0:
         return 0.0
@@ -85,8 +85,7 @@ def correlation_at(correlation, x_of_the_record, x) -> float:
 
 
 def correlation_of(problem, result) -> list:
-    """For each curve, the AR(1) coefficient of its noise read from what the fit leaves, row M592 (the owner's message
-    535): for an AR(1) noise of coefficient phi the lag-one correlation of the differences is -(1 - phi) / 2, so phi is
+    """For each curve, the AR(1) coefficient of its noise read from what the fit leaves: for an AR(1) noise of coefficient phi the lag-one correlation of the differences is -(1 - phi) / 2, so phi is
     1 + 2 rho, rho read on the differences of the whitened residuals in the order of the abscissa, which a smooth term
     that the model lacks barely moves. Under two of its standard errors, the root of 2 over the samples, it is read as
     white, and it is clipped to 0.95."""
@@ -104,7 +103,7 @@ def correlation_of(problem, result) -> list:
 
 def correlated(problem, result):
     """The problem whose records carry the AR(1) coefficient of their noise read by `correlation_of`, so that its twin draws
-    each curve's noise as its residuals' differences say (row M592)."""
+    each curve's noise as its residuals' differences say."""
     import dataclasses
     return problem.with_records([dataclasses.replace(rec, correlation=phi) for rec, phi in zip(problem.records, correlation_of(problem, result))])
 
@@ -115,7 +114,7 @@ def replicas(problem, result, sets: int, level: float = 1.0, seed: int | None = 
     one set is drawn from, for a quantity that is one number for a whole set and that the fit holds at its centre: the
     size of a term held at the centre of its theory, drawn from the law of that theory. The model of the problem is the
     one that every set is fitted with."""
-    seed = seed_of(problem, 1) if seed is None else seed          # replicas: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 1) if seed is None else seed          # replicas: drawn from the records, the old seed its salt
     def one(rep: int):
         rng = np.random.default_rng([seed, int(round(1000 * level)), rep])
         model = problem.model if model_of is None else model_of(rng)            # drawn before the noise of the set, from the generator of the set
@@ -126,7 +125,7 @@ def replicas(problem, result, sets: int, level: float = 1.0, seed: int | None = 
             if planted is not None and planted[k] is not None:
                 mean = mean + planted[k]
             sd = level * rec.sd
-            recs.append(Record(rec.x, mean + sd * drawn(rng, rec.x, rec.correlation), sd, rec.design, rec.name, rec.correlation))          # its noise correlated as the record's, row M592
+            recs.append(Record(rec.x, mean + sd * drawn(rng, rec.x, rec.correlation), sd, rec.design, rec.name, rec.correlation))          # its noise correlated as the record's
         return problem.with_records(recs)
     return Lazy(one, sets)
 
@@ -134,7 +133,7 @@ def replicas(problem, result, sets: int, level: float = 1.0, seed: int | None = 
 def noiseless(problem, result, planted=None, max_iter: int = 80) -> dict:
     """The first rung of the ladder of noise: synthetic records of the fitted model with no noise drawn, fitted again with
     the weights of the stated noise. The search starts where the researcher's own fit starts, at the starts of the problem,
-    and not at the values that the records were made at: started at the answer it could not fail (review 36). With no term
+    and not at the values that the records were made at: started at the answer it could not fail. With no term
     planted the fit must end and return those values. A failure says that the search does not find them from those starts,
     or that the model cannot tell two of its parameters apart, and nothing further is worth running. What it cannot show: an
     error of the model function itself, since the records and the fit use the same one. With a term planted it returns
@@ -175,8 +174,7 @@ def _admission_of_one_set(args):
 
 def measured(out: dict, b: dict) -> tuple:
     """What an admission measured, in words, and each statistic of it that falls outside its band, named with its value
-    and the band (the cold tests of row M169: the page printed the bands alone, the same for every model, and a refusal
-    named no statistic that failed)."""
+    and the band."""
     said, failed = [f"searches ended on {out['ended']:.2f} of the sets"], []
     if out["ended"] < ENDED:
         failed.append(f"searches ended on {out['ended']:.2f} of the sets, under {ENDED:g}")
@@ -209,7 +207,7 @@ def admission(problem, result, sets: int = 200, level: float = 1.0, seed: int | 
     is the same whatever their number (pool.py). `max_iter`: the limit of steps of each search, as in `fit`. A search
     that stops at the limit counts as one that did not end: where the records hold a curve with no visible peak the
     limit of 80 can be too low, and the table says how many searches ended."""
-    seed = seed_of(problem, 1) if seed is None else seed          # admission: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 1) if seed is None else seed          # admission: drawn from the records, the old seed its salt
     if level <= 0:
         raise ValueError("the admission is a rule about spreads and needs noise: for the rung with no noise call noiseless(problem, result)")
     start = _start(start)
@@ -258,7 +256,7 @@ def admission(problem, result, sets: int = 200, level: float = 1.0, seed: int | 
                    f"an interval that holds the truth on {b['coverage'][0]:.3g} to {b['coverage'][1]:.3g} of the sets"
                    + (f". With {len(est)} sets each of these is known only within its standard error, so each band is widened to three of them. The bands as stated are a bias "
                       f"under {BIAS:g}, a spread of {SPREAD[0]:g} to {SPREAD[1]:g} and a coverage of {COVERAGE[0]:g} to {COVERAGE[1]:g}, and from 475 sets on they are held as stated"
-                      if out["bands_are_wider_than_stated"] else ""))          # "made that wide" and "the three" named nothing that a reader could find (the cold tests of row M169, round 2)
+                      if out["bands_are_wider_than_stated"] else ""))          # "made that wide" and "the three" named nothing that a reader could find
     return out
 
 
@@ -301,15 +299,14 @@ def planted(problem, result, columns: list, amplitude, sets: int = 100, level: f
 
     `candidates` is a function of the linearised fit of a replica that returns the list of candidates of its table. It
     must be the list that is read on the records: a rate of false alarms holds for the list it was counted on, and a
-    planted term is first or in the leading set only of a list that holds it. The package holds no list of its own (the
-    owner's messages 337 and 340), so one is refused where none is given. A `name` that the list does not hold is refused: counted against such a list a planted term is first
+    planted term is first or in the leading set only of a list that holds it. The package holds no list of its own, so one is refused where none is given. A `name` that the list does not hold is refused: counted against such a list a planted term is first
     on no set, and the table would say so without a word (the first trial of the package found it, trials/01).
 
     `name` is the name that the candidate has in the list read on the records. In the list of a replica the same
     candidate can have another name, since the name of a periodic term or of a slice holds a width that the fit of
     that replica computes: it is matched on its key, on every replica. A replica whose list does not hold the key at
     all is counted under `sets_whose_list_does_not_hold_it`."""
-    seed = seed_of(problem, 2) if seed is None else seed          # planted: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 2) if seed is None else seed          # planted: drawn from the records, the old seed its salt
     if level <= 0:
         raise ValueError("replicas that are read by the table need noise: for a term with no noise call noiseless(problem, result, planted=...)")
     start = _start(start)

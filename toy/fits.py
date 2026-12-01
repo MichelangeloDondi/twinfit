@@ -1,7 +1,6 @@
-"""The joint fits of the toy model, made with the package (the owner's message 114: "the fit is always and only a joint fit
-across the temperature sweep and/or the power sweep and/or all 8 traces together").
+"""The joint fits of the toy model, made with the package.
 
-One function fits both sets of traces, the synthetic ones and his recorded ones, with either model of a subfolder: the
+One function fits both sets of traces, the synthetic ones and the recorded ones, with either model of a subfolder: the
 model of the detail, or the model that lacks its new term. The parameters that the detail frees are shared by the traces
 of the fit. Every other parameter is held at its value of config.toml. Each trace has its own height, centre, offset and
 slope of the baseline. The weights are those of the noise law of each condition at the fitted line, settled by the
@@ -62,8 +61,7 @@ def variance_of(const: dict):
 
 
 def one_value_for_all(rows: list, const: dict, config: dict, free: list) -> None:
-    """A value of theory is one value for all 8 traces (his message 135: "make sure that all 8 traces will have always
-    the same w_0 and alpha and beta_self"). It is held in every fit, and a fit that frees it as a test holds all 8
+    """A value of theory is one value for all 8 traces. It is held in every fit, and a fit that frees it as a test holds all 8
     traces: freed on a sweep alone it gave the trace that the two sweeps share two values. The beam radius is no
     parameter of a fit at all: it is in const.toml, and the transit rate that it gives is of kind theory."""
     theory = [name for name in free if config["parameter"][name].get("kind") == "theory"]
@@ -114,17 +112,16 @@ def three(detail: int, rows: list, const: dict, config: dict, free: list | None 
 
 
 def tested(detail: int, rows: list, const: dict, config: dict, sweeps=None) -> dict | None:
-    """What the fits of a detail hold from theory, tested on some traces (his choice of 2026-10-14: "Hold theory, free it
-    as a test"). None for a model that holds nothing of theory. For each joint fit of `three`, or for those of `sweeps`:
+    """What the fits of a detail hold from theory, tested on some traces. None for a model that holds nothing of theory. For each joint fit of `three`, or for those of `sweeps`:
 
     `freed`    the fit of all 8 traces with the values of theory free as well, and on a sweep alone None: a value of
-               theory is one for all 8 traces (his message 135, `one_value_for_all`). For each of them its fitted value
+               theory is one for all 8 traces. For each of them its fitted value
                and uncertainty, and how far it lies from theory, in the two uncertainties together. A fit that cannot
                tell its parameters apart gives no distance.
     `theory`   the uncertainty that theory puts on each value of the main fit. The main fit is made again with one held
                value an uncertainty below theory and an uncertainty above it: half of what a fitted value moves by is
                the share of that held value, in `moves` with its sign, and the shares add in squares. These are fits
-               made again and no first order (CLAUDE.md, rule 5b)."""
+               made again and no first order."""
     import copy
     entry = config["detail"][str(detail)]
     free = list(entry["free"])
@@ -157,8 +154,7 @@ def tested(detail: int, rows: list, const: dict, config: dict, sweeps=None) -> d
 def lacking(detail: int, config: dict) -> list:
     """The free parameters of the model that lacks the new term of a detail: those of the detail, less the ones that the
     detail brings. Everything else is as in the model with the term, so that the two differ by the term alone. With the
-    natural width free in one and held in the other, the model without the gas was the model with it under another name
-    (review 1, the severe finding)."""
+    natural width free in one and held in the other, the model without the gas was the model with it under another name."""
     return [name for name in config["detail"][str(detail)]["free"] if config["parameter"][name]["enters"] < detail]
 
 
@@ -180,7 +176,7 @@ def held(draws: int) -> tuple:
 def check(detail: int, const: dict, config: dict, draws: int = 100, got: list | None = None, free: list | None = None) -> dict:
     """The own fit of a detail on many draws of its synthetic traces, all 8 together: for each free parameter the bias over
     the spread of its estimates, the mean uncertainty over that spread, and the share of the draws whose interval of one
-    uncertainty holds the true value. `passes` says whether the model may go on his recorded traces: every search ended,
+    uncertainty holds the true value. `passes` says whether the model may go on the author's recorded traces: every search ended,
     a bias under a quarter of the spread, and intervals that hold the truth on a share of the draws that lies within
     three standard errors of 0.6827, the share of a right uncertainty, and never outside 0.50 to 0.85. On 100 draws that
     is 0.543 to 0.822. The band was 0.55 to 0.80, set by hand, until the model of detail 4 gave 0.81 on its first 100

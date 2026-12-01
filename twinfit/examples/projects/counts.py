@@ -1,4 +1,4 @@
-"""An example of the package, from a project of the cold tests: photon counts of one emission line at
+"""An example of the package: photon counts of one emission line at
 four powers of the pump, each a Lorentzian of one half width on its own height, place and background, complete, drawn
 with the noise of a counter, the root of the counts, while the description states one noise for every sample, that of
 the background. The first model holds the line whole: what it lacks is in the noise, which grows with the signal.
@@ -20,7 +20,7 @@ text = ['[problem]', 'name = "photon counts"',
         'abscissa = "detuning"', 'abscissa_unit = "GHz"', 'value = "counts"', 'value_unit = "photons in each bin"', '', '[covariates.power]', 'unit = "mW"', '']
 for k, p in enumerate(powers):
     mean = 400.0 * p / (1.0 + ((x - rng.uniform(-0.05, 0.05)) / 1.5) ** 2) + 40.0
-    y = counted(rng, mean, 6.3)          # noqa: F821  the counts of a counter, at the level and of the kind that the gallery gives, his message 194
+    y = counted(rng, mean, 6.3)          # noqa: F821  the counts of a counter, at the level and of the kind that the gallery gives
     name = f"traces/p{int(p)}.csv"
     (home / name).write_text("detuning,counts\n" + "".join(f"{a:g},{b:g}\n" for a, b in zip(x, y)))
     text += ['[[trace]]', f'file = "{name}"', 'columns = ["detuning", "counts"]', f'power = {p:g}', '']

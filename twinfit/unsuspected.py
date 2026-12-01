@@ -85,7 +85,7 @@ def level_for_all(problem, result, names=None, centre=None, sets: int = 200, lev
     carries its correlation, as `correlated = true` under [noise] gives, which its sets then draw, and the fitted model
     is near enough to the truth for its synthetic sets to stand for a right model. A noise that is correlated or
     of another size moves every level, this one too."""
-    seed = seed_of(problem, 11) if seed is None else seed          # level_for_all: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 11) if seed is None else seed          # level_for_all: drawn from the records, the old seed its salt
     if int(level * (sets + 1)) < 1:
         raise ValueError(f"{sets} sets give no level of {level} for all the readings: at least {int(np.ceil(1.0 / level))} are needed")
     names = list(names) if names is not None else list(families.catalogue(centre))
@@ -148,8 +148,7 @@ def generic_terms(problem, lin, dictionary: bool = False) -> list:
     """The generic terms that are fitted when none is given: each shared parameter of the researcher's model along each
     numeric covariate of the design, which the model and the design alone give. With `dictionary`, the flag of the
     researcher, the package's two named shapes beside them: a copy of each curve four times wider under it, and a kernel
-    with exponential wings of half the median width of the fitted curves, where the abscissa has equal steps (the
-    owner's messages 337 to 343: the dictionary only on a flag). `mechanisms.displaced` and `mechanisms.bent`, which
+    with exponential wings of half the median width of the fitted curves, where the abscissa has equal steps. `mechanisms.displaced` and `mechanisms.bent`, which
     lean a curve to one side, are not among them: they cost eight calls of the model for one, and are given by name
     when a lean is looked for."""
     width = float(np.median([lin.width_of(k) for k in range(len(problem.records))]))
@@ -300,8 +299,7 @@ def known_parameters(problem, result, lin, kind: dict | None = None, candidates:
 
 def held_by_the_residuals(lin) -> list:
     """The shapes that the residuals themselves hold, as candidates: what they hold in the core, the flanks, the wings
-    and the asymmetry, their slow trend and their periodic structure. Each is read from the data and names no term (the
-    owner's messages 337 and 340)."""
+    and the asymmetry, their slow trend and their periodic structure. Each is read from the data and names no term."""
     from .proposals import empirical
     from .where import PLACES, periodic_best, slow_trend
     out = [empirical(lin, place) for place, _ in PLACES] + [empirical(lin, "the asymmetry"), slow_trend(lin)]
@@ -360,7 +358,7 @@ def licence(problem, result, known: dict, terms: list | None = None, sets: int =
 
     The licence is of this problem at this size of the term. A larger term, another design or another model is another
     count."""
-    seed = seed_of(problem, 13) if seed is None else seed          # licence: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 13) if seed is None else seed          # licence: drawn from the records, the old seed its salt
     term = known.get("_term")
     if term is None:
         raise ValueError("no generic term was fitted on these records: there is nothing whose first order could be set beside its fit")
@@ -384,7 +382,7 @@ def licence(problem, result, known: dict, terms: list | None = None, sets: int =
 
 
 def before_the_name(problem, result, report: dict, centre=None, dictionary: bool = False, max_iter: int = 80) -> dict | None:
-    """Row M581, the owner's messages 131 and 133, the precession of Mercury: what can be said of the known parameters
+    """The precession of Mercury: what can be said of the known parameters
     while the missing term has no name, in the loop's report of a model. Where an answer stands beyond the twin, the
     five estimates of each shared parameter of `known_parameters`, blind: the class is read on the slow trend, the one
     basis fixed before the residuals are read, and the generic terms are those that the model and the design alone give,

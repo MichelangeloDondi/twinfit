@@ -1,5 +1,4 @@
-"""The rehearsal of the blind test (the owner's answer of 2026-10-13 to "May a rehearsal of the blind test run now, on
-the toy of four or five terms?": "Yes, all three arms").
+"""The rehearsal of the blind test.
 
 The aim of the package is that a fresh chat, with the package and the traces alone, names the terms of the model and
 their sizes. Here that is tried in small, on the first tiers of the toy, where the truth is known, in three arms:

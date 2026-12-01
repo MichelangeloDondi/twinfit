@@ -1,7 +1,7 @@
 """The 8 synthetic traces of a detail of the toy model, and their files.
 
 A trace is the line of the model at one power and one temperature plus noise. The noise of a point has the standard
-deviation that was measured on his recorded traces at that condition: variance = a^2 + b h + c h^2 + d s^2, with h the
+deviation that was measured on the author's recorded traces at that condition: variance = a^2 + b h + c h^2 + d s^2, with h the
 signal and s its slope. The random numbers of a trace come from the seed of const.toml, the number of the detail, the power
 and the temperature, so that two builds give the same bytes.
 """

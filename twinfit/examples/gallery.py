@@ -1,10 +1,8 @@
-"""The examples of the package, the owner's message 188: "a few synthetic examples from different fields [...] shown in
-the package. they should be useful either for the researchers but also for the agent of a fresh chat to get inspired
-about what to do, what not to do, to better understand what is it the supposed outcome".
+"""The examples of the package: a few synthetic projects of different fields, for a researcher and for an agent that starts
+with nothing, to see what to do, what not to do, and what outcome to expect.
 
 Projects of other fields, each a folder that `python -m twinfit example NAME DIR` writes. Its truth is known and the
-folder does not hold it. Six are the projects that a fresh agent worked with no hint in a round of the cold tests of the
-package, their curves as that agent saw them, with the setup of their data collection added, and the others were written
+folder does not hold it. Six are the projects that a fresh agent worked with no hint, their curves as that agent saw them, with the setup of their data collection added, and the others were written
 for the gallery, so that no agent has worked them: `source` of each says which. For each, the gallery runs the
 loop as a researcher would: the first model alone and what its report says first; then what to do, the move that the
 report asks for; then, in a copy, what not to do, the move that a tester made and the report does not ask for. What each
@@ -31,7 +29,7 @@ PROJECTS = HERE / "projects"
 KEPT = HERE / "gallery.json"
 PAGE = HERE.parent / "EXAMPLES.md"
 SETS = 30          # the synthetic sets of each twin of a run of the gallery
-LEVELS = (1.0, 3.0, 0.0)          # his message 194: each project at its own noise, at three times it, and with no noise drawn
+LEVELS = (1.0, 3.0, 0.0)          # each project at its own noise, at three times it, and with no noise drawn
 RHO = 0.8          # the correlation of neighboring samples of a noise of the kind "correlated", as the filter of a detector gives it
 KINDS = ("white", "correlated", "counts")          # the kinds of noise that a project draws: independent and normal, normal and correlated over neighboring samples, or that of a counter
 WORKERS = 6          # the examples run side by side by --write
@@ -315,14 +313,13 @@ def kinds_of(name: str) -> tuple:
 
 
 def drawing(level: float = 1.0, kind: str | None = None) -> dict:
-    """What a project draws its noise with, his message 194: "for the synthetic projects for each one keep at least two
-    noise levels and two different kinds of noise (maybe noiseless too?)". `level` multiplies the project's own noise, 0
+    """What a project draws its noise with: two levels and two kinds of noise at least, and none. `level` multiplies the project's own noise, 0
     draws none, and `kind`, where given, takes the place of the project's own kind. At level 1 and its own kind a
     project draws the very numbers that it drew before: the normal numbers are drawn whatever the level, and scaled. The
     description states the noise at its level, and with no noise drawn the noise of level 1, since a noise is stated
     above zero."""
-    if not math.isfinite(level) or level < 0 or (kind is not None and kind not in KINDS):          # nan and inf wrote traces of nan and a noise of inf (review 29, minor 9)
-        raise ValueError(f"--noise takes a multiple of the example's own noise, 0 or more, and --kind one of {', '.join(KINDS)}, and they were given {level:g} and {kind}")          # "1.0, counter" read as one value (round 20 of the tests of the tutorial)
+    if not math.isfinite(level) or level < 0 or (kind is not None and kind not in KINDS):          # nan and inf wrote traces of nan and a noise of inf
+        raise ValueError(f"--noise takes a multiple of the example's own noise, 0 or more, and --kind one of {', '.join(KINDS)}, and they were given {level:g} and {kind}")          # "1.0, counter" read as one value
 
     def noise(rng, sd, size, own="white"):
         made = kind or own
@@ -362,7 +359,7 @@ def write(name: str, folder, level: float = 1.0, kind: str | None = None) -> str
     folder = Path(folder)
     if (folder / "description.toml").exists():
         raise ValueError(f"{folder} holds a project already")
-    if kind is not None and kind not in kinds_of(name):          # refused before the folder is made: a kind the example does not draw left an empty folder behind (the stamp reading of 0.1.1, mislead 11)
+    if kind is not None and kind not in kinds_of(name):          # refused before the folder is made: a kind the example does not draw left an empty folder behind
         raise ValueError(f"the example {name!r} draws a noise of the kind {' or '.join(kinds_of(name))}, not {kind!r}: counts are the noise of the examples of a counter alone")
     space = dict(drawing(level, kind), home=folder, __name__=f"twinfit.examples.projects.{name}")
     exec(compile((PROJECTS / f"{name}.py").read_text(), str(PROJECTS / f"{name}.py"), "exec"), space)
@@ -382,7 +379,7 @@ def _act(home: Path, act: dict) -> Path:
         act["typed"] = "the model.py of the gallery"
         (home / "model.py").write_text(act["model"])
         return home
-    if "scan" in act:          # as the command of the scan says: its top through three neighbors, and a finer scan about it where it asks for one. Until round 19 the best value of the grid was written, which no researcher is told to write
+    if "scan" in act:          # as the command of the scan says: its top through three neighbors, and a finer scan about it where it asks for one. The best value of the grid was once written, which no researcher is told to write
         expression, values = act["scan"]
         got = loop.scan(home, expression, values)
         said = [f"`python -m twinfit scan DIR \"{expression}\" {' '.join(format(v, 'g') for v in values)}` puts its top at {got['best']['x']:.4g}"]
@@ -397,13 +394,13 @@ def _act(home: Path, act: dict) -> Path:
             if not got.get("at_the_edge"):
                 break
         act["done"] = ", and ".join(said) + f": the term file holds `{got['best']['line']}`"
-        act["typed"], act["range"] = got["best"]["line"], tuple(float(v) for v in got["within_one"])          # the term of each row and the range of its scan, which the page did not carry (round 20 of the tests of the tutorial)
+        act["typed"], act["range"] = got["best"]["line"], tuple(float(v) for v in got["within_one"])          # the term of each row and the range of its scan, which the page did not carry
         (home / "terms" / "01.py").write_text(f"from twinfit import mechanisms\n{got['best']['line']}\nwhy = {json.dumps(act.get('words', 'the top of the scan'))}\n")
         return home
     if "thin" in act:
         copies = thin(home, act["thin"])
         act["typed"] = f"python -m twinfit thin DIR {act['thin']}"
-        act["done"] = f"`python -m twinfit thin DIR {act['thin']}` writes {len(copies)} copies, and the loop runs on the first, {Path(copies[0]).name}"          # which N and which copy: a newcomer could not tell (round 19)
+        act["done"] = f"`python -m twinfit thin DIR {act['thin']}` writes {len(copies)} copies, and the loop runs on the first, {Path(copies[0]).name}"          # which N and which copy: a newcomer could not tell
         return copies[0]
     if "counts" in act:
         act["typed"] = "python -m twinfit counts DIR"
@@ -419,7 +416,7 @@ def _read(folder: Path, truth: dict) -> dict:
     reports = sorted((folder / "loop").glob("model_*.json"), key=lambda p: int(p.stem.split("_")[1]))
     last = json.loads(reports[-1].read_text())["where"] if reports else {"answers": []}
     beyond = [f"{a['question']}: {a['answer']}" + (f", excess {a['excess']:.3g}" if a.get("excess") is not None else "")
-              for a in last.get("answers", []) if a.get("beyond_the_twin") and a["question"] in ("where", "what", "along", "changes along")][:3]          # names alone, where a newcomer asked how far each stood past its line (round 20 of the tests of the tutorial)
+              for a in last.get("answers", []) if a.get("beyond_the_twin") and a["question"] in ("where", "what", "along", "changes along")][:3]          # names alone, where a newcomer asked how far each stood past its line
     if beyond and last.get("largest_excess_on_the_twin") is not None:
         beyond.append(f"its line {last['largest_excess_on_the_twin']:.3g}")
     found = {}
@@ -428,10 +425,10 @@ def _read(folder: Path, truth: dict) -> dict:
         key = name if name in params else next((k for k in params if k.split(" ")[:-1] == name.split(" ")[:-1] and name.split(" ")[:-1]), None)          # a term written at the top of a scan, "pedestal 6.7" for the truth's "pedestal 6"
         c = params.get(key) if key else None
         found[name] = None if c is None else {"value": c["value"], "bar": c["bar_of_the_fit"], "coverage": c.get("coverage_on_the_twin"), "as": key, "quotable": (best.get("quotable") or {}).get(key),
-                                              "theory": ((c.get("bar_of_theory") or {}).get("together") or None) if isinstance(c.get("bar_of_theory"), dict) else None}          # the bar that a value held by an ansatz puts on it, as the clock's calibration of the power (round 21 of the tests of the tutorial)          # the output's own verdict beside the value: with a correlated noise it refuses the bars that the page showed bare (his message 194)
+                                              "theory": ((c.get("bar_of_theory") or {}).get("together") or None) if isinstance(c.get("bar_of_theory"), dict) else None}          # the bar that a value held by an ansatz puts on it, as the clock's calibration of the power          # the output's own verdict beside the value: with a correlated noise it refuses the bars that the page showed bare
     first = (json.loads(reports[0].read_text()).get("proposals") or {}) if reports else {}
     model = [f"{m['term']}" + (f", `{m['as_a_term_file']}`" if m.get("as_a_term_file") else "") for m in (first.get("for_the_model") or [])[:3]]
-    experiment = [f"{e['lever']}, {e['his_kind']}" + (f": the error of the known parameters times {e['error_over_that_under_the_records']:.2f}" if e.get("error_over_that_under_the_records") is not None else "") for e in (first.get("for_the_experiment") or [])[:3]]
+    experiment = [f"{e['lever']}, {(e.get('kind_in_words') or e.get('his_kind', ''))}" + (f": the error of the known parameters times {e['error_over_that_under_the_records']:.2f}" if e.get("error_over_that_under_the_records") is not None else "") for e in (first.get("for_the_experiment") or [])[:3]]
     return {"best": best.get("best"), "terms": best.get("terms", []), "chi_square_per_degree": best.get("chi_square_per_degree"), "beyond": beyond,
             "parameters": found, "refused": [r.get("term") for r in best.get("tried_and_refused", [])], "by_a_hair": any(r.get("by_a_hair") for r in best.get("tried_and_refused", [])),
             "proposals": {"model": model, "experiment": experiment}}
@@ -462,7 +459,7 @@ def run(name: str, folder, sets: int = SETS) -> dict:
 
 
 def variants_of(name: str) -> list:
-    """The other noises of a project, his message 194: three times its own, none drawn, and its second kind at its level
+    """The other noises of a project: three times its own, none drawn, and its second kind at its level
     and at three times it."""
     second = kinds_of(name)[1]
     return [(3.0, None), (0.0, None), (1.0, second), (3.0, second)]
@@ -486,12 +483,12 @@ def variant(name: str, folder: Path, level: float, kind: str | None, sets: int =
     return {"level": level, "kind": kind or kinds_of(name)[0], "truth_in_words": truth, "first": _read(here / "first", spec["truth"]), "do": dict(_read(there, spec["truth"]), done=act.get("done"), typed=act.get("typed"), range=act.get("range"))}
 
 
-KIND_WORDS = {"white": "white", "correlated": "correlated over neighbouring samples", "counts": "that of a counter"}          # printed by `example --kind`: the program's words keep their spelling, the language pass of his message 432
+KIND_WORDS = {"white": "white", "correlated": "correlated over neighbouring samples", "counts": "that of a counter"}          # printed by `example --kind`: the program's words keep their spelling
 
 
 def said_noise(level: float, kind: str) -> str:
     """A level and a kind of noise in words."""
-    return "no noise drawn" if level == 0 else f"{KIND_WORDS[kind]}, " + ("as large as its own noise" if level == 1 else f"{level:g} times as large as its own noise")          # "its level" read as the baseline, which every report calls the level of a curve (round 20 of the tests of the tutorial)
+    return "no noise drawn" if level == 0 else f"{KIND_WORDS[kind]}, " + ("as large as its own noise" if level == 1 else f"{level:g} times as large as its own noise")          # "its level" read as the baseline, which every report calls the level of a curve
 
 
 def _pair(value: float, bar: float) -> tuple:
@@ -541,7 +538,7 @@ def page(kept: dict) -> str:
               "At `L` times its noise the description states `L` times the noise, so the bars grow about `L` times. With none drawn it states the example's own noise: the bars stay those of the own row, the chi square falls near 0, "
               "and the check of the noise says that the noise is stated too large, which is why those values are not yet to be quoted.", "",
               "The rows of white and of correlated noise draw one stream of random numbers, scaled: a row at three times its noise holds the draw of the row at its own noise, three times larger. "
-              "Their chi squares are then equal, unless the project also draws something of a fixed size, as the glitches of the saturation, and the two rows are not independent experiments.", "",          # the saturation read 1.1558 against 1.0062 (review 29, moderate 8)
+              "Their chi squares are then equal, unless the project also draws something of a fixed size, as the glitches of the saturation, and the two rows are not independent experiments.", "",          # the saturation read 1.1558 against 1.0062
               "A counter's noise at three times is drawn as nine times fewer counts, scaled up nine times, so the root of the counts is a third of the noise. What to do for a counter, `python -m twinfit counts DIR`, states that root: "
               "there it states the noise three times too small, and the chi square comes near 9.", "",
               "A parameter of a term written at the top of a scan is named by that term, as \"as pedestal 8\": its size is read at that stretch, distance or period, and a size at another one is another quantity. "
@@ -556,18 +553,18 @@ def page(kept: dict) -> str:
         for p, true in e["truth"].items():
             lines.append(f"| {p}, true {true:g} | {_value(e['first']['parameters'].get(p), p)} | {_value(e['do']['parameters'].get(p), p)} | {_value(e['dont']['parameters'].get(p), p)} |")
         props = e["first"].get("proposals") or {}
-        if props.get("model") or props.get("experiment"):          # the end of an iteration, the owner's messages 142 and 191: three proposals for the model and three for the experiment, each measured on the twin
+        if props.get("model") or props.get("experiment"):          # the end of an iteration: three proposals for the model and three for the experiment, each measured on the twin
             lines += ["", "The first report proposes for the model: " + " · ".join(props.get("model") or ["nothing"]) + ". And for the experiment: " + " · ".join(props.get("experiment") or ["nothing"]) + "."]
         lines += ["", f"**What to do**: {e['do']['words']}."]
         if e["do"].get("done"):          # the run of the move in a paragraph of its own: with a scan that asks for a finer one, the two held 132 words
             lines += ["", f"Here {e['do']['done']}."]
-        if EXAMPLES.get(name, {}).get("do", {}).get("model"):          # the model that what to do writes, which the page named and did not show (round 21 of the tests of the tutorial)
+        if EXAMPLES.get(name, {}).get("do", {}).get("model"):          # the model that what to do writes, which the page named and did not show
             lines += ["", "The `model.py` that it writes in the place of the first:", "", "```python", EXAMPLES[name]["do"]["model"].rstrip("\n"), "```"]
         lines += ["", f"**What not to do**: {e['dont']['words']}."]
-        if e["dont"]["refused"]:          # on how many sets, and by how much: a refusal by a hair at 30 sets was kept at 100, and the page said only that the loop refused it (round 19). Under the table at other noises it read as a row of that table (round 20)
+        if e["dont"]["refused"]:          # on how many sets, and by how much: a refusal by a hair at 30 sets was kept at 100, and the page said only that the loop refused it. Under the table at other noises it read as a row of that table
             lines[-1] += (f" The loop refused it on {e['dont'].get('sets', SETS)} synthetic sets: {', '.join(e['dont']['refused'])}"
                           + (", by a hair, which the loop itself asks to run again at 500 sets before the term is set aside: at more sets it may be kept, and that a wrong term is kept says that the noise check and the chi square, not the twin alone, judge it." if e["dont"].get("by_a_hair") else "."))
-        if e.get("variants"):          # the same project at other noises, his message 194
+        if e.get("variants"):          # the same project at other noises
             names = list(e["truth"])
             own, second = kinds_of(name) if name in EXAMPLES else ("white", "correlated")
             lines += ["", f"**At other noises**: the first model, then what to do. Its own noise is {KIND_WORDS[own]}, and its second kind {KIND_WORDS[second]}. "

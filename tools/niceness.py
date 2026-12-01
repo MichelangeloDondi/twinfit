@@ -1,13 +1,12 @@
-"""Every process of this work at nice 10, his message 184: "start every process at nice 10, test runs and worker pools
-included", and "never stop or hold cores for my LaTeX builds".
+"""Every process of this work at nice 10, test runs and worker pools included, and no LaTeX build waited for or stopped.
 
 A process of the tools, of the tests or of the toy raises its own niceness to TEN when it starts, `to_ten`, and what it
 starts inherits it: the waves of the queue and their pools, the workers of a run of the tests, the copies of the
-planted faults. Before his message the waves of the performance lane ran at 10 and the rest at 0, so a run of the tests
-took a core before his LaTeX builds did. The package `twinfit/` does not call it: it runs in the processes of other
+planted faults. Before it the waves of the performance lane ran at 10 and the rest at 0, so a run of the tests
+took a core before another program of the author's machine did. The package `twinfit/` does not call it: it runs in the processes of other
 researchers, whose priority is theirs.
 
-His LaTeX builds are never waited for: `latex` says which processes they are, and the queue does not count them among
+The author's LaTeX builds are never waited for: `latex` says which processes they are, and the queue does not count them among
 the busy cores for which it holds a wave. At nice 10 the system gives them a core first."""
 from __future__ import annotations
 

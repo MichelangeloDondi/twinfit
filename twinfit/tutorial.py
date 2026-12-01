@@ -1,6 +1,4 @@
-"""The tutorial of the package, written from runs (row M168, his message 169: "prepare a tutorial for the researchers help
-them to understand how to use it. I'll be the beta tester of the tutorial, and I'm so severe, so make sure it should be
-flawless and straightforward before showing it to me").
+"""The tutorial of the package, written from runs.
 
     python -m twinfit.tutorial --write    runs every command of the tutorial in an empty folder and writes TUTORIAL.md,
                                           agent/TUTORIAL.md and the slides of its visual log in examples/figures/
@@ -8,7 +6,7 @@ flawless and straightforward before showing it to me").
                                           whether agent/TUTORIAL.md and the words of the list agree with it
 
 With no flag it prints its three commands, these two and `--check-words`, runs nothing and ends with 1: a newcomer who looked for a help text rewrote the tutorial
-that he was reading (round 7 of the cold tests).
+that was being read.
 
 Every output in the tutorial is what its command printed, and every number of a result in its words is read from a file that a
 command wrote: those typed are rules of the package, as the line's 0.05 and the ten term files that a loop reads. A sentence that reads a result, as "the report puts the misfit along the temperature",
@@ -32,7 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PAGE = HERE / "TUTORIAL.md"
 
-CAPTIONS = {          # what the reader takes from each slide of the visual log, in italics under it, the style of the public repository of the analysis (his message 432). No number: a slide drawn again leaves its caption true. Each phase first as one plot, row M600, his messages 586 to 588
+CAPTIONS = {          # what the reader takes from each slide of the visual log, in italics under it, the style of the public repository of the analysis. No number: a slide drawn again leaves its caption true. Each phase first as one plot
     "00_1_records.png": "The four spectra of the project as recorded, one plot along the temperature.",
     "00_2a_model.png": "The first model and the bar of each of its shared parameters, in per cent of its value.",
     "00_2b_model.png": "The equation of the first model, one Lorentzian line of one width for all four spectra.",
@@ -76,7 +74,7 @@ def _run(folder: Path, command: str) -> str:
         raise ValueError(f"a command of the tutorial starts with python: {command!r}")
     argv = [sys.executable] + words[1:]
     env = dict(os.environ, PYTHONPATH=str(HERE.parent), OMP_NUM_THREADS="1")
-    done = subprocess.run(argv, cwd=folder, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)          # one stream, in the order that a terminal shows: the steps of the loop came after its summary (round 14 of the cold tests)
+    done = subprocess.run(argv, cwd=folder, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)          # one stream, in the order that a terminal shows: the steps of the loop came after its summary
     out = done.stdout.replace(str(HERE.parent), "/the/folder/that/holds/twinfit").replace(sys.executable, "/the/python/that/runs/it").replace(str(folder) + "/", "").replace(str(folder), ".")
     if done.returncode != 0:
         raise RuntimeError(f"the command {command!r} of the tutorial failed:\n{out}")
@@ -134,7 +132,7 @@ def build(folder: Path, figures: Path | None = None) -> str:
 
     def write(path, text):
         (folder / path).write_text(text)
-        out.append(f"Save this as `{path}`:\n\n```python\n{text.rstrip()}\n```")          # a file to write, told from one that the package wrote, which is shown under its name alone (the test of his message 499, slow 2)
+        out.append(f"Save this as `{path}`:\n\n```python\n{text.rstrip()}\n```")          # a file to write, told from one that the package wrote, which is shown under its name alone
 
     say("""# The tutorial of twinfit
 
@@ -163,7 +161,7 @@ How to read this page: read section 1 to the end of its first list, then section
 | know what the package cannot do | section 14 |
 
 Every command in a block of its own below, but the installation of section 2, was run as it is written, in an empty folder, and every output is what it printed. A command named inside a sentence, as `nohup` or `rsync`, is not run by the check. `python -m twinfit.tutorial --check`, with matplotlib installed by `pip install "twinfit[log]"`, runs them all again, in a temporary folder, and says whether any output changed. Here the whole of it {SECONDS}. A machine busy with other work takes longer.""")
-    alarm = re.search(r"False alarms on a model with nothing missing, at the default of 30 sets against the draw's own twin: ([0-9.]+) ± ([0-9.]+) of (\d+) draws", (HERE / "README.md").read_text())          # the share of runs of a right model that read an answer past its line, measured by the counts of the package (the test of his message 499, mislead 4)
+    alarm = re.search(r"False alarms on a model with nothing missing, at the default of 30 sets against the draw's own twin: ([0-9.]+) ± ([0-9.]+) of (\d+) draws", (HERE / "README.md").read_text())          # the share of runs of a right model that read an answer past its line, measured by the counts of the package
     _claim(alarm is not None, "the README of the package measures the false alarms of a run at the default of 30 sets")
     alarm_rate, alarm_err, alarm_n = alarm.group(1), alarm.group(2), alarm.group(3)
     say(f"""## 1. Purpose and vocabulary of the package
@@ -269,7 +267,7 @@ Bierens, H. J. (1990), A consistent conditional moment test of functional form, 
 | the values in windows | each value read in windows about the centre and off the peak | `best.md` |
 | the own values along a setting | an own parameter that moves from curve to curve along a setting of the design | `best.md` |
 | a correlated twin | the twin drawing each curve's noise with the correlation that its residuals give | `correlated = true` under `[noise]` |
-| the traces for a target bar | how many times each record is taken so that a parameter's bar reaches a target, checked on the twin | `python -m twinfit traces DIR name=bar` |""")          # every statistical tool of the package in one table, the owner's message 541
+| the traces for a target bar | how many times each record is taken so that a parameter's bar reaches a target, checked on the twin | `python -m twinfit traces DIR name=bar` |""")          # every statistical tool of the package in one table
     say("""## 2. Requirements and installation
 
 Python 3.12 or later, with numpy 2.5 or later and scipy 1.16 or later, and matplotlib for the visual log of a run. numpy 2.5 convolves 12.5 times faster than numpy 1.26 on a Mac with an arm64 processor, 0.80 ms against 10.0 ms, and 1.2 times slower on Linux with an x86_64 processor, 2.11 ms against 1.74 ms, the times that the comment of `pyproject.toml` holds. The oldest versions that the package has run on are Python 3.12, numpy 2.5.0 and scipy 1.16.0. Those floors are set by the speed of numpy on the Mac: the package itself starts on Python 3.11 with numpy and scipy, and refuses an older Python.
@@ -297,10 +295,10 @@ A key that the package does not read is refused, so that a misspelled one is not
 `model`, `SHARED`, `OWN` and `start_own` are required, with a start of the shared parameters, `START_SHARED` or a function `start_shared(records)` in its place, `CENTRE` and `centre` come together or not at all, and the rest is optional. `NAME` says the model in a few words, as the reports name it, and `HELD` holds the values that it reads and does not fit, section 9. `record` holds a curve, `record.x` its abscissa and `record.y` its values, and `design` its settings by name, as the description gives them:""")
     show("my_nmr/model.py", kind="python")
     say("## 4. The first run")
-    say("The loop runs here in the foreground, since each run of this section takes about a minute. A run of your own records may take an hour. Start it in the background with `nohup`, `nohup python -m twinfit loop DIR > DIR/run.log 2>&1 &`, and read its end with `python -m twinfit wait DIR`. Then a closed window or the limit of a tool does not stop it, and the card of the guide for agents runs it in the background too, with its log in `DIR/agent/run.log`.")          # the card ran it in the background and the tutorial in the foreground, and neither said why (the fresh red team of 0.1.0rc19, mislead 4)
+    say("The loop runs here in the foreground, since each run of this section takes about a minute. A run of your own records may take an hour. Start it in the background with `nohup`, `nohup python -m twinfit loop DIR > DIR/run.log 2>&1 &`, and read its end with `python -m twinfit wait DIR`. Then a closed window or the limit of a tool does not stop it, and the card of the guide for agents runs it in the background too, with its log in `DIR/agent/run.log`.")          # the card ran it in the background and the tutorial in the foreground, and neither said why
     first_run = run("python -m twinfit loop my_nmr")
     _claim("log.pdf" in first_run, "the first run names its visual log")
-    say("Its last lines name the folder of the reports and the visual log, `my_nmr/loop/log.pdf`, a slide for each phase of each model, which section 6 shows.")          # announced at the first run and shown four hundred lines later (the test of his message 499, slow 4)
+    say("Its last lines name the folder of the reports and the visual log, `my_nmr/loop/log.pdf`, a slide for each phase of each model, which section 6 shows.")          # announced at the first run and shown four hundred lines later
     m0 = _json(folder, "my_nmr/loop/model_0.json")
     first = m0["where"]["first_of_each_question"]
     place = first["where"]          # the core or the flanks, as the twin drawn from the records falls (0.1.3rc1)
@@ -382,7 +380,7 @@ A term is a file in `terms/`, `01.py`, then `02.py`, and so on, which you write.
     rows = {name: (best["parameters"][name]["value"], best["parameters"][name]["bar_of_the_fit"], truth[name]) for name in truth}
     off = {name: abs(v - t) / b for name, (v, b, t) in rows.items()}
     _claim(all(o < 2.0 for o in off.values()), "the fit returns each true value within two bars")
-    say("The run's output uses two words: your list, `list_of_terms.py`, the terms that you suspect, which `init` writes empty and section 9 shows, and which a project of `example` does not hold, so that its list is empty, and matched, the question of the report that reads the residuals against each term of that list. With the list empty, no answer of matched is read. The package holds a list of its own, read only where you run the loop with `--dictionary`: it names terms, and the search for a term that you do not suspect runs without it.")          # read as the terms of terms/ and as a typo (the blind red team of 0.1.0rc16, mislead 3)
+    say("The run's output uses two words: your list, `list_of_terms.py`, the terms that you suspect, which `init` writes empty and section 9 shows, and which a project of `example` does not hold, so that its list is empty, and matched, the question of the report that reads the residuals against each term of that list. With the list empty, no answer of matched is read. The package holds a list of its own, read only where you run the loop with `--dictionary`: it names terms, and the search for a term that you do not suspect runs without it.")          # read as the terms of terms/ and as a typo
     say("The loop kept the term. Its output is `my_nmr/loop/best.md`, the best model with the five parts of the uncertainty of each parameter: the bar of the fit, the coverage and the bias on the twin, the bar of theory and the spread over the models. Their words stand under its heading `The words of the table`. Where shared parameters are correlated beyond 0.9, its section `What the records tell apart` gives the combinations of them that the records hold, each with the bar to quote, read on the twin, and beyond 0.999 it quotes none, and its section `The values in windows` gives each value read in windows about the centre and off the peak:")
     show("my_nmr/loop/best.md", kind="markdown")
     levels = fields.FIELDS["nmr"]["levels"]
@@ -425,11 +423,11 @@ When the noise fails its check, the coverage and the bias on the twin are marked
     say("And the report of the new model finds nothing more beyond its twin:")
     show("my_nmr/loop/model_1.md", _part((folder / "my_nmr/loop/model_1.md").read_text(), "## Where to search", "Every answer"), "markdown")
     say("The visual log of a run is drawn again from what the run left, fitting nothing, by one command:")
-    drawn = run("python -m twinfit log my_nmr")          # the command and its line in both tutorials, review 258 of the repository it is made in, moderate 2: the page for an agent carried the eight numbers and not the log that shows them
+    drawn = run("python -m twinfit log my_nmr")          # the command and its line in both tutorials: the page for an agent carried the eight numbers and not the log that shows them
     _claim("log.pdf" in drawn, "the command of the visual log names the file of its slides")
     from .log import log as draw_log
-    slides = draw_log(folder / "my_nmr", dpi=60)          # the visual log of this run, his message 309: the loop drew it at 110 dots an inch, and the tutorial carries it smaller
-    kinds = {(p.name[:2], re.sub(r"(?<=[a-z])\d+$", "", p.name.split("_")[1])) for p in slides if p.name != "99_best.png"}          # a kind of slide, its pages one: the proposals for the experiment take a page of their own (the slides read against their words, 0.1.3rc4)
+    slides = draw_log(folder / "my_nmr", dpi=60)          # the visual log of this run: the loop drew it at 110 dots an inch, and the tutorial carries it smaller
+    kinds = {(p.name[:2], re.sub(r"(?<=[a-z])\d+$", "", p.name.split("_")[1])) for p in slides if p.name != "99_best.png"}          # a kind of slide, its pages one: the proposals for the experiment take a page of their own
     _claim(len(kinds) == 2 * 13 and slides[-1].name == "99_best.png", "the visual log holds each phase of each of the two turns as one plot first, thirteen kinds of slide a turn, three for the model and two for the fit, where to search and the decision, and the best model")
     import numpy as np
     eq = json.loads((folder / "my_nmr/loop/equations.json").read_text())
@@ -452,7 +450,7 @@ Here are its {len(slides)} slides, model 0 and then model 1. On the third slide 
     m0 = _json(folder, "my_nmr/loop/model_0.json")
     _claim("per_cent_of_its_value" in next(iter(book["identify"]["parameters"].values())) and "correlations" in book["identify"] and {"bias_over_spread", "spread_over_bound", "coverage"} <= set(next(iter(book["twin"]["admission"]["parameters"].values())))
            and {"on_the_records", "mean", "scatter"} <= set(book["candidate_on_the_twin"]["gain"]) and {"chi_square", "degrees_of_freedom"} <= set(m0) and {"first_of_each_question", "largest_excess_on_the_twin"} <= set(m0["where"]),
-           "each number of the eight plotted phases stands in the run's files under the key that the list names")          # row M600: the slide for people and the line for an agent give the same number
+           "each number of the eight plotted phases stands in the run's files under the key that the list names")          # the slide for people and the line for an agent give the same number
     say("""Each phase's first slide holds one number to check where its phase made one, and here is where the run keeps it, `K` the model and the notebook `my_nmr/loop/notebook/NNN_model_K_PHASE.json`. Where a model leaves nothing beyond its twin, as model 1 here, the slide of phase 6 says so in its title with no excess, and on the last model of a run, model 1 here too, the slides of phases 7 and 8 say in words that no next term was tried, or that the term tried was refused and why, and that no model came after:
 
 1. **The curves**: the curves and their samples, the rows of `loop/residuals_K.csv`, one plot a sweep of the description, three sweeps or six levels of a grid at most.
@@ -470,7 +468,7 @@ The loop is not a machine that keeps whatever it is given. Here is a term that n
     run("python -m twinfit loop my_nmr")
     best = _json(folder, "my_nmr/loop/best.json")
     _claim(best["best"] == "model 1", "the loop refuses the ripple and the best model stays model 1")
-    gains0 = [p.get("gain_in_chi_square") for p in m0["proposals"]["for_the_model"] if p.get("beyond_the_twin", True)]          # the stop rule beside a run that it does not stop (the tests of his message 499, mislead 1 of both)
+    gains0 = [p.get("gain_in_chi_square") for p in m0["proposals"]["for_the_model"] if p.get("beyond_the_twin", True)]          # the stop rule beside a run that it does not stop
     cost = TIED + math.log(int(m0["degrees_of_freedom"]) + 1)
     fall = m0["chi_square"] - _json(folder, "my_nmr/loop/model_1.json")["chi_square"]
     _claim(bool(gains0) and all(g is not None and g < cost for g in gains0) and fall > cost, "the gains of the first report's proposals beyond the twin all fall under the cost of a term, and the term of section 5 lowers the chi square by more")
@@ -515,7 +513,7 @@ This writes the starting files of a project into a new folder:""")
     say("Write your first model in `model.py`, from this start, and its `EQUATION`, the model in LaTeX between dollar signs: the visual log typesets it at each turn, and shows the Python line of `model` where it is left empty:")
     show("my_project/model.py", kind="python")
     _claim((folder / "my_project" / "list_of_terms.py").is_file() and 'list_of_terms = "list_of_terms.py"' in (folder / "my_project" / "description.toml").read_text(), "init writes the list of terms, which the description names")
-    say("`init` also wrote your list of terms, `list_of_terms.py`, which the description names under `[addenda]`: the terms that you suspect, each written as a term file writes one, which the question matched of the report sets against the residuals. It is empty, and with it empty the report reads the residuals alone:")          # defined in section 6 for section 9, which never showed it (the test of his message 499, mislead 7)
+    say("`init` also wrote your list of terms, `list_of_terms.py`, which the description names under `[addenda]`: the terms that you suspect, each written as a term file writes one, which the question matched of the report sets against the residuals. It is empty, and with it empty the report reads the residuals alone:")          # defined in section 6 for section 9, which never showed it
     show("my_project/list_of_terms.py", kind="python")
     say("""Put each curve in `traces/`, one file a curve. Its first line names the columns as `columns` names them, then come one line a sample, the abscissa and the value separated by a comma, with no line of comments, as in section 3.
 
@@ -644,7 +642,7 @@ A distance has a side, and a term on the wrong side can still lower the criterio
     if near:
         _claim(near == sorted(r["x"] for r in scanned["rows"])[:len(near)], "the fits that did not end are those of the nearest distances")
         say(f"""At {' and '.join(f'{x:g}' for x in near)} s, the nearest distances, the second component lies so close to the peak that the fit cannot tell its size from the shape of the peak, and its search does not end. A fit that does not end is no answer, and the scan reads the others.""")
-    say(f"""The distances from {lo:g} to {hi:g} s lower the criterion within 1 of the largest. That range runs between values scanned, so it is as coarse as their step: scan again about it at a step finer than the range, before it is read or held:""")          # the range of the first step was held as the uncertainty of the distance, and a finer step widened it (the test of his message 499, mislead 2)
+    say(f"""The distances from {lo:g} to {hi:g} s lower the criterion within 1 of the largest. That range runs between values scanned, so it is as coarse as their step: scan again about it at a step finer than the range, before it is read or held:""")          # the range of the first step was held as the uncertainty of the distance, and a finer step widened it
     fine = [round(lo - 0.2 + 0.05 * k, 2) for k in range(int(round((hi - lo + 0.5) / 0.05)) + 1)]
     run('python -m twinfit scan my_chrom "second(x)" ' + " ".join(f"{x:g}" for x in fine))
     coarse = (lo, hi)
@@ -716,7 +714,7 @@ When the term that the report points to is not among those of `python -m twinfit
 3. **One of three forms.** `new` may add a term to the model, as a step under a peak whose size is a share of its height, `model(x, shared[:n], own, design) + shared[n] * own[0] * 0.5 * (1.0 + erf((x - own[1]) / (2.0 ** 0.5 * shared[0])))`, with `erf` of `scipy.special`. It may multiply the model, as a gain of the detector that changes along the abscissa, `model(x, shared[:n], own, design) * (1.0 + shared[n] * (x - middle))`. That multiplies the terms kept before it too, about a middle that you choose as the zero of the change. Or it may replace the line and return a curve of its own, with no call of `model`: then it returns the whole curve, its baseline too, since what it does not add again is gone. The loop refuses such a term where its curve no longer reads an own parameter that the model read, and says which.
 
 4. **A curve that replaces the line**, written out whole, as `01.py` of a fresh project of chromatography, `my_chrom_tail`, which holds no other term file. It is a Gaussian with an exponential tail, for the chromatograms of section 10, whose model holds the width `s = shared[0]`, the height `own[0]`, the place `own[1]` and the baseline `own[2]`. It is the other form of the asymmetry that section 10 read, a tail of the column where section 10 wrote an impurity, and it is run here beside it:""")
-    run("python -m twinfit example chromatography my_chrom_tail")          # run beside the impurity, where it stood unrun and gave the width five bars off with a twin that admits it (the test of his message 499, mislead 3)
+    run("python -m twinfit example chromatography my_chrom_tail")          # run beside the impurity, where it stood unrun and gave the width five bars off with a twin that admits it
     write("my_chrom_tail/terms/01.py", TAIL)
     run("python -m twinfit loop my_chrom_tail")
     tb = _json(folder, "my_chrom_tail/loop/best.json")
@@ -782,7 +780,7 @@ why = "a test of a term of my own with a chosen number: a fringe that the optics
 
 The protocol of an agent's turn is `agent/AGENT.md`, which `python -m twinfit guide` prints. It needs Claude Code, or an agent that reads files and runs commands: nothing in this section runs without one. `init` also wrote `CLAUDE.md` and a skill for Claude Code. Open a fresh Claude Code chat in the project folder and ask it, for example: "Run the loop, read the report, and propose the next term." Who chooses at step 5 is your setting, `DIR/agent.toml`: `chooses = "agent"` lets it choose at each turn and say why, `chooses = "researcher"` has it ask you at each turn, and with no such file it asks. It reads `CLAUDE.md` first. At each iteration it follows ten steps, which `python -m twinfit guide` prints whole with the rest of its protocol, its section 0 and its part What you give back among them. By their names:""")
     agent = (HERE / "agent" / "AGENT.md").read_text()
-    steps = re.findall(r"^(\d+)\. \*\*(.+?)\*\*", _part(agent, "**Each iteration**", "**What you give back"), re.M)          # the names of the ten steps, where the page pasted the whole protocol, 158 lines (his message 498 of the repository it is made in)
+    steps = re.findall(r"^(\d+)\. \*\*(.+?)\*\*", _part(agent, "**Each iteration**", "**What you give back"), re.M)          # the names of the ten steps, where the page pasted the whole protocol, 158 lines
     _claim(len(steps) == 10, "the guide names ten steps")
     say("\n".join(f"{n}. {name.rstrip('.,')}." for n, name in steps))
     say(f"""At step 4 it proposes the three main improvements of the model, each with the non-ideality that the statistical tools read, the mathematical need that answers it with its gain on the twin, and its physical ground, a term, an effect or a refined approximation, and at step 5 one of them is chosen as `DIR/agent.toml` sets. Each turn leaves its page in `DIR/agent/iteration_K.md`, for a reader who did not watch it: its figure, what the statistical tools read, the three improvements, which was chosen, by whom and why over the others, on physical ground and on the statistics, and what its fit showed, and `DIR/agent/report.md` joins the turns. Every term that it adds carries its reason in `why`: the physics that could leave the structure, offered as a candidate, which the loop and its twin then bear out or refuse. The package names no cause, and the agent names one only as a candidate.
@@ -888,8 +886,7 @@ words = "the resolution measured before the run"
 
 def _reads_as_a_description(folder: Path) -> bool:
     """Whether the keys of REFERENCE, added to the description of the worked project, are read by the package without a
-    refusal: the reference is shown, and a key that the package refuses would send a researcher to a refusal (round 3 of
-    the cold tests asked for the keys, which only refusals had taught)."""
+    refusal: the reference is shown, and a key that the package refuses would send a researcher to a refusal."""
     from .description import read
     text = (folder / "my_nmr" / "description.toml").read_text()
     trial = folder / "my_nmr" / "reference_trial.toml"
@@ -902,8 +899,8 @@ def _reads_as_a_description(folder: Path) -> bool:
 
 
 def read_as(text: str) -> str:
-    """The digest of a page of the tutorial as a tester reads it: all but the seconds that its run took. A round of the
-    cold tests names the digest that its testers read, and a page that changed since is a page that no tester read."""
+    """The digest of a page of the tutorial as a tester reads it: all but the seconds that its run took. A page that
+    changed since its testers read it is a page that no tester read."""
     import hashlib
     return hashlib.sha256(SECONDS.sub("", text).encode()).hexdigest()
 
@@ -977,14 +974,12 @@ RULES = """The rules that decide each turn:
 
 
 def for_agents(people: str) -> str:
-    """The tutorial for an agent, from the tutorial for people (his message 316 of the repository it is made in: "one
-    only intended for humans and one only intended for AI agents, so optimised and efficient for them, without visual
-    explanation unless necessary"). The facts are one source: each numbered section keeps its heading, its first
+    """The tutorial for an agent, from the tutorial for people. The facts are one source: each numbered section keeps its heading, its first
     sentence, every command and every file to write, as the tutorial for people gives them. What it leaves out is what a
     person needs and an agent does not: the pictures, the outputs that the commands print, which an agent reads when it
     runs them, and the reasons. The rules that decide each turn come first.
 
-    His message 498 of the repository it is made in, the red team of the tutorials: a file that the page for people
+    A file that the page for people
     named in a sentence and not on a line of its own lost its name here, so that a snippet of chromatography in km/s
     stood with no file, sections 13 and 14 were headings over nothing, and no command said what it prints. Each block
     to write keeps the line that names its file, each command the first line that it prints where that line is short,
@@ -1009,7 +1004,7 @@ def for_agents(people: str) -> str:
             while j < len(lines) and not lines[j].startswith("## "):
                 j += 1
             for x in lines[i:j]:
-                if x.startswith("Every statistical tool of the package"):          # the table of every tool, its own sentence and a line apart, so that the two tables do not run together (the owner's message 541)
+                if x.startswith("Every statistical tool of the package"):          # the table of every tool, its own sentence and a line apart, so that the two tables do not run together
                     out += ["", x, ""]
                 elif x.startswith("|"):
                     out.append(x)
@@ -1035,10 +1030,10 @@ def for_agents(people: str) -> str:
                         verdict = next((x for x in printed if x.startswith("kept: ")), None)          # a run of the loop says what it kept in one line, which is what an agent checks, where its first line is the same for every run
                         said = verdict or next((x for x in printed if x.strip()), "")
                         if said and "`" not in said and len(said) <= 250:
-                            out += [f"{'Its line of what it kept, on this project' if verdict else 'Its first line, on this project'}: `{said.strip()}`", ""]          # a reading of this project, which another project does not print word for word (the test of his message 499, polish 3)
+                            out += [f"{'Its line of what it kept, on this project' if verdict else 'Its first line, on this project'}: `{said.strip()}`", ""]          # a reading of this project, which another project does not print word for word
             i = j + 1
             continue
-        if re.match(r"\d+\. \*\*", line) and any(o.startswith("## ") for o in out[5:]):          # a numbered step of the page for people, as the five steps of a term of one's own, kept whole: an agent wrote a term that moves the abscissa with none of them (the test of his message 499, slow 3)
+        if re.match(r"\d+\. \*\*", line) and any(o.startswith("## ") for o in out[5:]):          # a numbered step of the page for people, as the five steps of a term of one's own, kept whole: an agent wrote a term that moves the abscissa with none of them
             j = i
             while j < len(lines) and lines[j].strip():
                 j += 1
@@ -1065,11 +1060,11 @@ def for_agents(people: str) -> str:
             if len(paragraph.split()) > 60:          # a long paragraph gives its first sentence, and the next where the first ends on a colon
                 parts = re.split(r"(?<=[.:])\s", paragraph)
                 paragraph = " ".join(parts[:2] if parts[0].endswith(":") else parts[:1])
-            if paragraph.endswith(":"):          # a colon that introduced an output, which this page drops, would introduce the next command: "The report opens with the words that it uses:" stood over `python -m twinfit matrix` (the blind red team of 0.1.0rc13)
+            if paragraph.endswith(":"):          # a colon that introduced an output, which this page drops, would introduce the next command: "The report opens with the words that it uses:" stood over `python -m twinfit matrix`
                 block = next((x[3:].strip() for x in lines[j:] if x.startswith("```")), "")
                 if block not in ("bash", "python", "toml"):
                     paragraph = paragraph[:-1] + "."
-            paragraph = paragraph.replace("write it, in five steps.", "write it: `python -m twinfit card` gives its form, and section 11 of `TUTORIAL.md` its five steps.")          # it promised five steps and showed none (the red team of his message 437)
+            paragraph = paragraph.replace("write it, in five steps.", "write it: `python -m twinfit card` gives its form, and section 11 of `TUTORIAL.md` its five steps.")          # it promised five steps and showed none
             out += [paragraph, ""]
             first = False
             i = j
@@ -1101,7 +1096,7 @@ def main(argv: list) -> int:
             print(f"REFUSED: the outputs of the tutorial differ from {PAGE}, first at line {k + 1}: the page holds {was[k][:120]!r} and the command prints {now[k][:120]!r}" if k < min(len(now), len(was)) else f"REFUSED: the outputs of the tutorial differ from {PAGE}: the page has {len(was)} lines and the commands print {len(now)}")
             print("Run python -m twinfit.tutorial --write and read what changed")
             return 1
-        if not AGENTS.exists() or AGENTS.read_text() != for_agents(PAGE.read_text()):          # the tutorial for an agent is that of people in its form (his message 316)
+        if not AGENTS.exists() or AGENTS.read_text() != for_agents(PAGE.read_text()):          # the tutorial for an agent is that of people in its form
             print(f"REFUSED: {AGENTS} is not what the tutorial for people gives: run python -m twinfit.tutorial --write")
             return 1
         words = main(["", "--check-words"])          # a word used before its definition fails the check too

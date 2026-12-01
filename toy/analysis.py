@@ -1,6 +1,4 @@
-"""The analysis of the package, the same on the synthetic and on the recorded traces (the owner's message 119: "apply
-always (for each tier of the model) the same analysis (of the generalized moments, chi functions, windowing/gridding,
-bias map, etc) to the real traces and to the synthetic traces, and to compare them").
+"""The analysis of the package, the same on the synthetic and on the recorded traces.
 
 `of` reads one set of 8 traces under one model, through the joint fit of all 8 with the weights of the noise law:
 
@@ -18,11 +16,9 @@ bias map, etc) to the real traces and to the synthetic traces, and to compare th
                 lacks, at first order, with no noise drawn
     combination for each term that the model lacks and the traces see, and for each shared parameter: the estimates of
                 several families combined, with weights that add to one, so that the bias of that term cancels at first
-                order (the owner's message 88: "generalised moments (and their bias free combinations)"). The model
+                order. The model
                 still lacks the term, and the estimate no longer carries its bias. `on_draws` checks it on many draws
-    guess       what the package says that the model lacks, and how large it is (the owner's message 120: "to let a
-                claude code agent to understand/guess blindly which model terms are missing and how big they are, going
-                much beyond what the chi^2 can do"). Two lists, from one table of the package. With no hint: the generic
+    guess       what the package says that the model lacks, and how large it is. Two lists, from one table of the package. With no hint: the generic
                 terms of its dictionary, such as a width that changes along the temperature, a pedestal, a second
                 component beside the centre, a tail on one side. With the names of the terms as hints: each term of the
                 toy that the model does not free, at its size of config.toml, and the size that the residuals ask of it
@@ -60,7 +56,7 @@ SHORT = {"moments: powers 0 to 4": "moments, powers 0 to 4",
 from twinfit import where as _where  # noqa: E402
 READING_SHORT = ({_where.WINDOWED: "chi functions in windows", _where.WINDOWED_VALUE: "chi functions in bands of value", _where.GRIDDED_LEVEL: "chi functions in cells of level",
               _where.GRIDDED_VALUE: "chi functions in cells of value", _where.CHI_FITS: "the fit under each chi function", _where.RUNNING_SUM: "the running sum",
-              _where.FOURIER_CHI: "the Fourier transform", _where.DIFFERENCE_CHI: "the differences"})          # the readings of rows M588, M594 and M596 that are no family, as a page names them: their whole names lay on one another on page 10 (his message 579). Apart from SHORT, which lists the families
+              _where.FOURIER_CHI: "the Fourier transform", _where.DIFFERENCE_CHI: "the differences"})          # the readings that are no family, as a page names them: their whole names lay on one another on a page. Apart from SHORT, which lists the families
 COSTS = {"square": "least squares", "1.5": "power 1.5", "huber": "Huber", "logarithm": "logarithm", "student": "Student"}          # the chi functions, as a page names them
 CENTRE = "centre"          # the own parameter of a trace that places its line
 LEVEL = 0.05          # a reading reports when its level is under this
@@ -79,7 +75,7 @@ def told_apart(detail: int, rows: list, const: dict, config: dict, free: list | 
     `fits.TIED` and no reading of that fit means anything: the one that enters the model later is then held at its value
     of config.toml, and the fit is made again, until no two are tied. Returns the free parameters that stay, the ones
     that were held, and for each held one the free parameter that it was tied with: that one then carries whatever the
-    held value leaves, and its estimate is no estimate of its own term (review 8, moderate 2.1)."""
+    held value leaves, and its estimate is no estimate of its own term."""
     free, held, tied = list(config["detail"][str(detail)]["free"] if free is None else free), [], {}
     while len(free) > 1:
         lin = at(detail, rows, const, config, free)[2]
@@ -167,8 +163,8 @@ def of_the_terms(problem, result, const: dict, config: dict, small: bool = False
     first order: the size is halved until the shape of what the term adds, over all the traces, changes by less than
     `CONVERGED` of its largest value from one halving to the next. That limit does not follow the size of config.toml,
     and no size is chosen: a threshold on the height of the change, which stood here for one candidate, decided the
-    result (review 7, moderate 1.2). A combination of estimates is made from this one: its weights follow the shape of
-    the effect, and with the size of config.toml they followed the size as well (review 6, moderate 1.1 and 1.2).
+    result. A combination of estimates is made from this one: its weights follow the shape of
+    the effect, and with the size of config.toml they followed the size as well.
     `detail`: the detail of the model, where its free parameters do not say it: a model of which a sweep alone holds one
     parameter at its value still holds that term, and it is not offered as one that the model lacks."""
     last = max(int(d) for d in config["detail"])
@@ -215,7 +211,7 @@ def of_the_guess(problem, result, lin, const: dict, config: dict, terms: list | 
     leaves no residual, and the table says so."""
     terms = of_the_terms(problem, result, const, config) if terms is None else terms
     bases = [c for c in unsuspected.held_by_the_residuals(lin) if c.family == "trend"]          # the one basis fixed before the residuals are read, the slow trend: a shape built from the residuals scores their own size there and put the collisions fifth behind four of them, and the best of a scan of periods led on the right model, its level paying nothing for the scan, which the twin of the report pays
-    table = propose.propose(lin, [c for _, _, c in terms] + bases)          # beside the terms of the toy: the package holds no list of terms (the owner's message 340)
+    table = propose.propose(lin, [c for _, _, c in terms] + bases)          # beside the terms of the toy: the package holds no list of terms
     rows = table["candidates"]
 
     def row(c: dict, rank: int) -> dict:
@@ -263,7 +259,7 @@ def of_the_combination(lin, rows: list, terms: list, left_out: bool = False) -> 
     times that of the fit. With `left_out`, a useful combination is made again with each family but the fit left out
     in turn, and then with each further family of `rows` that gives an estimate added in turn, and the lowest and the
     highest of each kind are given: the set of families is a choice, and its uncertainty does not hold what the choice
-    moves (review 6, moderate 1.3). One more family moves it more than one fewer (review 7, moderate 1.3)."""
+    moves. One more family moves it more than one fewer."""
     held = {SHORT[name]: name for name in COMBINED}
     mine = [f for f in rows if f["name"] in held and f["estimator"] and f["ended"]]
     names = [COMBINED[0]] + [held[f["name"]] for f in mine]
@@ -315,7 +311,7 @@ def of_the_draws(got: list, true: dict, draws: int) -> dict:
     `fits.held`. A combination that is of no use does not pass, whatever its bias in its own large spread. The
     standard error of a bias in spreads is one over the root of the number of draws. The bound was
     three standard errors of the bias for one candidate, which is looser, and a check then passed on 48 draws and
-    failed on 48 others (review 7, moderate 1.1). An estimate that is one and the same value in every draw has no
+    failed on 48 others. An estimate that is one and the same value in every draw has no
     spread: its bias in spreads is None and it does not pass. That is a fit on a bound of its parameter, and the
     page says so. Draws in which every estimate is one value are refused: they are one draw."""
     out = {"draws": draws, "ended": len(got), "parameters": {}}
@@ -332,7 +328,7 @@ def of_the_draws(got: list, true: dict, draws: int) -> dict:
             said[label] = {"mean": float(v.mean()), "spread": spread, "bias_in_spreads": bias, "bias_standard_error": float(1.0 / np.sqrt(len(v))), "holds_the_truth": cover,
                            "root_mean_square_error": float(np.sqrt(np.mean((v - true[name]) ** 2))), "passes": bool(len(got) == draws and bias is not None and abs(bias) < BIAS and low <= cover <= high)}
         useful = bool(np.mean([rows[k]["useful"] for rows in got]) > 0.5)
-        said["combination"]["passes"] = bool(said["combination"]["passes"] and useful)          # a combination of no use has a spread so large that any bias is small in it: it does not pass (review 8, minor 3.4)
+        said["combination"]["passes"] = bool(said["combination"]["passes"] and useful)          # a combination of no use has a spread so large that any bias is small in it: it does not pass
         out["parameters"][name] = dict(said, true=true[name], term=first["term"], useful=useful)
     if got and got[0] and not varies:
         raise SystemExit(f"REFUSED: the {len(got)} draws give one and the same value of every estimate: they are not different draws")

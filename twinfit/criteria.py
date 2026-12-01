@@ -14,8 +14,7 @@ Each is given as a margin: the gain less what the criterion asks. A positive mar
 None of these knows how many candidates were looked at. A term picked as the best of sixty passes AIC nearly always
 under a right model. So the choice among candidates that rest on no theory is made in the family: the gain of the best
 candidate is set against the best gains on synthetic sets of a right model, and the term is added when at most 5 per
-cent of those sets do as well. That rule is this package's, from the plan of its author: the owner of the method asked
-for the criteria to be shown and for a default choice.
+cent of those sets do as well. That rule is this package's: the criteria are shown, with a default choice.
 
 And none knows the system. A term that stands on solid ground in the theory of the problem is added whatever these
 numbers say: a criterion weighs a gain of fit against a count of parameters and nothing else. `choose` holds that rule.

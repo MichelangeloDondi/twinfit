@@ -1,4 +1,4 @@
-"""An example of the package, from a project of the cold tests: one resonance driven by a laser at
+"""An example of the package: one resonance driven by a laser at
 five powers, each a Lorentzian line whose full width grows with the power as 1.0 MHz times the root of 1 + P / 50 mW,
 the broadening by saturation, and whose height grows as P / (P + 50 mW), with three glitches in the record at 40 mW.
 The first model has one width for all five. Writes DIR with description.toml, model.py, traces/ and terms/. Its truth is TRUTH, written nowhere in DIR."""
@@ -19,7 +19,7 @@ text = ['[problem]', 'name = "driven resonance"',
         'abscissa = "detuning"', 'abscissa_unit = "MHz"', 'value = "fluorescence"', 'value_unit = "V"', '', '[covariates.power]', 'unit = "mW"', '']
 for p in powers:
     width = 1.0 * np.sqrt(1.0 + p / 50.0)
-    y = 0.05 + 1.5 * p / (p + 50.0) / (1.0 + (2.0 * (x - 0.3) / width) ** 2) + noise(rng, 0.004, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives, his message 194
+    y = 0.05 + 1.5 * p / (p + 50.0) / (1.0 + (2.0 * (x - 0.3) / width) ** 2) + noise(rng, 0.004, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives
     if p == 40.0:
         for at in (-9.3, 2.1, 7.7):
             y[int(np.argmin(np.abs(x - at)))] += 0.08

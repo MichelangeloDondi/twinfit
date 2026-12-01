@@ -1,4 +1,4 @@
-"""The readings of the package counted on real draws (the red team of 2026-10-13, rows M43 to M45 of the plan).
+"""The readings of the package counted on real draws.
 
 Until this program, a page said "the chi square would see the missing term on 11 of 100 draws, the best family on 99".
 No draw stood behind it: it was a first order chance computed on one fit, and the best family was picked with the truth
@@ -13,7 +13,7 @@ opponent was the chi square of the fit alone. Here every share is a count of dra
                and by the fit made again with the term at the weights of the first fit, with AIC and BIC
 
     python3 tools/autoqueue.py add toy/power.py
-                                        the counts of the table, through the queue (his message 147): the count in
+                                        the counts of the table, through the queue: the count in
                                         which nobody names the term, `HIDDEN` draws of each case whose term is hidden
                                         and twice as many of each right model, after the one level for all the readings
                                         of the case and its licence of first order, counted on synthetic sets of its
@@ -55,18 +55,18 @@ from twinfit import unsuspected as U  # noqa: E402
 from toy import analysis, draws, fits, model  # noqa: E402
 
 LEVEL = 0.05          # the level of a test on its own, and the share of right draws on which all the readings together may report
-NULLS = 150          # draws of a right model: a false alarm of 5 of 100 is told from 10 of 100 on 150, row M204 (400 until version 0.0.5)
-LACKING = 30          # 30 a hidden case, the first stage of row M474 at 0.1.0rc16, its right model kept at `RIGHT`. Until then 100: draws of a model that lacks a term: a share near 70 of 100 is read within 9 points on 100, row M204 (200 until version 0.0.5)
+NULLS = 150          # draws of a right model: a false alarm of 5 of 100 is told from 10 of 100 on 150 (400 until version 0.0.5)
+LACKING = 30          # 30 a hidden case, the first stage of a count at 0.1.0rc16, its right model kept at `RIGHT`. Until then 100: draws of a model that lacks a term: a share near 70 of 100 is read within 9 points on 100 (200 until version 0.0.5)
 WORKERS = 9          # processes side by side: the machine has ten cores
 FIT = analysis.SHORT["every sample: the fit"]          # the reading that is the chi square of the fit
 AGAIN = 40          # the steps of a fit made again: it starts at the first fit, and a term that the traces do not hold walks to its bound and stays
 NOTHING = "nothing is named"          # the kind of the first guess on a draw on which no term leads
-SMALLER = (0.5, 0.25)          # the parts of the size of the twin at which a missing term is drawn too: at the whole size every opponent that is told the term sees it on every draw, and a comparison at the ceiling ranks nothing (review 10, moderate 3)
+SMALLER = (0.5, 0.25)          # the parts of the size of the twin at which a missing term is drawn too: at the whole size every opponent that is told the term sees it on every draw, and a comparison at the ceiling ranks nothing
 SETS = 200          # the synthetic sets on which the level for all the readings of a case is counted by the package
 LICENCE = 100          # the synthetic sets on which first order is set beside the fit made again, for the licence of a case
 HALF = 0.5          # the part of the size of the twin at which a hidden term is drawn too
 RIGHT = 50          # the draws of each of the four right models, 200 pooled, whose false alarm C5b of toy/thresholds.toml reads on at least 180
-HIDDEN = LACKING          # the draws of a case whose term is hidden, and twice as many of a model that is right, which `units` makes: the sizes of row M204. Until 2026-10-17 they were 200 and 400, constants of their own, and the sizes that row M204 set reached no count
+HIDDEN = LACKING          # the draws of a case whose term is hidden, and twice as many of a model that is right, which `units` makes. Until 2026-10-17 they were 200 and 400, constants of their own, and the sizes set for the counts reached no count
 APART = 0.10          # a size that the recorded traces ask is drawn as a second size when it differs from the one of config.toml by more than this share
 
 
@@ -98,7 +98,7 @@ def again(problem, result, d: int, term: str, const: dict, config: dict) -> dict
     its own line, and the difference of the two chi squares is no such ratio. A term whose lower bound is not zero
     leaves the two models not quite nested, and the fall may be a little under zero. Returns the fall, the fitted size
     of the term with its uncertainty, whether the search ended away from a bound, and whether the larger fit says that
-    two of its parameters are one: a size is then a size of both, and no size of the term (review 9, moderate 4)."""
+    two of its parameters are one: a size is then a size of both, and no size of the term."""
     free, entry = list(problem.shared), config["parameter"][term]
     entries = [config["parameter"][name] for name in free] + [entry]
     larger = problem.with_model(with_term(d, term, const, config, free), tuple(free) + (term,), problem.own, list(result.shared) + [entry["start"]], list(result.own),
@@ -157,7 +157,7 @@ def row(d: int, free: list | None, rows: list, const: dict, config: dict) -> dic
     out["named"], out["again"] = {}, {}
     for name, size, cand in terms:
         test = standard.against(lin, cand.columns[0], name)
-        out["named"][name] = dict({"score": said(test["score"]), "level": said(test["level"]), "visible": said(test["visible_share"])},          # the share of the term that the fit leaves to be seen: under `analysis.HIDDEN` no size is read (review 9, moderate 4)
+        out["named"][name] = dict({"score": said(test["score"]), "level": said(test["level"]), "visible": said(test["visible_share"])},          # the share of the term that the fit leaves to be seen: under `analysis.HIDDEN` no size is read
                                   **read_size(test["size"], test["its_standard_deviation"], size, config["parameter"][name])) if test["seen"] else None
         out["again"][name] = again(problem, result, d, name, const, config)
     out["guess"] = guessed(lin, terms)
@@ -203,8 +203,7 @@ def lacking(config: dict, root: Path = ROOT) -> list:
 
 
 def hidden(config: dict) -> list:
-    """The cases of the count in which nobody names the term (CLAUDE.md, rule 2d, and his message 133: "the cases when nobody
-    can name a terms"). For each detail after the first, the model that lacks its term: on its own traces, where it is
+    """The cases of the count in which nobody names the term. For each detail after the first, the model that lacks its term: on its own traces, where it is
     right, and on the traces of that detail, whose term is hidden from it, at the size of the twin and at a half of it.
     As (its name, the detail of the traces, the detail of the model, its free parameters, the sizes or None)."""
     out = []
@@ -228,7 +227,7 @@ def drawn_with(config: dict, sizes: dict | None) -> dict:
 
 
 def level_of(case: tuple, const: dict, config: dict, root: Path = ROOT, workers: int = WORKERS) -> dict:
-    """What the package counts once for a case, on its first draw, as a researcher would on his one set of records: the
+    """What the package counts once for a case, on its first draw, as a researcher would on their one set of records: the
     one level for all the readings, on `SETS` synthetic sets of the fit. And where a generic term is fitted, the licence
     of first order, on `LICENCE` synthetic sets of the model with that term. Kept in runs/, under what a row depends on."""
     name, made, d, free, sizes = case
@@ -276,7 +275,7 @@ def unsuspected(d: int, free: list | None, rows: list, const: dict, config: dict
 
 def one(job: tuple) -> tuple:
     """One row, for a pool of processes: its place and what it holds. A draw on which the row cannot be made is kept as
-    a row that says why: one failure in a pool threw away every row that was still queued (review 9, moderate 3). With
+    a row that says why: one failure in a pool threw away every row that was still queued. With
     the level of its case, the row is that of the case in which nobody names the term."""
     name, made, d, free, sizes, draw, const, config = job[:8]
     level = job[8] if len(job) > 8 else None
@@ -303,7 +302,7 @@ def sources(text: str, names: tuple) -> bytes:
         if set(named) & set(names):
             out += ast.get_source_segment(text, node).encode() + b"\0"
             found |= set(named) & set(names)
-    if found != set(names):          # a name that was changed would leave its part out of the digest, and the rows would go stale unseen (review 10, minor 10)
+    if found != set(names):          # a name that was changed would leave its part out of the digest, and the rows would go stale unseen
         raise SystemExit(f"REFUSED: {sorted(set(names) - found)} are not at the top of the program that a row is made with")
     return out
 
@@ -313,7 +312,7 @@ def digest(root: Path = ROOT) -> str:
     analysis what a row takes from it, and of this program the functions that make a row with the constants that they
     read. The last detail, whatever the detail of the traces: a row tries every term that its model lacks, the later
     ones too, so a change of a later term moves the rows of the models before it, as it moves the readings of a
-    subfolder (review 9, moderate 1). What counts the rows is not in it: a repair of a count or of the table leaves the
+    subfolder. What counts the rows is not in it: a repair of a count or of the table leaves the
     rows as they are, which are hours of fits. Of the package, the files that a row runs: a file of it that no row
     reaches moves none."""
     root = Path(root)
@@ -332,7 +331,7 @@ def kept(root: Path, kind: str, name: str) -> Path:
 def read(path: Path) -> dict:
     """The rows that a file keeps, by their draw. A line that is no row, as a power cut leaves the last one, is set
     aside into a file beside it and the rest is read: the draw is then made again. A draw that the file holds twice is
-    refused: two runs wrote into it, and a count would take both (review 9, moderate 2 and minor 20)."""
+    refused: two runs wrote into it, and a count would take both."""
     out, torn = {}, []
     for line in (path.read_text().splitlines() if path.exists() else []):
         try:
@@ -340,7 +339,7 @@ def read(path: Path) -> dict:
         except json.JSONDecodeError:
             torn.append(line)
             continue
-        if not isinstance(r, dict) or "draw" not in r:          # a line that is no row is set aside as a torn one is (review 10, minor 10)
+        if not isinstance(r, dict) or "draw" not in r:          # a line that is no row is set aside as a torn one is
             torn.append(line)
             continue
         if r["draw"] in out:
@@ -356,7 +355,7 @@ def read(path: Path) -> dict:
 def run(kind: str, n: int, root: Path = ROOT, workers: int = WORKERS, last: int | None = None) -> dict:
     """The rows of every case of a kind, `n` draws each, side by side. A row that a run before this one kept is not made
     again. `last`: only the cases whose traces are of a detail up to this one, since the first tiers of the model come
-    first (the owner's message 124). With no workers the rows are made one after the other, in this process. One run
+    first. With no workers the rows are made one after the other, in this process. One run
     of a kind at a time: the kept rows are read once the lock is held, so that a second run waits and then finds what
     the first made. Each row is kept as it comes back, a failed one too. Returns for each case the rows in the order of
     their draws."""
@@ -402,7 +401,7 @@ def cases_of(kind: str, config: dict, root: Path = ROOT) -> list:
 
 
 def units(root: Path = ROOT) -> list:
-    """What the queue asks first (his message 147): each case of each kind with its draws not yet kept, the level of each
+    """What the queue asks first: each case of each kind with its draws not yet kept, the level of each
     case of the count in which nobody names the term as a unit that comes before its draws, and the draws of the cut
     window. A right model of that count has twice the draws of a case."""
     root = Path(root)
@@ -496,9 +495,9 @@ def of_the_null(rows: list) -> dict:
     of the 16 falls on `LEVEL` of the draws. The same for the usual checks, for the test of each term of the toy and for
     the fit made again with it. Each of those two has its own line here: the level of the test under which it falls on
     `LEVEL` of these draws, and the 95th centile of the fall of the chi square. A term whose size is held away from
-    zero by a bound follows neither the chi square law (review 9, minor 14). Every draw is counted, also one whose fit
+    zero by a bound follows neither the chi square law. Every draw is counted, also one whose fit
     does not tell its parameters apart, as an analyst meets it: `told` says how many do. Three more, for the opponents
-    that are told nothing (review 10): `any_usual`, how often any of the three usual checks reports at `LEVEL`,
+    that are told nothing: `any_usual`, how often any of the three usual checks reports at `LEVEL`,
     `level_for_the_usual_together`, the one level for the three, and `level_of_the_fit_at_the_5th_centile`, the level
     under which the chi square of the fit alone falls on `LEVEL` of these draws."""
     out = {"draws": len(rows), "ended": int(sum(r["told"] for r in rows)), "told": share(r["told"] for r in rows),
@@ -508,9 +507,9 @@ def of_the_null(rows: list) -> dict:
            "usual": {name: share(r["usual"][name] < LEVEL for r in rows) for name in rows[0]["usual"]},
            "guess_names_a_term": share(r["guess"]["leading"] > 0 for r in rows), "terms": {}}
     out["as_many_tests_on_their_own"] = math.log(1.0 - LEVEL) / math.log(1.0 - out["level_for_all_together"]) if 0.0 < out["level_for_all_together"] < 1.0 else float("nan")
-    out["any_usual"] = share(min(r["usual"].values()) < LEVEL for r in rows)          # the three checks of an analyst are an opponent too, and they get what the readings get: one level for the three together (review 10, moderate 1)
+    out["any_usual"] = share(min(r["usual"].values()) < LEVEL for r in rows)          # the three checks of an analyst are an opponent too, and they get what the readings get: one level for the three together
     out["level_for_the_usual_together"] = float(np.quantile([min(r["usual"].values()) for r in rows], LEVEL))
-    out["level_of_the_fit_at_the_5th_centile"] = float(np.quantile([r["readings"][FIT] for r in rows], LEVEL))          # and the chi square of the fit a level of its own: at 5 in 100 it does not report on 5 draws in 100 of every right model (review 10, minor 8)
+    out["level_of_the_fit_at_the_5th_centile"] = float(np.quantile([r["readings"][FIT] for r in rows], LEVEL))          # and the chi square of the fit a level of its own: at 5 in 100 it does not report on 5 draws in 100 of every right model
     half = [lowest(r) for r in rows[::2]], [lowest(r) for r in rows[1::2]]          # the level found on one half of the draws, tried on the other half
     out["share_at_that_level_on_other_draws"] = share([v < float(np.quantile(half[0], LEVEL)) for v in half[1]] + [v < float(np.quantile(half[1], LEVEL)) for v in half[0]])
     line = float(chi2_law.isf(LEVEL, 1))
@@ -534,10 +533,10 @@ def of_the_lacking(rows: list, null: dict, term: list, true: dict) -> dict:
     by AIC or BIC names first. The chi square of the fit and the usual checks are counted at `LEVEL` and at a level of
     their own on the right model too, as the readings are. And the guess, on the draws on which it names anything: how often the missing term is
     the first that the package names, how often it stands with the first, and the kind of the first. A draw on which
-    no term leads is no hit, whatever ranks first there (review 9, moderate 5). Then the size, with its bias and the
+    no term leads is no hit, whatever ranks first there. Then the size, with its bias and the
     share of its intervals that hold the truth: the fitted one of the fit made again, where its search ended and its
     parameters are told apart, and the first order one of the test, where the fit leaves `analysis.HIDDEN` of the term
-    to be seen (review 9, moderate 4). And `others`, the control of the guess: for each term of the toy that the model
+    to be seen. And `others`, the control of the guess: for each term of the toy that the model
     lacks and the traces do not hold, how often it is the first guess and how often it stands with the first."""
     together, line, samples = null["level_for_all_together"], float(chi2_law.isf(LEVEL, 1)), rows[0]["samples"]
     names = lambda r: r["guess"]["leading"] > 0          # noqa: E731  the guess names something on this draw
@@ -579,7 +578,7 @@ def of_the_lacking(rows: list, null: dict, term: list, true: dict) -> dict:
     of = lambda r, name: r["guess"]["terms"].get(name, {})          # noqa: E731
     out["others"] = {name: {"is_the_first": share(names(r) and of(r, name).get("rank") == 1 and of(r, name).get("leads", False) for r in rows),
                             "stands_with_the_first": share(names(r) and of(r, name).get("with_first", False) for r in rows)}
-                     for name in rows[0]["again"] if name not in term}          # the control: the terms of the toy that the model lacks and the traces do not hold. Where one of them stands with the first guess as often as the missing term, the guess names a class and not a term (review 10, moderate 2)
+                     for name in rows[0]["again"] if name not in term}          # the control: the terms of the toy that the model lacks and the traces do not hold. Where one of them stands with the first guess as often as the missing term, the guess names a class and not a term
     return out
 
 
@@ -589,7 +588,7 @@ ESTIMATES = ("fit", "generic", "first_order", "free_term", "free")          # th
 def of_the_known(rows: list, true: dict) -> dict:
     """What each estimate of each known parameter does over the draws of a case, against its true value: its bias in
     spreads of its own estimates and in its own bars, the bias in its own bar on the median draw, which a few wild draws
-    do not drive as they drive the mean (review 15), and the share of the draws on which its interval of one bar holds
+    do not drive as they drive the mean, and the share of the draws on which its interval of one bar holds
     the truth, where 0.68 is right. Where the package gives no such estimate on a draw, since nothing was reported or
     no combination was of use, a researcher keeps the fit: so the fit stands in on that draw, and `given` says on how
     many draws the estimate itself was made. `where_given` counts those draws alone."""
@@ -650,7 +649,7 @@ def of_the_hidden(rows: list, right_: dict, true: dict) -> dict:
 WINDOWS = (1.0, 0.5, 0.25)          # the parts of the window of a trace that are kept about the centre of the line, for the count of a window that cuts the curve
 MOMENTS = "moments: powers 0 to 4"          # the family of the package whose own estimate is set beside the usual moments
 EDGE = 0.05          # the share of the samples at each end of a cut trace that an analyst takes for the baseline
-CUT_DRAWS = 30          # 30, the first stage of row M474, until then 200: the draws of the right model on which the cut window is counted
+CUT_DRAWS = 30          # 30, the first stage, until then 200: the draws of the right model on which the cut window is counted
 CUTS = ("cut", "usual_widths", "cut_window_row", "WINDOWS", "MOMENTS", "EDGE")          # what a row of the cut window is made with, in this program
 
 
@@ -667,8 +666,7 @@ def cut(rows: list, part: float, const: dict) -> list:
 
 def usual_widths(one_row: dict) -> dict:
     """The full width at half maximum of the line of one trace by two usual rules of moments, each of which takes the
-    window for the whole curve (his message 133: "when the current methods are affected by window truncation
-    approximations"). The baseline is the mean of the samples at the two ends, as an analyst reads it. By the area:
+    window for the whole curve. The baseline is the mean of the samples at the two ends, as an analyst reads it. By the area:
     the area of a Lorentzian is pi / 2 times its height times its width. By the second moment: the width of a
     Gaussian is 2 sqrt(2 ln 2) times the root of its variance. A window that cuts the wings takes area from the
     first, sets the baseline too high for both, and bounds a variance that has no bound on a Lorentzian."""
@@ -762,7 +760,7 @@ def of_the_cut_window(rows: list, true: float) -> dict:
 
 
 def could_hide(d: int, free: list | None, made: int, const: dict, config: dict, level: float) -> dict:
-    """What the 8 traces could hide of the term of detail `made` under the model that lacks it (row M68 of the plan),
+    """What the 8 traces could hide of the term of detail `made` under the model that lacks it,
     in the linear picture of that model at its true values, with no noise drawn. The best that any reading of these
     traces can do is the statistic that is aimed at the term itself, which only one who names the term can make: the
     size at which that statistic sees the term on half of the sets, at `level` and at `LEVEL`. Under that size the
@@ -771,7 +769,7 @@ def could_hide(d: int, free: list | None, made: int, const: dict, config: dict, 
     statistic sees the term is first order, no draw: the counts of the hidden cases stand beside it. What the fit
     leaves to be seen and what each known parameter is off by at the size of the twin are given by the fit made again,
     with no noise drawn, and at first order beside it: the counts refuse first order its licence for the laser noise
-    and the transit time (CLAUDE.md, rule 5b, his message 135)."""
+    and the transit time."""
     from toy import ceiling, traces
     from twinfit.ledger import size_at
     problem, own = ceiling.at_truth(d, traces.conditions(const), const, config, free=free)
@@ -803,7 +801,7 @@ def counted(root: Path = ROOT, details: list | None = None) -> dict:
     """The table of the counts, from the rows that were kept: for each right model its null, and for each case in which
     a model lacks a term what the draws say beside the null of the same model. `details`: the details whose cases are
     counted, all of them when None: the null of every right model with rows is counted whatever they are, since a case
-    stands beside the null of the detail before its own (review 9, minor 12). A case with no kept row is left out. A
+    stands beside the null of the detail before its own. A case with no kept row is left out. A
     draw on which no row could be made is in the rows and in no share: `failed` says how many there are."""
     root = Path(root)
     const, config = model.load(root / "toy", root)
@@ -904,11 +902,10 @@ def alike(a, b) -> bool:
 
 def check(root: Path = ROOT) -> list:
     """What is wrong with toy/power.json: an empty list when every count that it holds was made from the files as they
-    are and comes out the same, whole, when its rows are counted again (review 9, moderate 6: three shares of a table
-    were counted again, and a hand could write the rest). A table whose shares a hand wrote differs here, and so does
+    are and comes out the same, whole, when its rows are counted again. A table whose shares a hand wrote differs here, and so does
     one that holds a draw twice or says another number of draws than it holds. A model or a case that the files do not
     give is refused. A model or a case that is not there is not: a table may hold fewer tiers than the files give, and
-    the tests of the counts hold which ones it has to hold (review 11, minor 8)."""
+    the tests of the counts hold which ones it has to hold."""
     root = Path(root)
     path = root / "toy" / "power.json"
     if not path.exists():
@@ -926,7 +923,7 @@ def check(root: Path = ROOT) -> list:
     const, _ = model.load(root / "toy", root)
     models, cases = {c[0]: c for c in right(config)}, {c[0] for c in lacking(config, root)}
     if held.get("level") != LEVEL or not set(held["null"]) <= set(models) or not set(held["lacking"]) <= cases:
-        wrong.append("the table holds another level than the program, or a model or a case that the files do not give")          # review 10, minor 9
+        wrong.append("the table holds another level than the program, or a model or a case that the files do not give")
     for name in sorted(set(held.get("map", {})) & set(models)):
         if not alike(held["map"][name], json.loads(json.dumps(map_of(models[name][2], models[name][3], const, config)))):
             wrong.append(f"the map of the model {name} is not the one that the files give")
@@ -995,7 +992,7 @@ def map_of(d: int, free: list | None, const: dict, config: dict) -> dict:
     lin = twinfit.Linear(problem, result)
     terms = analysis.of_the_terms(problem, result, const, config, small=True, detail=d)
     units, seen = {}, {}
-    from toy import bench          # the toy's own list of named shapes: the map asks which of them each term of the toy resembles, a question of the toy and not of the package, which holds no list (his message 340)
+    from toy import bench          # the toy's own list of named shapes: the map asks which of them each term of the toy resembles, a question of the toy and not of the package, which holds no list
     from twinfit.candidates import covariates_of
     for name, cand, mine in [(name, cand, True) for name, _, cand in terms] + [(c.name, c, False) for c in bench.candidates(lin, covariates=covariates_of(problem))]:
         if len(cand.columns) != 1:
@@ -1020,7 +1017,7 @@ def main(argv: list) -> int:
         return 0
     if argv[:1] == ["slice"] and len(argv) >= 4:
         if not os.environ.get("TOY_QUEUE"):
-            print("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/power.py` (his message 147)", file=sys.stderr)
+            print("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/power.py`", file=sys.stderr)
             return 1
         print(json.dumps(slice_of(argv[1], int(argv[2]), int(argv[3]), float(argv[5]) if argv[4:5] == ["--for"] else float("inf"), ROOT)))
         return 0
@@ -1031,7 +1028,7 @@ def main(argv: list) -> int:
         print(digest(ROOT))
         return 0
     if argv[:1] in (["null"], ["lacking"], ["unsuspected"], ["cut_window"]):
-        print("REFUSED: the counts run through the queue: `python3 tools/autoqueue.py add toy/power.py` (his message 147)", file=sys.stderr)
+        print("REFUSED: the counts run through the queue: `python3 tools/autoqueue.py add toy/power.py`", file=sys.stderr)
         return 1
     if argv == ["table"]:
         print(write(ROOT))

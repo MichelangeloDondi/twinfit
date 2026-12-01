@@ -1,4 +1,4 @@
-"""The output of the package, the owner's message 140: the best model after n iterations, its terms, its parameters with
+"""The output of the package: the best model after n iterations, its terms, its parameters with
 proper care for their uncertainty, and what was tried and refused.
 
     out = best(iterations, sets=100)                         the output, from the models fitted in the iterations
@@ -36,11 +36,11 @@ The five parts of the uncertainty of each shared parameter, never folded into on
                                        fix a combination of the two and not each, and the output names the other
 
 And beside them, `combined`, the estimate of each shared parameter by every family of statistics that gives one, with its
-coverage on the twin and its gap from the fit: a check of the model and not a sixth part of its bar (row M580). And
-two readings of the shared parameters together. `apart`, row M587: for parameters correlated beyond 0.9, each
+coverage on the twin and its gap from the fit: a check of the model and not a sixth part of its bar. And
+two readings of the shared parameters together. `apart`: for parameters correlated beyond 0.9, each
 combination that the records hold with its bar, its coverage and its bias on the twin and the bar to quote, and each
 parameter's interval refitted along it, with no combination for a group correlated beyond `TOLD_APART`, whose reading at
-first order rests on where the fit stopped. `ladder`, row M588: the values in windows about the centre and off the peak,
+first order rests on where the fit stopped. `ladder`: the values in windows about the centre and off the peak,
 each set against the fit's by its contrast, the window as an independent variable.
 
 The package knows nothing of the field of the records. Which term of physical origin an iteration adds is the choice of
@@ -84,7 +84,7 @@ def theory_moves(result, held: dict | None, max_iter: int = 80) -> dict:
 def correlation(cov: np.ndarray, sd: np.ndarray) -> np.ndarray:
     """The correlations of the parameters whose standard deviation is a positive number, and none of the others: one
     parameter held at a bound, its deviation not a number, made the whole matrix the identity, so a pair at -0.9999 got
-    two bars (the red team of the package, his message 181)."""
+    two bars."""
     sd = np.asarray(sd, dtype=float)
     out = np.eye(len(sd))
     free = np.isfinite(sd) & (sd > 0)
@@ -93,12 +93,11 @@ def correlation(cov: np.ndarray, sd: np.ndarray) -> np.ndarray:
     return out
 
 
-COMBINED_MOST = 4          # the families joined to the fit in the combined estimate, those of least variance at first order whose estimate ends on the records: on a draw of the toy 15 of 19 ended and the four that did not took 15 to 21 seconds each, and every family is read again on each of its synthetic sets (his message 579)
+COMBINED_MOST = 4          # the families joined to the fit in the combined estimate, those of least variance at first order whose estimate ends on the records: on a draw of the toy 15 of 19 ended and the four that did not took 15 to 21 seconds each, and every family is read again on each of its synthetic sets
 
 
 def combined(problem, result, centre: str | None = None, check: int = 60, seed: int | None = None, most: int = COMBINED_MOST) -> dict:
-    """Beside the five parts and not a sixth, row M580 (the owner's messages 20, 25, 28, 33, 48 and 89, "an ultra-joint MLE across windowing ...
-    generalized moments, generalized chi", "a much stiffer set of springs"): one estimate of each shared parameter from
+    """Beside the five parts and not a sixth: one estimate of each shared parameter from
     every family of statistics that gives one, the fit among them, weighted by how they vary together on synthetic sets
     of the fit, `families.together`, with its standard deviation, that over the fit's on the same sets, the share of
     `check` further sets whose interval holds the value that drew them, and its gap from the fit in the scatter of their
@@ -119,7 +118,7 @@ def combined(problem, result, centre: str | None = None, check: int = 60, seed: 
         try:
             fam = family(lin, name, centre)
             bounds = fam.bounds()
-            if bounds["estimator"] and fam.estimate().converged:          # a family whose search does not end on the records gave no combination at all until 2026-11-13: one of them made `together` refuse every draw of the toy (his message 579)
+            if bounds["estimator"] and fam.estimate().converged:          # a family whose search does not end on the records gave no combination at all until 2026-11-13: one of them made `together` refuse every draw of the toy
                 ranked.append((float(bounds["largest_over_the_fit_in_any_direction"]), name))
         except (ValueError, np.linalg.LinAlgError):          # a family that the records refuse gives no estimate
             continue
@@ -140,14 +139,14 @@ def uncertainty(problem, result, sets: int = 100, held: dict | None = None, alik
     holds, {name: (centre, bar, at)}. `alike`: the models that the records cannot tell apart from this one, each as
     (name, the names of its shared parameters, their values). `sets`, `seed`, `start`, `max_iter` and `workers` go to
     the admission of the twin, which needs 30 sets that end."""
-    seed = seed_of(problem, 31) if seed is None else seed          # uncertainty: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 31) if seed is None else seed          # uncertainty: drawn from the records, the old seed its salt
     sd = result.sd
     corr = correlation(result.cov, sd)
     twin = admission(problem, result, sets=sets, seed=seed, start=start, max_iter=max_iter, workers=workers)
     moved = theory_moves(result, held, max_iter)
     joined = combined(problem, result, centre)
     out = {"admitted_on_the_twin": twin["admitted"], "rule_of_the_twin": twin["rule"], "sets_of_the_twin": twin["sets"],
-           "searches_that_ended": int(round(twin["ended"] * twin["sets"])), "parameters": {}}          # 27 of 30, which best.md did not say (round 18 of the cold tests)
+           "searches_that_ended": int(round(twin["ended"] * twin["sets"])), "parameters": {}}          # 27 of 30, which best.md did not say
     for j, name in enumerate(problem.shared):
         partners = [problem.shared[k] for k in range(len(sd)) if k != j and abs(corr[j, k]) > TOLD_APART]
         cell = twin["parameters"].get(name) or {}
@@ -166,9 +165,9 @@ def uncertainty(problem, result, sets: int = 100, held: dict | None = None, alik
             "spread_over_the_models": float(0.5 * (max(values) - min(values))),
             "models_not_told_apart": [m for m, names, _ in alike if name in names],
             "absent_from": [m for m, names, _ in alike if name not in names],
-            "combined_estimate": joined.get(name)}          # a size of a term that a model not told apart lacks: the spread of 0 read as agreement (round 16 of the cold tests)
-    out["apart"] = held_apart(problem, result, sets=30, max_iter=max_iter)          # what the records tell apart of the parameters correlated beyond 0.9, row M587 (the owner's message 88)
-    out["ladder"] = ladder(Linear(problem, result))          # the window as an independent variable, row M588 (the owner's messages 2, 4 and 39)
+            "combined_estimate": joined.get(name)}          # a size of a term that a model not told apart lacks: the spread of 0 read as agreement
+    out["apart"] = held_apart(problem, result, sets=30, max_iter=max_iter)          # what the records tell apart of the parameters correlated beyond 0.9
+    out["ladder"] = ladder(Linear(problem, result))          # the window as an independent variable
     return out
 
 
@@ -177,7 +176,7 @@ def own_bars(problem, result) -> list:
     the shared parameters: the inverse of the record's own block, M, widened by what the shared ones leave uncertain,
     M^-1 + M^-1 B'A C A'B M^-1, with A and B the whitened columns of the shared and the own parameters and C the
     covariance of the shared ones. A record whose own block cannot be inverted gives no bar. A researcher of eclipses
-    wanted the centre of each curve, the time of each eclipse, and no output held it (the cold tests of row M169)."""
+    wanted the centre of each curve, the time of each eclipse, and no output held it."""
     from .fit import derivatives
     out = []
     C = np.asarray(result.cov, dtype=float)

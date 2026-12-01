@@ -71,7 +71,7 @@ and `tail` take out of their copy the straight line that the model draws far fro
 away, so that they add the shape of the curve and no share of its offset or slope. Their first forms carried that share:
 the record's own offset took it and read low by the size of the term, 8 per cent under a second component of 0.08, and
 on a curve that stands on a level of 1, as a normalised flux, the size and the offset moved the curve alike and the
-search stopped (round 3 of the cold tests). A baseline that bends is drawn by that line as a chord, and what the chord
+search stopped. A baseline that bends is drawn by that line as a chord, and what the chord
 misses is a constant under the copy, which the record's own offset takes. `bent` bends the slope into a parabola of
 curvature a times the slope over half the span, which no own parameter takes: on a record with a slope, part of what
 `bent` gains is that.
@@ -110,11 +110,11 @@ class Mechanism:
     upper: float = np.inf
     ground: str = ""                     # the sentence of the theory that the term rests on. Empty: an educated guess
     theory: tuple | None = None          # (centre, standard deviation) of the new parameter where the theory gives them
-    formula: str = ""                    # what the term does to the model f before it, as mathtext, a its parameter: the equation of each turn in the visual log, his message 309
+    formula: str = ""                    # what the term does to the model f before it, as mathtext, a its parameter: the equation of each turn in the visual log
 
     def extend(self, problem: Problem, result=None) -> Problem:
         """The working model of `problem` with this term: one shared parameter more, started at the fit if one is given."""
-        name, k = self.parameter, 1          # his messages 283 and 284: several terms make one kind of width, two mechanisms that broaden a line each with a law of its own, and a further term with a physical ground is not refused a priori: it takes the next free name and the records judge it, or its theory holds it where they cannot
+        name, k = self.parameter, 1          # several terms make one kind of width, two mechanisms that broaden a line each with a law of its own, and a further term with a physical ground is not refused a priori: it takes the next free name and the records judge it, or its theory holds it where they cannot
         while name in problem.shared:
             k += 1
             name = f"{self.parameter} {k}"
@@ -158,7 +158,7 @@ def _rising(problem: Problem) -> None:
     """A kernel needs an abscissa that rises from point to point, and no more: on steps that are not equal the kernels of
     this file are applied on a grid of equal steps and read back at the record's own points. Records of a scan calibrated
     against a ruler stand on a step that drifts by a per cent or so along the scan, two steps from equal ones at the most,
-    and a kernel that asked equal steps refused every one of them (the owner's messages 294 to 296)."""
+    and a kernel that asked equal steps refused every one of them."""
     for rec in problem.records:
         if rec.x.size > 1 and not np.all(np.diff(rec.x) > 0.0):
             raise ValueError(f"record {rec.name!r}: a kernel is applied on an abscissa that rises from point to point, and this one does not: give its points in the order of the abscissa")
@@ -211,10 +211,10 @@ def widened(size: Callable = lambda design: 1.0, name: str = "a kernel with expo
     the term is absent. A scale that comes back as a times `size` squared has the ratio sqrt(a) to that size.
     The model is read on steps of at most a 64th of the width of the tallest curve. A term that bends the abscissa can
     stand outside this one: the curve is then read on a grid of equal steps that does not move with the bend, a
-    fraction of the step of the tallest record, and taken back to the bent points by a cubic whose slope is continuous. Until candidate 45
+    fraction of the step of the tallest record, and taken back to the bent points by a cubic whose slope is continuous. Earlier
     it was taken back by a line between neighbours on a grid that moved with the bend: the chi square then had a corner
     at every point of that grid, and a search along the bend stopped at one, 23 steps into a fit of the tutorial."""
-    if not callable(size):          # a number is taken as the size of every curve: widened(1.0) left a trace of the code (the cold tests of row M169, round 2)
+    if not callable(size):          # a number is taken as the size of every curve: widened(1.0) left a trace of the code
         _size = float(size)
         size = lambda design, _size=_size: _size          # noqa: E731
 
@@ -233,7 +233,7 @@ def widened(size: Callable = lambda design: 1.0, name: str = "a kernel with expo
             even = bool(np.all(np.abs(gaps - gaps[0]) <= 1e-9 * abs(gaps[0])))
             # On equal steps the curve is read on a finer grid of the same points. An abscissa that a term outside this one
             # has bent or stretched unevenly is read on a grid of equal steps that does not depend on it, and the result
-            # is taken back to its own points: until candidate 44 the first step was taken for all of them
+            # is taken back to its own points: earlier the first step was taken for all of them
             if even:
                 low, step = float(x[0]), float(gaps[0]) / fine
                 kernel = _exponential_kernel(b2, step)
@@ -259,7 +259,7 @@ def displaced(reach: Callable = lambda design: 1.0, name: str = "a displacement 
     its curve and need not move when the term enters: the place where nothing is displaced is 2 d / 3 below that centre.
     What the term adds to a curve is a variance of d^2 / 18, in proportion to a, and a lean toward larger abscissa. The
     parameter a is that variance over the one that `reach` gives: a = 1 is the reach that was given, a = 0 no term."""
-    if not callable(reach):          # a number is taken as the reach of every curve: widened(1.0) left a trace of the code (the cold tests of row M169, round 2)
+    if not callable(reach):          # a number is taken as the reach of every curve: widened(1.0) left a trace of the code
         _reach = float(reach)
         reach = lambda design, _reach=_reach: _reach          # noqa: E731
 
@@ -278,9 +278,8 @@ def displaced(reach: Callable = lambda design: 1.0, name: str = "a displacement 
 def along(parameter: str, key: str, power: int = 1, ground: str = "", theory: tuple | None = None, lower: float = -np.inf, upper: float = np.inf) -> Mechanism:
     """A shared parameter that is not the same in every record: p (1 + a z), z the covariate `key` of the design, centred
     and in units of its standard deviation over the records. With power 2, the square of z less its mean. `lower` and
-    `upper` bound a: left free, the factor 1 + a z can pass zero and a width that falls with the power was kept (the third
-    run of the bus test), where `lower = 0.0` asks a width that grows with the setting and refuses the other side. A power
-    other than 1 and 2 is refused: it was named as power 1 (the fourth reading of 0.1.1rc1's stamp, mislead 2)."""
+    `upper` bound a: left free, the factor 1 + a z can pass zero and a width that falls with the power was kept, where `lower = 0.0` asks a width that grows with the setting and refuses the other side. A power
+    other than 1 and 2 is refused: it was named as power 1."""
     if power not in (1, 2):
         raise ValueError(f"along: the power is 1 or 2, and not {power!r}")
     def wrap(model, problem, n):
@@ -313,7 +312,7 @@ def pedestal(stretch: float = 8.0, ground: str = "", theory: tuple | None = None
     free, a fit returns a negative pedestal where the working model draws its wings too high, and keeps it: on eight
     curves drawn with a kernel of exponential wings and fitted with a Gaussian in its place, a pedestal 3 times wider was
     kept at -0.1347 +- 0.0082 and moved the width of the curve from 12 to 21 of its bars from its truth, where bounded at
-    zero it is refused at its bound (the blind red team of 0.1.0rc19, mislead 6). A dip that takes away from the curve
+    zero it is refused at its bound. A dip that takes away from the curve
     is written with `lower` below zero."""
     def wrap(model, problem, n):
         if problem.centre is None:
@@ -338,18 +337,18 @@ def _width(shape: str, along=None, name: str | None = None, parameter: str | Non
     `along(design)` scales the width of each curve, or `along` the name of a setting, which the name of the term then says,
     the width then in proportion to that setting over its mean over the records, so that its parameter is the width at
     that mean, in the units of the abscissa: the raw setting, a density of 3.6e13, took the start of the width to a size
-    of the order of 1e12 and refused the term at its bound (the blind red team of 0.1.0rc18, block 1). The records need equal
+    of the order of 1e12 and refused the term at its bound. The records need equal
     steps. `start`, in the units of the abscissa, is where a search begins, 0.3 for a Gaussian and an exponential and 0.1
     for a Lorentzian unless given: the change of the curve under a Gaussian or an exponential kernel grows as the square
     of its width, since their variances are s^2 and 2 b^2, so a search started at zero has no slope and ends there,
-    refused at its bound. The owner's message 262: a blind run on a line that lacked a Gaussian width took it up in
+    refused at its bound. A blind run on a line that lacked a Gaussian width took it up in
     another term for want of the candidate. The exponential kernel is the transform of a coherence that falls as
-    1 / (1 + (2 pi b t)^2), as that of an emitter crossing a narrow region does, and the owner's message 336 put it beside
+    1 / (1 + (2 pi b t)^2), as that of an emitter crossing a narrow region does, and it stands beside
     the other two."""
     from math import erf
     from scipy.signal import fftconvolve
     gauss, expo = shape == "gaussian", shape == "exponential"
-    key = along if isinstance(along, str) else None          # a setting by its name, which the name of the term then says: two widths of one kind, along two settings, read as one term (the fresh red team of 0.1.0rc16, mislead 3)
+    key = along if isinstance(along, str) else None          # a setting by its name, which the name of the term then says: two widths of one kind, along two settings, read as one term
 
     def wrap(model, problem, n):
         _rising(problem)
@@ -400,8 +399,7 @@ def lorentzian_width(along=None, name: str | None = None, parameter: str | None 
 
 def exponential_width(along=None, name: str | None = None, parameter: str | None = None, ground: str = "", theory: tuple | None = None, start: float | None = None) -> Mechanism:
     """An exponential width beside the line, the curve convolved with exp(-|u| / b) / (2 b), its parameter the decay length
-    b in the units of the abscissa: see `_width`. The transform of a coherence that falls as 1 / (1 + (2 pi b t)^2) (the
-    owner's message 336)."""
+    b in the units of the abscissa: see `_width`. The transform of a coherence that falls as 1 / (1 + (2 pi b t)^2)."""
     return _width("exponential", along, name, parameter, ground, theory, start)
 
 
@@ -425,7 +423,7 @@ def second(distance: float, ground: str = "", theory: tuple | None = None, lower
     of the curve: an impurity that elutes later, a line of another species or isotope beside the first. The copy is the
     curve less the straight line that the model draws far from it, so that it carries no share of the offset or the slope
     of the record. A negative distance places it before. Its size is bounded at zero unless `lower` says otherwise: a
-    second component adds to the curve, as a pedestal does (the blind red team of 0.1.0rc19, mislead 6)."""
+    second component adds to the curve, as a pedestal does."""
     def wrap(model, problem, n):
         def new(x, shared, own, design):
             x = np.asarray(x, dtype=float)
@@ -447,7 +445,7 @@ def tail(stretch: float = 2.0, side: str = "upper", ground: str = "", theory: tu
     tail of a tenth of the curve was fitted at half its size. The tail rises at the centre over one sample of the record,
     and not at once: an edge that jumps as the centre crosses a sample stops the search of the place, which ended after
     three steps with the size right. Its area is bounded at zero unless `lower` says otherwise: a tail adds to the curve,
-    and a tail of minus 1.12 times the area of the curve was kept in a cold test, standing in for a slope (round 2)."""
+    and a tail of minus 1.12 times the area of the curve was kept in a test, standing in for a slope."""
     if side not in ("upper", "lower"):
         raise ValueError(f"a tail is on the upper or the lower side, not {side!r}")
     sign = 1.0 if side == "upper" else -1.0
@@ -478,7 +476,7 @@ def level(power: int = 2, ground: str = "", theory: tuple | None = None) -> Mech
     the unit of the abscissa on every record. A curvature of the baseline, as a drift of the detector or a background
     that the straight baseline of each record does not hold. Its first form took the middle and the half span of each
     record, and of whatever abscissa it was called on: a size meant another slope on a record of another span, 6 bars
-    apart in a cold test (round 3), and a term that read the model far from its curve read another slope there."""
+    apart in a test, and a term that read the model far from its curve read another slope there."""
     if int(power) != power or power < 1:
         raise ValueError(f"level takes a whole power of 1 or more, not {power!r}")
     def wrap(model, problem, n):

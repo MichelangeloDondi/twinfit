@@ -1,0 +1,36 @@
+[problem]
+name = "branch3"
+what = "the line of a probe beside one excited partner in the same cloud against the detuning, at four sizes of the cloud"
+abscissa = "detuning"
+abscissa_unit = "MHz"
+value = "excitation"
+value_unit = "a fraction"
+
+[covariates.cloud]
+unit = "um"
+
+[[trace]]
+file = "traces/6.csv"
+columns = ["detuning", "excitation"]
+cloud = 6
+
+[[trace]]
+file = "traces/8.csv"
+columns = ["detuning", "excitation"]
+cloud = 8
+
+[[trace]]
+file = "traces/12.csv"
+columns = ["detuning", "excitation"]
+cloud = 12
+
+[[trace]]
+file = "traces/16.csv"
+columns = ["detuning", "excitation"]
+cloud = 16
+
+[noise]
+from = "model"
+
+[addenda]
+model = "model.py"

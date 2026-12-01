@@ -1,4 +1,4 @@
-"""The benchmark beside the methods of the field, row M444 of the plan, his messages 262 to 270 and 352 (6a): on the
+"""The benchmark beside the methods of the field: on the
 same draws as the count of `toy/power.py`, how often a missing term is seen by the package, by the usual checks of an
 analyst, the runs test, the binned check and the check of neighbouring samples, which is what the statistic of Durbin
 and Watson reads, by the chi square of the fit, and by their hybrid, the package with the usual checks at the level
@@ -20,7 +20,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import niceness  # noqa: E402  every process of this work at nice 10, his message 184
+import niceness  # noqa: E402  every process of this work at nice 10
 
 LEVEL = 0.05          # the false alarm at which every method is read, on the right model of its case
 USUAL = ("runs", "bins", "neighbours")          # the usual checks that each row of the power count holds, as p-values
@@ -141,7 +141,7 @@ def page(copy: Path, out: Path) -> Path:
     ax.legend(fontsize=15, frameon=True, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     alarm = np.mean([c["false_alarm"]["package"]["share"] for _, c in cases]) if cases else float("nan")
     ax.set_title(f"A hidden term seen, {held['package']}", fontsize=17)
-    fig.text(0.01, 0.015, f"The usual checks are set at 5 per cent of false alarm, the package stands at its own, {100 * alarm:.1f} per cent.", ha="left", fontsize=15)          # the package is not set at 5 per cent (review 99, moderate 2)
+    fig.text(0.01, 0.015, f"The usual checks are set at 5 per cent of false alarm, the package stands at its own, {100 * alarm:.1f} per cent.", ha="left", fontsize=15)          # the package is not set at 5 per cent
     fig.tight_layout(rect=(0.0, 0.06, 1.0, 1.0))
     fig.savefig(out)
     plt.close(fig)

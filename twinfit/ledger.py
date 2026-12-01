@@ -160,7 +160,7 @@ def contrast(led: Ledger, keep, d=None, targets=None) -> dict:
 def alarm_power(noncentrality: float, dof: int, alpha: float = 0.05) -> float:
     """The probability that a chi square statistic with `dof` degrees of freedom and the given noncentrality passes its
     threshold at the level given. The exact noncentral law at every number of degrees of freedom: a normal form above 200
-    gave 0.0446 at no noncentrality where 0.05 was asked, and a step at the join (review 32, minor 2)."""
+    gave 0.0446 at no noncentrality where 0.05 was asked, and a step at the join."""
     threshold = chi2.isf(alpha, dof)
     return float(ncx2.sf(threshold, dof, noncentrality)) if noncentrality > 0 else alpha
 

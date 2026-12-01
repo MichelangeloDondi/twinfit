@@ -1,5 +1,4 @@
-"""His recorded traces, read like the synthetic ones (the owner's message 117: "the point is to compare the real traces with
-the synthetic ones. So treat them with the same dignity").
+"""The author's recorded traces, read like the synthetic ones.
 
 They are files of this repository, `data/recorded/<peak>/`, in the form of the synthetic traces: the frequency in MHz
 from the top of the trace and the signal in V. `data/recorded/INDEX.json` says where each came from: the file of the
@@ -24,7 +23,7 @@ def index(root: Path = ROOT) -> list:
 
 
 def rows(const: dict, config: dict, root: Path = ROOT) -> list:
-    """His 8 recorded traces of the peak of config.toml, the first repetition of each condition, as rows for a fit."""
+    """The author's 8 recorded traces of the peak of config.toml, the first repetition of each condition, as rows for a fit."""
     peak = config["recorded"]["peak"]
     if config["recorded"].get("repetition", "first") != "first":
         raise ValueError(f"config.toml asks for the repetition {config['recorded']['repetition']!r}: only the first one of each condition is read")

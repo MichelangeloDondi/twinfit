@@ -1,6 +1,6 @@
 {
- "digest": "cb7a4c899b1b3316c5b06a652e9d0649785a5c99b09e23a21fed9ebaf76fb52a",
- "package": "0.2.0",
+ "digest": "c8ee17b14c18808b9fdeb8263557f00108f01d6e62895ea28fa76354a869a2f1",
+ "package": "0.2.1",
  "expected": {
   "collisions": {
    "where": "the core",

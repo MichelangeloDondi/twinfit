@@ -1,4 +1,4 @@
-"""The folder of one blind agent on a project that is not his line, his messages 232 to 235: a project of the gallery of
+"""The folder of one blind agent on a project that is not the author's line: a project of the gallery of
 the package, or a hidden project of the cold tests, which no page of the package names, with a copy of the package and
 the brief, whose rules are those of the brief of the toy in toy/noiseless.py. Apart from toy/noiseless.py since the
 gallery that it imports would be read by the digest of the noiseless run.
@@ -52,9 +52,9 @@ Read the clock with a command. When {last} minutes have passed, write the answer
 
 
 def make(out: Path, name: str, root: Path = ROOT, python: str = sys.executable, iterations: int = ITERATIONS, minutes: int = MINUTES) -> Path:
-    """The folder of one blind agent on a project of the gallery of the package, his messages 232 to 235: the project as
+    """The folder of one blind agent on a project of the gallery of the package: the project as
     `python -m twinfit example NAME DIR` writes it, whose folder holds no truth, a copy of the package without the page of
-    his line, and the brief, with the rules of the brief of the toy, every fit through the package, every term from its
+    the author's line, and the brief, with the rules of the brief of the toy, every fit through the package, every term from its
     report, and a folder of each step. Refuses a folder inside the repository and a name the gallery lacks. Returns the
     folder, and the truth stays in the gallery."""
     import shutil
@@ -62,7 +62,7 @@ def make(out: Path, name: str, root: Path = ROOT, python: str = sys.executable, 
     if out == root or root in out.parents:
         raise SystemExit(f"REFUSED: {out} is inside the repository: the agent reads no file of it")
     from twinfit.examples import gallery
-    hidden = Path(root) / "tools" / "cold" / f"{name}.py"          # a hidden project of the cold tests, which no page of the package names: every project of the gallery is named with its truth in one sentence of the tutorial (his message 235)
+    hidden = Path(root) / "tools" / "cold" / f"{name}.py"          # a hidden project of the cold tests, which no page of the package names: every project of the gallery is named with its truth in one sentence of the tutorial
     if name not in gallery.EXAMPLES and not (name.startswith("hidden_") and hidden.exists()):
         raise SystemExit(f"REFUSED: the gallery holds no project {name}, and tools/cold holds no hidden project of that name: the gallery holds {', '.join(gallery.EXAMPLES)}")
     out.mkdir(parents=True, exist_ok=True)
@@ -79,7 +79,7 @@ def make(out: Path, name: str, root: Path = ROOT, python: str = sys.executable, 
                                                             minutes=said_minutes, last=minutes - max(5, minutes // 8)))
     if (out / "twinfit").exists():
         shutil.rmtree(out / "twinfit")
-    shutil.copytree(root / "twinfit", out / "twinfit", ignore=shutil.ignore_patterns("__pycache__", *HIDDEN, *GALLERY_FILES, f"{name}.py"))          # the gallery states the truth of each project: the clock's stands in eight files of the package, and was not run blind for that (his message 235)
+    shutil.copytree(root / "twinfit", out / "twinfit", ignore=shutil.ignore_patterns("__pycache__", *HIDDEN, *GALLERY_FILES, f"{name}.py"))          # the gallery states the truth of each project: the clock's stands in eight files of the package, and was not run blind for that
     names = [n for n in gallery.EXAMPLES.get(name, {}).get("truth", {}) if n not in ("width", "centre", "height", "background")]          # a hidden project keeps its truth in tools/cold alone          # the parameters of the truth that the first model lacks, by the names that the right model gives them
     held = sorted({str(f.relative_to(out)) for f in out.rglob("*") if f.is_file() and f.suffix in (".md", ".py", ".json", ".toml", ".txt") for n in names if n in f.read_text(errors="ignore")})
     if held:
@@ -99,8 +99,8 @@ TRUTHS = {          # the values that made each hidden project of the cold tests
 
 
 def beside_the_truth(project: str, answer: dict) -> list:
-    """Each parameter of an answer whose name begins with the name of a value that made the hidden project, his message
-    236: (its name, its value, its uncertainty, the truth, the value less the truth in its uncertainties). A parameter
+    """Each parameter of an answer whose name begins with the name of a value that made the hidden project:
+    (its name, its value, its uncertainty, the truth, the value less the truth in its uncertainties). A parameter
     that no value of TRUTHS names, or given with no uncertainty, is left out."""
     rows = []
     for term in answer.get("terms", []):

@@ -58,7 +58,7 @@ derivative was too large by a factor of 1.9 to 2.5 on the design of four records
 The choice is made record by record: `fam.free_at` says, for each record, which own parameters the family estimates
 there, and `fam.blind` names those that it estimates in no record. A rule that sees a parameter in some records and by
 rounding alone in the others estimates it in the first and leaves it at the fit in the second. With one choice for
-all the records the rounding counted again in the second kind (review 68). On the design of 40 records the two sides
+all the records the rounding counted again in the second kind. On the design of 40 records the two sides
 subtracted see between 5 parts in 100 million and 2 parts in 100 000 of the two heights: BLIND is not a line between
 rounding and a small real part. It need not be one: a parameter that is seen under BLIND and left at the fit moves a
 statistic by under a millionth of its standard deviation.
@@ -86,11 +86,11 @@ GEOMETRIC = (0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0)          # the edges of reading
 TENTHS = tuple(float(v) for v in np.arange(1, 10) / 10.0)
 LARGEST = 2000          # a family of more statistics than this is the window of a fit: it is not read as one chi square
 RANK = 1e-8
-READING = 80.0            # a family whose bound is this many times the fit's or more, in some combination of the shared parameters, is a reading and not an estimator. At 100 the cut fell inside the values that one family takes from set to set of one design, 98 to 170, so that it was searched on one set in 40: at 80 it lies in the gap between that family and every other, which are under 67 or over 160 there (review 69). For one set of records the verdict is made at its fit and follows the level of the noise. A table over several terms takes it once, at the fit without a term (`planted_table`)
+READING = 80.0            # a family whose bound is this many times the fit's or more, in some combination of the shared parameters, is a reading and not an estimator. At 100 the cut fell inside the values that one family takes from set to set of one design, 98 to 170, so that it was searched on one set in 40: at 80 it lies in the gap between that family and every other, which are under 67 or over 160 there. For one set of records the verdict is made at its fit and follows the level of the noise. A table over several terms takes it once, at the fit without a term (`planted_table`)
 HOLD_SEEN = 0.05          # a family may hold at the fit an own parameter of which it sees no more than this part of the column, in any record
 BLIND = 1e-6              # an own parameter of which a family sees less than this part of the column in every record is seen by rounding alone: it is not estimated by the family
 GAP_FLOOR = 0.05          # the first order law of a contrast is used when the family's variance exceeds the fit's by this part of it in every direction,
-BOUND_CEILING = 3.0       # and when its bound is under this many times the fit's. Both are read from one small design and one of 40 records (review 65)
+BOUND_CEILING = 3.0       # and when its bound is under this many times the fit's. Both are read from one small design and one of 40 records
 
 
 def _span(M: np.ndarray) -> np.ndarray:
@@ -111,8 +111,7 @@ def moments(orders=(0, 1, 2, 3, 4), kernel: str = "power", scales=(1.0,)):
     order, floored at a quarter of a width so that the centre does not swallow the sum, which weights the core as the
     positive orders weight the wings. "inverse", 1 / (u^2 + a^2) for each scale a. "logarithm", log(1 + u^2 / a^2) for
     each scale. "exponential", exp(-|u| / a) and exp(-u^2 / a^2) for each scale: the weights of a Lorentzian's and a
-    Gaussian's own characteristic functions, which an exponential kernel and a Gaussian width move otherwise (the owner's
-    message 263). "cosine" and "sine", of each order as a frequency in cycles a width."""
+    Gaussian's own characteristic functions, which an exponential kernel and a Gaussian width move otherwise. "cosine" and "sine", of each order as a frequency in cycles a width."""
     def rule(u, v):
         reach = float(np.abs(u).max()) or 1.0          # a power is taken of the abscissa over its largest distance, so that the columns keep a size
         if kernel == "power":
@@ -269,8 +268,7 @@ def crossings(levels=TENTHS, half: float = 0.05):
 def hermite(orders=range(3, 9), scale: float = 0.5):
     """Hermite functions about the centre, H_n(u / scale) exp(-u^2 / (2 scale^2)) for each order, u in widths of the curve:
     the Gram-Charlier reading, where the order of the coefficient that moves names the moment that is wrong, 3 for an
-    asymmetry, 4 and 6 for the wings, which the collinear powers of the abscissa name nothing of (the owner's message
-    266). The scale, half a width, puts the Gaussian weight on the line."""
+    asymmetry, 4 and 6 for the wings, which the collinear powers of the abscissa name nothing of. The scale, half a width, puts the Gaussian weight on the line."""
     from numpy.polynomial.hermite_e import hermeval
 
     def rule(u, v):
@@ -285,8 +283,7 @@ def transformed(how="logarithm", orders=range(5), above: float = 0.1):
     whose fitted value is above a part of the height over the lowest fitted value. Below that part the transformation of
     a noisy value has no first order. `how`: "logarithm", g' = 1 / f; "reciprocal", 1 / f^2; "square", 2 f; "root",
     1 / (2 sqrt f); "exponential", exp(f / s) / s with s the largest fitted value of the record, so that the exponential
-    of a value in counts does not overflow; or a callable g'(f), any function of the value that a researcher takes (the
-    owner's message 265: "not only f(x), but also (f(x))^2, (f(x))^0.5, exp(f(x)), g(y), etc."). The curve is the fitted
+    of a value in counts does not overflow; or a callable g'(f), any function of the value that a researcher takes. The curve is the fitted
     mean as the record holds it, its baseline included: the logarithm that an analyst takes. The logarithm, the
     reciprocal and the root need fitted values over zero where they are taken."""
     named = {"logarithm": lambda f, s: 1.0 / f, "reciprocal": lambda f, s: 1.0 / (f * f), "square": lambda f, s: 2.0 * f,
@@ -312,8 +309,7 @@ def on_the_value(how, inner, above: float = 0.1):
     """Any rule of weights read on a transformation g of the value, at first order, as `transformed` reads its moments:
     each weight times g'(f), the slope of g at the fitted curve, on the samples whose fitted value is above `above` of the
     height. `how` as for `transformed`. With `slices()` or `bands()` it gives the windows along the abscissa and along
-    the value of the logarithm or the reciprocal of the curve, cells of `cells()` that were not built (row M588, the
-    owner's message 88)."""
+    the value of the logarithm or the reciprocal of the curve, cells of `cells()` that were not built."""
     slope = transformed(how, (0,), above)
 
     def rule(u, v, f):
@@ -327,7 +323,7 @@ def on_the_value(how, inner, above: float = 0.1):
 def of_the_derivative(inner):
     """Any rule of weights read on the derivative of the record by its abscissa, as `derivative` reads its moments: each
     weight summed against the difference of the two neighbours of a sample over their distance, which carries it onto
-    the samples at the two ends of each of its intervals (row M588)."""
+    the samples at the two ends of each of its intervals."""
     def rule(u, v, f):
         if np.any(np.diff(u) <= 0.0):
             raise ValueError("a derivative needs the abscissa of a record in increasing order")
@@ -345,7 +341,7 @@ def of_the_derivative(inner):
 
 def of_the_integral(inner):
     """Any rule of weights read on the running integral of the record from its first sample, as `integral` reads its
-    moments: a value carries the sum of the weight over every sample after it, times its spacing (row M588)."""
+    moments: a value carries the sum of the weight over every sample after it, times its spacing."""
     def rule(u, v, f):
         if np.any(np.diff(u) <= 0.0):
             raise ValueError("a running integral needs the abscissa of a record in increasing order")
@@ -357,7 +353,7 @@ def of_the_integral(inner):
 
 def levels_of(read: str, levels=(0.05,) + TENTHS):
     """Windows along the value of the derivative or of the running integral of the fitted curve: the samples where it lies
-    between two levels, as parts of its largest size, each side of the centre, the derivative signed (row M588)."""
+    between two levels, as parts of its largest size, each side of the centre, the derivative signed."""
     def rule(u, v, f):
         f = np.asarray(f, dtype=float)
         if read == "derivative":
@@ -380,7 +376,7 @@ def levels_of(read: str, levels=(0.05,) + TENTHS):
 def frequency_bands(edges=(0.05, 0.1, 0.2, 0.4, 0.8, 1.6), kind: str = "cosine", steps: int = 8):
     """Windows along the abscissa of the cosine or the sine transform of the curve about its centre: the transform summed
     over a band of frequencies, in cycles a width, which at first order is the residual under the sum of the cosines, or
-    the sines, of `steps` frequencies across the band (row M588)."""
+    the sines, of `steps` frequencies across the band."""
     trig = np.cos if kind == "cosine" else np.sin
 
     def rule(u, v):
@@ -401,17 +397,17 @@ def window(within: float = np.inf):
 
 def beyond(outside: float):
     """Every sample farther than `outside` widths from the centre, each with a weight of its own: the window of a fit off
-    the peak, its wings alone (row M588, the owner's message 39: "nor it is necessary centered in the peak")."""
+    the peak, its wings alone."""
     def rule(u, v):
         return np.abs(u) >= outside
     return rule
 
 
-LADDER = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0)          # the half widths of the ladder, in widths of the curve, a geometric progression as his 39 asks
+LADDER = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0)          # the half widths of the ladder, in widths of the curve, a geometric progression
 
 
 def ladder(lin, widths=LADDER) -> list:
-    """The window as an independent variable (row M588, the owner's messages 2, 4 and 39): the fit read in windows about
+    """The window as an independent variable: the fit read in windows about
     the centre, every sample within each half width, and off the peak, every sample beyond it. For each window, each
     shared parameter's estimate and its first order bound, and the contrast of the estimate with the fit's, its chi
     square and level at first order. On a right model the estimates of every window agree with the fit's within the
@@ -452,7 +448,7 @@ def union(*rules):
 
 
 def wide(centre: str | None = None) -> dict:
-    """The families of the cells that row M588 built, each by name: the windows and the two sides of the logarithm and
+    """The families of the cells of this module, each by name: the windows and the two sides of the logarithm and
     the reciprocal of the value, of the derivative and of the running integral, and the bands of frequency of the cosine
     and the sine transform. They stand beside `catalogue()`, and a family joins the report only where a count measures a
     power on a planted term that the report's own families lack: every family added raises the largest excess of all the
@@ -558,8 +554,7 @@ def planted_table(lin, terms: dict, centre: str | None = None, level: float = 0.
     term, in standard deviations of that fit. The chance of a reading is that of a chi square whose noncentrality is the
     statistic of the residuals with no noise. A family that is a reading, at READING times the bound of the fit, is not
     searched. That verdict is made once, at the fit of the records without a term, and kept for every term: made at
-    each fit that holds a term, a family that lies near the cut was searched under one term and not under the next
-    (review 70: two families of sixteen on a design of 40 records, by a part in 160)."""
+    each fit that holds a term, a family that lies near the cut was searched under one term and not under the next."""
     from .fit import fit as fit_
     from .linear import Linear
     from .problem import Record
@@ -582,7 +577,7 @@ def planted_table(lin, terms: dict, centre: str | None = None, level: float = 0.
         if not got.converged:
             out[label] = {"the_fit_did_not_end": True}
             continue
-        try:          # one degenerate planted fit is one empty row, not the end of the matrix (the code review of 0.1.0rc2, moderate 6)
+        try:          # one degenerate planted fit is one empty row, not the end of the matrix
             at = Linear(planted, got)
         except (np.linalg.LinAlgError, ValueError):
             out[label] = {"the_fit_did_not_end": True}
@@ -699,13 +694,12 @@ def noise_reader(lin):
 
 
 def noise_shape(ordered: list) -> dict:
-    """The shape of the distribution of the whitened residuals, which nothing linear in them sees (the owner's message
-    266): their skewness over its standard error under a normal law, sqrt(6 / n), which names a noise skewed to one side,
+    """The shape of the distribution of the whitened residuals, which nothing linear in them sees: their skewness over its standard error under a normal law, sqrt(6 / n), which names a noise skewed to one side,
     counting at low light, a clipped or saturating detector; and their excess kurtosis over sqrt(24 / n), which names
     heavy tails and glitches. Each a standard normal deviate at first order under a right model, taken without sign. Both
     are taken about the sample's own mean and variance, as those standard errors ask: taken about the variance that the
     description states, a noise stated 10 per cent too small read as heavy tails beyond the twin, and noise-free curves
-    as nothing else (the code review of 0.1.0rc2, moderate 5)."""
+    as nothing else."""
     r = np.concatenate([np.asarray(o, dtype=float) for o in ordered]) if ordered else np.zeros(0)
     n = r.size
     if n < 8:
@@ -718,12 +712,12 @@ def noise_shape(ordered: list) -> dict:
 
 
 TOGETHER_BINS = 24          # the bins of the abscissa common to the records, in which the records are added
-BEYOND = ("the records together: every record added in bins of the abscissa",)          # the reading that no family gives (the owner's message 269)
+BEYOND = ("the records together: every record added in bins of the abscissa",)          # the reading that no family gives
 
 
 def beyond_reader(lin):
     """A reading that no family gives, a function of a whitened residual, whose level the twin gives as it gives every
-    reading of the report (the owner's message 269): the records together. Every family reads record by record and adds
+    reading of the report: the records together. Every family reads record by record and adds
     the records in squares, so a systematic that is the same on every record, as a fringe fixed to the abscissa of the
     instrument, gains nothing from their number. Here the residuals of every record are added first, in bins of the
     abscissa common to them, and each bin's sum over the root of its count is squared and summed. On the toy, a fringe
@@ -748,7 +742,7 @@ def beyond_reader(lin):
 
 
 OPPONENTS = ("the opponent: the runs test of the signs, record by record",
-             "the opponent: Durbin and Watson, the lag one correlation, record by record")          # what practitioners read today (the owner's message 271, review 66): beside the families on the same draws, never in the line of the report
+             "the opponent: Durbin and Watson, the lag one correlation, record by record")          # what practitioners read today: beside the families on the same draws, never in the line of the report
 
 
 def opponent_reader(lin):
@@ -842,7 +836,7 @@ def noises(lin) -> dict:
             z = rng.standard_normal(o.size)
             hit = rng.random(o.size) < 1.0 / 500.0
             z[hit] = 6.0 * np.sign(rng.standard_normal(int(hit.sum())))
-            out.append(z / np.sqrt(1.0 + 35.0 / 500.0))          # of unit variance, as every noise of the matrix: one sample in 500 at 36 raises it to 1.07 (the code review of 0.1.0rc2, minor 14)
+            out.append(z / np.sqrt(1.0 + 35.0 / 500.0))          # of unit variance, as every noise of the matrix: one sample in 500 at 36 raises it to 1.07
         return out
     return {"correlated": correlated,
             "heavy tails": lambda rng: [rng.standard_t(3, o.size) / np.sqrt(3.0) for o in orders],
@@ -852,7 +846,7 @@ def noises(lin) -> dict:
 
 
 def noise_matrix(lin, centre: str | None = None, draws: int = 400, seed: int | None = None, level: float = 0.05, planted: dict | None = None, null_draws: int | None = None) -> dict:
-    """Which statistic sees which non-ideality of the noise, by simulation (the owner's messages 266 and 267): for each
+    """Which statistic sees which non-ideality of the noise, by simulation: for each
     noise of `noises`, the chance over `draws` draws that each family of the catalogue, and each reading of the noise
     that the report gives (`where.noise_reader`), passes its own line. The line of each statistic is the quantile
     1 - level of its values over `draws` draws of a normal noise on the same design, so its level is that of the
@@ -860,7 +854,7 @@ def noise_matrix(lin, centre: str | None = None, draws: int = 400, seed: int | N
     through the fit as the residuals take it, `Linear.visible`, so that the plain chi square, which reads only the
     variance, reports each about at the level, and what a family reports is the law of the noise. Returns the draws, the
     level, the statistics read, and for each noise the chance of each statistic."""
-    seed = seed_of(lin.problem, 1) if seed is None else seed          # noise_matrix: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(lin.problem, 1) if seed is None else seed          # noise_matrix: drawn from the records, the old seed its salt
     read_noise, read_beyond, read_opponents = noise_reader(lin), beyond_reader(lin), opponent_reader(lin)
     fams = {}
     for name in catalogue(centre):
@@ -995,7 +989,7 @@ def together(lin, names, centre: str | None = None, draws: int = 40, check: int 
     than the fit at first order, so the gain there is none and the weights cost a little. The synthetic records hold
     normal errors of the stated size and the fitted model: a noise of another law, or a term that the model lacks, is
     not in them, and the standard deviation returned is then not that of the estimate. For a named term see `free_of`."""
-    seed = seed_of(lin.problem, 1) if seed is None else seed          # together: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(lin.problem, 1) if seed is None else seed          # together: drawn from the records, the old seed its salt
     from . import twin
     from .fit import fit as fit_
     from .linear import Linear
@@ -1096,13 +1090,13 @@ def cells() -> list:
         (3, 4): (SPAN, "families.crossings", "a moment of x = g(y) is a sum over the levels of a power of the level times the place where the curve crosses it, a combination of the crossings"),
         (4, 0): (FIRST, "families.on_the_value, families.wide", "pairs of intervals of the logarithm and of the reciprocal of the value, at first order"),
         (4, 1): (FIRST, "families.on_the_value, families.wide", "bands of the logarithm of the value, each side"),
-        (4, 2): (SPAN, "losses.crossed, where.CHI_FUNCTIONS", "at first order the residual of g(y) over its noise is the residual of y over its noise, so a cost of the logarithm or the reciprocal of the value is the cost of the residuals"),          # review 231, N2
+        (4, 2): (SPAN, "losses.crossed, where.CHI_FUNCTIONS", "at first order the residual of g(y) over its noise is the residual of y over its noise, so a cost of the logarithm or the reciprocal of the value is the cost of the residuals"),
         (4, 3): (FIRST, "families.on_the_value, families.wide", "the logarithm of the value, one side less the other"),
         (4, 4): (RUN, "families.transformed, matched.logarithm", "power kernels over the fitted curve and over its square, and the logarithm of the values of the record under kernels"),
         (5, 0): (FIRST, "families.of_the_derivative, families.of_the_integral, families.wide", "pairs of intervals of the derivative and of the running integral"),
         (5, 1): (FIRST, "families.levels_of, families.wide", "bands of the level of the derivative and of the running integral, each side"),
         (5, 3): (FIRST, "families.of_the_derivative, families.of_the_integral, families.wide", "the derivative and the running integral, one side less the other"),
-        (5, 4): (RUN, "families.derivative, families.integral", "moments of the derivative and of the running integral"),          # run with noise on 100 sets a level since 2026-10-12, and the map still said computed with no noise (review 72)
+        (5, 4): (RUN, "families.derivative, families.integral", "moments of the derivative and of the running integral"),          # run with noise on 100 sets a level since 2026-10-12, and the map still said computed with no noise
         (6, 0): (FIRST, "families.frequency_bands, families.wide", "bands of frequency of the cosine and of the sine transform"),
         (6, 3): (SPAN, "families.moments", "the cosine transform reads the two sides added and the sine transform one less the other: the cell of their kernels"),
         (6, 4): (RUN, "families.moments", "cosine and sine kernels"),
@@ -1219,7 +1213,7 @@ class Family:
         cov = np.linalg.inv(J.T @ J)
         sd = np.sqrt(np.diag(cov))
         over = sd / fit_sd
-        low = np.linalg.cholesky(np.linalg.inv(lin.J.T @ lin.J))          # the largest ratio of the two standard deviations over every combination of the shared parameters: it does not change when they are mixed or written in other units, as the ratio of one parameter does (review 67, moderate 2)
+        low = np.linalg.cholesky(np.linalg.inv(lin.J.T @ lin.J))          # the largest ratio of the two standard deviations over every combination of the shared parameters: it does not change when they are mixed or written in other units, as the ratio of one parameter does
         half = np.linalg.solve(low, np.linalg.solve(low, cov).T).T
         worst = float(np.sqrt(np.linalg.eigvalsh(0.5 * (half + half.T)).max()))
         # a family at READING times the bound of the fit in some direction holds next to nothing there: what it holds is rounding or the placing of the samples, and it is a reading and not an estimator
@@ -1257,7 +1251,7 @@ class Family:
         that the statistics of the residuals of the fit have under a right model: a vector whose squared length is the
         chi square of `_statistic`. For the residuals it is what the family reads, direction by direction; for what the
         residuals keep of a candidate, `Linear.visible`, it is the pattern that the candidate would leave in the family,
-        which `where.matched_families` sets against the first (the owner's message 262). The family of every sample
+        which `where.matched_families` sets against the first. The family of every sample
         gives the vector itself."""
         lin = self.lin
         if all(q.dtype == bool and q.all() for q in self.Q):
@@ -1288,7 +1282,7 @@ class Family:
         J, _, _ = self._picture(lin.fit.shared, lin.fit.own)
         of_the_fit = np.linalg.inv(lin.J.T @ lin.J)
         C = np.linalg.inv(J.T @ J) - of_the_fit
-        L = np.linalg.cholesky(of_the_fit)          # the sizes are the generalised eigenvalues of the gap against the covariance of the fit: they do not change when the shared parameters are mixed (review 66)
+        L = np.linalg.cholesky(of_the_fit)          # the sizes are the generalised eigenvalues of the gap against the covariance of the fit: they do not change when the shared parameters are mixed
         half = np.linalg.solve(L, np.linalg.solve(L, C).T).T
         w, V = np.linalg.eigh(0.5 * (half + half.T))
         keep = w > 1e-9
@@ -1301,7 +1295,7 @@ class Family:
         the fit's, and to report several times too often outside that range. The range is read from two designs at the
         noise that their records state, and it does not know the level of the noise: the terms of the square of the noise
         grow with it. At ten times that noise two families inside the range reported on 10 of 28 sets with nothing
-        missing (review 67). At any other level of noise than the one of those designs the level is read with `draws`."""
+        missing. At any other level of noise than the one of those designs the level is read with `draws`."""
         b = self.bounds()
         if not b["estimator"]:
             return "this family holds next to nothing of the shared parameters: it is a reading, and has no estimate to set against the fit's"
@@ -1331,7 +1325,7 @@ class Family:
         outside the range where that law was found to hold on two designs, and the range itself is not a rule: it was
         read at one level of noise and says nothing of a higher one. A family
         that is a reading and an estimate whose search did not end are refused."""
-        seed = seed_of(self.lin.problem, 1) if seed is None else seed          # contrast: drawn from the records, the old seed its salt (row M582)
+        seed = seed_of(self.lin.problem, 1) if seed is None else seed          # contrast: drawn from the records, the old seed its salt
         if not self.bounds()["estimator"]:
             raise ValueError("this family holds next to nothing of the shared parameters, or leaves a direction of them free: it has no estimate to set against the fit's")
         got = self.estimate() if estimate is None else estimate
