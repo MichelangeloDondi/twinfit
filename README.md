@@ -1,6 +1,6 @@
 # twinfit
 
-[![PyPI](https://img.shields.io/pypi/v/twinfit)](https://pypi.org/project/twinfit/) [![the five-minute example on Python 3.12](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml/badge.svg)](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/twinfit)](https://pypi.org/project/twinfit/) [![the five-minute example on Python 3.12](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml/badge.svg)](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24731495.svg)](https://doi.org/10.5281/zenodo.24731495)
 
 twinfit tests whether a fitted model misses an effect, and where, by reading the fit's residuals against a digital twin of the measurement.
 
@@ -42,7 +42,7 @@ The recorded traces of the author are not in this repository. The package does n
 
 ## Versions and citation
 
-The changes of each version are in [`CHANGELOG.md`](CHANGELOG.md). To cite twinfit: M. Dondi, twinfit, version 0.2.1 (2026), https://github.com/MichelangeloDondi/twinfit. GitHub's "Cite this repository" reads the same from [`CITATION.cff`](CITATION.cff).
+The changes of each version are in [`CHANGELOG.md`](CHANGELOG.md). To cite twinfit: M. Dondi, twinfit, version 0.2.1 (2026), Zenodo, https://doi.org/10.5281/zenodo.24731496. Every version together is https://doi.org/10.5281/zenodo.24731495. GitHub's "Cite this repository" reads [`CITATION.cff`](CITATION.cff), which carries the DOI of every version together.
 
 ## Taking the work over
 
