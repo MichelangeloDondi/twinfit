@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-9050-2881"
     affiliation: "University of Bologna"
 version: "0.2.1"
+date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/MichelangeloDondi/twinfit"
 url: "https://pypi.org/project/twinfit/"

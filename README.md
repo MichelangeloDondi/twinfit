@@ -42,15 +42,11 @@ The recorded traces of the author are not in this repository. The package does n
 
 ## Versions and citation
 
-The changes of each version are in [`CHANGELOG.md`](CHANGELOG.md). To cite twinfit, GitHub's "Cite this repository" reads [`CITATION.cff`](CITATION.cff).
+The changes of each version are in [`CHANGELOG.md`](CHANGELOG.md). To cite twinfit: M. Dondi, twinfit, version 0.2.1 (2026), https://github.com/MichelangeloDondi/twinfit. GitHub's "Cite this repository" reads the same from [`CITATION.cff`](CITATION.cff).
 
 ## Taking the work over
 
 [`twinfit/CONTINUING.md`](twinfit/CONTINUING.md) is written for a researcher who continues this work. It states where each part is, what to run in the first hour, and where each line of work starts. In an installed package it stands beside the README, in the folder that `python -m twinfit guide readme` names.
-
-## Citation
-
-M. Dondi, twinfit, the version that `python -m twinfit --version` prints, https://github.com/MichelangeloDondi/twinfit.
 
 ## Licence
 
