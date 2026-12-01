@@ -1,8 +1,8 @@
-"""The check that lets a model go on his recorded traces (CLAUDE.md, rule 3: "a model goes on his traces only after it
-passed on its own synthetic traces").
+"""The check that lets a model go on the author's recorded traces (a model goes on the traces only after it
+passed on its own synthetic traces).
 
     python toy/draws.py all        the same for every model of every subfolder, each once, side by side
-    python toy/draws.py N          for each model that subfolder N puts on his traces, the model with its new term and
+    python toy/draws.py N          for each model that subfolder N puts on the author's traces, the model with its new term and
                                    the model that lacks it: its own fit on 100 draws of its 8 synthetic traces. Each
                                    fit is kept in runs/ as it is made, so that an interruption loses one fit. Then the
                                    count and the 100 fits go into toy/draws.json
@@ -43,7 +43,7 @@ def code_of(path: Path) -> bytes:
     """What a result depends on in a file: for a program, its code read as Python, with no docstring and no comment,
     so that a word of a docstring moves no count, and every word that a page prints still does. For any other file, its
     bytes. On 2026-10-16 every count hashed every file of the package whole, and a word of the tutorial made a day of
-    counts stale (his message 175: "red team your efficiency and effectiveness"). A program of the toy or of the package
+    counts stale. A program of the toy or of the package
     is read as this process loaded it, LOADED: a dry run that began at 15:11 of 2026-10-23 kept readings made by the code
     of 15:11 under the digest of files edited at 16:00, which a later build would have read as fresh."""
     import ast
@@ -142,9 +142,7 @@ def digest(root: Path = ROOT, detail: int | None = None) -> str:
     """What a check on draws of the first `detail` details depends on: the programs of `depends`, and the values that
     the subfolder of that detail is made from, with the way in which each of its parameters changes the line. With no
     detail: the last one. The two files are not read as texts: a sentence, a source or a term that enters later moves
-    no fit, and a new detail leaves the kept fits of the details before it as they are (the owner's message 119: "Are
-    you ready to add further terms and details to the model? Are you working whit a smart and efficient and effective
-    workflow?")."""
+    no fit, and a new detail leaves the kept fits of the details before it as they are."""
     root = Path(root)
     const, config = model.load(root / "toy", root)
     detail = max(const["details"].values()) if detail is None else int(detail)
@@ -168,7 +166,7 @@ def key(detail: int, free: list | None, config: dict) -> str:
 
 
 def models(detail: int, config: dict) -> list:
-    """The models that the subfolder of a detail puts on his traces, each as (the detail of the model, its free
+    """The models that the subfolder of a detail puts on the author's traces, each as (the detail of the model, its free
     parameters or None for those of config.toml): the model with the new term, and after the first detail the model
     that lacks it."""
     out = [(detail, None)]
@@ -203,7 +201,7 @@ def run(detail: int, draws: int = DRAWS, root: Path = ROOT, fit=None, free: list
         if before and before.get("made_from") == made and len(before.get("fits", [])) > len(out["fits"]):
             return before          # a shorter run does not take the place of a longer one made from the same files
         if before and before.get("made_from") == made and before.get("fits") == out["fits"]:
-            return before          # the same fits from the same files: the table and its time stay as they are, and nothing that reads it is made stale (review 3, minor 2.5)
+            return before          # the same fits from the same files: the table and its time stay as they are, and nothing that reads it is made stale
         held[name] = out
         whole = path.with_suffix(".json.part")
         whole.write_text(json.dumps(dict(sorted(held.items())), indent=1) + "\n")
@@ -220,7 +218,7 @@ def audit(detail: int, root: Path = ROOT, free: list | None = None, fit=None) ->
         return ["no check made from the files as they are"]
     const, config = model.load(root / "toy", root)
     wrong, n = [], len(entry["fits"])
-    digest = hashlib.sha256(json.dumps(entry["fits"], sort_keys=True).encode()).digest()          # which three are made again follows from the table itself: a hand that changes one fit moves the three (review 3, minor 2.2)
+    digest = hashlib.sha256(json.dumps(entry["fits"], sort_keys=True).encode()).digest()          # which three are made again follows from the table itself: a hand that changes one fit moves the three
     for k in sorted({int.from_bytes(digest[4 * i:4 * i + 4], "big") % n for i in range(3)}):
         g = (fit or fits.fit)(detail, fits.synthetic(detail, const, config, 1 + k), const, config, free)
         for name, value in entry["fits"][k]["values"].items():
@@ -239,9 +237,9 @@ def current(detail: int, root: Path = ROOT, free: list | None = None) -> dict | 
 
 
 def passed(detail: int, root: Path = ROOT, free: list | None = None) -> bool:
-    """Whether a model may go on his recorded traces: the table holds its check on at least 100 draws, made from the
+    """Whether a model may go on the author's recorded traces: the table holds its check on at least 100 draws, made from the
     files as they are, and the fits that the table keeps pass when they are counted again here. The verdict that the
-    table states is not believed: a hand that changed it would open the pages on his traces (review 1, moderate 5)."""
+    table states is not believed: a hand that changed it would open the pages on the author's traces."""
     root = Path(root)
     entry = current(detail, root, free)
     if not entry or len(entry.get("fits", [])) < DRAWS:
@@ -251,7 +249,7 @@ def passed(detail: int, root: Path = ROOT, free: list | None = None) -> bool:
 
 
 def every(config: dict) -> list:
-    """Each model that the folder puts on his traces, once: those of every detail that config.toml builds."""
+    """Each model that the folder puts on the author's traces, once: those of every detail that config.toml builds."""
     out = []
     for d in config["folder"]["details"]:
         out += [m for m in models(d, config) if key(*m, config) not in {key(*o, config) for o in out}]
@@ -283,7 +281,7 @@ def main(argv: list) -> int:
         for d, free in missing:
             entry = table().get(key(d, free, config))
             why = "no check in the table" if entry is None else "made from other files than those on disk" if entry.get("made_from") != digest(detail=d) else f"on {len(entry.get('fits', []))} draws" if len(entry.get("fits", [])) < DRAWS else "it does not pass"
-            print(f"REFUSED: the model {key(d, free, config)} may not go on his recorded traces: {why}")
+            print(f"REFUSED: the model {key(d, free, config)} may not go on the recorded traces: {why}")
         print("the check on 100 draws: " + ("every model passes, and three fits of each were made again" if not missing and not forged else f"{len(missing)} models do not pass, {len(forged)} kept fits differ"))
         return 1 if missing or forged else 0
     if len(argv) == 1 and argv[0].isdigit():

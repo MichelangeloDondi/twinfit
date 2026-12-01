@@ -25,7 +25,7 @@ HIDDEN = ("none", "second component", "pedestal", "periodic", "scale grows with 
 # Three further terms, which the generic dictionary of candidates.py does not hold in form or holds off its grid. The five
 # above are of its own families, and the displaced copy of "second component" sits on a point of its grid of distances.
 OUTSIDE = ("second component off the grid", "step of the level", "narrow dip")
-# What `size` means for each hidden term, in its own units (review 35, moderate 3): it is not one size.
+# What `size` means for each hidden term, in its own units: it is not one size.
 SIZES = {"second component": "the area of the displaced copy, as a share of the area of the curve",
          "pedestal": "0.47 times the size is the height of the broad copy at its centre, as a share of the height at its centre of the curve at z = 30: 0.47 per cent for a size of 0.01",
          "periodic": "the amplitude of the cosine, as a share of the height at its centre of the curve at z = 30. The curves of the four blocks are 1.2, 1.0, 0.78 and 0.59 times that height",

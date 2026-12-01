@@ -41,7 +41,7 @@ class Linear:
     def width_of(self, k: int) -> float:
         """The full width of the fitted curve of record k at half of its height above its median value: the unit in which
         slices and displacements are counted when none is given. Where the wings of a curve fill its window it is narrower
-        than the width at half the peak: 19.8 against 24 on Lorentzian bands (round 7 of the cold tests). It said above its
+        than the width at half the peak: 19.8 against 24 on Lorentzian bands. It said above its
         lowest value, which the code does not do."""
         x = self.problem.records[k].x
         f = self.problem.predict(k, self.fit.shared, self.fit.own[k])

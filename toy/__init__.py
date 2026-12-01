@@ -1,6 +1,6 @@
-"""The toy model of his line and what is done with it (the owner's messages 111 to 117). `PLAN.md` at the root is the plan.
+"""The toy model of the author's line and what is done with it. The plan of the work is private.
 
-Every program of the toy imports this package, and so runs at nice 10, with the pools that it starts (his message 184)."""
+Every program of the toy imports this package, and so runs at nice 10, with the pools that it starts."""
 import sys
 from pathlib import Path
 

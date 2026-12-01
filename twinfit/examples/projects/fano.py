@@ -1,4 +1,4 @@
-"""An example of the package, from a project of the cold tests: the photoionization yield across one
+"""An example of the package: the photoionization yield across one
 autoionizing resonance at four pressures, each a Fano profile of one width and one asymmetry q = 3 on its own height,
 place and background, while the first model is a Lorentzian line: what it lacks is the interference that makes the line
 asymmetric, a shape that no term of the package holds. Writes DIR with description.toml, model.py, traces/ and terms/.
@@ -22,7 +22,7 @@ text = ['[problem]', 'name = "resonance yield"',
 for k, p in enumerate(pressures):
     e = (x - rng.uniform(-0.1, 0.1)) / gamma
     shape = ((q + e) ** 2 / (1.0 + e ** 2)) / (q * q + 1.0)          # the Fano profile, its top near one
-    y = (0.5 + 0.2 * k) * shape + 0.1 + noise(rng, 0.004, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives, his message 194
+    y = (0.5 + 0.2 * k) * shape + 0.1 + noise(rng, 0.004, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives
     name = f"traces/p{int(p)}.csv"
     (home / name).write_text("energy,counts\n" + "".join(f"{a:g},{b:.6f}\n" for a, b in zip(x, y)))
     text += ['[[trace]]', f'file = "{name}"', 'columns = ["energy", "counts"]', f'pressure = {p:g}', '']

@@ -1,5 +1,4 @@
-"""The number of traces for a target bar, row M585 (the owner's message 5: the number of traces for a target
-uncertainty).
+"""The number of traces for a target bar.
 
     python -m twinfit traces DIR NAME=BAR...   the times each record of DIR is to be taken for each shared parameter
                                                NAME of the model that its term files give to reach BAR, read on the twin
@@ -27,7 +26,7 @@ def traces_for(problem, result, targets: dict, sets: int = 50, seed: int | None 
     makes, the bar that the law gives there, and on `sets` sets of the twin of that design its bias, scatter and error,
     the root of the sum of their squares, with whether that error holds the target within one standard error of a
     scatter read on that many sets. Past `most` times a set holds too many records to fit, and the law is said alone."""
-    seed = seed_of(problem, 47) if seed is None else seed          # traces_for: drawn from the records, as every Monte Carlo of the package (row M582)
+    seed = seed_of(problem, 47) if seed is None else seed          # traces_for: drawn from the records, as every Monte Carlo of the package
     names = list(problem.shared)
     out = {}
     for name, want in targets.items():
@@ -50,8 +49,8 @@ def traces_for(problem, result, targets: dict, sets: int = 50, seed: int | None 
                 row["why_not"] = "fewer than half the fits of the twin ended"
             else:
                 read = got["with_the_working_model"][name]
-                band = 1.0 / math.sqrt(2.0 * (got["sets"] - 1))          # the relative standard error of a scatter read on that many sets: two of them let an error of 1.2 times the target pass on 50 sets (the red team of his 531)
-                row.update({"sets": got["sets"], "on_the_twin": read, "standard_error": read["error"] * band, "tolerance": want * band, "holds": bool(read["error"] <= want * (1.0 + band))})          # the standard error of the error read, and apart the tolerance of the check at the target (the second reading of 0.1.3rc2)
+                band = 1.0 / math.sqrt(2.0 * (got["sets"] - 1))          # the relative standard error of a scatter read on that many sets: two of them let an error of 1.2 times the target pass on 50 sets
+                row.update({"sets": got["sets"], "on_the_twin": read, "standard_error": read["error"] * band, "tolerance": want * band, "holds": bool(read["error"] <= want * (1.0 + band))})          # the standard error of the error read, and apart the tolerance of the check at the target
         out[name] = row
     return out
 
@@ -70,7 +69,7 @@ def page(out: dict, records: int, used: list) -> str:
                 f"{r['traces']} traces, where the law gives {r['by_the_law']:.3g}.")
         if "on_the_twin" in r:
             t = r["on_the_twin"]
-            error = " ± ".join(_pm(t["error"], r["standard_error"]))          # the error at the decimals of its standard error, two significant digits (review 233, N4)
+            error = " ± ".join(_pm(t["error"], r["standard_error"]))          # the error at the decimals of its standard error, two significant digits
             head += (f" On {r['sets']} sets of the twin of that design: bias {t['bias']:+.2g}, scatter {t['scatter']:.2g}, error {error}, "
                      + ("which holds the target." if r["holds"] else "which does not hold the target: the fit is not linear enough there for the law, so take more."))
         else:

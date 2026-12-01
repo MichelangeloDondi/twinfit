@@ -1,4 +1,4 @@
-"""The description of a problem: what a researcher writes before any fit, for the package to read (the owner's message 140).
+"""The description of a problem: what a researcher writes before any fit, for the package to read.
 
 The input of the package, with or without an agent, is the description of the data collection and nothing more: how
 many traces, in which conditions, what the physical problem is. Optional addenda may follow: an initial model, papers to
@@ -56,7 +56,7 @@ and its paths are read from the folder that holds it:
     [addenda.ansatz.width]          a value that the researcher holds before the fit, with its uncertainty: a covariate
     value = 3.5                     that every record gives at that value, or a key of the dictionary HELD of the model
     uncertainty = 0.75              file, which the model reads. The loop refuses an ansatz on anything else, a fitted
-                                    parameter among them, since it would put no bar on the others (review 22, finding 6)
+                                    parameter among them, since it would put no bar on the others
     [addenda.lever.gain]            a change of the experiment that the researcher could make, and how it enters the twin:
     kind = "noise"                  one of the kinds of proposals.KINDS, with its factor, or for a covariate its name
     factor = 0.5                    and its new values, and in `at` the conditions of the traces that the new records
@@ -96,9 +96,9 @@ from .problem import Record, even
 
 ROUNDING = 1e-3          # the part of a step within which an abscissa read from a file is put on its equal steps: the rounding of a file, which dropped the widths of the candidates in silence
 
-NOISE = ("column", "value", "neighbours", "residuals", "model")          # the ways a description may give the noise of each sample: "residuals" reads a law in the height of the curve from what the first model leaves, and "model" the law that model.py gives as variance(mean, record, own), his message 316
-OUTPUT = ("people", "agents")          # who reads the output of the loop, `[output] for`: the visual log and the pages for people, a page of each model for an agent, both by default (his message 316)
-SEARCH = ("none", "local", "online", "both")          # `[literature] search`: the papers held in a folder, those found online, both, or no search (his message 316)
+NOISE = ("column", "value", "neighbours", "residuals", "model")          # the ways a description may give the noise of each sample: "residuals" reads a law in the height of the curve from what the first model leaves, and "model" the law that model.py gives as variance(mean, record, own)
+OUTPUT = ("people", "agents")          # who reads the output of the loop, `[output] for`: the visual log and the pages for people, a page of each model for an agent, both by default
+SEARCH = ("none", "local", "online", "both")          # `[literature] search`: the papers held in a folder, those found online, both, or no search
 LEVERS = ("noise", "samples", "span", "repeats", "covariate", "characterization", "setup")
 KNOWN = ("measured", "set", "from its maker", "assumed", "not recorded")          # how an item of the setup is known: a gain is set, an aperture is from its maker          # the ways a lever enters the twin, as proposals.KINDS says each
 
@@ -115,11 +115,11 @@ class Description:
     noise: dict
     addenda: dict = field(default_factory=dict)
     home: Path = Path(".")
-    offset: float = 0.0                  # taken from the abscissa of every trace as it is read (round 5 of the cold tests)
-    order: str = ""                      # in which order the curves were taken, which a drift follows (round 10 of the cold tests)
-    setup: dict = field(default_factory=dict)          # the instruments and settings of the data collection, his message 184: the agent chose terms knowing the conditions and the noise, and nothing of the setup
-    output: tuple = OUTPUT          # who reads the output of the loop, his message 316
-    literature: dict = field(default_factory=lambda: {"search": "none"})          # the search of the literature that an agent runs, his message 316
+    offset: float = 0.0                  # taken from the abscissa of every trace as it is read
+    order: str = ""                      # in which order the curves were taken, which a drift follows
+    setup: dict = field(default_factory=dict)          # the instruments and settings of the data collection: the agent chose terms knowing the conditions and the noise, and nothing of the setup
+    output: tuple = OUTPUT          # who reads the output of the loop
+    literature: dict = field(default_factory=lambda: {"search": "none"})          # the search of the literature that an agent runs
 
     def varies(self) -> list:
         """The covariates whose value changes across the traces: the only ones along which a behaviour can be read."""
@@ -137,9 +137,8 @@ class Description:
         """One Record a trace: its abscissa rising, its values, the standard deviation of each sample from the noise of
         the description, and its design, the value of each covariate. An abscissa whose every point lies within
         `ROUNDING` of a step from equal steps is put on them: a file rounds its abscissa, and the kernel of a width beside
-        the line counts in steps and refuses steps that differ by the last digit kept. On the synthetic traces of his line,
-        rounded to a millionth of their unit, the Gaussian and Lorentzian widths were left out of every candidate with no word
-        (his message 278, the release of 0.1.0). Wider differences are kept as they are, and the report says what they
+        the line counts in steps and refuses steps that differ by the last digit kept. On the synthetic traces of the author's line,
+        rounded to a millionth of their unit, the Gaussian and Lorentzian widths were left out of every candidate with no word. Wider differences are kept as they are, and the report says what they
         leave unread."""
         out = []
         for k, trace in enumerate(self.traces):
@@ -149,11 +148,11 @@ class Description:
                 raise ValueError(f"trace {k + 1}: {trace['file']} holds no line of values under its first line")
             columns = trace.get("columns") or list(rows[0])[:2]
             lacking = [c for c in columns + ([self.noise["column"]] if self.noise["from"] == "column" else []) if c not in rows[0]]
-            if lacking:          # the first line names the columns, separated by commas: a comment, a tab or another name left a KeyError with no file in it (the cold tests of row M169)
+            if lacking:          # the first line names the columns, separated by commas: a comment, a tab or another name left a KeyError with no file in it
                 raise ValueError(f"trace {k + 1}: {trace['file']} has the columns {', '.join(c for c in rows[0] if c) or 'none'} on its first line, and the description asks {', '.join(lacking)}: "
                                  "the first line of a file names its columns, separated by commas")
             x = np.array([float(r[columns[0]]) for r in rows]) - self.offset
-            order = np.argsort(x, kind="stable")          # sorted before the noise of neighbours is read: rows in another order read it five times too large (round 7 of the cold tests)
+            order = np.argsort(x, kind="stable")          # sorted before the noise of neighbours is read: rows in another order read it five times too large
             x, y = x[order], np.array([float(r[columns[1]]) for r in rows])[order]
             try:
                 x = even(x, ROUNDING)
@@ -167,7 +166,7 @@ class Description:
             else:
                 sd = np.full(x.shape, flat(x, y))
             out.append(Record(x, y, sd, {name: trace[name] for name in self.covariates}, name=trace.get("name", trace["file"])))
-        if self.noise["from"] == "neighbours" and out:          # a law in the height of the curve for every record, where one value a record left the bar of a width 2.4 times too narrow (row M492)
+        if self.noise["from"] == "neighbours" and out:          # a law in the height of the curve for every record, where one value a record left the bar of a width 2.4 times too narrow
             out = [Record(r.x, r.y, sd, r.design, name=r.name) for r, sd in zip(out, from_neighbours([r.y for r in out]))]
         return out
 
@@ -177,7 +176,7 @@ KEYS = {"": {"problem", "covariates", "trace", "noise", "addenda", "setup", "out
         "problem": {"name", "what", "abscissa", "abscissa_unit", "value", "value_unit", "abscissa_offset", "order"},
         "covariates.*": {"unit"}, "noise": {"from", "value", "column", "correlated"},
         "addenda": {"model", "ansatz", "lever", "papers", "manuals", "notes", "list_of_terms"},
-        "addenda.ansatz.*": {"value", "uncertainty"}, "addenda.lever.*": {"kind", "factor", "words", "covariate", "values", "of", "at"}}          # what a description may hold: a lever under [addenda.lvr] was dropped in silence (round 10 of the cold tests)
+        "addenda.ansatz.*": {"value", "uncertainty"}, "addenda.lever.*": {"kind", "factor", "words", "covariate", "values", "of", "at"}}          # what a description may hold: a lever under [addenda.lvr] was dropped in silence
 
 
 def unknown(data: dict) -> list:
@@ -225,14 +224,14 @@ def read(path) -> Description:
         if lacking:
             raise ValueError(f"trace {k + 1}, {trace['file']}: no value of {', '.join(lacking)}. Every trace gives every covariate")
     noise = dict(data.get("noise") or {})
-    noise.setdefault("from", "neighbours")          # the default law where the table gives no other, as `correlated = true` alone (the second reading of 0.1.3rc2)
+    noise.setdefault("from", "neighbours")          # the default law where the table gives no other, as `correlated = true` alone
     if noise.get("from") not in NOISE:
         raise ValueError(f"the noise is given from {noise.get('from')!r}: it is one of {', '.join(NOISE)}")
     if noise["from"] == "column" and not noise.get("column"):
         raise ValueError("the noise is given from a column, and no column is named: write column = \"...\"")
     if noise["from"] == "value" and not float(noise.get("value", 0.0)) > 0.0:
         raise ValueError("the noise is given as one value, and none above zero is written: write value = ...")
-    if not isinstance(noise.get("correlated", False), bool):          # row M592
+    if not isinstance(noise.get("correlated", False), bool):
         raise ValueError(f"[noise] correlated = {noise.get('correlated')!r}: write correlated = true for a noise that joins neighbouring samples, which the twin then draws, or leave it out")
     output = (data.get("output") or {}).get("for", list(OUTPUT))
     if isinstance(output, str):
@@ -268,7 +267,7 @@ def read(path) -> Description:
                 raise ValueError(f"the lever {name!r} starts from the trace at {at}: no trace is at those conditions")
         elif kind == "characterization":
             if lever.get("of") not in (addenda.get("ansatz") or {}) or not (isinstance(lever.get("factor"), (int, float)) and 0 < lever["factor"] < 1):
-                held = sorted(addenda.get("ansatz") or {})          # which ansatz there are, or that there is none: a tester wrote of = a fitted parameter and the refusal did not say why (round 6 of the cold tests)
+                held = sorted(addenda.get("ansatz") or {})          # which ansatz there are, or that there is none: a tester wrote of = a fitted parameter and the refusal did not say why
                 raise ValueError(f"the lever {name!r} narrows a value held by the description: write of = the name of an ansatz, " + (f"one of {', '.join(held)}" if held else "and the description holds none: an ansatz under [addenda.ansatz.NAME] first")
                                  + (f", where it names {lever.get('of')!r}" if lever.get("of") is not None and lever.get("of") not in held else "") + ", and factor = the share of its uncertainty that a better characterization leaves, above zero and under one")
         elif kind == "setup":

@@ -127,7 +127,7 @@ class Matched:
 def match(lin, statistic: str, draws: int = 48, for_the_covariance: int = 400, seed: int | None = None) -> Matched:
     """The estimate that one statistic gives: the parameters at which its values on the records match its mean on synthetic
     records of the model, weighted by the covariance of the synthetic values at the fit. The search starts at the fit."""
-    seed = seed_of(lin.problem, 1) if seed is None else seed          # match: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(lin.problem, 1) if seed is None else seed          # match: drawn from the records, the old seed its salt
     if statistic not in STATISTICS:
         raise ValueError(f"no statistic is called {statistic!r}: {', '.join(STATISTICS)}")
     pr, ft = lin.problem, lin.fit

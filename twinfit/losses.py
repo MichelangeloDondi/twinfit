@@ -35,9 +35,9 @@ residuals of the fit under each cost, each in the scale of its cost.
 The factor is the value of the long run. On one set it scatters about that value, and under normal errors it prints
 under 1 on a good share of the sets of a thousand residuals. A power under 1.5 is refused: the derivative of its score
 is large near zero, where the fit itself pulls the residuals, and the printed factor was measured wrong by a tenth and
-more at the power 1.2, in both directions, on sets of a thousand and of six thousand residuals (review 65). A power over
+more at the power 1.2, in both directions, on sets of a thousand and of six thousand residuals. A power over
 2 is searched with shorter steps, since a pass of the reweighted fit overshoots there, and a power over 3 is refused: its
-search did not end on half of the sets with heavy tails (review 66). A search that did not end has no standard deviation.
+search did not end on half of the sets with heavy tails. A search that did not end has no standard deviation.
 """
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def _score(cost, u: np.ndarray, nu: float) -> tuple:
     if p < 1.5:
         raise ValueError("a power of the residual is 1.5 or more here: under it the factor that this module prints is not the scatter of the estimate on sets of the usual size")
     if p > 3.0:
-        raise ValueError("a power of the residual is 3 or less here: over it the search of this module does not end on errors with heavy tails (review 66)")
+        raise ValueError("a power of the residual is 3 or less here: over it the search of this module does not end on errors with heavy tails")
 
     def psi(z):
         return np.sign(z) * np.abs(z) ** (p - 1.0)
@@ -149,7 +149,7 @@ def grid(problem, got: Fit, scale: float = 1.0, positions=POSITIONS, values=VALU
     first = rows_joined(counts)
     if margins(first).min() >= 5.0:
         counts = first
-    else:          # joining intervals alone leaves cells under five: a band of value is nearly or wholly empty (review 67, moderate 13). The scarce bands are joined first, then the intervals, then whatever band is smallest
+    else:          # joining intervals alone leaves cells under five: a band of value is nearly or wholly empty. The scarce bands are joined first, then the intervals, then whatever band is smallest
         counts = bands_joined(rows_joined(bands_joined(counts, True)), False)
     expected = margins(counts)
     sparse = bool(expected.min() < 5.0)
@@ -214,7 +214,7 @@ def cost_parts(cost, u: np.ndarray) -> tuple:
     """The cost of a residual u in scales, its score and the derivative of its score, for every chi function that
     `where.chi_fits` reads: the square, Huber's, the logarithm of one plus the square, a power p of 1.5 or more, and the
     exponentials of plus or minus half the residual, each written as 4 (exp(u/2) - 1 - u/2) so that its minimum stays at
-    nought and the level of a curve does not move by it alone (the owner's messages 4 and 25: "chi^4, o exp(chi)").
+    nought and the level of a curve does not move by it alone.
     The score and its derivative are those of `_score` where that gives them, so that the reweighted fit and this one
     read one cost."""
     u = np.asarray(u, dtype=float)

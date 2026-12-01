@@ -33,7 +33,7 @@ for vol in volatilities:
     pdf = np.exp(gammaln(0.5 * (nu + 1.0)) - gammaln(0.5 * nu) - 0.5 * np.log(nu * np.pi) - 0.5 * (nu + 1.0) * np.log1p(t ** 2 / nu)) / c
     expected = returns * BIN * pdf          # the returns expected in each bin
     sd = np.sqrt(np.maximum(expected, 1.0))
-    y = counted(rng, expected, sd)          # noqa: F821  the counts of a counter, at the level and of the kind that the gallery gives, his message 194
+    y = counted(rng, expected, sd)          # noqa: F821  the counts of a counter, at the level and of the kind that the gallery gives
     name = f"traces/v{int(round(10 * vol))}.csv"
     (home / name).write_text("return,returns,sd\n" + "".join(f"{a:g},{b:g},{stated(s):.6g}\n" for a, b, s in zip(x, y, sd)))          # noqa: F821
     text += ['[[trace]]', f'file = "{name}"', 'columns = ["return", "returns"]', f'volatility = {vol:g}', '']

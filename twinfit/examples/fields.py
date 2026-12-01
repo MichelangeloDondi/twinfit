@@ -21,7 +21,7 @@ import numpy as np
 FIELDS = {
     "chromatography": {"what": "the peak of one compound eluting from a column held at four temperatures. Each chromatogram has its own height, retention time and baseline. The first model is one Gaussian peak of one width for all four",
                        "abscissa": ("time", "s"), "value": ("absorbance", "mAU"), "covariate": ("temperature", "C"), "levels": (30.0, 40.0, 50.0, 60.0),
-                       "span": 30.0, "step": 0.1, "noise": 0.02, "start": 0.0, "at": 12.0},          # a time from the injection, so that no retention time is negative (the cold tests of row M169)
+                       "span": 30.0, "step": 0.1, "noise": 0.02, "start": 0.0, "at": 12.0},          # a time from the injection, so that no retention time is negative
     "nmr": {"what": "one resonance of a sample measured at four temperatures. Each spectrum has its own height, frequency and baseline. The first model is one Lorentzian line of one width for all four",
             "abscissa": ("frequency", "Hz"), "value": ("intensity", "a.u."), "covariate": ("temperature", "K"), "levels": (290.0, 300.0, 310.0, 320.0),
             "span": 40.0, "step": 0.1, "noise": 0.01, "start": -20.0, "at": 0.0},          # a frequency from that of the reference

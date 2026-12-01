@@ -9,7 +9,7 @@ residuals at hand, known in closed form: no synthetic curve is drawn for it. Two
 the mean of the residuals is zero and their mean square is one. The stack adds, in each slice, three moments of the
 residuals with the joint covariance of all of it: their sum, the sum of their sizes, the sum of the roots of their sizes.
 Nothing is added as if it were independent: a sum of such terms taken as independent prints an uncertainty that is 0.58
-to 0.62 of the real scatter (method/PACKAGE.md, section 10).
+to 0.62 of the real scatter, as measured in the development of the package.
 
     plane_fit(problem, start, kind="cells")     the estimate, from the result of the weighted fit as its start
     kind "cells": the table of the cells. kind "stack": the cells and the three moments by slice
@@ -18,7 +18,7 @@ to 0.62 of the real scatter (method/PACKAGE.md, section 10).
                                                 prints and with what synthetic sets of the fitted model say of it
 
 The uncertainty that an estimator prints is a first order one. Where two parameters trade against each other and the noise is
-high it can be half of the real scatter, for the weighted fit as for the others (method/PACKAGE.md, section 10: at ten times
+high it can be half of the real scatter, for the weighted fit as for the others (at ten times
 the reference noise the printed intervals of the weighted fit held the value put in on 0.66 to 0.75 of 200 sets, not on
 0.95). `columns` therefore reads every column on synthetic sets of the fitted model and gives, beside what is printed, the
 bias, the spread and the share of the printed intervals that hold the value put in. The spread on those sets is the
@@ -30,7 +30,7 @@ correlated, and the correlation is known in closed form from the residuals at ha
 equations that the table and the mean of the residuals do not already hold, with the covariance of that part, and solves all
 of it at once.
 
-What was measured, and where (method/PACKAGE.md, section 10, and reviews/REVIEW_58.md). The experiments of the source
+What was measured, and where (section 10 of the method). The experiments of the source
 repository measured the cells with a covariance drawn from synthetic curves. Here that covariance is in closed form, which is
 another estimator, measured for the first time in this package, and the hybrid is new here. Against the weighted fit, in the
 root of the mean squared error of two widths that trade against each other:
@@ -44,10 +44,9 @@ root of the mean squared error of two widths that trade against each other:
     a term that the model lacks      no protection: it is biased as the fit is
 
 Its printed uncertainty is a first order one, and it is short of the real scatter by an amount that falls as the records get
-longer: about 3 to 9 per cent on four records of 365 samples (slides/model_steps/decisive_trial.json of the source repository),
-and on a linear problem with a known bound a reader of review 59 measured 24, 15 and 6 per cent at 100, 200 and 400 samples a
-record, with 95 per cent intervals that held the value on 0.85, 0.90 and 0.93 of a thousand sets (reviews/REVIEW_59.md,
-moderate 1). On one record of one curve it was 14 per cent short at 365 samples. So at the floor of 200 samples the printed
+longer: about 3 to 9 per cent on four records of 365 samples,
+and on a linear problem with a known bound a reader measured 24, 15 and 6 per cent at 100, 200 and 400 samples a
+record, with 95 per cent intervals that held the value on 0.85, 0.90 and 0.93 of a thousand sets. On one record of one curve it was 14 per cent short at 365 samples. So at the floor of 200 samples the printed
 intervals hold about 0.90 and not 0.95. At a high noise, where parameters trade against each other, the printed uncertainty
 can be half of the scatter, as the weighted fit's is. `columns` measures the uncertainty on synthetic sets and is what to quote. The kind "stack" is not usable: its search ended on 11 of 60 sets
 under normal errors, and `plane_fit` warns when it is asked for.
@@ -73,19 +72,18 @@ from .problem import Record
 
 from .seeds import seed_of
 BANDS = 8                                                # bands of the value of a residual, of equal probability under a normal law
-TAU = 0.5                                                # the width of a band's edge, in standard deviations of a residual. 0.25 until review 58: the mean
+TAU = 0.5                                                # the width of a band's edge, in standard deviations of a residual. 0.25 at first: the mean
                                                          # derivative of a band, read from the residuals at hand, is rough with a narrow edge. One step was
                                                          # taken, to 0.5, on runs whose sets were not kept: the figures that stood here are in no file and are
-                                                         # withdrawn (review 59, moderate 10). What a file holds: with 0.5 the hybrid loses 2.8 and 2.9 per cent
-                                                         # to the weighted fit on 4 records of 365 samples, a thousand sets, every search ended
-                                                         # (slides/model_steps/decisive_trial.json of the source repository). It is not an optimum: the
-                                                         # reviewer's reader found 0.75 and 1.0 better on two other designs, at the cost of searches that end
+                                                         # withdrawn. Measured again and kept: with 0.5 the hybrid loses 2.8 and 2.9 per cent
+                                                         # to the weighted fit on 4 records of 365 samples, a thousand sets, every search ended.
+                                                         # It is not an optimum: a reader found 0.75 and 1.0 better on two other designs, at the cost of searches that end
 EDGES = norm.ppf(np.arange(1, BANDS) / BANDS)
 SOFT = 0.05                                              # the size under which the root of |e| is rounded
 SLICES = 26                                              # slices of position in each record
 FLOOR = 200                                              # the fewest samples of a record that the plane is read on. Under it the table has too many cells for its
-                                                         # samples: at 40 samples a record it printed an uncertainty of 16 where the fit's was 0.020, with no word
-                                                         # (review 58, moderate 6). The floor is where the table stops failing, not where the printed uncertainty
+                                                         # samples: at 40 samples a record it printed an uncertainty of 16 where the fit's was 0.020, with no word of warning.
+                                                         # The floor is where the table stops failing, not where the printed uncertainty
                                                          # becomes honest: at 200 samples a record it is still about 15 per cent short (the docstring above)
 STEP_DONE = 1e-4                                         # the search has ended when the square of the step left, in standard deviations, is under this
 
@@ -138,18 +136,18 @@ CUT_OF_V = 1e-6                                          # the cut for the covar
 
 def half_inverse(Cm, rcond: float = 1e-10):
     """H with H' H the generalised inverse of the covariance Cm. A covariance has no negative eigenvalue: one that is
-    past rounding says that Cm is not a covariance, and it is told, not dropped in silence (review 58).
+    past rounding says that Cm is not a covariance, and it is told, not dropped in silence.
 
     A direction whose eigenvalue is under `rcond` times the largest is dropped. Two matrices are inverted here and they do
     not take the same cut. The covariance of the band functions keeps the cut of a ten billionth: its smallest real
-    eigenvalue is 1.2 millionths of the largest (review 60), and a cut of a millionth sat on it. The covariance of what the
+    eigenvalue is 1.2 millionths of the largest, and a cut of a millionth sat on it. The covariance of what the
     hybrid takes of the fit, V, has one direction that is null by construction only when the standard deviation is constant
     in each record. When it varies inside a record that eigenvalue is small and not zero, about 3.5e-8 of the largest in the
-    case of review 59, and with a ten billionth it was kept and weighted by thousands: the search of the hybrid ended on 1
+    case measured, and with a ten billionth it was kept and weighted by thousands: the search of the hybrid ended on 1
     set of 20. V is cut at `CUT_OF_V`. A first form of that repair raised the cut of both matrices to a millionth: the
     search then stopped ending when the given standard deviations were off by a common factor, on 1 set of 12 at a factor
-    of 2 (review 60, severe 1). The cut of V is still a fraction of its largest eigenvalue, so it depends on the units of
-    the parameters, and it was measured for a weak dependence of the noise on the signal only (review 60, moderate 1)."""
+    of 2. The cut of V is still a fraction of its largest eigenvalue, so it depends on the units of
+    the parameters, and it was measured for a weak dependence of the noise on the signal only."""
     w, V = np.linalg.eigh(Cm)
     if w.min() < -1e-6 * w.max():
         warnings.warn(f"a matrix taken as a covariance has an eigenvalue of {w.min() / w.max():.2g} times its largest: the direction is dropped, and the estimate that uses it is not to be trusted", stacklevel=2)
@@ -290,7 +288,7 @@ class Plane:
     def remainder(self, state, ms) -> tuple:
         """The covariance of what the hybrid takes of the fit's equations, with the pieces that build it: (V, M, total, hc).
 
-        What the others hold of the fit's equations (review 58, moderate 2). The cells are read with their means free, so the
+        What the others hold of the fit's equations. The cells are read with their means free, so the
         part of the table that is one occupancy for all the slices is spent on those means: what is left of the table holds
         hc.hc of each fit equation less its pooled part, M'M - total total'. The mean of the residuals holds the pooled part
         whole, total total'. The mean square holds nothing more: its covariance with the fit's equations is that of the mean
@@ -395,9 +393,9 @@ def plane_fit(problem, start, kind: str = "cells", slices: int = SLICES, max_ite
     sample follows the mean of the candidate, where without it the standard deviations of the records are held. Where the
     variance of the noise follows the signal, the size of the residuals then says something of the mean, which the weighted
     fit does not use: at first order nothing at a signal to noise ratio of tens, and much where a record barely shows its
-    curve (method/PACKAGE.md, section 10)."""
+    curve."""
     if kind == "stack":
-        warnings.warn("the kind 'stack' is not usable yet: its search ended on 11 of 60 sets under normal errors (method/PACKAGE.md, section 10)", stacklevel=2)
+        warnings.warn("the kind 'stack' is not usable yet: its search ended on 11 of 60 sets under normal errors", stacklevel=2)
     start_own = np.asarray(start.own, dtype=float)
     if np.asarray(start.shared).shape != (len(problem.shared),) or start_own.shape != (len(problem.records), len(problem.own)):
         raise ValueError(f"the start does not belong to this problem: it has {np.asarray(start.shared).size} shared values and own values of shape {start_own.shape}, "
@@ -424,7 +422,7 @@ def plane_fit(problem, start, kind: str = "cells", slices: int = SLICES, max_ite
     par, cov, dist, left, it, rows = root_solve(prob, np.concatenate([phi, eta]), lower, upper, max_iter)
     shared, own, log_s, _ = prob.split(par)
     ended = bool(left < STEP_DONE)
-    if not ended:                     # said, and not left to a field that a caller may not read (review 59, moderate 2)
+    if not ended:                     # said, and not left to a field that a caller may not read
         warnings.warn(f"the search of the kind '{kind}' did not end in {it} steps: its estimate and its uncertainty are not to be quoted. Quote the weighted fit", stacklevel=2)
     return PlaneFit(shared.copy(), own.copy(), cov[:p, :p], ended, it, dist, rows, float(np.exp(log_s)), kind)
 
@@ -472,14 +470,14 @@ def columns(problem, start, sets: int = 100, seed: int | None = None, workers: i
 
     At a high noise, where the parameters of each record are themselves poorly known, the spread on these sets is still too
     small: on a test at ten times the reference noise it was two thirds of the real spread, and its intervals held the value on
-    0.85 and 0.77 of 48 sets where the printed ones held it on 0.75 and 0.69 (method/PACKAGE.md, section 10, step 77). One
+    0.85 and 0.77 of 48 sets where the printed ones held it on 0.75 and 0.69. One
     reason that could account for it, NOT TESTED: the sets are drawn at fitted values, and a model built on estimates may tell
-    its parts apart better than the true one does (review 59, moderate 4: this docstring gave it as the cause).
+    its parts apart better than the true one does.
 
     What it does not show. The sets are those of the fitted model: a term that the model lacks is not in them, and the bias
     that it gives is in no column. With residuals drawn again the position of a structure in the residuals is lost, and
     its size is kept as if it were noise."""
-    seed = seed_of(problem, 1) if seed is None else seed          # columns: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 1) if seed is None else seed          # columns: drawn from the records, the old seed its salt
     if errors not in ("residuals", "normal"):
         raise ValueError("errors is residuals or normal")
     if sets < 20:

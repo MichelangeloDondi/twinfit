@@ -1,0 +1,10 @@
+{
+ "noiseless_misfit_at_100_shots": 15.390821695163812,
+ "noiseless_fitted_C6_GHz_um6": 4199.604734335605,
+ "noiseless_fitted_width_MHz": 1.789106427054827,
+ "noiseless_misfit_of_the_control": 0.008003407782937757,
+ "shots": {
+  "marginal": 117,
+  "triple": 351
+ }
+}

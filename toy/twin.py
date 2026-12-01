@@ -1,11 +1,10 @@
-"""The digital twin of his 8 recorded traces: the model of the toy drawn with what his traces measure of each trace, his
-messages 305 and 449, "yes, the twin takes my heights" and "One σ_L in the twin too": each trace drawn with his height and
-the one laser noise of the model. From his message 307 to his message 449 each trace was drawn with its own, which
-`toy/twin.toml` keeps as a record.
+"""The digital twin of the author's 8 recorded traces: the model of the toy drawn with what the traces measure of each: each
+trace with its height and the one laser noise of the model. Each trace was once drawn with its own, which `toy/twin.toml`
+keeps as a record.
 
 The model is the toy's, `toy/model.py`, with one laser noise for all 8 traces, and its check on 100 draws and the counts
 of the toy are made on its own traces, `fits.synthetic`. The twin draws each trace as `traces.trace` does, from the same
-random numbers, with the one laser noise of the model and with his height at its top, and the noise drawn
+random numbers, with the one laser noise of the model and with the height of its recorded trace at its top, and the noise drawn
 again at that height by the law of its condition. Both are read from `toy/twin.toml`, which `python toy/adopt.py heights
 --write` and `python toy/adopt.py laser-noise FILE --write` write. The file and this program stand apart from the model
 and its two files, so that the counts of the toy, which read those, stay as they are.
@@ -26,7 +25,7 @@ FILE = "twin.toml"
 
 
 def load(folder: Path = HERE) -> dict:
-    """What his traces measure of each trace, as toy/twin.toml holds it: nothing where the file is not."""
+    """What the author's traces measure of each trace, as toy/twin.toml holds it: nothing where the file is not."""
     path = Path(folder) / FILE
     return tomllib.loads(path.read_text()) if path.exists() else {}
 
@@ -40,15 +39,15 @@ def cell(table: dict, key: str, P_mW: float, T_celsius: float) -> float | None:
 
 
 def height_of(P_mW: float, T_celsius: float, twin: dict) -> float | None:
-    """His height at a condition, in V, or None where the twin holds none."""
+    """The height of the recorded trace at a condition, in V, or None where the twin holds none."""
     return cell(twin.get("heights", {}), "height_V", P_mW, T_celsius)
 
 
 def laser_noise_of(P_mW: float, T_celsius: float, value: float, twin: dict) -> float:
     """The laser noise of one trace of the twin: the value given times the ratio of the trace's own to the joint value
     of all 8 that the table was written beside, so that at the twin's value each trace has its own exactly, and a laser
-    noise planted at another size keeps the pattern of his traces. The value given where the table holds no trace."""
-    if twin.get("laser_noise", {}).get("one_for_all"):          # one laser noise for all 8 traces, his message 449: the values of each trace alone stay in the table as a record
+    noise planted at another size keeps the pattern of the author's traces. The value given where the table holds no trace."""
+    if twin.get("laser_noise", {}).get("one_for_all"):          # one laser noise for all 8 traces: the values of each trace alone stay in the table as a record
         return float(value)
     table = twin.get("laser_noise_of_each_trace", {})
     own = cell(table, "laser_noise_MHz", P_mW, T_celsius)
@@ -56,7 +55,7 @@ def laser_noise_of(P_mW: float, T_celsius: float, value: float, twin: dict) -> f
 
 
 def trace(detail: int, P_mW: float, T_celsius: float, const: dict, config: dict, draw: int = 0, twin: dict | None = None) -> dict:
-    """One trace of the twin: the trace that `traces.trace` draws with the laser noise of that trace, scaled to his
+    """One trace of the twin: the trace that `traces.trace` draws with the laser noise of that trace, scaled to the recorded
     height, with its noise drawn again at that height from the same random numbers. Where the twin holds nothing, the
     model's own trace."""
     twin = load() if twin is None else twin

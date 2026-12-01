@@ -1,6 +1,6 @@
-"""Where the report of the package points, counted on real draws of the toy (row M86 of the plan, his messages 138 and 139).
+"""Where the report of the package points, counted on real draws of the toy.
 
-That a term is missing says nothing in a real case (message 138): the point is to identify it. Here each term of details
+That a term is missing says nothing in a real case: the point is to identify it. Here each term of details
 2 to 5 is hidden in turn from the model that lacks it, at the size of the twin and at a half of it, and the report of
 where to search (twinfit/where.py) is read on each draw, with no name of a term of the toy in it. What the physics of
 each term says, written in `EXPECTED` before any count, is set beside where the report points: the place, and the
@@ -8,7 +8,7 @@ covariate along which the term changes. On a right model the report should point
 which some answer stands beyond the twin is its rate of false alarms.
 
     python3 tools/autoqueue.py add toy/pointing.py
-                                        the count, through the queue (his message 147): the twin of each case in `PARTS`
+                                        the count, through the queue: the twin of each case in `PARTS`
                                         units, then `DRAWS` draws of each case whose term is hidden and twice as many of
                                         each right model, each draw a unit read against the twin of its case. The queue
                                         asks `units`, runs `slice` and reads `progress`, and a slice outside it is refused
@@ -17,8 +17,8 @@ which some answer stands beyond the twin is its rate of false alarms.
                                         files as they are, which give the same shares when they are counted again
 
 The twin of a case is read once, on `SETS` synthetic sets of the fit of its first draw, and every draw of the case is
-read against it. A researcher reads the twin of the fit of his own records, which differs from draw to draw: row M104
-counts the right models against the twin of each draw (review 21, finding 9). A row is kept in runs/ as it is made. This
+read against it. A researcher reads the twin of the fit of their own records, which differs from draw to draw: this program
+counts the right models against the twin of each draw. A row is kept in runs/ as it is made. This
 program is apart from toy/power.py so that its rows and those of the counts there never make each other stale.
 """
 from __future__ import annotations
@@ -37,14 +37,14 @@ from twinfit import twin, where  # noqa: E402
 
 from toy import analysis, draws, fits, model, power  # noqa: E402
 
-DRAWS = 100          # 30 a hidden case and 60 a right model, the first stage of rows M474 and M481, 100 where a share lies within two standard errors of its threshold. Until then 100: 100 a hidden case and 200 a right model at 0.1.0rc6, sized by the precision of a share within about 0.10 in 95 cases of 100, as row M204 asks, where its count at 0.0.8 was stale against the package he will receive (the red team of his message 303, severe 1). 400 since the slap of 2026-10-17 14:09 until then
-SECOND, LINE = 100, 0.60          # the second stage of the rule above: a hidden case whose share of the place or of its setting lies within two standard errors of the line of C1 and C4 is counted to 100 draws. At 0.1.0rc22 the place of the collisions, 0.567 +- 0.090, and the setting of the collisions and of the transit, 0.667 +- 0.086 and 0.633 +- 0.088 (his message 402)
-THIRD = 400          # the third stage of every case, his message 502 on decision 27: the bars of the second stage's shares halved on a hidden case, by the root of two on a right model
+DRAWS = 100          # 30 a hidden case and 60 a right model, the first stage, 100 where a share lies within two standard errors of its threshold. Until then 100: 100 a hidden case and 200 a right model at 0.1.0rc6, sized by the precision of a share within about 0.10 in 95 cases of 100, where its count at 0.0.8 was stale against the package.
+SECOND, LINE = 100, 0.60          # the second stage of the rule above: a hidden case whose share of the place or of its setting lies within two standard errors of the line of C1 and C4 is counted to 100 draws. At 0.1.0rc22 the place of the collisions, 0.567 +- 0.090, and the setting of the collisions and of the transit, 0.667 +- 0.086 and 0.633 +- 0.088
+THIRD = 400          # the third stage of every case: the bars of the second stage's shares halved on a hidden case, by the root of two on a right model
 SETS = 100          # the synthetic sets of the twin of a case, read once
-OWN = 50          # 50 a right model, each draw read against its own twin at the loop's OWN_SETS sets, as a researcher reads one record (the red team of his message 308, severe 3): at 10 a rate of 5 to 14 in 100 held 0 or 1 hit. 10 at 0.1.0rc6 until then: a draw read against its own twin builds that twin, 5 to 17 minutes of a core a draw at 0.0.8, so 50 a right model was 28 hours of the 33 that the count would take, where the false alarms of the red team of message 303 come from the 200 draws of each right model against the twin of its case. 50 since his message 196 until then
-OWN_SETS = 30          # the sets of the twin of a draw read against its own fit: those of `twinfit.loop.run` and of the command line, so the false alarm counted is the one that a researcher meets (the red team of his message 308, severe 3)
+OWN = 50          # 50 a right model, each draw read against its own twin at the loop's OWN_SETS sets, as a researcher reads one record: at 10 a rate of 5 to 14 in 100 held 0 or 1 hit. 10 for a time after 0.1.0rc6: a draw read against its own twin builds that twin, 5 to 17 minutes of a core a draw at 0.0.8, so 50 a right model was 28 hours of the 33 that the count would take, where the false alarms that a red team read come from the 200 draws of each right model against the twin of its case. 50 from 0.0.6 until then, and again since
+OWN_SETS = 30          # the sets of the twin of a draw read against its own fit: those of `twinfit.loop.run` and of the command line, so the false alarm counted is the one that a researcher meets
 PARTS = 10          # the twin of a case is made in this many units of the queue, each of SETS / PARTS sets, so that no unit outlasts a pre-wave
-EXPECTED = {          # what the physics of each term of the toy says of where it shows, written before any count. The place is the one that the package's own report gives on noiseless traces, toy/places.json, rows M203 and M223: the transit time was written as the wings, a guess, which his message 184 questioned
+EXPECTED = {          # what the physics of each term of the toy says of where it shows, written before any count. The place is the one that the package's own report gives on noiseless traces, toy/places.json: the transit time was written as the wings, a guess, which a later reading questioned
     "collisions": {"where": "the core", "setting": "T", "physics": "a Lorentzian width proportional to the density of the vapour, which grows steeply with the temperature and is one at 130 C whatever the power"},
     "gas_width": {"where": "the core", "setting": None, "physics": "one Lorentzian width, the same in every trace"},
     "laser_noise": {"where": "the core", "setting": None, "physics": "one Gaussian width, the same in every trace"},
@@ -52,14 +52,14 @@ EXPECTED = {          # what the physics of each term of the toy says of where i
 }
 
 
-WRITTEN = {          # the answers of shape, of the noise and of what changes along a setting that the physics of each term admits, written from the physics alone before any count of the blind report (the red team of his message 343, S1), outside MAKES so that a grade moves no row. Each term of the toy is a symmetric width of the line: no slow trend and no periodic structure over the span, and no law of the noise, so the shape and the noise are answered by none of them, and a width along the temperature changes the core, the flanks or the wings along it
+WRITTEN = {          # the answers of shape, of the noise and of what changes along a setting that the physics of each term admits, written from the physics alone before any count of the blind report, outside MAKES so that a grade moves no row. Each term of the toy is a symmetric width of the line: no slow trend and no periodic structure over the span, and no law of the noise, so the shape and the noise are answered by none of them, and a width along the temperature changes the core, the flanks or the wings along it
     "collisions": {"shape": None, "what": None, "changes along": ("the core along T", "the flanks along T", "the wings along T")},
     "gas_width": {"shape": None, "what": None, "changes along": None},
     "laser_noise": {"shape": None, "what": None, "changes along": None},
     "transit": {"shape": None, "what": None, "changes along": ("the core along T", "the flanks along T", "the wings along T")},
 }
-QUESTIONS = (("place", "where"), ("shape", "shape"), ("what", "what"), ("changes_along", "changes along"))          # the four questions of the report, his messages 202 and 308, by the name of their column and of their question
-BEFORE_AT = "859fb07"          # the commit of the work copy whose toy/pointing.json holds the shares at 0.0.8, set beside those of 0.1.0rc6 (the red team of his message 303, severe 1)
+QUESTIONS = (("place", "where"), ("shape", "shape"), ("what", "what"), ("changes_along", "changes along"))          # the four questions of the report, by the name of their column and of their question
+BEFORE_AT = "859fb07"          # the commit of the work copy whose toy/pointing.json holds the shares at 0.0.8, set beside those of 0.1.0rc6
 
 
 def cases(config: dict) -> list:
@@ -72,7 +72,7 @@ def cases(config: dict) -> list:
         term = None if made == d else next(t for t, e in config["parameter"].items() if e["enters"] == made)
         out.append((name, made, d, free, sizes, term))
     last = max(int(k) for k in config["detail"])
-    if not any(c[1] == c[2] == last for c in out):          # the last model right on its own traces, the one the twin of his line is: its false alarms were never counted (the red team of his message 303, severe 1)
+    if not any(c[1] == c[2] == last for c in out):          # the last model right on its own traces, the one the twin of the author's line is: its false alarms were never counted
         out.append((f"{last}, right", last, last, list(config["detail"][str(last)]["free"]), None, None))
     return out
 
@@ -155,7 +155,7 @@ def written(term: str) -> dict:
 
 
 def graded(rows: list, question: str, admitted) -> dict:
-    """One question on the rows of a hidden term, as the red team of his message 308 asked it: the share of draws on
+    """One question on the rows of a hidden term, as the red team asked it: the share of draws on
     which the first answer is one that the physics admits, the share on which such an answer stands among those beyond
     the twin, and the share on which the report is silent on the question. Where the physics admits none, as for a
     covariate of a term that changes along nothing, a draw is right only where the report spoke and gave this question no
@@ -180,7 +180,7 @@ def shares(rows: list, term: str | None) -> dict:
     cell = {"draws": len(rows), "something_beyond_the_twin": power.share([bool(r["beyond"]) for r in rows])}
     if term is not None:
         e = EXPECTED[term]
-        place = [r["first"].get("where") == e["where"] or e["where"] in (r.get("tied") or {}).get("where", []) for r in rows]          # a tie that holds the place of the physics is right, his decisions of messages 388 and 389
+        place = [r["first"].get("where") == e["where"] or e["where"] in (r.get("tied") or {}).get("where", []) for r in rows]          # a tie that holds the place of the physics is right, as the author decided
         setting = [(r["first"].get("changes along") or "").endswith(f" along {e['setting']}") if e["setting"] else r["first"].get("changes along") is None for r in rows]          # the setting read from what changes along it, the blind report holding no question along
         cell.update(expected={"where": e["where"], "setting": e["setting"]}, place=power.share(place), setting=power.share(setting), both=power.share([a and b for a, b in zip(place, setting)]))
         firsts = {}
@@ -196,14 +196,14 @@ def shares(rows: list, term: str | None) -> dict:
 
 def small(r: dict) -> dict:
     """A row kept small in the table: its first answers, the places tied with the first, and the question and answer of
-    each that stands beyond the twin, so that a grade can be read again (the red team of his message 308, severe 2).
+    each that stands beyond the twin, so that a grade can be read again.
     Until 2026-10-26 it left the tie out, and C1 of 0.1.0rc22 read 0.475, the first place alone, on rows that held it."""
     return {"draw": r["draw"], "first": r["first"], "tied": r.get("tied") or {}, "beyond": [[q, a] for q, a, *_ in r["beyond"]]}
 
 
 def own_kept(root: Path, name: str) -> Path:
     """The rows of a right model whose draws are each read against the twin of their own fit, as a researcher reads one
-    record (row M104), apart from the rows read against the twin of the case."""
+    record, apart from the rows read against the twin of the case."""
     return Path(root) / "runs" / f"pointing_own_{name.replace(' ', '_').replace(',', '')}_{digest(root)[:12]}.jsonl"
 
 
@@ -229,7 +229,7 @@ def units(root: Path = ROOT) -> list:
         parts = [] if whole else [k for k in range(1, PARTS + 1) if not twin_path(root, c[0], k).exists()]
         out.append({"condition": "twin|" + c[0], "units": parts, "after": [], "kind": "twin"})
         kept_rows = power.read(kept(root, c[0]))
-        most = THIRD          # the third stage, his message 502 on decision 27: every case, hidden or right, to THIRD draws
+        most = THIRD          # the third stage: every case, hidden or right, to THIRD draws
         out.append({"condition": c[0], "units": [k for k in range(1, most + 1) if k not in kept_rows], "after": ["twin|" + c[0]] if parts else [], "kind": "right" if c[5] is None else "hidden"})
         if c[5] is None:          # a right model: its draws read each against its own twin too
             own = power.read(own_kept(root, c[0]))
@@ -307,7 +307,7 @@ def counted(root: Path = ROOT) -> dict:
             out["cases"][name] = {"term": term, "failed": sum(1 for r in kept_rows if "failed" in r), **shares(rows, term), "before": before.get(name), "rows": rows}
         own_rows = power.read(own_kept(root, name)).values() if term is None else []
         rows = [small(r) for r in own_rows if "failed" not in r]
-        if len(own_rows) >= OWN:          # row M104: the same right model, each draw against its own twin, once every draw of it is made
+        if len(own_rows) >= OWN:          # the same right model, each draw against its own twin, once every draw of it is made
             out.setdefault("own_twin", {})[name] = {"term": None, "failed": sum(1 for r in own_rows if "failed" in r), "sets": OWN_SETS, **shares(rows, None), "rows": rows}
     return out
 
@@ -326,7 +326,7 @@ def before_of(root: Path = ROOT, held: dict | None = None) -> dict:
 
 def write(root: Path = ROOT) -> Path:
     path = Path(root) / "toy" / "pointing.json"
-    path.write_text(json.dumps(dict(counted(root), queue=power.queue_of(root, "toy/pointing.py", digest(root))), indent=1) + "\n")          # with the waves that the queue spent on its rows (review 22, minor 18)
+    path.write_text(json.dumps(dict(counted(root), queue=power.queue_of(root, "toy/pointing.py", digest(root))), indent=1) + "\n")          # with the waves that the queue spent on its rows
     return path
 
 
@@ -334,21 +334,21 @@ CONFUSED = 0.5          # a pair of terms that the report names the same on more
 
 
 def confusion(root: Path = ROOT, rows_of=None) -> dict:
-    """Row M406, the red team of his messages 303, moderate 2, and 308, moderate 4: the confusion of the four terms from
+    """The confusion of the four terms from
     the kept rows of the count, at no compute. For each pair of hidden terms at the size of the twin, and at a half of it,
     draw k of the one set beside draw k of the other: the share of the pairs on which the report gives both the same
     answer to each question of the blind report, the place, the shape, the noise and what changes along a setting, to
     all four, to all four with one of them named, both silent on all four, and some answer apart, each with its
     standard error. The pairs that the report names the same on more
     than CONFUSED of the draws are named: the five tiers cannot tell them apart. Two terms on which the report is silent
-    are not told apart either, but the report did not confuse them: it said nothing (review 84, moderate 3). `rows_of(name)`: the rows of a case, read from runs/ where it is not given."""
+    are not told apart either, but the report did not confuse them: it said nothing. `rows_of(name)`: the rows of a case, read from runs/ where it is not given."""
     from itertools import combinations
     from twinfit import version
     _, config = model.load(Path(root) / "toy", root)
     rows_of = rows_of or (lambda name: [r for r in power.read(kept(root, name)).values() if "failed" not in r])
     hidden = [(name, term, sizes) for name, made, d, free, sizes, term in cases(config) if term is not None]
     out = {"package": version.__version__, "digest": digest(root), "pairs": [], "cannot_tell_apart": []}
-    questions = (("place", "where"), ("shape", "shape"), ("noise", "what"), ("change", "changes along"))          # the questions of the blind report (the red team of his message 343, S1)
+    questions = (("place", "where"), ("shape", "shape"), ("noise", "what"), ("change", "changes along"))          # the questions of the blind report
     for half in (False, True):
         of = {term: {r["draw"]: r["first"] for r in rows_of(name)} for name, term, sizes in hidden if bool(sizes) == half}
         for a, b in combinations(sorted(of), 2):
@@ -383,15 +383,15 @@ if __name__ == "__main__":
         print(json.dumps(units()))
     elif args[:1] == ["slice"] and len(args) >= 4:
         if not os.environ.get("TOY_QUEUE"):
-            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/pointing.py` (his message 147)")
+            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/pointing.py`")
         print(json.dumps(slice_of(args[1], int(args[2]), int(args[3]), float(args[5]) if args[4:5] == ["--for"] else float("inf"))))
     elif args == ["progress"]:
         print(progress())
     elif args == ["digest"]:          # what the queue judges a wave by: a change that moves no unit makes none stale
         print(digest())
     elif args[:1] == ["run"]:
-        sys.exit("REFUSED: the count runs through the queue: `python3 tools/autoqueue.py add toy/pointing.py` (his message 147)")
-    elif args == ["confusion"]:          # row M406: from the kept rows, at no compute
+        sys.exit("REFUSED: the count runs through the queue: `python3 tools/autoqueue.py add toy/pointing.py`")
+    elif args == ["confusion"]:          # from the kept rows, at no compute
         got = confusion()
         (ROOT / "toy" / "confusion.json").write_text(json.dumps(got, indent=1) + "\n")
         print("written: toy/confusion.json. The tiers cannot tell apart: " + ("; ".join(got["cannot_tell_apart"]) or "no pair"))

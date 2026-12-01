@@ -1,0 +1,18 @@
+{
+ "control": {
+  "where": null,
+  "shape": null,
+  "what": null,
+  "changes along": null,
+  "seen by": null,
+  "noise": null
+ },
+ "effect": {
+  "where": "the flanks",
+  "shape": null,
+  "what": null,
+  "changes along": "the flanks along cloud",
+  "seen by": "moments: powers 0 to 4",
+  "noise": null
+ }
+}

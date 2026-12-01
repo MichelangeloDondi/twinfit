@@ -26,7 +26,7 @@ text = ['[problem]', 'name = "interferometer fringes"',
 for k, lam in enumerate(wavelengths):
     mean, visibility, phase = 1.0 + 0.05 * k, rng.uniform(0.7, 0.9), rng.uniform(0.0, 2.0 * np.pi)
     d = scale * (x + bend * x ** 2 / half)          # the displacement that the mirror makes, nm
-    y = mean * (1.0 + visibility * np.cos(4.0 * np.pi * d / lam + phase)) + noise(rng, 0.02, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives, his message 194
+    y = mean * (1.0 + visibility * np.cos(4.0 * np.pi * d / lam + phase)) + noise(rng, 0.02, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives
     name = f"traces/w{int(lam)}.csv"
     (home / name).write_text("position,intensity\n" + "".join(f"{a:g},{b:.5f}\n" for a, b in zip(x, y)))
     text += ['[[trace]]', f'file = "{name}"', 'columns = ["position", "intensity"]', f'wavelength = {lam:g}', '']

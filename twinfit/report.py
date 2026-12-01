@@ -29,7 +29,7 @@ from .refine import held_lines
 from .refine import lines as developed_lines
 
 BANDS = (0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0)        # distances from the centre of a curve, in widths of the curve
-LETTERS = 13          # the size of the words of the figure of a report, in points: 9 and 10 until his message 191
+LETTERS = 13          # the size of the words of the figure of a report, in points, 9 and 10 in earlier versions
 
 
 def by_position(problem, result) -> list:
@@ -38,10 +38,10 @@ def by_position(problem, result) -> list:
     the parameters can take is taken out of it, and what the residuals keep is divided by its own standard deviation
     after the fit. So each is a standard normal number at first order when nothing is missing, whatever the fit took.
 
-    Until candidate 41 each sum was divided by the root of its samples, the standard deviation with no fit. Under a
+    Earlier each sum was divided by the root of its samples, the standard deviation with no fit. Under a
     right model the twelve numbers of the worked example then had standard deviations well under one, since the own
     parameters of every record are fitted to those same residuals: 0.41 to 0.94 on the 60 sets of the test of this
-    function, 0.46 to 1.02 on the 120 sets of review 40, 0.38 to 0.92 on the 80 sets of another reader of the export.
+    function, 0.46 to 1.02 on one count of 120 sets, 0.38 to 0.92 on another of 80 sets.
     `share_kept` says how much of the standard deviation of a band the fit leaves."""
     lin = Linear(problem, result)
     unit = float(np.median([lin.width_of(k) for k in range(len(problem.records))]))
@@ -66,8 +66,7 @@ def by_position_and_record(problem, result) -> list:
     of both sides and the difference of the two over the samples of that record alone, each read through the linear
     picture of the fit of every record and divided by its own standard deviation after that fit. A standard normal
     number at first order when nothing is missing, as `by_position` gives one over all the records. How the structure of
-    what the fit leaves changes from one record to the next, along the settings of the design, is read on these
-    (the owner's message 170). A record whose share of a band the fit takes whole reads nan there."""
+    what the fit leaves changes from one record to the next, along the settings of the design, is read on these. A record whose share of a band the fit takes whole reads nan there."""
     lin = Linear(problem, result)
     unit = float(np.median([lin.width_of(k) for k in range(len(problem.records))]))
     centre = [lin.centre_of(k) for k in range(len(problem.records))]
@@ -109,7 +108,7 @@ def by_block(problem, result, key: str) -> list:
     """The chi square of the records of each value of one covariate of the design, less the mean that it has after the
     fit when nothing is missing: its samples, less the own parameters that the fit took from those records, less the
     share of the shared parameters that falls to them by their samples. The last is an approximation, of at most the
-    number of shared parameters. Until candidate 41 the samples alone were taken off, and the number sat under zero."""
+    number of shared parameters. Earlier the samples alone were taken off, and the number sat under zero."""
     lin = Linear(problem, result)
     shared, total = len(problem.shared), sum(rec.x.size for rec in problem.records)
     rows = []
@@ -217,7 +216,7 @@ def stage_report(problem, result, table: dict, developed: list | None = None, ch
     else:
         out.append("No choice was made in this stage.")
     out += ["", "## 5. What this stage does not show", ""]
-    gone = [c["name"] for c in table["candidates"] if c["status"] not in ("ranked", "of the sign that it cannot have")]          # a width refused for its sign is not absorbed (the code review of 0.1.0rc2, minor 7)
+    gone = [c["name"] for c in table["candidates"] if c["status"] not in ("ranked", "of the sign that it cannot have")]          # a width refused for its sign is not absorbed
     out += ["- A term that the working model absorbs whole leaves no residual. No statistic of these records sees it, whatever its size"
             + (": " + ", ".join(gone[:4]) + (" and others" if len(gone) > 4 else "") + (" are such terms here." if len(gone) > 1 else " is such a term here.") if gone else "."),
             "- A term that is in neither the list of candidates read nor the developed ones is not named: the tables show its nearest relatives.",
@@ -253,7 +252,7 @@ def write(folder, name: str, text: str, problem=None, result=None) -> list:
                 count = int(sum(int((idx == b).sum()) for idx in where))
                 if count:
                     value[b] = _after_the_fit(lin, [rec.sd * (idx == b) for rec, idx in zip(problem.records, where)], count)[0]
-            fig, ax = plt.subplots(figsize=(9.0, 4.6))          # larger, and its letters larger, his message 191: "make the fonts bigger to make the figures and the slides more clear"
+            fig, ax = plt.subplots(figsize=(9.0, 4.6))          # larger, and its letters larger
             mid = 0.5 * (edges[:-1] + edges[1:])
             use = np.isfinite(value)
             ax.axhspan(-2.0, 2.0, color="0.85", lw=0)

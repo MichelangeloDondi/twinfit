@@ -1,9 +1,8 @@
 """The package's own list of generic terms, its dictionary: second components, pedestals, tails, widths beside the line,
 the dispersive partner, a block apart, the levels, the periodic terms and a parameter along a covariate, each as the
-shape that it adds at a fit. Read only where the researcher asks it with `--dictionary` (the owner's messages 337, 338,
-341 and 343: "the dictionary should be present, but used only if specifically required by the user with a flag"), and
+shape that it adds at a fit. Read only where the researcher asks it with `--dictionary`, and
 never in a blind run: the package is for the term that nobody suspects, and with no flag it reads the residuals alone
-and the researcher's own list, empty at the start (342).
+and the researcher's own list, empty at the start.
 """
 from __future__ import annotations
 
@@ -29,7 +28,7 @@ def candidates(lin, periods=None, displacements=(0.35, 0.5, 0.71, 1.0, 1.41, 2.0
     step = float(np.median([np.median(np.diff(rec.x)) for rec in pr.records]))
     here = lambda k, x=None: pr.predict(k, lin.fit.shared, lin.fit.own[k], x=x)          # noqa: E731
     out = []
-    for power, label in ((1, "a slope of the level"), (2, "a curvature of the level"), (3, "a cubic term of the level")):          # the slope first: a model with a constant baseline in each record lacks it before any other, and a drift of the eclipses of a cold test could only be named a cubic (row M169)
+    for power, label in ((1, "a slope of the level"), (2, "a curvature of the level"), (3, "a cubic term of the level")):          # the slope first: a model with a constant baseline in each record lacks it before any other, and a drift of the eclipses of a test could only be named a cubic
         out.append(Candidate(label, "baseline", [[((rec.x - centre[k]) / span) ** power for k, rec in enumerate(pr.records)]], "even" if power == 2 else "odd"))
         if n_rec > 1:          # and its own in each record, as a background that each record carries at its own size: the bench of the toy plants one that grows with the height, which the shared one did not name
             out.append(Candidate(f"{label}, its own in each record", "baseline",
@@ -64,16 +63,16 @@ def candidates(lin, periods=None, displacements=(0.35, 0.5, 0.71, 1.0, 1.41, 2.0
             out.append(Candidate(f"{name}{ALONG_SQUARE}{key}", "grows with a covariate",
                                  [[sq[k] * lin.shared_columns[k][:, j] for k in range(n_rec)]], "any"))
     even_steps = all(np.allclose(np.diff(rec.x), rec.x[1] - rec.x[0], rtol=1e-6, atol=0.0) for rec in pr.records)
-    rising = all(np.all(np.diff(rec.x) > 0.0) for rec in pr.records)          # the widths read any abscissa that rises: on steps that are not equal their kernels go through a grid of equal steps (his messages 294 to 296)
-    if rising:          # the width families on a ladder of sizes in widths of the curve (the owner's message 262): at a third of the width a Gaussian reshapes the core past its first order, and a pedestal led it
+    rising = all(np.all(np.diff(rec.x) > 0.0) for rec in pr.records)          # the widths read any abscissa that rises: on steps that are not equal their kernels go through a grid of equal steps
+    if rising:          # the width families on a ladder of sizes in widths of the curve: at a third of the width a Gaussian reshapes the core past its first order, and a pedestal led it
         from .mechanisms import exponential_width, gaussian_width, lorentzian_width
         for m in widths:
             for kind, width in (("Gaussian", gaussian_width), ("Lorentzian", lorentzian_width), ("exponential", exponential_width)):
                 mechanism = width(name=f"a{'n' if kind == 'exponential' else ''} {kind} width of {m:g} widths beside the line")
-                if mechanism.parameter in pr.shared:          # a model that holds this kernel already: a second of its kind is the same kernel wider, and its parameter would collide. In 0.1.0rc2 the first Gaussian width kept stopped the next run of the loop (his message 280)
+                if mechanism.parameter in pr.shared:          # a model that holds this kernel already: a second of its kind is the same kernel wider, and its parameter would collide. In 0.1.0rc2 the first Gaussian width kept stopped the next run of the loop
                     continue
                 out.append(dataclasses.replace(from_mechanism(lin, mechanism, m * unit), sign=1))
-    if even_steps:          # the dispersive partner of each curve about its baseline (the owner's message 266): an odd residual of this shape is a phase, which the asymmetry windows see and do not name
+    if even_steps:          # the dispersive partner of each curve about its baseline: an odd residual of this shape is a phase, which the asymmetry windows see and do not name
         from scipy.signal import hilbert
         out.append(Candidate("a dispersive admixture of the curve", "dispersive", [[np.imag(hilbert(here(k) - np.median(here(k)))) for k in range(n_rec)]], "odd"))
     if block is not None:

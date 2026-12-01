@@ -21,12 +21,12 @@ text = ['[problem]', 'name = "clock resonance"',
         'abscissa = "detuning"', 'abscissa_unit = "Hz"', 'value = "excitation"', 'value_unit = "a fraction"', '', '[covariates.power]', 'unit = "uW"', '']
 for p in powers:
     centre = 0.12 + 0.025 * p
-    y = 0.02 + 0.8 / (1.0 + (2.0 * (x - centre) / 1.5) ** 2) + noise(rng, 0.003, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives, his message 194
+    y = 0.02 + 0.8 / (1.0 + (2.0 * (x - centre) / 1.5) ** 2) + noise(rng, 0.003, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives
     name = f"traces/p{int(p)}.csv"
     (home / name).write_text("detuning,excitation\n" + "".join(f"{a:g},{b:.6f}\n" for a, b in zip(x, y)))
     text += ['[[trace]]', f'file = "{name}"', 'columns = ["detuning", "excitation"]', f'power = {p:g}', '']
 text += SETUP + ['[noise]', 'from = "value"', f'value = {stated(0.003):g}', '', '[addenda]', 'model = "model.py"', '',          # noqa: F821
-                 '[addenda.ansatz."power scale"]', 'value = 1.0', 'uncertainty = 0.02', '']          # the calibration of the probe's power, 2 per cent, held: a light shift read along the power carries it (round 21 of the tests of the tutorial)
+                 '[addenda.ansatz."power scale"]', 'value = 1.0', 'uncertainty = 0.02', '']          # the calibration of the probe's power, 2 per cent, held: a light shift read along the power carries it
 (home / "description.toml").write_text("\n".join(text))
 (home / "model.py").write_text('''"""The first model: one Lorentzian line of one width and one centre, the frequency of the clock, on its own height and background."""
 import numpy as np

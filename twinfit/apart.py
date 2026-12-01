@@ -1,6 +1,4 @@
-"""What the records tell apart, row M587 (the owner's message 88, read again for his 532: "techniques to identifiability
-(for instance in our case about the error bars to give to the lorentzian component and Gaussian component) where
-standard techniques struggle with degeneracies of the model", and his 49 and 55 on the bar of each component).
+"""What the records tell apart.
 
 Where shared parameters are correlated beyond `NEAR`, the records hold some combinations of them much better than any
 one of them, and others badly, and the bar of the fit, read at first order from the curvature of the chi square, can be
@@ -33,7 +31,7 @@ from .seeds import seed_of
 from .twin import replicas
 
 NEAR = 0.9          # two parameters correlated beyond this are read as a group
-TOLD_APART = 0.999          # as best.TOLD_APART: beyond it a parameter gets no bar at first order (rule 5)
+TOLD_APART = 0.999          # as best.TOLD_APART: beyond it a parameter gets no bar at first order
 HELD = 1e-10          # a combination whose information is under this share of the largest is not held by the records
 
 
@@ -98,7 +96,7 @@ def along(problem, result, j: int, most: float = 8.0, max_iter: int = 80) -> dic
                     if not math.isfinite(rm):
                         break
                     a, low_rise, b, high_rise = (a, low_rise, m, rm) if rm >= 1.0 else (m, rm, b, high_rise)
-                ends[side] = a + (1.0 - low_rise) * (b - a) / (high_rise - low_rise) if high_rise > low_rise else b          # names that read as no element (the test of his line)
+                ends[side] = a + (1.0 - low_rise) * (b - a) / (high_rise - low_rise) if high_rise > low_rise else b
                 break
             inner, at_inner, step = step, r, 2.0 * step
     low = None if ends[-1.0] is None else value - ends[-1.0]
@@ -118,7 +116,7 @@ def _combination(coef, values, cov, logs: bool) -> tuple:
 def held_apart(problem, result, sets: int = 30, seed: int | None = None, max_iter: int = 80) -> dict:
     """For each group of shared parameters correlated beyond NEAR: its combinations with their bars and their reading on
     `sets` sets of the twin, and each parameter's interval refitted along it with its reading on the same sets."""
-    seed = seed_of(problem, 53) if seed is None else seed          # held_apart: drawn from the records, as every Monte Carlo of the package (row M582)
+    seed = seed_of(problem, 53) if seed is None else seed          # held_apart: drawn from the records, as every Monte Carlo of the package
     names = list(problem.shared)
     sd = np.sqrt(np.clip(np.diag(result.cov), 0.0, None))
     ok = np.isfinite(sd) & (sd > 0)
@@ -140,10 +138,10 @@ def held_apart(problem, result, sets: int = 30, seed: int | None = None, max_ite
         values, cov = np.asarray(result.shared, dtype=float)[idx], np.asarray(result.cov, dtype=float)[np.ix_(idx, idx)]
         logs = bool(np.all(values > 0))
         told = max(abs(corr[a, b]) for a in idx for b in idx if a != b) <= TOLD_APART
-        info = np.linalg.pinv(cov / np.outer(values, values) if logs else cov)          # the information, where the covariance of an exactly singular fit, a pseudo-inverse, put no variance along what the records do not hold at all (review 231, M5)
+        info = np.linalg.pinv(cov / np.outer(values, values) if logs else cov)          # the information, where the covariance of an exactly singular fit, a pseudo-inverse, put no variance along what the records do not hold at all
         w, vec = np.linalg.eigh(info)
         combos = []
-        for i in range(len(idx) if told else 0):          # a group not told apart gives no combination: read at first order, it rests on the point where the fit stopped (review 232, M1)
+        for i in range(len(idx) if told else 0):          # a group not told apart gives no combination: read at first order, it rests on the point where the fit stopped
             coef = vec[:, i] / vec[int(np.argmax(np.abs(vec[:, i]))), i]
             value, _ = _combination(coef, values, cov, logs)
             row = {"of": {n: float(c) for n, c in zip(group, coef)}, "kind": "a product of their powers" if logs else "a sum",
@@ -154,7 +152,7 @@ def held_apart(problem, result, sets: int = 30, seed: int | None = None, max_ite
             bar = float(1.0 / math.sqrt(w[i]) / abs(vec[int(np.argmax(np.abs(vec[:, i]))), i]))
             read = [_combination(coef, s[idx], c[np.ix_(idx, idx)], logs) for s, c in fitted if not logs or np.all(s[idx] > 0)]
             hats = np.array([v for v, _ in read])
-            barred = [(v, b) for v, b in read if math.isfinite(b) and b > 0]          # a set whose fit gives no bar is no interval: it was counted as a miss (review 232, N2)
+            barred = [(v, b) for v, b in read if math.isfinite(b) and b > 0]          # a set whose fit gives no bar is no interval: it was counted as a miss
             row.update(held=True, bar=bar)
             if hats.size >= 10:
                 spread = float(hats.std(ddof=1))
@@ -169,7 +167,7 @@ def held_apart(problem, result, sets: int = 30, seed: int | None = None, max_ite
                     row["bar_to_quote"], row["quote_is"] = bar, "its bar"
                 elif unbiased:
                     row["bar_to_quote"], row["quote_is"] = spread, "its scatter on the twin"
-                else:          # biased on the twin beyond two standard errors of its mean: no bar holds it (review 232, M1)
+                else:          # biased on the twin beyond two standard errors of its mean: no bar holds it
                     row["bar_to_quote"], row["quote_is"] = None, f"none: biased on the twin by {row['bias_over_its_scatter']:.2g} of its scatter"
             combos.append(row)
         intervals = {}
@@ -180,7 +178,7 @@ def held_apart(problem, result, sets: int = 30, seed: int | None = None, max_ite
                 cell["scatter_on_the_twin"] = float(spread.std(ddof=1))
                 cell["scatter_over_the_bar"] = cell["scatter_on_the_twin"] / cell["bar_at_first_order"]
                 cell["scatter_over_the_half_width"] = None if not cell["half_width"] else cell["scatter_on_the_twin"] / cell["half_width"]
-            if not told:          # correlated beyond TOLD_APART: no bar at first order, rule 5, as best.md says of it (review 231, M4)
+            if not told:          # correlated beyond TOLD_APART: no bar at first order, as best.md says of it
                 cell.update(bar_at_first_order=None, half_width_over_the_bar=None, scatter_over_the_bar=None)
             intervals[n] = cell
         out["groups"].append({"parameters": group, "largest_correlation": float(max(abs(corr[a, b]) for a in idx for b in idx if a != b)), "told_apart": told,

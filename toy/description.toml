@@ -1,4 +1,4 @@
-# The description of his 8 recorded traces of one peak, as a researcher writes it for the package (his message 140): the
+# The description of the author's 8 recorded traces of one peak, as a researcher writes it for the package: the
 # data collection and the physical problem, and the optional addenda. It names no term of the model of this repository.
 # Read by twinfit.description.read. Written 2026-10-14.
 
@@ -67,8 +67,7 @@ temperature = 130
 power = 25
 waist = 43.0
 
-# The setup of the data collection, row M216 and his message 184, as the analysis repository records it: read on
-# 2026-10-16 into reviews/SETUP_RECORD_184.md, with the file and line of each item. The package reads no physics here.
+# The setup of the data collection, as the author's record of it states. The package reads no physics here.
 
 [setup.oscilloscope]
 words = "an Agilent InfiniiVision DSO-X 3054A, 2000 points a trace over 1.000 s, in its mode of high resolution, 11.86 bits in the saved files, its vertical range changed at every power and not recorded"
@@ -103,7 +102,7 @@ unit = "1"
 known = "assumed"
 
 [setup.beam_radius]
-words = "the radius of the beam at its waist, at the atoms, his ansatz"
+words = "the radius of the beam at its waist, at the atoms, the author's ansatz"
 value = 43.0
 uncertainty = 1.0
 unit = "um"
@@ -130,11 +129,11 @@ known = "measured"
 [noise]
 from = "neighbours"
 
-[addenda.ansatz.waist]          # his value, message 133: "For the waist use always w_0 = 43 +-1 um"
+[addenda.ansatz.waist]          # the author's value
 value = 43.0
 uncertainty = 1.0
 
-# The levers of the experiment, from his message 142, each as it enters the twin of the package. The words are the
+# The levers of the experiment, each as it enters the twin of the package. The words are the
 # researcher's: the package reads only the kind, the factor and the values.
 
 [addenda.lever.repetitions]
@@ -171,35 +170,35 @@ values = [35.0, 51.0]
 at = { temperature = 130, power = 225 }
 words = "two more radii of the beam at the atoms, 35 and 51 um, at 130 C and 225 mW"
 
-[addenda.lever.stronger]          # his message 172: "going to higher powers"
+[addenda.lever.stronger]          # a higher power
 kind = "covariate"
 covariate = "power"
 values = [300]
 at = { temperature = 130 }
 words = "one more power of the laser, 300 mW, at 130 C"
 
-[addenda.lever.beam]          # his message 172: "a better characterization of the setup (like the beam size"
+[addenda.lever.beam]          # a better characterization of the beam
 kind = "characterization"
 of = "waist"
 factor = 0.5
 words = "the radius of the beam at the atoms measured by a knife edge or a camera, to half its uncertainty"
 
-[addenda.lever.m_squared]          # his message 172, "the M squared of the beam": a lever of the setup, which no value of the toy reads before its detail
+[addenda.lever.m_squared]          # the M squared of the beam: a lever of the setup, which no value of the toy reads before its detail
 kind = "setup"
 of = "m_squared"
 words = "the M squared of the beam measured with a camera along the focus"
 
-[addenda.lever.retroreflection]          # his message 172, "the efficiency of the retro reflection"
+[addenda.lever.retroreflection]          # the efficiency of the retro reflection
 kind = "setup"
 of = "retroreflection"
 words = "the efficiency of the retro reflection measured with a pick-off"
 
-[addenda.lever.photomultiplier]          # the record, reviews/SETUP_RECORD_184.md: the gain of the photomultiplier is not recorded
+[addenda.lever.photomultiplier]          # the gain of the photomultiplier is not recorded
 kind = "setup"
 of = "photomultiplier"
 words = "the gain and the high voltage of the photomultiplier recorded at each power"
 
-# His ways to a better experiment of message 172 that no lever of the package draws on this toy, each with why:
+# The ways to a better experiment that no lever of the package draws on this toy, each with why:
 #   a steadier temperature, power or frequency: the twin draws each condition at its stated value, and a lever of
 #     stabilization needs a drift of the condition in the model, which no detail of the toy holds
 #   the M squared of the beam and the efficiency of the retro reflection: levers of the setup above, named by the

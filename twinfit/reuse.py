@@ -3,7 +3,7 @@
 Each run of the loop remakes the analysis from the files of its folder: the twin, the report and the proposals of every
 model, and the twin of every term file. A run after one more term file computed again every model before it, and a run
 stopped at its budget began again from its first model. A turn of the loop led by its report took 1.5 to 3.5 hours at its
-third turn on one core, nearly all of it the models of the turns before (the red team of his message 327).
+third turn on one core, nearly all of it the models of the turns before.
 
 Every costly step of a run goes through `Reuse`. Its key is made of what the step reads: the digest of the package, the
 code of the model and of the term files read so far, the records with their noise, the fit with its values, and the
@@ -30,7 +30,7 @@ from pathlib import Path
 import numpy as np
 
 STORE = "loop.reuse"
-KEEP_DAYS = 30          # a kept step that no run has read or written for this many days goes: a cheaper run, of fewer term files or sets, removed the steps of the long run before it (the red team of his message 333, C4)
+KEEP_DAYS = 30          # a kept step that no run has read or written for this many days goes: a cheaper run, of fewer term files or sets, removed the steps of the long run before it
 APART = ("loop", "loop.before", "loop.killed", STORE, "terms", "variants")          # the folders of a project whose files make no model
 _ADDRESS = re.compile(r" at 0x[0-9a-fA-F]+")
 
@@ -152,7 +152,7 @@ def model_files(folder) -> list:
     """The files of a project that its model can be made of: the description, the model file that it names wherever it
     stands, and every Python file of the project outside its loop, its kept steps, its term files and its copies, since a
     model may import a file of its own. The key held model.py alone, so a model named otherwise, or a file that the model
-    imports, could change and its steps be read back (the red team of his message 333, C1)."""
+    imports, could change and its steps be read back."""
     folder = Path(folder)
     out = [folder / "description.toml"]
     try:

@@ -1,0 +1,114 @@
+{
+ "shots": {
+  "marginal": 117,
+  "triple": 351
+ },
+ "statistics": {
+  "marginal": {
+   "controls": 120,
+   "effects": 100,
+   "failed": 8,
+   "false_alarm_twinfit": 0.05,
+   "power_twinfit": 0.21,
+   "power_rivals": {
+    "chi square": 0.2,
+    "bins": 0.22,
+    "runs": 0.01,
+    "neighbours": 0.01,
+    "prewhitened chi square": 0.2,
+    "map chi square": 0.29,
+    "trend along the setting": 0.23
+   },
+   "best_rival": "map chi square",
+   "difference": -0.07999999999999999,
+   "interval": [
+    -0.25,
+    0.04000000000000001
+   ],
+   "false_alarm_of_each_check_at_nominal_5_percent": {
+    "chi square": 0.05,
+    "bins": 0.041666666666666664,
+    "runs": 0.08333333333333333,
+    "neighbours": 0.1,
+    "prewhitened chi square": 0.05,
+    "map chi square": 0.0
+   },
+   "names_the_setting": 0.09782608695652174,
+   "marks": {
+    "difference_above_zero_with_its_lower_bound": false,
+    "difference_at_least_10_points_with_its_lower_bound_above_zero": false,
+    "package_false_alarm_between_2_and_12_percent": true
+   }
+  },
+  "triple": {
+   "controls": 120,
+   "effects": 100,
+   "failed": 2,
+   "false_alarm_twinfit": 0.058333333333333334,
+   "power_twinfit": 0.86,
+   "power_rivals": {
+    "chi square": 0.9,
+    "bins": 0.94,
+    "runs": 0.19,
+    "neighbours": 0.58,
+    "prewhitened chi square": 0.9,
+    "map chi square": 0.9,
+    "trend along the setting": 0.9
+   },
+   "best_rival": "bins",
+   "difference": -0.07999999999999996,
+   "interval": [
+    -0.15999999999999992,
+    -0.010000000000000009
+   ],
+   "false_alarm_of_each_check_at_nominal_5_percent": {
+    "chi square": 0.025,
+    "bins": 0.05,
+    "runs": 0.075,
+    "neighbours": 0.06666666666666667,
+    "prewhitened chi square": 0.025,
+    "map chi square": 0.0
+   },
+   "names_the_setting": 0.6836734693877551,
+   "marks": {
+    "difference_above_zero_with_its_lower_bound": false,
+    "difference_at_least_10_points_with_its_lower_bound_above_zero": false,
+    "package_false_alarm_between_2_and_12_percent": true
+   }
+  }
+ },
+ "coefficient": {
+  "marginal control": {
+   "draws": 120,
+   "wrong_C6": 0.0,
+   "chi_square_accepted": 0.95,
+   "both": 0.0,
+   "fitted_C6_GHz_um6_median": 6265.023018849862,
+   "width_median_MHz": 0.9939203802321408
+  },
+  "marginal effect": {
+   "draws": 92,
+   "wrong_C6": 0.0,
+   "chi_square_accepted": 0.7934782608695652,
+   "both": 0.0,
+   "fitted_C6_GHz_um6_median": 3712.078070223159,
+   "width_median_MHz": 1.7992002577127852
+  },
+  "triple control": {
+   "draws": 120,
+   "wrong_C6": 0.008333333333333333,
+   "chi_square_accepted": 0.975,
+   "both": 0.008333333333333333,
+   "fitted_C6_GHz_um6_median": 6193.351575729122,
+   "width_median_MHz": 1.000096787693349
+  },
+  "triple effect": {
+   "draws": 98,
+   "wrong_C6": 0.0,
+   "chi_square_accepted": 0.12244897959183673,
+   "both": 0.0,
+   "fitted_C6_GHz_um6_median": 2788.698371233748,
+   "width_median_MHz": 1.863392218714174
+  }
+ }
+}

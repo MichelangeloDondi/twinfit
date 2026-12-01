@@ -1,18 +1,18 @@
-"""Whether a row of section B of the plan is met: its tables read against the thresholds of toy/thresholds.toml, which
-were written before the counts (the red team of his message 331, severe 1: the proofs read the label of a table, and
+"""Whether a row of the criteria of the bench is met: its tables read against the thresholds of toy/thresholds.toml, which
+were written before the counts (a red team found that the proofs read the label of a table and
 passed whatever its rates said).
 
 Each criterion of the thresholds names its row and its table. The table is read in the counting copy that
 runs/queue_at names, or in the copy given, from its toy/ folder. A table that is missing, made at another version than
 the release, or counted in the other mode, meets nothing, and so does a criterion whose rates the table does not hold
 yet. The mode of a criterion is "default", the package with no dictionary, or "flagged", the dictionary on the flag of
-the user (his message 337), and a table that names no mode was counted with the dictionary on. Each share is said with
+the user, and a table that names no mode was counted with the dictionary on. Each share is said with
 its standard error and its draws.
 
     python3 tools/met.py M456               every criterion of row M456, and exit 0 only where all are met
     python3 tools/met.py M456 --counted     the same readings, and exit 0 where every criterion is read at the release, met
-                                            or not: the proof of a row of a count, whose verdict against the drafts is his
-                                            to judge (the slap of 2026-10-23 04:27:23: a row proven by its verdict alone waits
+                                            or not: the proof of a row of a count, whose verdict against the drafts is the author's
+                                            to judge (a row proven by its verdict alone waits
                                             on the package, not on its count)
     python3 tools/met.py M456 --copy NAME   the tables of ~/twinfit-copies/NAME, or of the folder NAME where it is a path
                                             (`.` the repository): with no copy and no runs/queue_at, the repository's own
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import niceness  # noqa: E402  every process of this work at nice 10, his message 184
+import niceness  # noqa: E402  every process of this work at nice 10
 COPIES = Path.home() / "twinfit-copies"
 
 
@@ -50,13 +50,13 @@ def hidden_cases(table: dict) -> list:
     return [c for name, c in table.get("cases", {}).items() if c.get("term") and "at 0.5 of the size" not in name]
 
 
-READ = ("C1", "C2", "C2b", "C3", "C4", "C5", "C5b", "C5c", "C6", "C7", "C8", "C10", "C11")          # the criteria that `readings` reads: one that it does not met nothing, as C5b of row M458 until 2026-10-24
+READ = ("C1", "C2", "C2b", "C3", "C4", "C5", "C5b", "C5c", "C6", "C7", "C8", "C10", "C11")          # the criteria that `readings` reads: one that it does not met nothing, as C5b until 2026-10-24
 ASKED = ("where", "shape", "what", "changes along")          # the questions of the blind report that a key of toy/scoreboard.py answers. Since the report is blind, "what" is the law of the noise and the shape a question of its own, so C2 read on "what" alone scored one question of noise
 
 
 def asked_of(cell: dict | None, draws: int = 0) -> list | None:
     """The answers of a group of toy/scoreboard.py pooled over the questions of the blind report: [right, asked, draws],
-    the draws those of the group's questions, `group_draws`, since one draw answers several (reviews 97 and 98)."""
+    the draws those of the group's questions, `group_draws`, since one draw answers several."""
     if not cell:
         return None
     return [sum(cell.get(q, [0, 0])[0] for q in ASKED), sum(cell.get(q, [0, 0])[1] for q in ASKED), draws]
@@ -64,7 +64,7 @@ def asked_of(cell: dict | None, draws: int = 0) -> list | None:
 
 def group_draws(table: dict, group: str, weight: str = "law") -> int:
     """The draws of the questions of one group of toy/scoreboard.py at one weight, read from its reports: the most that
-    one question was asked on read 25 draws of a bench of 40 (review 98, moderate 1)."""
+    one question was asked on read 25 draws of a bench of 40."""
     names = {q.get("name") for q in table.get("questions", []) if q.get("group") == group}
     return sum(len(r.get("draws") or []) for key, r in (table.get("reports") or {}).items() if key.rsplit("|", 1)[0] in names and key.rsplit("|", 1)[-1] == weight)
 
@@ -86,10 +86,10 @@ def readings(key: str, crit: dict, table: dict) -> dict:
     if key == "C5":
         parts = [c["something_beyond_the_twin"] for c in table.get("cases", {}).values() if c.get("term") is None and c.get("something_beyond_the_twin")]
         return {"a false alarm on a right model, pooled": pooled(parts)} if parts else {}
-    if key == "C5c":          # row M505, toward 0.1.1: the right models each read against the twin of its own fit at the loop's default sets, the false alarm a researcher sees (the own_twin part of toy/pointing.json, row M104)
+    if key == "C5c":          # the right models each read against the twin of its own fit at the loop's default sets, the false alarm a researcher sees
         parts = [c["something_beyond_the_twin"] for c in (table.get("own_twin") or {}).values() if c.get("term") is None and c.get("something_beyond_the_twin")]
         return {"a false alarm on a right model against its own twin at the default sets, pooled": pooled(parts)} if parts else {}
-    if key == "C5b":          # the right models of toy/power.py, on which the package says that something is missing: C5b had no reading, and row M458 could meet nothing
+    if key == "C5b":          # the right models of toy/power.py, on which the package says that something is missing: C5b had no reading, and its row could meet nothing
         parts = [c["missing"] for name, c in (table.get("unsuspected") or {}).items() if name.endswith(", right") and isinstance(c.get("missing"), dict)]
         return {"something missing on a right model, pooled": pooled(parts)} if parts else {}
     if key in ("C2", "C2b"):
@@ -107,10 +107,10 @@ def readings(key: str, crit: dict, table: dict) -> dict:
     if key == "C6":
         s, n = table.get("summary") or {}, (table.get("summary") or {}).get("draws") or 0
         return {k: share(s[k] * n, n) for k in ("reached_the_fifth", "refused_the_absent") if isinstance(s.get(k), (int, float)) and n}
-    if key == "C7":          # each arm of the table, named: the bar of the collisions held the truth on 0.20 of 20 draws with the noise read from neighbouring samples and on 0.82 of 100 with the toy's law, and the page read the first alone (review 102, moderate 1)
+    if key == "C7":          # each arm of the table, named: the bar of the collisions held the truth on 0.20 of 20 draws with the noise read from neighbouring samples and on 0.82 of 100 with the toy's law, and the page read the first alone
         out = {}
         for s, arm in (((table.get("summary") or {}).get("within_one_bar") or {}, "the noise from neighboring samples"), ((((table.get("law") or {}).get("summary")) or {}).get("within_one_bar") or {}, "the toy's law of the noise")):
-            out.update({f"one bar holds the truth, {p}, {arm}": s[p] if isinstance(s.get(p), dict) else {"share": None, "of": 0} for p in crit.get("parameters", [])})          # a parameter that the table does not score is not met: two of four were (the red team of his message 331, severe 4). An arm not counted reads as not counted, and met nothing alone (review 103, minor 8)
+            out.update({f"one bar holds the truth, {p}, {arm}": s[p] if isinstance(s.get(p), dict) else {"share": None, "of": 0} for p in crit.get("parameters", [])})          # a parameter that the table does not score is not met: two of four were not scored, as a red team found. An arm not counted reads as not counted, and met nothing alone
         return out
     if key == "C8":
         s = table.get("summary") or {}
@@ -137,18 +137,18 @@ def judged(key: str, crit: dict, got: dict) -> list:
             lo, hi = (bench - crit["within"] if isinstance(bench, (int, float)) else None), None
         elif key == "C2b":
             continue
-        elif key == "C10" and name == "the package, pooled":          # the package against the best usual check of an analyst, at one false alarm, his message 352 (6a)
+        elif key == "C10" and name == "the package, pooled":          # the package against the best usual check of an analyst, at one false alarm
             best = next((s for k, s in got.items() if k.startswith("the best usual check, pooled")), None)
-            gap = 2.0 * math.hypot(s.get("standard_error") or 0.0, (best or {}).get("standard_error") or 0.0)          # two standard errors of the difference, review 98, moderate 4
+            gap = 2.0 * math.hypot(s.get("standard_error") or 0.0, (best or {}).get("standard_error") or 0.0)          # two standard errors of the difference
             lo, hi = (best["share"] + gap if isinstance((best or {}).get("share"), (int, float)) else None), None
         elif key == "C10":
             continue
-        elif "around" in crit:          # a band of `errors` standard errors of the draws of the reading itself: set at 20 draws, it read 5.5 of them wide at 100 and could not fail (review 103, moderate 1)
+        elif "around" in crit:          # a band of `errors` standard errors of the draws of the reading itself: set at 20 draws, it read 5.5 of them wide at 100 and could not fail
             half = crit["errors"] * math.sqrt(crit["around"] * (1.0 - crit["around"]) / s["of"]) if s.get("of") else None
             lo, hi = (crit["around"] - half, crit["around"] + half) if half is not None else (None, None)
         else:
             lo, hi = crit.get("at_least"), crit.get("at_most")
-        ok = isinstance(p, (int, float)) and not math.isnan(p) and (lo is not None or hi is not None) and (lo is None or p >= lo) and (hi is None or p <= hi)          # a criterion with no bound is met by nothing: a held-out kind of 1 in 100 read met beside a bench of no reading (review 92, moderate 9)
+        ok = isinstance(p, (int, float)) and not math.isnan(p) and (lo is not None or hi is not None) and (lo is None or p >= lo) and (hi is None or p <= hi)          # a criterion with no bound is met by nothing: a held-out kind of 1 in 100 read met beside a bench of no reading
         se = s.get("standard_error")
         if se is None and ok is not None and isinstance(p, (int, float)) and s.get("of"):          # a table that gives a share and its draws alone
             se = share(p * s["of"], s["of"])["standard_error"]
@@ -183,7 +183,7 @@ def met(row: str, copy: Path, thresholds: Path = ROOT / "toy" / "thresholds.toml
         out["criteria"][key] = {"what": crit["what"], "why_not_read": why, "readings": lines}
         out["met"] = out["met"] and not why and bool(lines) and all(x["met"] for x in lines)
     out["counted"] = all(not c["why_not_read"] and c["readings"] and all((x["of"] or 0) >= mine[k].get("min_of", 1) for x in c["readings"])
-                         for k, c in out["criteria"].items())          # every reading a share, on the draws that the count asks less a tenth: a parameter not scored, or 98 failed draws of 100, read as counted (review 92, moderate 1)
+                         for k, c in out["criteria"].items())          # every reading a share, on the draws that the count asks less a tenth: a parameter not scored, or 98 failed draws of 100, read as counted
     return out
 
 
@@ -192,17 +192,16 @@ BLIND_FROM = 16          # the release candidate of 0.1.0 from which the package
 
 def base(version) -> str:
     """The release whose code a version is: 0.1.0.post1 and 0.1.0.post1.dev2 are 0.1.0, since a post release changes its
-    documents alone (his messages 441 and 442, the bus test), and a table counted under either reads as one of 0.1.0."""
+    documents alone, and a table counted under either reads as one of 0.1.0."""
     return re.sub(r"(?:\.post\d+)?(?:\.dev\d+)?$", "", str(version or ""))
 
 
 def mode_of(table: dict) -> str:
     """The mode in which a table was counted: the one it names, or, where it names none, "default" from 0.1.0rc16 on,
-    whose counts pass no flag, and "flagged" before, since every count before his message 337 ran with the dictionary on
-    (the red team of that message, minor 4). No count table of 0.1.0rc16 names its mode, so every one read as flagged."""
+    whose counts pass no flag, and "flagged" before, since every count before 0.1.0rc16 ran with the dictionary on. No count table of 0.1.0rc16 names its mode, so, before this rule, every one read as flagged."""
     v = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:rc(\d+))?(?:\.post\d+)?(?:\.dev\d+)?", str(table.get("package") or ""))
     blind = bool(v) and (tuple(int(x) for x in v.groups()[:3]) > (0, 1, 0) or (tuple(int(x) for x in v.groups()[:3]) == (0, 1, 0) and (v.group(4) is None or int(v.group(4)) >= BLIND_FROM)))
-    return table.get("mode") or ("default" if blind else "flagged")          # 0.1.0 itself and every later version blind (review 97, minor 3)
+    return table.get("mode") or ("default" if blind else "flagged")          # 0.1.0 itself and every later version blind
 
 
 def mine_of(result: dict, key: str) -> int:
@@ -226,8 +225,8 @@ def said(result: dict) -> str:
     return "\n".join(lines)
 
 
-DICTIONARY = ('"a wider pedestal under the curve"', '"a second component of the curve"', '"a polynomial of the level"', '"a tail on one side"', '"a periodic function"')          # the kinds of the report of the dictionary as a key holds them, in quotation marks: his words quoted in a docstring are no key
-KEYED = {          # each program that scores the answers of the report: the keys of the dictionary's report that it may no longer hold, what of the blind report it must hold, and whether its count is tried on two draws first (row M472)
+DICTIONARY = ('"a wider pedestal under the curve"', '"a second component of the curve"', '"a polynomial of the level"', '"a tail on one side"', '"a periodic function"')          # the kinds of the report of the dictionary as a key holds them, in quotation marks: words quoted in a docstring are no key
+KEYED = {          # each program that scores the answers of the report: the keys of the dictionary's report that it may no longer hold, what of the blind report it must hold, and whether its count is tried on two draws first
     "toy/scoreboard.py": (DICTIONARY + ('"along":',), ('"changes along"', '"shape"'), True),
     "toy/gallery_count.py": (DICTIONARY + ('"along":',), ('"changes along"', '"shape"'), True),
     "toy/pointing.py": (DICTIONARY + ('"along":', '("covariate", "along")'), ('"changes along"', '"shape"'), True),
@@ -238,11 +237,10 @@ TRIED = "runs/tried_keys.json"          # what `python toy/tried.py` of the copy
 
 
 def keyed(copy: Path) -> list:
-    """What stands between the counts of `copy` and the blind report, row M472: a copy or a program that is not there,
+    """What stands between the counts of `copy` and the blind report: a copy or a program that is not there,
     a key of the dictionary's report that a program still holds, a question of the blind report that it does not hold,
     and a count not tried on two draws as its code now stands, or whose try failed. A count keyed on the dictionary's
-    report scores zero by construction on the blind report, about 45 core hours for nothing (reviews/REDTEAM_343.md,
-    S1, and review 95). Empty where nothing stands."""
+    report scores zero by construction on the blind report, about 45 core hours for nothing. Empty where nothing stands."""
     import hashlib
     copy = Path(copy)
     if not copy.is_dir():
@@ -270,7 +268,7 @@ def keyed(copy: Path) -> list:
 
 
 def pm(share: float, se: float) -> str:
-    """A share and its standard error, the error at two significant digits and the share at its decimals (rule 9): 0.440
+    """A share and its standard error, the error at two significant digits and the share at its decimals: 0.440
     +- 0.050 where it printed 0.440 +- 0.05, and the count at none or all of the draws, where the formula gives a bar of
     zero that is not the uncertainty."""
     if se <= 0:
@@ -280,8 +278,8 @@ def pm(share: float, se: float) -> str:
 
 
 def main(argv: list) -> int:
-    niceness.to_ten()          # this command and what it starts at nice 10 (his message 184)
-    if len(argv) == 3 and argv[1] == "--keys":          # the proof of row M472
+    niceness.to_ten()          # this command and what it starts at nice 10
+    if len(argv) == 3 and argv[1] == "--keys":          # the proof of the blind report's keys
         found = keyed(COPIES / argv[2])
         print("\n".join(found) if found else f"the counts of {argv[2]} key on the blind report alone")
         return 1 if found else 0
@@ -290,7 +288,7 @@ def main(argv: list) -> int:
         print(__doc__)
         return 2
     named = ROOT / "runs" / "queue_at"
-    if len(words) == 3:          # a copy of the author's machine by its name, or any folder by its path, as a reader of the public repository has (his messages 441 and 442)
+    if len(words) == 3:          # a copy of the author's machine by its name, or any folder by its path, as a reader of the public repository has
         copy = Path(words[2]).expanduser() if ("/" in words[2] or words[2] == ".") else COPIES / words[2]
     else:
         copy = Path(named.read_text().strip()) if named.exists() else ROOT          # the repository's own tables where no queue names a copy

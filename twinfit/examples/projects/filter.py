@@ -1,4 +1,4 @@
-"""An example of the package, from a project of the cold tests: the absorption of one line at four
+"""An example of the package: the absorption of one line at four
 temperatures, each a Gaussian dip of one width on its own depth, place and background, complete, recorded behind a
 detector whose filter correlates the noise of neighbouring samples, 0.8 from one sample to the next, while the
 description states the noise of each sample alone. The first model holds the line whole: what it lacks is in the noise,

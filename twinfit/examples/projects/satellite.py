@@ -1,4 +1,4 @@
-"""A project for the agentic cold tester of round 2, whose truth it is not told: absorption lines of a gas cell at five
+"""An example of the package: absorption lines of a gas cell at five
 pressures, each a Gaussian of one width on its own depth, place and baseline, with a satellite line 12 MHz above each, of 8 per cent of its area,
 which the first model lacks. Writes DIR with description.toml, model.py, traces/ and
 terms/. Its truth is TRUTH, written nowhere in DIR."""
@@ -21,7 +21,7 @@ for k, p in enumerate(pressures):
     depth, place, base, width = 0.5 + 0.05 * k, rng.uniform(-1.0, 1.0), 0.02, 4.0
     core = np.exp(-0.5 * ((x - place) / width) ** 2)
     wide = np.exp(-0.5 * ((x - place - 12.0) / width) ** 2)
-    y = depth * (core + 0.08 * wide) + base + noise(rng, 0.002, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives, his message 194
+    y = depth * (core + 0.08 * wide) + base + noise(rng, 0.002, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives
     name = f"traces/p{int(p)}.csv"
     (home / name).write_text("detuning,absorbance\n" + "".join(f"{a:g},{b:.6f}\n" for a, b in zip(x, y)))
     text += ['[[trace]]', f'file = "{name}"', 'columns = ["detuning", "absorbance"]', f'pressure = {p:g}', '']

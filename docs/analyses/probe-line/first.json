@@ -1,0 +1,72 @@
+{
+ "shots_a_detuning_of_a_unit": 400,
+ "detunings": 61,
+ "unit_in_micrometers": 2.791945675151014,
+ "coefficient_in_GHz_um6": 1940.0,
+ "exchange_larger_beyond_um": 6.442272912041835,
+ "plans": {
+  "five distances of one cloud": {
+   "curves": [
+    [
+     "cloud",
+     2.5,
+     1.0
+    ],
+    [
+     "cloud",
+     3.5,
+     1.0
+    ],
+    [
+     "cloud",
+     4.5,
+     1.0
+    ],
+    [
+     "cloud",
+     5.5,
+     1.0
+    ],
+    [
+     "cloud",
+     6.5,
+     1.0
+    ]
+   ],
+   "bars": [
+    0.23122180848547064,
+    0.4073123948658621,
+    7.231003156637514
+   ],
+   "correlation_of_C_and_size": 0.9654123552394632,
+   "correlation_of_size_and_jitter": -0.9929618803851996
+  },
+  "one cloud and one point-like partner": {
+   "curves": [
+    [
+     "cloud",
+     2.75,
+     2.5
+    ],
+    [
+     "point",
+     3.5,
+     2.5
+    ]
+   ],
+   "bars": [
+    0.01357085950746199,
+    0.030635833851041603,
+    0.040956890015784016
+   ],
+   "correlation_of_C_and_size": 0.15542953414141952,
+   "correlation_of_size_and_jitter": -0.03222080465263048
+  }
+ },
+ "point_alone": {
+  "bars": [
+   0.009597490969064272,
+   0.02896176505597793
+  ]
+ }
+}

@@ -1,4 +1,4 @@
-"""The toy model of his line, one factor a detail (the owner's messages 111 to 114).
+"""The toy model of the author's line, one factor a detail.
 
 The line is the Fourier transform of a function C(t) of the time t. A detail of the model is one more factor of C(t), or one
 more term of a width inside a factor. `line(detail, P, T, values, const, config)` is the signal of one trace with the first
@@ -11,8 +11,6 @@ more term of a width inside a factor. `line(detail, P, T, values, const, config)
 
 Each term is a file of `toy/terms/`, and `const.toml` says at which detail it enters. This program names no term: a new
 term is a new file there, and nothing here changes.
-
-His messages 111 to 117 set this work: OWNER_WORDS.md.
 
 No number of the physics is written here. The fixed values are in const.toml. The parameters that a fit may free are in
 config.toml with their true values, and `values` is a dictionary of those parameters by name: the true ones to make a
@@ -68,8 +66,7 @@ def numbers_of(tree):
 
 
 def values_of(detail: int, const: dict, config: dict) -> dict:
-    """The values that the subfolder of a detail is made from (the owner's message 119: "a new combination of values of
-    the parameters"): every number of const.toml with the noise law of the peak, the peak and the repetition of the
+    """The values that the subfolder of a detail is made from: every number of const.toml with the noise law of the peak, the peak and the repetition of the
     recorded traces, the numbers of each parameter that has entered the model by this detail, and the parameters that
     each detail up to this one frees. Not a sentence, a name or a source, and nothing of the code: a build from the same
     values after a repair takes the place of the one before it."""

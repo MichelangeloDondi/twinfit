@@ -1,4 +1,4 @@
-"""Where to search a new term of the model: one report, read from the whole machinery (the owner's messages 139 to 142).
+"""Where to search a new term of the model: one report, read from the whole machinery.
 
 A fit of a working model leaves residuals. The report asks of them the questions of a senior researcher, and gives each
 answer its level, counted on synthetic sets of the fitted model that are fitted again as the records were:
@@ -60,7 +60,7 @@ problem's own twin makes them. The first answer of each question is the first of
 none. The glitches and the law of the noise are read once the shape of the residuals that leads is taken out of them: a
 shape that the model lacks is not a law of the noise.
 
-The report is blind (the owner's messages 337 and 340): it holds no list of terms and names none, and every answer is a
+The report is blind: it holds no list of terms and names none, and every answer is a
 reading of the residuals. The package names a place, a shape and a covariate, never a cause. Which term of physical origin fills them is the
 choice of the researcher, or of the agent that stands in the researcher's place. Nothing of any one field is read here.
 """
@@ -80,17 +80,17 @@ from .propose import ABSORBED, RANK, _one
 from .report import by_position, by_position_and_record
 from .twin import replicas
 
-CORE, WINGS = 0.5, 2.0          # the core is within half a width of the centre of a curve, the flanks from there to two widths, the wings beyond: a term that acts between the core and the wings, had no place of its own (the owner's messages 184 and 187)
+CORE, WINGS = 0.5, 2.0          # the core is within half a width of the centre of a curve, the flanks from there to two widths, the wings beyond: a term that acts between the core and the wings, had no place of its own
 PLACES = (("the core", lambda r: r["to"] <= CORE), ("the flanks", lambda r: r["from"] >= CORE and r["to"] <= WINGS), ("the wings", lambda r: r["from"] >= WINGS))          # each band of report.BANDS in one place
 SHAPES_READ = (("trend", "a slow trend over the span of each curve"), ("periodic", "a periodic structure along the abscissa"),
                ("periodic fixed", "a periodic structure fixed to the abscissa, in phase from curve to curve"),
                ("periodic local", "a periodic structure on one side of the curves"),
                ("quadrature", "a part in quadrature with the line, the Hilbert transform of the fitted curve"),
-               ("localized", "a structure in one place and at one scale, a wavelet of the residuals"))          # the four after the first two since rows M589 and M590, his message 533: the Fourier transform in two frames and on each side, and the Hilbert transform          # the answers of the question shape, each a reading of the residuals
+               ("localized", "a structure in one place and at one scale, a wavelet of the residuals"))          # the four after the first two: the Fourier transform in two frames and on each side, and the Hilbert transform          # the answers of the question shape, each a reading of the residuals
 TREND_CYCLES = 2.0          # a structure of fewer cycles over the span of a curve than this is a slow trend, of more a periodic one: the Legendre polynomials of orders 1 to 3 of `slow_trend` cross zero up to three times
 SIMILAR = 0.9        # two classes whose leading shapes, as the records see them, have a cosine beyond this are not told apart
-TIE = 1.96          # two places whose excesses differ by less than this many standard deviations of their difference on the records are named together, his decision of message 388
-MISFIT_SETS = 30          # the sets of the twin that carries the misfit, which reads the scatter of an excess on the records, his message 389
+TIE = 1.96          # two places whose excesses differ by less than this many standard deviations of their difference on the records are named together
+MISFIT_SETS = 30          # the sets of the twin that carries the misfit, which reads the scatter of an excess on the records
 SMOOTH = 9          # the samples over which a residual is averaged into the misfit that the twin carries, as the noise of neighbouring samples is read
 
 
@@ -98,14 +98,13 @@ def statistics(problem, result, centre: str | None = None, terms=(), dictionary:
     """The statistics of the report on the records as they are: for each answer a number that grows with what the
     residuals hold of it. A whitened residual is a residual over its standard deviation. The glitches and the law of
     the noise are read on the residuals once the shape that leads is taken out of them. `terms`: the researcher's list
-    of terms, Mechanisms, empty by default (the owner's message 342). `dictionary`: the package's own list beside it,
-    only where the researcher asks it (337 to 343)."""
+    of terms, Mechanisms, empty by default. `dictionary`: the package's own list beside it,
+    only where the researcher asks it."""
     return _read(problem, result, centre, terms, dictionary)[0]
 
 
 def changes(problem, result) -> dict:
-    """How the structure of what the fit leaves changes along each setting of the design, the owner's message 170: "the
-    whole point of the package is to look at the structure (and how it's varying with the parameters!) of the residuals".
+    """How the structure of what the fit leaves changes along each setting of the design.
     For each covariate that takes more than two values across the records, and each place, the core, the flanks, the wings and the
     asymmetry, the readings of `report.by_position_and_record` of each band of that place are set against the
     covariate, centred and of unit length over the records: the sum over the records of covariate times reading, a
@@ -144,9 +143,8 @@ def slow_trend(lin) -> Candidate:
 def matched_terms(lin, terms, centre: str | None = None, dictionary: bool = False) -> dict:
     """The researcher's list of terms set against the residuals: for each term, the part of what every family reads
     that its shape accounts for, `matched_families`, as the statistic of the question matched. A term asked at a sign
-    that it cannot have scores zero. The package holds no such list, and an empty one reads nothing (the owner's message
-    342: "For the list of terms, allow the user to define it, but keep it empty at the beginning"). With `dictionary`,
-    the package's generic list stands beside it, only where the researcher asks it with a flag (337 to 343)."""
+    that it cannot have scores zero. The package holds no such list, and an empty one reads nothing. With `dictionary`,
+    the package's generic list stands beside it, only where the researcher asks it with a flag."""
     if not terms and not dictionary:
         return {}
     cands = [from_mechanism(lin, m, float(m.start) if m.start else 0.1) for m in terms]
@@ -162,7 +160,7 @@ def matched_terms(lin, terms, centre: str | None = None, dictionary: bool = Fals
     return out
 
 
-CHI_FUNCTIONS = (          # each cost of a whitened residual, averaged over the records and mapped by ON_THE_SQUARE, the exponentials with the residual clipped at 60 so that they stay finite: his messages 1 and 4, "the whole family of residuals obtained with chi^p - and maybe even exp(chi), log(chi)"
+CHI_FUNCTIONS = (          # each cost of a whitened residual, averaged over the records and mapped by ON_THE_SQUARE, the exponentials with the residual clipped at 60 so that they stay finite
     ("the chi function: the residual to the power 1", lambda r: np.abs(r)),
     ("the chi function: the residual to the power 1.5", lambda r: np.abs(r) ** 1.5),
     ("the chi function: the residual to the power 3", lambda r: np.abs(r) ** 3),
@@ -186,8 +184,7 @@ PLANE = "the plane of position and residual value: intervals of position by band
 
 
 def residual_plane(problem, result, lin) -> dict:
-    """The readings of the value of the residuals, his messages 1, 4, 20, 39, 48, 69, 76, 88 and 98 read again for his
-    message 527: each chi function of `CHI_FUNCTIONS` averaged over the whitened residuals and mapped
+    """The readings of the value of the residuals: each chi function of `CHI_FUNCTIONS` averaged over the whitened residuals and mapped
     by `ON_THE_SQUARE`, times their number, and the windows on the value of the
     residuals, `losses.grid`, the residuals counted on the plane of position and value in their robust scale, whose
     statistic is the test of independence of that table. Each is read against the twin as every answer of the report."""
@@ -202,18 +199,18 @@ def residual_plane(problem, result, lin) -> dict:
 
 
 TUKEY, WELSCH = 4.685, 2.985          # the constants of the biweight of Tukey and of the cost of Welsch, each 95 per cent efficient under a normal law
-WINDOW_COSTS = CHI_FUNCTIONS + (          # the costs that the scans of windows read, wider than the eight answers of the report: his 536 and 537, review 235, N5
+WINDOW_COSTS = CHI_FUNCTIONS + (          # the costs that the scans of windows read, wider than the eight answers of the report
     ("the chi function: the residual to the power 0.5", lambda r: np.abs(r) ** 0.5),
     ("the chi function: the residual to the power 6", lambda r: np.asarray(r, dtype=float) ** 6),
     ("the chi function of Tukey, the biweight", lambda r: np.where(np.abs(r) <= TUKEY, TUKEY ** 2 / 6.0 * (1.0 - (1.0 - (np.asarray(r, dtype=float) / TUKEY) ** 2) ** 3), TUKEY ** 2 / 6.0)),
     ("the chi function of Welsch", lambda r: 0.5 * WELSCH ** 2 * (1.0 - np.exp(-(np.asarray(r, dtype=float) / WELSCH) ** 2))),
 )
-WINDOWED = "the chi functions in windows of position: every cost of the residual in every smooth window, about the centres or fixed to the abscissa"          # row M593, the owner's message 536
+WINDOWED = "the chi functions in windows of position: every cost of the residual in every smooth window, about the centres or fixed to the abscissa"
 WINDOW_SCALES = (0.25, 0.5, 1.0, 2.0)          # the scales of the windows of `windowed_chi`, in widths of the curves, as the wavelet's
 
 
 def windowed_chi(lin, scales=WINDOW_SCALES) -> dict | None:
-    """Generalised windowing of the generalised chi functions, row M593 (the owner's messages 536, 537 and 539): each
+    """Generalised windowing of the generalised chi functions: each
     cost of `WINDOW_COSTS`, the eight of `CHI_FUNCTIONS` and four more, and the square, in every smooth window of position,
     a Gaussian of a scale of `scales` about places half a scale apart, in two frames: counted in widths from the centre
     of each curve, the same for every curve, and fixed to the abscissa, in widths of the median curve. Under each window
@@ -232,8 +229,8 @@ def windowed_chi(lin, scales=WINDOW_SCALES) -> dict | None:
         if x.size < 8:
             return None
         about[lin.rows_of(k)] = (x - lin.centre_of(k)) / lin.width_of(k)
-        fixed[lin.rows_of(k)] = x / unit          # the frame of the abscissa, in widths of the median curve, his 539
-    costs = [("the square of the residual", r * r)] + [(said, cost(r)) for said, cost in WINDOW_COSTS]          # the wider family, row M593
+        fixed[lin.rows_of(k)] = x / unit          # the frame of the abscissa, in widths of the median curve
+    costs = [("the square of the residual", r * r)] + [(said, cost(r)) for said, cost in WINDOW_COSTS]          # the wider family
     best = None
     for frame, u in (("about each centre", about), ("fixed to the abscissa", fixed)):
         for scale in scales:
@@ -253,7 +250,7 @@ def windowed_chi(lin, scales=WINDOW_SCALES) -> dict | None:
     return best
 
 
-WINDOWED_VALUE = "the chi functions in windows of the residual's value: every cost of the residual in every band of its value"          # row M594, the owner's messages 76 and 537
+WINDOWED_VALUE = "the chi functions in windows of the residual's value: every cost of the residual in every band of its value"
 VALUE_BANDS = (-2.0, -1.0, 0.0, 1.0, 2.0)          # the edges of the bands of the whitened residual's value of `value_windowed_chi`, open at both ends
 
 
@@ -272,7 +269,7 @@ def _normal_parts(cost, low: float, high: float) -> tuple:
 
 
 def value_windowed_chi(lin, edges=VALUE_BANDS) -> dict | None:
-    """The chi functions in windows of the residual's value, row M594 (the owner's messages 76 and 537): each cost of
+    """The chi functions in windows of the residual's value: each cost of
     `WINDOW_COSTS`, the eight of `CHI_FUNCTIONS` and four more, and the count, summed over the whitened residuals whose value lies in one band of `edges`, less n
     times its mean there under a normal law of unit deviation, divided by the root of n times its variance there. The
     largest square over every cost and every band, with its cost, band and sign. The residuals are read in their own
@@ -289,7 +286,7 @@ def value_windowed_chi(lin, edges=VALUE_BANDS) -> dict | None:
         return None
     r = (r - np.median(r)) / scale
     bounds = [-np.inf] + list(edges) + [np.inf]
-    costs = [("the count of the residuals", lambda z: np.ones_like(np.asarray(z, dtype=float)))] + list(WINDOW_COSTS)          # the wider family, row M593
+    costs = [("the count of the residuals", lambda z: np.ones_like(np.asarray(z, dtype=float)))] + list(WINDOW_COSTS)          # the wider family
     best = None
     for low, high in zip(bounds[:-1], bounds[1:]):
         inside = (r > low) & (r <= high)
@@ -303,8 +300,8 @@ def value_windowed_chi(lin, edges=VALUE_BANDS) -> dict | None:
     return best
 
 
-GRIDDED_LEVEL = "the chi functions in cells of position and of the curve's level: every cost in every place where the curve stands at a height"          # row M588, the owner's message 572
-GRIDDED_VALUE = "the chi functions in cells of position and of the residual's value: every cost in every band of the residual's value, place by place"          # row M588, the owner's message 572
+GRIDDED_LEVEL = "the chi functions in cells of position and of the curve's level: every cost in every place where the curve stands at a height"
+GRIDDED_VALUE = "the chi functions in cells of position and of the residual's value: every cost in every band of the residual's value, place by place"
 GRID_SCALES = (0.5, 1.0, 2.0)          # the scales of the windows of position of the two grids, in widths of the curves
 LEVEL_SCALES = (0.125, 0.25, 0.5)          # the scales of the windows of the curve's level, in fractions of its height above its median
 VALUE_SCALES = (0.5, 1.0)          # the scales of the windows of the residual's value, in its robust scale
@@ -340,8 +337,7 @@ def _windows(v, scale: float, low: float | None = None, high: float | None = Non
 
 
 def gridded_chi(lin, scales=GRID_SCALES, level_scales=LEVEL_SCALES) -> dict | None:
-    """Generalised griding of the data, row M588 (the owner's message 572: "generalised windowing of the data and of the
-    residuals either in the horizontal direction and in the vertical direction"): each cost of `WINDOW_COSTS`, and the
+    """Generalised griding of the data: each cost of `WINDOW_COSTS`, and the
     square, in every cell of a smooth window of position about each centre, a Gaussian of a scale of `scales`, times a
     smooth window of the curve's level, a Gaussian of a scale of `level_scales` on the fitted value's height. Under each
     cell the cost of each whitened residual less its mean over all the residuals, summed with the cell's weights and
@@ -387,7 +383,7 @@ def _normal_windowed(cost, centre: float, scale: float) -> tuple:
 
 
 def value_gridded_chi(lin, scales=GRID_SCALES, value_scales=VALUE_SCALES) -> dict | None:
-    """Generalised griding of the residuals, row M588 (the owner's message 572): each cost of `WINDOW_COSTS`, and the
+    """Generalised griding of the residuals: each cost of `WINDOW_COSTS`, and the
     count, in every cell of a smooth window of position about each centre, a Gaussian of a scale of `scales`, times a
     smooth window of the residual's value, a Gaussian of a scale of `value_scales` about values from -3 to 3, the
     residuals read in their robust scale as `value_windowed_chi` reads them. Under each cell the cost times the value's
@@ -433,18 +429,16 @@ def value_gridded_chi(lin, scales=GRID_SCALES, value_scales=VALUE_SCALES) -> dic
     return best
 
 
-CHI_FITS = "the fit under every chi function: how far each shared parameter moves from the fit by the square, in the spread that a right model gives"          # row M579, the owner's messages 4, 25 and 573
+CHI_FITS = "the fit under every chi function: how far each shared parameter moves from the fit by the square, in the spread that a right model gives"
 CHI_FIT_COSTS = (("the chi function of Huber", "huber"), ("the logarithm of one plus the residual's square", "logarithm"),
                  ("the residual to the power 1.5", 1.5), ("the residual to the power 3", 3.0), ("the residual to the power 4", 4.0),
-                 ("the exponential of half the residual", "exponential up"), ("the exponential of minus half the residual", "exponential down"))          # the owner's messages 4 and 25, "chi^4, o exp(chi)": each with its full fit, `losses.chi_fit` or `losses.direct_fit`, to check the first order
+                 ("the exponential of half the residual", "exponential up"), ("the exponential of minus half the residual", "exponential down"))          # each with its full fit, `losses.chi_fit` or `losses.direct_fit`, to check the first order
 CHI_FIT_FLOOR = 0.05          # the least square of the spread of a move, over the square of the bar of the fit: a cost as efficient as the square moves by nothing that a right model would not
 
 
 def chi_fits(lin, costs=CHI_FIT_COSTS) -> dict | None:
-    """Generalised chi functions, the owner's messages 4, 25, 573 and 574: "not only the residuals obtaining the min of
-    chi^2 but ... the whole family of residuals obtained with chi^p - and maybe even exp(chi), log(chi)", and "non è
-    nemmeno necessario che si lavori con chi^2 per calcolare la MLE. Si può per esempio usare chi^4, o exp(chi) o altre
-    funzioni, che creano diverse strutture di residui". The model fitted again under each cost of `costs` by
+    """Generalised chi functions: the residuals of the minimum of the chi square, and the whole family of those of a power or of
+    an exponential or a logarithm of the absolute residual. The model fitted again under each cost of `costs` by
     `losses.direct_fit`, from the fit by the square and in its robust scale, and each shared parameter's move. Fitted
     again and not at first order: one Newton step from the fit by the square was within a few per cent of the full fit
     for the four milder costs, and four to five times off for the fourth power and the exponentials on two glitches,
@@ -491,9 +485,9 @@ def chi_fits(lin, costs=CHI_FIT_COSTS) -> dict | None:
     return dict(best, moves=moves, unended=unended)
 
 
-FOURIER_CHI = "the chi functions in windows of frequency of the residuals' Fourier transform: every cost of the coefficients, band by band"          # the owner's messages 533, 574 and 575
-DIFFERENCE_CHI = "the chi functions in windows of position of the residuals' differences: every cost of each step from sample to sample"          # the owner's message 575
-RUNNING_SUM = "the running sum of the residuals: its largest excursion along each curve"          # the owner's message 575
+FOURIER_CHI = "the chi functions in windows of frequency of the residuals' Fourier transform: every cost of the coefficients, band by band"
+DIFFERENCE_CHI = "the chi functions in windows of position of the residuals' differences: every cost of each step from sample to sample"
+RUNNING_SUM = "the running sum of the residuals: its largest excursion along each curve"
 FREQUENCY_SCALES = (0.1, 0.2, 0.4)          # the scales of the windows of frequency, in decades of the frequency over the samples' own
 
 
@@ -532,9 +526,8 @@ def _coefficients(lin):
 
 
 def fourier_chi(lin, scales=FREQUENCY_SCALES) -> dict | None:
-    """Generalised chi functions on the Fourier transform of the residuals, the owner's messages 533, 574 and 575: "Improve
-    the statistical machinery also with Fourier transform or other transforms (for instance to detect periodical terms in
-    the data and/or in the residuals)". Each cost of `WINDOW_COSTS`, and the square, of the residuals' Fourier
+    """Generalised chi functions on the Fourier transform of the residuals, which detect periodic terms in the data and in the
+    residuals. Each cost of `WINDOW_COSTS`, and the square, of the residuals' Fourier
     coefficients, `_coefficients`, in every smooth window of frequency, a Gaussian of a scale of `scales` in decades about
     places half a scale apart, all the records together: the cost of each coefficient less its mean under a normal law of
     unit deviation, summed with the window's weights and divided by the root of the sum of their squares times its
@@ -570,7 +563,7 @@ def fourier_chi(lin, scales=FREQUENCY_SCALES) -> dict | None:
 
 
 def difference_chi(lin, scales=WINDOW_SCALES) -> dict | None:
-    """Generalised chi functions on the residuals' differences from sample to sample, the owner's message 575: each cost
+    """Generalised chi functions on the residuals' differences from sample to sample: each cost
     of `WINDOW_COSTS`, and the square, of the differences of the whitened residuals over the root of two, in every smooth
     window of position about the centre of each curve, standardised as `windowed_chi` standardises the residuals. A step
     in a curve is one large difference where the residuals hold a level on each side, and a noise that is rougher in one
@@ -608,7 +601,7 @@ def difference_chi(lin, scales=WINDOW_SCALES) -> dict | None:
 
 
 def running_sum(lin) -> dict | None:
-    """The running sum of each record's whitened residuals over the root of its samples, the owner's message 575: on a
+    """The running sum of each record's whitened residuals over the root of its samples: on a
     right model a bridge of a random walk whose largest excursion stays near one, the statistic of Kolmogorov and
     Smirnov's test. A level that shifts partway along a curve, or a drift that the model does not hold, bends it far
     from nought where the residuals change, which a sum over windows reads only at the window that happens to fit. The
@@ -631,11 +624,11 @@ def running_sum(lin) -> dict | None:
     return best
 
 
-LEFT_OUT = "each curve predicted by the fit of the others"          # the answer of the cross validation, row M590
+LEFT_OUT = "each curve predicted by the fit of the others"          # the answer of the cross validation
 
 
 def left_out(lin) -> dict:
-    """Each curve predicted by the fit of the others, row M590 (the owner's message 534): the cross validation of a joint
+    """Each curve predicted by the fit of the others: the cross validation of a joint
     fit, at first order. Without curve k the shared parameters move by d = -(A - Jk'Jk)^-1 Jk' rk, A the curvature of the
     whole fit, Jk and rk the reduced columns and the whitened residuals of curve k, its own parameters freed as the fit
     frees them. The rise of its chi square there, |rk - Jk d|^2 - |rk|^2, is what the others mispredict of it. The sum
@@ -662,8 +655,8 @@ def left_out(lin) -> dict:
 
 def _read(problem, result, centre: str | None = None, terms=(), dictionary: bool = False) -> tuple:
     """The statistics, each a reading of the residuals alone, and the leading direction of each shape as the records
-    see it, of length one. No list of terms of the package is read (the owner's messages 337 and 340): `terms` is the
-    researcher's own, empty by default (342)."""
+    see it, of length one. No list of terms of the package is read: `terms` is the
+    researcher's own, empty by default."""
     lin = Linear(problem, result)
     out = {}
     rows = by_position(problem, result)
@@ -686,47 +679,47 @@ def _read(problem, result, centre: str | None = None, terms=(), dictionary: bool
     r = np.asarray(lin.r, dtype=float)
     if leading is not None:
         r = r - leading["W"] @ (leading["W"].T @ r)          # the noise is read once the shape that leads is taken out: a shape the model lacks is not a law of the noise
-    for said, value in noise_reader(lin)(r).items():          # the skewness and the tails of the residuals, and the glitches, the noise that grows and the correlated noise (the owner's message 266)
+    for said, value in noise_reader(lin)(r).items():          # the skewness and the tails of the residuals, and the glitches, the noise that grows and the correlated noise
         out[("noise" if said in NOISE_SHAPES else "what", said)] = value
     for name in catalogue(centre):
         try:
             out[("seen by", name)] = float(family(lin, name, centre).reading()["chi_square"])
         except (ValueError, np.linalg.LinAlgError):
             pass          # a family that the package refuses on these records reads nothing here
-    for said, value in beyond_reader(lin)(lin.r).items():          # the records together, which no family gives (the owner's message 269)
+    for said, value in beyond_reader(lin)(lin.r).items():          # the records together, which no family gives
         out[("seen by", said)] = value
-    loo = left_out(lin)          # the cross validation of the joint fit, row M590
+    loo = left_out(lin)          # the cross validation of the joint fit
     if loo:
         out[("seen by", LEFT_OUT)] = loo["sum"]
-    for said, value in residual_plane(problem, result, lin).items():          # the chi functions and the windows on the residual's value (527)
+    for said, value in residual_plane(problem, result, lin).items():          # the chi functions and the windows on the residual's value
         out[("seen by", said)] = value
-    windowed = windowed_chi(lin)          # the chi functions in windows of position, row M593
+    windowed = windowed_chi(lin)          # the chi functions in windows of position
     if windowed is not None:
         out[("seen by", WINDOWED)] = windowed["largest"]
-    banded = value_windowed_chi(lin)          # the chi functions in windows of the residual's value, row M594
+    banded = value_windowed_chi(lin)          # the chi functions in windows of the residual's value
     if banded is not None:
         out[("seen by", WINDOWED_VALUE)] = banded["largest"]
-    gridded = gridded_chi(lin)          # generalised griding of the data, row M588, the owner's message 572
+    gridded = gridded_chi(lin)          # generalised griding of the data
     if gridded is not None:
         out[("seen by", GRIDDED_LEVEL)] = gridded["largest"]
-    value_gridded = value_gridded_chi(lin)          # generalised griding of the residuals, row M588, the owner's message 572
+    value_gridded = value_gridded_chi(lin)          # generalised griding of the residuals
     if value_gridded is not None:
         out[("seen by", GRIDDED_VALUE)] = value_gridded["largest"]
-    refitted = chi_fits(lin)          # the fit under every chi function, the owner's messages 4, 25 and 573
+    refitted = chi_fits(lin)          # the fit under every chi function
     if refitted is not None:
         out[("seen by", CHI_FITS)] = refitted["largest"]
-    summed = running_sum(lin)          # the residuals' running sum, the owner's message 575: the one transform that saw a smaller miss than the report's readings, a step at a quarter of its size where they needed half (runs/reports/transforms-596/README.md). The Fourier transform tied at best and the differences saw nothing, so they stand beside the report and not in its family, as `families.wide` says a reading joins
+    summed = running_sum(lin)          # the residuals' running sum: the one transform that saw a smaller miss than the report's readings, a step at a quarter of its size where they needed half. The Fourier transform tied at best and the differences saw nothing, so they stand beside the report and not in its family, as `families.wide` says a reading joins
     if summed is not None:
         out[("seen by", RUNNING_SUM)] = summed["largest"]
     out.update(matched_terms(lin, terms, centre, dictionary))
     return out, read
 
 
-from .families import NOISE_SHAPES, beyond_reader, catalogue, family, noise_reader, noise_shape  # noqa: E402,F401  the readings of the noise live with the families, so that no kept reading depends on this file through them (review 64, minor 2)
+from .families import NOISE_SHAPES, beyond_reader, catalogue, family, noise_reader, noise_shape  # noqa: E402,F401  the readings of the noise live with the families, so that no kept reading depends on this file through them
 
 
 def matched_families(lin, candidates, centre: str | None = None, names=None) -> dict:
-    """The owner's message 262: the clues of every family of statistics as the pillars of the decision of a turn. For each
+    """The clues of every family of statistics as the pillars of the decision of a turn. For each
     family of the catalogue but the fit of every sample, the fingerprint of the residuals, `Family.fingerprint`, and for
     each candidate the fingerprint of what the residuals keep of it, `Linear.visible`, both standardised in the
     covariance of the family's statistics under a right model. The fingerprints are joined over the families, and a
@@ -746,7 +739,7 @@ def matched_families(lin, candidates, centre: str | None = None, names=None) -> 
     if not fams:
         raise ValueError("no family of the catalogue can be read on these records: " + "; ".join(f"{x['family']}: {x['why']}" for x in left))
     prints = {}
-    for name, fam in list(fams.items()):          # a family read on its construction can still refuse its fingerprint, as one of more than LARGEST statistics on a hundred records: it is left out and named, and the match goes on (the code review of 0.1.0rc2, moderate 2)
+    for name, fam in list(fams.items()):          # a family read on its construction can still refuse its fingerprint, as one of more than LARGEST statistics on a hundred records: it is left out and named, and the match goes on
         try:
             prints[name] = fam.fingerprint(lin.r)
         except (ValueError, np.linalg.LinAlgError) as err:
@@ -771,7 +764,7 @@ def matched_families(lin, candidates, centre: str | None = None, names=None) -> 
         if not keep.any():
             continue
         amp = (U[:, keep] / w[keep]) @ (U[:, keep].T @ (T.T @ Z))          # the amplitude of each column that matches the fingerprint best
-        if getattr(cand, "sign", 0) and amp.size == 1 and float(amp[0]) * cand.sign < 0.0:          # a width asked to be negative is no width, and its score ties with the kernel of the other kind (the owner's message 269)
+        if getattr(cand, "sign", 0) and amp.size == 1 and float(amp[0]) * cand.sign < 0.0:          # a width asked to be negative is no width, and its score ties with the kernel of the other kind
             refused.append({"name": cand.name, "key": cand.key or cand.name, "amplitude": float(amp[0])})
             continue
         fitted = T @ amp
@@ -789,12 +782,12 @@ def matched_families(lin, candidates, centre: str | None = None, names=None) -> 
 
 def shape_candidate(lin, kind: str):
     """The candidate of a shape of `SHAPES_READ` by its kind, or None where the records hold none: the report scores it,
-    and the proposals measure it (row M589)."""
+    and the proposals measure it."""
     if kind == "trend":
         return slow_trend(lin)
     if kind == "quadrature":
         return quadrature(lin)
-    if kind == "localized":          # the wavelet scan, row M590
+    if kind == "localized":          # the wavelet scan
         got = wavelet_best(lin)
         return got[0] if got is not None else None
     if kind == "periodic local":
@@ -805,10 +798,10 @@ def shape_candidate(lin, kind: str):
 
 
 def one_side(lin):
-    """The periodic scan of each side of the centres, the left and the right, row M589: the candidate of the side that
+    """The periodic scan of each side of the centres, the left and the right: the candidate of the side that
     scores more, and its score less the best of the other side, so that a structure over both sides, which the scan of
     the whole span reads, is not read on one side. A ripple over every curve and a pedestal in both wings were named "a
-    periodic structure on one side of the curves" (the plant trials of 18:37 of 2026-11-08). None where neither side
+    periodic structure on one side of the curves" in planted trials. None where neither side
     reads one."""
     sides = sorted((got for got in (periodic_best(lin, side=side) for side in ("left", "right")) if got is not None), key=lambda got: got[1], reverse=True)
     if not sides:
@@ -817,10 +810,9 @@ def one_side(lin):
 
 
 def quadrature(lin):
-    """A part in quadrature with the line, row M589 (the owner's message 533: "other transforms"): the Hilbert transform
+    """A part in quadrature with the line: the Hilbert transform
     of each fitted curve, its level taken off, which turns a peak into an odd shape about it, as a phase of the
-    detection adds to a line. Named by the transform and not by a term of a field, as the report is blind (rows M455
-    and M466). Read on an even grid over the span of each curve and put back on its samples. One size for
+    detection adds to a line. Named by the transform and not by a term of a field, as the report is blind. Read on an even grid over the span of each curve and put back on its samples. One size for
     all the curves, each in proportion to its own fitted curve. None where a curve has fewer than eight samples."""
     from scipy.signal import hilbert
     pr = lin.problem
@@ -842,7 +834,7 @@ WAVELETS = (0.25, 0.5, 1.0, 2.0)          # the scales of the wavelet scan, in w
 
 
 def wavelet_best(lin, scales=WAVELETS, chunk: int = 64):
-    """A structure in one place and at one scale, row M590 (the owner's messages 533 and 534): Morlet wavelets, a cosine
+    """A structure in one place and at one scale: Morlet wavelets, a cosine
     and a sine of one cycle over two of its scales under a Gaussian of that scale, at every place half a scale apart over
     the span about the centre of each curve, one size for all the curves. Each place and scale is scored as
     `periodic_best` scores a period, on what the fit cannot absorb, all at once and with nothing else. The candidate and
@@ -894,7 +886,7 @@ def periodic_best(lin, chunk: int = 64, frame: str = "centre", side: str | None 
     the part of its columns that the fit cannot absorb, all at once and with nothing else. The candidate and its score by
     the scan, or None when no period fits. `frame`: the phases about the centre of each curve, or about the abscissa
     itself, the same at equal abscissa in every curve, as an instrument's fringes are. `side`: the columns on the left or
-    the right of each centre alone, a ripple on one side (row M589, the owner's message 533)."""
+    the right of each centre alone, a ripple on one side."""
     pr = lin.problem
     centre = [lin.centre_of(k) if frame == "centre" else 0.0 for k in range(len(pr.records))]
     middle = [lin.centre_of(k) for k in range(len(pr.records))] if side is not None else None
@@ -955,9 +947,8 @@ def seed_of(problem, salt: int = SEED) -> int:
     and standard deviations, with `salt` beside it. The same records give the same twin, so a report is the same each time
     it is read, and two sets of records give two twins. A fixed seed gave every set of records the same vectors of noise, so a
     level read over many sets was the level of that one set of vectors: on the toy's right models the report alarmed on 0.188 of
-    250 draws at 30 sets with the seed 23 and on 0.068 with a seed drawn for each set of records (his message 526, rows M564 to
-    M576 of the analysis repository)."""
-    from .seeds import seed_of as drawn          # one digest for every Monte Carlo of the package, row M582
+    250 draws at 30 sets with the seed 23 and on 0.068 with a seed drawn for each set of records."""
+    from .seeds import seed_of as drawn          # one digest for every Monte Carlo of the package
     return drawn(problem, salt)
 
 
@@ -985,7 +976,7 @@ def on_the_records(problem, result, answers: list, seed: int, centre, max_iter: 
     MISFIT_SETS sets of the twin that carries the misfit, each fitted again, in the units of the excess. A twin with no
     misfit scatters an excess by 0.3 to 0.6, while on draws of the toy with a term hidden the same excess scattered 2.5
     to 11 times more, and a tie read on the first named the flanks of the fifth hidden term with its core on 8 draws of 30 where the
-    records do not tell them apart (his message 389). Read only where two places stand beyond the twin."""
+    records do not tell them apart. Read only where two places stand beyond the twin."""
     places = [a for a in answers if a["question"] == "where" and a.get("beyond_the_twin")]
     if len(places) < 2:
         return
@@ -1026,7 +1017,7 @@ def where(problem, result, sets: int = 100, seed: int | None = None, fixed=(), c
     answers.sort(key=lambda a: (a["question"] == "noise", a["level"], -a["excess"]))          # the shape of the noise after the answers on the mean
     first = {q: next((a for a in answers if a["question"] == q and a["beyond_the_twin"]), None) for q in ("where", "shape", "what", "changes along", "seen by", "noise") + (("matched",) if terms or dictionary else ())}
     along = None
-    if first["where"] is None and first["changes along"] is not None:          # no place beyond the twin alone, and one that changes along a setting: its place, read along it. The report named no place on 26 draws of 30 with a width that grows along a setting hidden, which it read along that setting (row M485)
+    if first["where"] is None and first["changes along"] is not None:          # no place beyond the twin alone, and one that changes along a setting: its place, read along it. The report named no place on 26 draws of 30 with a width that grows along a setting hidden, which it read along that setting
         along = first["changes along"]["answer"]
         place = along.split(" along ", 1)[0]
         first["where"] = next((a for a in answers if a["question"] == "where" and a["answer"] == place), {"question": "where", "answer": place})
@@ -1049,8 +1040,7 @@ def tied_with(lead, answers: list) -> list:
     """The places that the records do not tell from the first, `lead`: beyond the twin at its level, their excess within
     TIE standard deviations of the difference of the two as the records scatter them, `on_the_records`. On traces with no
     noise the misfit of a hidden term stands at 21.5 in the flanks and 21.1 in the core, and the report put the core first on 24
-    draws of 30 where the flanks are the place of its physics: the two are named together, his decisions of messages 388
-    and 389. A place whose scatter on the records was not read ties with none."""
+    draws of 30 where the flanks are the place of its physics: the two are named together. A place whose scatter on the records was not read ties with none."""
     if not lead or lead.get("scatter_on_the_records") is None:
         return []
     return [a["answer"] for a in answers if a is not lead and a["question"] == lead["question"] and a.get("beyond_the_twin") and a["level"] == lead["level"]

@@ -1,5 +1,4 @@
-# The free parameters of the toy model, and what the builder makes (the owner's message 114: "a config file (for the free
-# parameters)"). Written 2026-10-12 20:11:15. A parameter here has a true value, with which the synthetic traces are made, and may be free
+# The free parameters of the toy model, and what the builder makes. Written 2026-10-12 20:11:15. A parameter here has a true value, with which the synthetic traces are made, and may be free
 # in the fits of a detail: the list `free` of that detail says so. Where it is not free it is held at its true value.
 
 [folder]
@@ -8,7 +7,7 @@ details = [1, 2, 3, 4, 5]
 example = 4          # the detail whose term the worked examples and the slides take as their example, under the model that lacks it
 frozen = ["machinery", "meeting"]          # documents that the builder makes no more: their last pages are in stored/, and words.toml says why. To make one again, take its name out
 
-[recorded]          # his recorded traces that each model is applied to (his message 115)
+[recorded]          # the author's recorded traces that each model is applied to
 peak = "993.4192"
 repetition = "first"
 
@@ -18,7 +17,7 @@ free = ["natural_width"]
 
 [detail.2]
 name = "collisions between Rb atoms"
-free = ["natural_width"]          # what theory gives is held in the main fit: collisions between Rb atoms, and from detail 5 the transit time (his choice of 2026-10-14)
+free = ["natural_width"]          # what theory gives is held in the main fit: collisions between Rb atoms, and from detail 5 the transit time (the author's choice of 2026-10-14)
 freed = ["natural_width", "collisions"]          # the fit beside it, with the values of theory freed as a test
 
 [detail.3]
@@ -37,7 +36,7 @@ free = ["gas_width", "laser_noise"]
 freed = ["collisions", "gas_width", "laser_noise", "transit"]
 
 [parameter.natural_width]
-symbol = "\\Gamma_\\mathrm{nat}"          # its symbol of the literature, in LaTeX, which the pages write beside its words (his message 317)
+symbol = "\\Gamma_\\mathrm{nat}"          # its symbol of the literature, in LaTeX, which the pages write beside its words
 what = "the natural width of the line: the Lorentzian width that the lifetime of 6S gives"
 follows = "natural_width"          # its true value and its uncertainty are not typed here: they are 1 / (2 pi tau) of the lifetime of const.toml
 unit = "MHz"
@@ -49,7 +48,7 @@ lower = 0.5
 upper = 10.0
 
 [parameter.collisions]
-symbol = "\\beta_\\mathrm{self}"          # its symbol of the literature, in LaTeX, which the pages write beside its words (his message 317)
+symbol = "\\beta_\\mathrm{self}"          # its symbol of the literature, in LaTeX, which the pages write beside its words
 what = "collisions between Rb atoms: the Lorentzian width that they add for 1e15 atoms per cm^3"
 true = 3.5
 uncertainty = 0.75
@@ -62,7 +61,7 @@ lower = 0.0
 upper = 100.0
 
 [parameter.gas_width]
-symbol = "\\beta"          # its symbol of the literature, in LaTeX, which the pages write beside its words (his message 317)
+symbol = "\\beta"          # its symbol of the literature, in LaTeX, which the pages write beside its words
 what = "the permeated gas: one more Lorentzian width, the same for all 8 traces"
 true = 0.037
 uncertainty = 0.015
@@ -75,7 +74,7 @@ lower = -1.0          # an estimate of a small width may come out under zero: a 
 upper = 2.0
 
 [parameter.laser_noise]
-symbol = "\\sigma_L"          # its symbol of the literature, in LaTeX, which the pages write beside its words (his message 317)
+symbol = "\\sigma_L"          # its symbol of the literature, in LaTeX, which the pages write beside its words
 what = "the laser noise: the standard deviation of a Gaussian spread of the frequency, the same for all 8 traces"
 true = 0.369
 uncertainty = 0.028
@@ -89,12 +88,12 @@ lower = 0.01          # a fit that reaches zero cannot leave it, since the line 
 upper = 5.0
 
 [parameter.transit]
-symbol = "\\Gamma_\\mathrm{tr}"          # its symbol of the literature, in LaTeX, which the pages write beside its words (his message 317)
+symbol = "\\Gamma_\\mathrm{tr}"          # its symbol of the literature, in LaTeX, which the pages write beside its words
 what = "the transit time: the rate b at which the line of an atom that crosses the beam falls on each side, at 130 C"
 follows = "transit"          # its true value and its uncertainty are not typed here: they are u / (2 pi w) of the radius of the beam of const.toml
 unit = "MHz"
 kind = "theory"
-source = "the radius of the beam that he gives, 43 +- 1 um, and the most probable speed of an atom of 85Rb at 130 C. A value of theory: it is held in the main fit and freed only as a test"
+source = "the radius of the beam that the author gives, 43 +- 1 um, and the most probable speed of an atom of 85Rb at 130 C. A value of theory: it is held in the main fit and freed only as a test"
 enters = 5
 effect = "square"          # the line changes as the square of this rate: about zero it does not change at first order
 start = 0.5

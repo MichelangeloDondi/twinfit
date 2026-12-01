@@ -60,7 +60,7 @@ def develop_one(problem, result, mechanism, max_iter: int = 80) -> dict:
     larger = mechanism.extend(problem, result)
     try:
         got = fit(larger, max_iter=max_iter)
-    except (np.linalg.LinAlgError, FloatingPointError, ValueError) as err:          # a model that refuses a point, as the toy's line does where a width overflows, fails this fit and not the loop (his message 156)
+    except (np.linalg.LinAlgError, FloatingPointError, ValueError) as err:          # a model that refuses a point, as the toy's line does where a width overflows, fails this fit and not the loop
         return {"name": mechanism.name, "family": mechanism.family, "ground": mechanism.ground, "ended": False, "why_not": "its search failed: " + str(err),
                 "theory_given": mechanism.theory is not None, "working_fit": working_fit_of(problem, result), "_mechanism": mechanism}
     n = len(problem.shared)
@@ -110,7 +110,7 @@ def _gains_of_one_set(args) -> list:
 def null_gains(problem, result, mechanisms: list, sets: int = 30, level: float = 1.0, seed: int | None = None, max_iter: int = 80, workers: int = 1) -> dict:
     """The gain of each candidate on synthetic sets of the working model at its fit, where nothing is missing. Each set is
     fitted with the working model and then with each candidate."""
-    seed = seed_of(problem, 5) if seed is None else seed          # null_gains: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 5) if seed is None else seed          # null_gains: drawn from the records, the old seed its salt
     twins = replicas(problem, result, sets, level=level, seed=seed)
     jobs = Lazy(lambda i: (twins[i], mechanisms, max_iter), sets)
     g = np.array(_map(_gains_of_one_set, jobs, workers), dtype=float)
@@ -157,7 +157,7 @@ def on_the_twin(problem, result, developed: dict, sets: int = 30, level: float =
       the gains on these sets, and where the gain of the records stands among them
 
     A candidate that reproduces the readings of the records is not excluded. Nothing more can be said of it."""
-    seed = seed_of(problem, 6) if seed is None else seed          # on_the_twin: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 6) if seed is None else seed          # on_the_twin: drawn from the records, the old seed its salt
     larger, at = developed["_problem"], developed["_fit"]
     mechanism = developed["_mechanism"]
     twins = replicas(larger, at, sets, level=level, seed=seed)
@@ -231,7 +231,7 @@ def held_on_the_twin(problem, result, held: dict, sets: int = 30, level: float =
     theory: a size of centre 4 and bar 2 with a bound at 0 has 2.3 per cent of its draws at 0 and a scatter of 0.98 of
     its bar. And the size of a set is drawn from the generator of that set before its noise, so the noise of set i here
     is not the noise of set i of `on_the_twin` or of `admission` at the same seed: the runs are not paired."""
-    seed = seed_of(problem, 6) if seed is None else seed          # held_on_the_twin: drawn from the records, the old seed its salt (row M582)
+    seed = seed_of(problem, 6) if seed is None else seed          # held_on_the_twin: drawn from the records, the old seed its salt
     mechanism, at, larger = held["_mechanism"], held["_fit"], held["_problem"]
     centre, bar = mechanism.theory
 
@@ -324,7 +324,7 @@ def decide(developed: list, law: dict | None = None, problem=None, result=None, 
         chosen = next(d for d in developed if d["name"] == out["chosen"])
         try:
             out["held"] = carried(problem, result, chosen["_mechanism"], max_iter)
-        except (np.linalg.LinAlgError, FloatingPointError, ValueError) as err:          # a model that refuses a point, as the toy's line does where a width overflows, fails this fit and not the loop (his message 156)
+        except (np.linalg.LinAlgError, FloatingPointError, ValueError) as err:          # a model that refuses a point, as the toy's line does where a width overflows, fails this fit and not the loop
             out["held"] = {"name": out["chosen"], "ended": False, "why_not": "the fit with the term held failed: " + str(err)}
         if not out["held"].get("ended"):               # a term that could be neither fitted nor held is not added: the choice says so, and names it
             out["terms_on_theory_not_added_in_this_stage"] = [{"name": out["chosen"], "why": "it stands on theory, and the fit with it held at the size of the theory did not end: "

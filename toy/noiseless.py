@@ -1,6 +1,4 @@
-"""The package on noiseless traces, the first small step of his message 156: "start with noiseless traces and validate the
-package on noiseless traces. Once you'll show me the results and after I'll tell you to do so, we'll go ahead also with
-the noisy traces, then with more terms of the model".
+"""The package on noiseless traces, the first small step, before the noisy traces and more terms of the model.
 
 The traces are the 8 of the fifth detail of the toy, the line of the model with no noise drawn. The package needs a
 standard deviation for each point, to weight its fits and to make its twin: each point is given the one that the toy's
@@ -34,7 +32,7 @@ What a noiseless run must show, written before it ran:
                                       writes into OUT a page for each step of the agent's run RUN, with its plots, the
                                       report of the package against the twin, the bias analysis and the agent's words
     python toy/noiseless.py run-report RUN OUT.html [--brief READ_FIRST]
-    python toy/noiseless.py run-slides RUN OUT [--recorded RUN2] [--visual]       the same run as slides that show each decision, his messages 239 and 243, with --visual its figures alone, his message 297
+    python toy/noiseless.py run-slides RUN OUT [--recorded RUN2] [--visual]       the same run as slides that show each decision, with --visual its figures alone
                                       the whole run as one page for a reader who was not there: each turn, what the
                                       agent did and how it used the package, its step, then its answer beside the truth
     python toy/noiseless.py loop-report HOME OUT.html
@@ -66,11 +64,11 @@ from toy import chosen, fits, model  # noqa: E402
 SCALE = 1.0          # the standard deviation given to each point, as a share of the toy's law: weights alone, since the traces hold no noise
 SCALES = (1.0, 0.1, 0.01, 0.001)          # the scales at which the end of the fit of the first model is tried
 ALONG_T = ("the core along T", "the flanks along T", "the wings along T")          # a width that grows with the temperature changes the core, the flanks or the wings along it
-EXPECTED = {          # what the physics of each term says of where it shows and which place changes along which setting, written before the noiseless run, and again for the blind report before any count of it (the red team of his message 343, S1): a width of the toy leaves no slow trend and no periodic structure over the span, and no law of the noise, so the shape and the noise are answered by none of them
+EXPECTED = {          # what the physics of each term says of where it shows and which place changes along which setting, written before the noiseless run, and again for the blind report before any count of it: a width of the toy leaves no slow trend and no periodic structure over the span, and no law of the noise, so the shape and the noise are answered by none of them
     "collisions": {"where": "the core", "changes along": ALONG_T, "physics": "a Lorentzian width proportional to the density of the vapour, which grows steeply with the temperature"},
     "gas_width": {"where": "the core", "changes along": None, "physics": "one Lorentzian width, the same in every trace"},
     "laser_noise": {"where": "the core", "changes along": None, "physics": "one Gaussian width, the same in every trace"},
-    "transit": {"where": "the flanks", "changes along": ALONG_T, "physics": "a line exp(-|nu| / b) whose rate grows as the root of the temperature: its wings fall faster than the Lorentzian wings of the model, so a fit without it widens its other widths and leaves the difference within one width of the centre. toy/pointing.py wrote the wings, which his message 154 questioned"},
+    "transit": {"where": "the flanks", "changes along": ALONG_T, "physics": "a line exp(-|nu| / b) whose rate grows as the root of the temperature: its wings fall faster than the Lorentzian wings of the model, so a fit without it widens its other widths and leaves the difference within one width of the centre. toy/pointing.py wrote the wings, which a later reading questioned"},
 }
 
 
@@ -81,12 +79,12 @@ def rows_of(const: dict, config: dict, scale: float = SCALE) -> list:
 
 
 NOISE_SAID = {False: ("with no noise", "These traces are synthetic and hold no noise at all: each is the line of a model."),
-              True: ("with the noise of the experiment", "Each trace is the line as it was measured at its condition, with the noise of the experiment, whose law `known.json` gives."),          # never "synthetic": the agent works as one who went to the laboratory, his message 45
-              "recorded": ("recorded in the laboratory", "These traces were recorded in the laboratory: each is the line as it was measured, with the noise of the experiment, whose law `known.json` gives.")}          # the title and the sentence of the brief, his messages 211 and 228
+              True: ("with the noise of the experiment", "Each trace is the line as it was measured at its condition, with the noise of the experiment, whose law `known.json` gives."),          # never "synthetic": the agent works as one who went to the laboratory
+              "recorded": ("recorded in the laboratory", "These traces were recorded in the laboratory: each is the line as it was measured, with the noise of the experiment, whose law `known.json` gives.")}          # the title and the sentence of the brief
 
 
 def noisy_rows(const: dict, config: dict, draw: int) -> list:
-    """The 8 traces of the fifth detail of draw `draw`, with the toy's law of the noise, his messages 156 and 211: the
+    """The 8 traces of the fifth detail of draw `draw`, with the toy's law of the noise: the
     traces of the agentic version at the toy's noise."""
     return fits.synthetic(5, const, config, int(draw))
 
@@ -244,24 +242,24 @@ def truth(const: dict, config: dict) -> dict:
 
 
 HIDDEN = ("RUBIDIUM.md", "CONTINUING.md", "rubidium", "dictionary.py", "walkthrough.py", "survey.py", "two_scales.py", "against_the_twin.png", "turn_by_turn.png", "rubidium_twin",
-          "EXAMPLES.md", "gallery.json", "gallery.py", "projects")          # and the gallery, whose pages and programs name the physics of eleven truths, a list of terms that rule 3 keeps out of a blind run (his messages 578 and 580)          # the page of his line in the package, and its figures, which name the five terms of the toy, the package's own list of terms with the two examples that read it (the review of candidate 95, moderate 2), and the two figures of the README, of a blind run on the line of the toy (lesson 35): left out of the folder of an agent
+          "EXAMPLES.md", "gallery.json", "gallery.py", "projects")          # and the gallery, whose pages and programs name the physics of eleven truths, a list of terms kept out of a blind run          # the page of the author's line in the package, and its figures, which name the five terms of the toy, the package's own list of terms with the two examples that read it, and the two figures of the README, of a blind run on the line of the toy: left out of the folder of an agent
 UNSAID = ((r"(?s)\s*With --dictionary,.*?(?:never in a blind run|nobody suspects)", ""), (r" \[--dictionary\]", ""), (r", `--workers W` and `--dictionary`\.", " and `--workers W`."), (r"(?m)^.*python -m twinfit walk .*\n", ""), (r"(?m)^.*examples/walkthrough\.py.*\n", ""),
           (r'dictionary = "--dictionary" in argv\[2:\][^\n]*', "dictionary = False"), (r'(?m)^[ ]*argv = argv\[:2\] \+ \[a for a in argv\[2:\] if a != "--dictionary"\]\n', ""),
-          (r" And the package's own list, `twinfit/dictionary\.py`, read only on `--dictionary`, never in a blind run \(337 to 343\)\.", ""), (r"(?m)^ *dictionary\.py .*\n", ""),
+          (r"(?m)^ *dictionary\.py .*\n", ""),
           (r"(?m)^!\[[^\]]*\]\([^)]*(?:against_the_twin|turn_by_turn)\.png\)\n\n\*[^\n]*\n\n?", ""), (r"(?m)^.*python -m twinfit guide rubidium.*\n", ""), (r"(?s)## Continuing this work\n\n.*?\n\n", ""),
           (r"(?m)^ *python -m twinfit example rubidium DIR .*\n(?: {40,}.*\n){3}", ""),
-          (r'(?s)    if argv\[:1\] == \["example"\] and argv\[1:2\] == \["rubidium"\].*?        return 0\n', ""))          # the twin of his traces, the owner's message 366, which the folder of a blind agent leaves out with the rest of `examples/rubidium`          # what the pages and the command line of the package say of that list and of the walk that reads it, taken out of the copy that an agent reads, where the flag is no more (his message 340)
+          (r'(?s)    if argv\[:1\] == \["example"\] and argv\[1:2\] == \["rubidium"\].*?        return 0\n', ""))          # the twin of the author's traces, which the folder of a blind agent leaves out with the rest of `examples/rubidium`          # what the pages and the command line of the package say of that list and of the walk that reads it, taken out of the copy that an agent reads, where the flag is no more
 
-ITERATIONS, MINUTES = 6, 120          # six iterations in two hours, the brief of the run of his message 310: his message 223 asked twelve iterations, and a run of the loop takes about 8 minutes
+ITERATIONS, MINUTES = 6, 120          # six iterations in two hours, where the brief of one run asked twelve iterations, and a run of the loop takes about 8 minutes
 NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
 
 
-WORD_ON_HIS_TRACES = "runs/his_word_on_his_traces.txt"          # the number of the message of his that lets an agent run blind on his recorded traces: none yet, his message 229
+WORD_ON_HIS_TRACES = "runs/his_word_on_his_traces.txt"          # the number of the author's written permission for an agent to run blind on the author's recorded traces: none yet
 
 
 def his_word(root: Path = ROOT) -> int | None:
-    """The number of his message that lets an agent run blind on his recorded traces, from the file WORD_ON_HIS_TRACES,
-    where OWNER_WORDS.md holds a message of that number, or None."""
+    """The number of the message that lets an agent run blind on the recorded traces, from the file WORD_ON_HIS_TRACES,
+    where the record holds a message of that number, or None."""
     path = Path(root) / WORD_ON_HIS_TRACES
     said = path.read_text().strip() if path.exists() else ""
     words = Path(root) / "OWNER_WORDS.md"
@@ -272,20 +270,19 @@ def make(out: Path, root: Path = ROOT, python: str = sys.executable, draw: int |
     """The folder of one agent: the noiseless traces, or with `draw` the traces of that draw with the toy's law of the
     noise, what the experimenter knows without the list of kinds of the rehearsal with hints, a copy of the package, and
     the brief, which says which, with its iterations and its minutes. The brief asks every fit through the package and
-    every term from its report, and a folder of each step: two blind runs of his message 223 chose their terms by their
-    own fits of line shapes and a chi square, outside the package (his message 224). With `recorded` the traces are his
-    8 recorded traces of the peak of config.toml, read as `toy/real.py` reads them, his message 228: "At the end we would
-    like to use the package to analyse the real traces!". Refuses a draw beside them, and a folder inside the repository. The copy of the package leaves out the page of
-    his recorded traces and its figures: since 0.0.5 they name the five terms of the toy and the three that change with
+    every term from its report, and a folder of each step: two blind runs chose their terms by their
+    own fits of line shapes and a chi square, outside the package. With `recorded` the traces are the author's
+    8 recorded traces of the peak of config.toml, read as `toy/real.py` reads them. Refuses a draw beside them, and a folder inside the repository. The copy of the package leaves out the page of
+    the author's recorded traces and its figures: since 0.0.5 they name the five terms of the toy and the three that change with
     the power, the answer that the agent is asked for."""
     import shutil
     from toy import rehearsal, traces
     out, root = Path(out).resolve(), Path(root).resolve()
     if out == root or root in out.parents:
         raise SystemExit(f"REFUSED: {out} is inside the repository: the agent reads no file of it")
-    if recorded and his_word(root) is None:          # his message 229: no blind run on his recorded traces before his word, which a file names (review 39, minor 19)
-        raise SystemExit(f"REFUSED: no blind run on his recorded traces before his word, his message 229: {WORD_ON_HIS_TRACES} names none of his messages. "
-                         "Write there the number of his message that allows such a run, once he sends one, and no other")          # the file holds a number, and the session alone writes it (review 40, minor 11)
+    if recorded and his_word(root) is None:          # no blind run on the author's recorded traces before the author's word, which a file names
+        raise SystemExit(f"REFUSED: no blind run on the author's recorded traces before the author allows it: {WORD_ON_HIS_TRACES} names no written permission of the author. "
+                         "Write there the number of the author's written permission for such a run, once there is one, and no other")          # the file holds one number, written by hand
     if recorded and draw is not None:
         raise SystemExit("REFUSED: the recorded traces are no draw: ask for one or the other")
     const, config = model.load(root / "toy", root)
@@ -303,7 +300,7 @@ def make(out: Path, root: Path = ROOT, python: str = sys.executable, draw: int |
     if (out / "twinfit").exists():
         shutil.rmtree(out / "twinfit")
     shutil.copytree(root / "twinfit", out / "twinfit", ignore=shutil.ignore_patterns("__pycache__", *HIDDEN))
-    for blind in (out / "twinfit" / "TUTORIAL.md", out / "twinfit" / "tutorial.py"):          # the folder of a blind agent names no flag of the dictionary, row M471, where the tutorial for people and its writer name it since the repairs of his message 406
+    for blind in (out / "twinfit" / "TUTORIAL.md", out / "twinfit" / "tutorial.py"):          # the folder of a blind agent names no flag of the dictionary, where the tutorial for people and its writer name it
         if blind.exists():
             blind.write_text(blind.read_text().replace("`--dictionary`", "the flag of the dictionary").replace("--dictionary", "the flag of the dictionary"))
     import re
@@ -318,7 +315,7 @@ def make(out: Path, root: Path = ROOT, python: str = sys.executable, draw: int |
 def blind_history(text: str) -> str:
     """`twinfit/version.py` for the folder of a blind agent: each version keeps its digest, and its changes are one line
     that says they are left out. Eight of their lines named what the package's own list of terms held, the ladders of
-    widths, the second component, the slope of the level, in a folder that holds no list (reviews 98 to 101)."""
+    widths, the second component, the slope of the level, in a folder that holds no list."""
     import ast
     tree = ast.parse(text)
     node = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "VERSIONS" for t in n.targets))
@@ -332,7 +329,7 @@ def blind_history(text: str) -> str:
 
 def shape_kind(said) -> str:
     """The kind of a shape that an agent wrote in its own words, as the scorer reads it: one of SHAPES, the one that it
-    names first, since a description names its kernel before what its flanks look like. The blind run of 0.1.0rc16 wrote
+    names first, since a description names its kernel before what its flanks look like. An agent wrote
     "a cusped, near Gaussian kernel with Lorentzian looking flanks", which a fixed order of the kinds read as Lorentzian."""
     text = str(said or "").lower()
     at = [(text.find(key), kind) for key, kind in (("lorentz", "lorentzian"), ("gauss", "gaussian"), ("expon", "exponential")) if key in text]
@@ -343,7 +340,7 @@ def score(answer: dict, true: dict) -> dict:
     """An answer against the truth by `SCORE`: for each term of the toy, the term of the answer of its shape, or of a
     shape of its class, that changes with what it changes with, and how far its width lies from the true one in its own
     uncertainty. And the terms of the answer that match no term of the toy."""
-    terms = [dict(a, shape=shape_kind(a.get("shape"))) for a in answer.get("terms", []) if isinstance(a, dict)]          # the shape in the agent's own words, read for its kind: the brief offers no list of shapes (his message 340)
+    terms = [dict(a, shape=shape_kind(a.get("shape"))) for a in answer.get("terms", []) if isinstance(a, dict)]          # the shape in the agent's own words, read for its kind: the brief offers no list of shapes
     of_class = lambda shape: next((c for c in ALIKE if shape in c), {shape})          # noqa: E731
 
     def fit(name: str, k: int) -> int:          # 2 a term of its shape, 1 of a shape of its class, 0 none, each changing with what the toy's term changes with
@@ -391,12 +388,12 @@ def digest(root: Path = ROOT) -> str:
     root = Path(root)
     h = hashlib.sha256(power.sources((root / "toy" / "noiseless.py").read_text(), MAKES))
     from toy import draws
-    draws.hashed(h, root, list(DEPENDS) + sorted(str(p.relative_to(root)) for p in (root / "toy" / "terms").glob("*.py")) + draws.package_of(root, RUNS))          # the files of the package that the loop imports, as code (rule 16, his message 175)
+    draws.hashed(h, root, list(DEPENDS) + sorted(str(p.relative_to(root)) for p in (root / "toy" / "terms").glob("*.py")) + draws.package_of(root, RUNS))          # the files of the package that the loop imports, as code
     return h.hexdigest()
 
 
 AGENTS = ("agent", "agent_at_the_noise")          # the keys of toy/noiseless.json where `keep` puts the answer of an agent
-BLIND = "blind_runs"          # the key of toy/noiseless.json where `keep-blind` puts each blind run of the agent, by its name (his messages 219 and 223)
+BLIND = "blind_runs"          # the key of toy/noiseless.json where `keep-blind` puts each blind run of the agent, by its name
 
 
 def table(root: Path = ROOT) -> Path:
@@ -407,20 +404,20 @@ def table(root: Path = ROOT) -> Path:
     out = Path(root) / "toy" / "noiseless.json"
     held = json.loads(out.read_text()) if out.exists() else {}
     table = {"digest": digest(root), "scale": SCALE, "seconds": got.get("seconds"), "ends": got.get("ends"), "run": got, "against": against(got)}
-    table.update({key: held[key] for key in AGENTS + (BLIND,) if key in held})          # the answers of the agents, kept by `keep` and `keep-blind`, outlive a new table: review 33 found them dropped
+    table.update({key: held[key] for key in AGENTS + (BLIND,) if key in held})          # the answers of the agents, kept by `keep` and `keep-blind`, outlive a new table, which once dropped them
     out.write_text(json.dumps(table, indent=1) + "\n")
     return out
 
 
 def blind(notes: str) -> bool:
     """Whether an agent's run is blind: its notes open with `Context: none`, the line of the brief where it names the
-    instructions its session carries. A subagent of his cloud chat carries the rules of this repository, which name the
-    terms of the toy, and the agent at the toy's noise said so (review 32): a run that names any, or says nothing, is not.
+    instructions its session carries. A subagent of another chat carries the rules of this repository, which name the
+    terms of the toy, and the agent at the toy's noise said so: a run that names any, or says nothing, is not.
     A clause after `none` is read only where it begins with no or nothing, so that it says none again."""
     import re
-    head = [line.strip() for line in notes.splitlines() if line.strip()][:5]          # under a heading such as "# Notes", as both agents wrote (review 33)
+    head = [line.strip() for line in notes.splitlines() if line.strip()][:5]          # under a heading such as "# Notes", as both agents wrote
     said = next((line for line in head if line.lower().startswith("context:")), "").lower().rstrip(".")
-    return said == "context: none" or bool(re.match(r"context: none\s*[\u2014\u2013:,(.-]+\s*(no|nothing)\b", said))          # a clause that says none again, as the notes of a blind run of Opus wrote, and not one that names what was carried (review 38, minor 5)
+    return said == "context: none" or bool(re.match(r"context: none\s*[\u2014\u2013:,(.-]+\s*(no|nothing)\b", said))          # a clause that says none again, as the notes of a blind run of Opus wrote, and not one that names what was carried
 
 
 def keep(out: Path, tokens: int, seconds: float, root: Path = ROOT, draw: int | None = None) -> dict:
@@ -433,23 +430,22 @@ def keep(out: Path, tokens: int, seconds: float, root: Path = ROOT, draw: int | 
     const, config = model.load(Path(root) / "toy", root)
     answer = json.loads((Path(out) / "answer.json").read_text())
     notes = (Path(out) / "notes.md").read_text() if (Path(out) / "notes.md").exists() else ""
-    key = "agent" if draw is None else "agent_at_the_noise"          # the agent at the toy's noise beside the noiseless one, his message 211
+    key = "agent" if draw is None else "agent_at_the_noise"          # the agent at the toy's noise beside the noiseless one
     held[key] = {"answer": answer, "notes": notes, "truth": truth(const, config), "score": score(answer, truth(const, config)), "tokens": int(tokens), "seconds": round(float(seconds)),
-                 "blind": blind(notes)}          # review 32: the second agent said that its session carried the rules of this repository, which name the terms
+                 "blind": blind(notes)}          # the second agent said that its session carried the rules of this repository, which name the terms
     if draw is not None:
         held[key]["draw"] = int(draw)
     path.write_text(json.dumps(held, indent=1) + "\n")
     return held[key]
 
 
-RAN = ("nonce", "draw", "model", "effort", "tokens", "seconds", "iterations", "stopped", "own_fits")          # what the run.json of a blind run says of it: since review 38, moderate 2, how it ended and the files of its folder that fit outside the package
+RAN = ("nonce", "draw", "model", "effort", "tokens", "seconds", "iterations", "stopped", "own_fits")          # what the run.json of a blind run says of it: what it ran, how it ended and the files of its folder that fit outside the package
 
 
 def keep_blind(out: Path, name: str, root: Path = ROOT) -> dict:
     """A blind run of the agent kept in toy/noiseless.json under its name: its answer and its notes as it handed them
     back, its score by `SCORE`, and what its run.json says of it, of `RAN`. Refused where its notes do not open with
-    `Context: none`: a run whose session carried a rules file, or that says nothing of it, is not blind (his message 219:
-    "Why you didn't run the blind run? What are you waiting for? It's the core point of the whole project"). Refused
+    `Context: none`: a run whose session carried a rules file, or that says nothing of it, is not blind. Refused
     before the table is written, and for a run.json without its draw."""
     path = Path(root) / "toy" / "noiseless.json"
     if not path.exists():
@@ -484,7 +480,7 @@ def steps_of(run: Path) -> list:
 
 def loop_in(step: Path) -> Path:
     """The loop folder of a step: its own `loop`, or where the step kept copies of the project each with its loop, as the
-    run on the hidden project of message 235 did, the first of them by name, or the step itself."""
+    run on a hidden project did, the first of them by name, or the step itself."""
     step = Path(step)
     if (step / "loop" / "model_0.json").exists():
         return step / "loop"
@@ -524,7 +520,7 @@ def _escape(text: str) -> str:
 def prose(text: str) -> str:
     """The notes of an agent, written in Markdown with hard breaks, as HTML for a reader: headings, lists, bold and code,
     and the lines of one paragraph or one item joined again. No package renders Markdown here, and none is installed
-    without his word."""
+    for it."""
     import re
 
     def inline(s):
@@ -574,7 +570,7 @@ def prose(text: str) -> str:
 
 def in_scatters(cell: dict | None) -> str:
     """A bias of a known parameter on the twin, as `proposals` keeps it, in its own unit beside its scatter, said in
-    scatters: the page printed the unit under a heading of scatters (review 38, moderate 3)."""
+    scatters: the page printed the unit under a heading of scatters."""
     cell = cell or {}
     bias, scatter = cell.get("bias"), cell.get("scatter")
     if bias is None or not scatter:
@@ -584,13 +580,13 @@ def in_scatters(cell: dict | None) -> str:
 
 def shares(loop: Path, k: int) -> bool:
     """Whether model k of a loop folder shares a parameter, read from its fit in the notebook: a model that shares none
-    has a twin that gives no value back, and its admission says nothing (review 38, minor 6)."""
+    has a twin that gives no value back, and its admission says nothing."""
     fits = sorted(Path(loop).glob(f"notebook/*_model_{k}_fit.json"))
     return bool(fits) and bool(json.loads(fits[-1].read_text()).get("shared"))
 
 
 def step_page(name: str, loop: Path, folder: Path, k: int | None = None) -> str:
-    """One step of an agent's run as a page for him to red team (his message 224): the eight fits of the model that it
+    """One step of an agent's run as a page: the eight fits of the model that it
     ended on and their residuals in units of the noise, every answer of the report of the package against the line of
     its twin, the bias, the spread and the coverage of each parameter on the twin, the proposals with the bias of each
     known parameter without and with the term, the model and the terms as written, and the agent's own words."""
@@ -600,7 +596,7 @@ def step_page(name: str, loop: Path, folder: Path, k: int | None = None) -> str:
     import matplotlib.pyplot as plt
     import numpy as np
     loop, folder = Path(loop), Path(folder)
-    one = k is not None          # one model of a loop folder, as the report of the loop on the toy reads each, his message 230
+    one = k is not None          # one model of a loop folder, as the report of the loop on the toy reads each
     k = last_model(loop) if k is None else k
     if k is None:
         return f"<h2>Step {_escape(name)}</h2><p>No model of the loop is kept in this step.</p>"
@@ -652,7 +648,7 @@ def step_page(name: str, loop: Path, folder: Path, k: int | None = None) -> str:
     if params:
         names = list(params)
         bands = admission.get("bands", {})
-        fig, axes = plt.subplots(1, 3, figsize=(10, 0.8 + 0.35 * len(names)), squeeze=False, sharey=True)          # the names once, at the left: they printed over the panels beside them (review 38, minor 6)
+        fig, axes = plt.subplots(1, 3, figsize=(10, 0.8 + 0.35 * len(names)), squeeze=False, sharey=True)          # the names once, at the left: they printed over the panels beside them
         for ax, (key, title) in zip(axes[0], (("bias_over_spread", "bias over spread"), ("spread_over_bound", "spread over the bar of the fit"), ("coverage", "coverage of the interval"))):
             ax.barh(names, [params[n].get(key) or 0.0 for n in names], color="#56B4E9")
             band = bands.get({"bias_over_spread": "bias_over_spread_under"}.get(key, key))
@@ -668,7 +664,7 @@ def step_page(name: str, loop: Path, folder: Path, k: int | None = None) -> str:
         shared = json.loads(fits[-1].read_text())
         parts.append("<h3>The shared parameters</h3><table border=1 cellpadding=3><tr><th>parameter</th><th>value</th><th>bar of the fit</th></tr>"
                      + "".join(f"<tr><td>{_escape(n)}</td><td>{v:.6g}</td><td>{shared.get('standard_deviations', {}).get(n, float('nan')):.2g}</td></tr>" for n, v in shared.get("shared", {}).items()) + "</table>")
-    if (loop / "best.md").exists():          # the five parts of the uncertainty of each value and its verdict, which the loop writes and the page read nowhere (review 38, minor 6)
+    if (loop / "best.md").exists():          # the five parts of the uncertainty of each value and its verdict, which the loop writes and the page read nowhere
         parts.append("<h3>The best model of the step, as the loop writes it</h3><div style='font-size:90%'>" + prose((loop / "best.md").read_text()) + "</div>")
     proposals = (table.get("proposals") or {}).get("for_the_model") or []
     if proposals:
@@ -689,9 +685,8 @@ def step_page(name: str, loop: Path, folder: Path, k: int | None = None) -> str:
 
 
 def steps_report(run: Path, out: Path) -> list:
-    """The report of each step of an agent's run, his message 224: "make sure that I can review the log, creating a
-    report (with all the plots, the terms of the model, the theoretical reasoning, the bias analysis, etc) after each
-    step, so that I can red team it". One page a step by `step_page`, and an index with the notes of the run. Refuses a
+    """The report of each step of an agent's run: the plots, the terms of the model, the reasoning, the bias analysis, after each
+    step. One page a step by `step_page`, and an index with the notes of the run. Refuses a
     run with no step. Returns the pages written, the index first."""
     out = Path(out)
     steps = steps_of(run)
@@ -711,7 +706,7 @@ def steps_report(run: Path, out: Path) -> list:
     return [index] + pages
 
 
-STAMP_UTC = r"\w{3} \w{3} +\d+ (\d\d:\d\d:\d\d) UTC (\d{4})"          # the clock as `date` prints it in the container of his cloud chat
+STAMP_UTC = r"\w{3} \w{3} +\d+ (\d\d:\d\d:\d\d) UTC (\d{4})"          # the clock as `date` prints it in the container of a cloud session
 
 
 def executable(command: str) -> tuple:
@@ -735,7 +730,7 @@ def executable(command: str) -> tuple:
     return "\n".join(run), bodies
 
 
-OWN_FIT = r"least_squares|curve_fit|minimize\(|leastsq|lstsq|polyfit|\.fit\(\s*model"          # a fit made outside the package, which the brief refuses: the scan of his cloud chat found lstsq and polyfit in the red team of a run that this read as none (2026-10-18)
+OWN_FIT = r"least_squares|curve_fit|minimize\(|leastsq|lstsq|polyfit|\.fit\(\s*model"          # a fit made outside the package, which the brief refuses: the scan of a cloud session found lstsq and polyfit in the red team of a run that this read as none (2026-10-18)
 
 
 def kind_of(name: str, given: dict) -> tuple:
@@ -847,7 +842,7 @@ def probe_said(path: Path) -> str:
 
 
 def at_a_glance(steps: list) -> str:
-    """The steps of a run in one table, the first thing a red team of a run of twelve steps asks (review 38, minor 6):
+    """The steps of a run in one table, the first thing a red team of a run of twelve steps asks:
     for each, the model it ended on, its chi square a degree of freedom, whether the twin admits it, the first answers of
     the report to where and what, and the term files that it holds."""
     rows = []
@@ -882,9 +877,7 @@ def _many(n: int, one: str, more: str) -> str:
 
 
 def run_report(run: Path, out: Path, brief: Path | None = None, root: Path = ROOT) -> Path:
-    """A whole blind run as one page for a reader who was not there, his message 226: "I would like to send to my PI a
-    full report (I mean log with plot and with explanations of what happened at each turn and how the package has been
-    used) of a blind run". What the test is and how it was made blind, how to read the plots, then each turn: what the
+    """A whole blind run as one page for a reader who was not there. What the test is and how it was made blind, how to read the plots, then each turn: what the
     agent did in its order and at what time, the commands of the package that it ran, and the page of its step by
     `step_page`. Then its answer beside the truth that the toy hid, scored by `SCORE`, its notes, and the brief. The
     truth comes last, as the agent never saw it. Refuses a run with no step or no stream."""
@@ -994,8 +987,7 @@ def chosen_loop(folder: Path) -> Path | None:
 def withheld(short: str, entry: dict, width: float) -> str:
     """A withheld term as the slide of the design of the test says it: its symbol with the value of its parameter, where
     that is not the width, and its full width at half maximum. "the collisions β_self: 0.124 MHz" put a full width under the
-    symbol of a coefficient, and "σ_L: 0.869 MHz" one under a standard deviation of 0.369 (the red team of his message 328,
-    moderate 7)."""
+    symbol of a coefficient, and "σ_L: 0.869 MHz" one under a standard deviation of 0.369."""
     symbol, true, unit = entry["symbol"], entry.get("true"), entry.get("unit", "MHz")
     if isinstance(true, (int, float)) and abs(float(true) - width) > 1e-3 * width:
         return f"{short}: {width:.3g} MHz, ${symbol}$ = {float(true):.3g}" + (" MHz" if unit == "MHz" else "")
@@ -1093,22 +1085,22 @@ def sizes_of_the_answer(run: Path, root: Path = ROOT) -> tuple:
         else:
             missed.append(words["detail"][str(k)]["short"])
     said = (f"{said_number(s['by_class']).capitalize()} of {said_number(s['of'])} terms identified, " + ("all" if s["within_two"] == s["by_class"] > 1 else said_number(s["within_two"]))
-            + f" within two standard uncertainties, {'none' if not s['false'] else said_number(len(s['false']))} false.")          # false against the truth, where "spurious" stood over a term that the analyst called marginal, which its own slide now says (the red team of his message 328)          # where "none spurious" stood over a term that the analyst itself called marginal (the red team of his message 328)
+            + f" within two standard uncertainties, {'none' if not s['false'] else said_number(len(s['false']))} false.")          # false against the truth, where "spurious" stood over a term that the analyst called marginal, which its own slide now says          # where "none spurious" stood over a term that the analyst itself called marginal
     return sizes, said + (f" Missing: {', '.join(missed)}." if missed else "")
 
 
 def biased_said(sizes: list, record: dict, said: str, mine: dict) -> list:
-    """What the comparison with the true values shows, review 46 for his PI, his message 257: each reported value that
+    """What the comparison with the true values shows: each reported value that
     stands farther than two of its standard uncertainties from its true value, by how many and on which side, then why
     the replicas of the final model, which covered every value, could not see it, and the terms that the run did not
     identify, from the words of `sizes_of_the_answer`, the last two joined by and. Empty where every value agrees within
-    two: in BLIND4 the transit time stood 6.6 of them above its truth, on a slide that drew it and said nothing of it."""
+    two: in one blind run the transit time stood 6.6 of them above its truth, on a slide that drew it and said nothing of it."""
     from twinfit.loop import bands
     off = [(name, v, b, true, unit) for name, v, b, true, unit, _ in sizes if b and abs(v - true) > 2.0 * b]
     if not off:
         return []
 
-    def truly(v: float, b: float, true: float) -> str:          # the truth at the decimals of the value, so that the distance reads from the two (review 57, minor 2)
+    def truly(v: float, b: float, true: float) -> str:          # the truth at the decimals of the value, so that the distance reads from the two
         shown = pages_pm(v, b).split(" ")[0]
         return f"{true:.{len(shown.split('.')[1]) if '.' in shown else 0}f}"
     out = [f"{name[:1].upper() + name[1:]}: {pages_pm(v, b)}{' ' + unit if unit else ''} against a true {truly(v, b, true)}{' ' + unit if unit else ''}, "
@@ -1116,7 +1108,7 @@ def biased_said(sizes: list, record: dict, said: str, mine: dict) -> list:
     cover = sorted({f"{float(p['coverage_on_the_twin']):.2f}" for p in (record or {}).get("parameters", {}).values() if isinstance(p, dict) and p.get("coverage_on_the_twin") is not None})
     if cover:
         sets = int((record or {}).get("sets_of_the_twin") or 0)
-        lo, hi = bands(sets or 30)["coverage"]          # right only inside the band of the twin's rule, the package's own: a coverage of 0.20 was said right (review 57, moderate 1)
+        lo, hi = bands(sets or 30)["coverage"]          # right only inside the band of the twin's rule, the package's own: a coverage of 0.20 was said right
         right = all(lo <= float(c) <= hi for c in cover)
         out.append(mine["biased_twin" if right else "biased_wrong"].format(sets=sets or "its", covered=cover[0] if len(cover) == 1 else ", ".join(cover[:-1]) + " and " + cover[-1], low=f"{lo:.2f}", high=f"{hi:.2f}"))
     if "Missing: " in said:
@@ -1127,7 +1119,7 @@ def biased_said(sizes: list, record: dict, said: str, mine: dict) -> list:
 
 
 def held_said(rows: list, unit: str, mine: dict) -> list:
-    """The check of Mercury in sentences, row M314: each size over its theory with its distance in its own bars, and
+    """The check of Mercury in sentences: each size over its theory with its distance in its own bars, and
     where that passes 2, each family kept beside the term held at its theory with its fitted value and the fall of the
     criterion, the families refused in one sentence, then each family kept beside the final model with every term free,
     and the rule. A width carries the unit of the abscissa."""
@@ -1150,14 +1142,14 @@ def held_said(rows: list, unit: str, mine: dict) -> list:
                        + (", a fit not ended" if len(read) < len(refused) else "") + ".")
         for b in [b for b in r["beside_free"] if b["ended"] and b["criterion_less"] > 2.0]:
             out.append(f"With every term free, {b['family']} beside them, {what.get(b['family'], '')}{pages_pm(b['value'], b['bar'])}{' ' + unit if unit and 'width' in b['family'] else ''}: the criterion lower by {b['criterion_less']:.1f}, kept.")
-        if not any(b["ended"] and b["criterion_less"] > 2.0 for b in r["beside_held"] + r["beside_free"]):          # every family refused: the theory's value, or a shape outside the families (the red team of his message 261)
+        if not any(b["ended"] and b["criterion_less"] > 2.0 for b in r["beside_held"] + r["beside_free"]):          # every family refused: the theory's value, or a shape outside the families
             out.append(mine["held_none"])
     return out + [mine["held_rule"]]
 
 
 def curve_label(stem: str) -> tuple:
     """The name of a curve on a slide and the key that orders it: a trace of the toy, trace_P025mW_T130C, as 130 C, 25 mW
-    in the order of his message 118, and any other curve by its own name."""
+    in the order of the sweeps, and any other curve by its own name."""
     import re
     found = re.search(r"P(\d+)mW_T(\d+)C", stem)
     if not found:
@@ -1177,21 +1169,20 @@ def unit_of(run: Path) -> str:
     return ""
 
 
-ASKED = {"where": "location", "shape": "shape", "what": "noise", "changes along": "change", "seen by": "statistic", "along": "dependence on"}          # the questions of the report in the words of the slides, his message 246: in the blind report "what" asks the law of the noise, and the shape has a question of its own. "along" for a run kept before the blind report
-BODY = 24.0          # the letters of the sentences of a slide of a run, his message 243: more words than on a slide of the group meeting, and never under its least size
+ASKED = {"where": "location", "shape": "shape", "what": "noise", "changes along": "change", "seen by": "statistic", "along": "dependence on"}          # the questions of the report in the words of the slides: in the blind report "what" asks the law of the noise, and the shape has a question of its own. "along" for a run kept before the blind report
+BODY = 24.0          # the letters of the sentences of a slide of a run: more words than on a slide of the group meeting, and never under its least size
 QUOTE = 120          # the words of the agent's reasoning that a slide of a decision quotes: at 70 the physics of the term was cut off
 
 
 def stop_in_notes(run: Path) -> str:
     """The sentences of the analyst's notes, `notes.md` of the run, that say why it stopped, where no page of a step has a
-    section on it: the run of message 310 gave its reason there, and its slide said that it had recorded none (the blind
-    red team of 0.1.0rc12, stumble 3)."""
+    section on it: one run gave its reason there, and its slide said that it had recorded none."""
     import re
     path = Path(run) / "notes.md"
     if not path.exists():
         return ""
     text = " ".join(re.sub(r"[*`#]", "", path.read_text()).split())
-    return " ".join(s for s in re.split(r"(?<=[.!?])\s+", text) if re.search(r"\b(I|we)\s+(stopped|stop|ended|end)\b", s, re.I))          # a sentence in which the analyst stopped, and not one on the stopping rule of its brief (the red team of his message 320, minor 4)
+    return " ".join(s for s in re.split(r"(?<=[.!?])\s+", text) if re.search(r"\b(I|we)\s+(stopped|stop|ended|end)\b", s, re.I))          # a sentence in which the analyst stopped, and not one on the stopping rule of its brief
 
 
 def reason_of(path: Path) -> str:
@@ -1227,14 +1218,14 @@ def built_name(path: Path) -> str | None:
 def final_loop(run: Path) -> Path | None:
     """The loop folder of the last step of a run that keeps a model, read by `chosen_loop`: the longest chain of the run
     was, on the hidden project, a form that the agent set aside, with one term more."""
-    steps = [folder for _, _, folder in steps_of(run) if chosen_loop(folder) is not None and (chosen_loop(folder) / "best.json").exists()]          # a loop with no output is no final loop (review 42, minor 10)
+    steps = [folder for _, _, folder in steps_of(run) if chosen_loop(folder) is not None and (chosen_loop(folder) / "best.json").exists()]          # a loop with no output is no final loop
     return chosen_loop(steps[-1]) if steps else None
 
 
 def section_of(page: Path, pattern: str, lines: bool = False) -> str:
     """The text of the first section of an agent's page of a step whose heading matches `pattern`, as plain words: its
     marks of Markdown taken out. With `lines`, its lines as the page writes them, so that its paragraphs and its tables
-    can be read as such (his message 311). Nothing where the page or the section is not there."""
+    can be read as such. Nothing where the page or the section is not there."""
     import re
     if not Path(page).exists():
         return ""
@@ -1247,7 +1238,7 @@ def section_of(page: Path, pattern: str, lines: bool = False) -> str:
     return ""
 
 
-CHOICE = r"chosen|choice|why this test|which proposal|\btaken?\b"          # the headings under which the brief asks the agent to say what it chose at a step, and why: since his message 310 it asks "which proposal you take and why" (the red team of message 310, S2)
+CHOICE = r"chosen|choice|why this test|which proposal|\btaken?\b"          # the headings under which the brief asks the agent to say what it chose at a step, and why: since it asks "which proposal you take and why"
 
 
 def report_of(run: Path, k: int, chain: list) -> dict | None:
@@ -1318,7 +1309,7 @@ def _frame(title: str, foot: str, phase: int | None = None):
     return fig
 
 
-WORDS_SLIDE = 60          # the words of the sentences of one slide of a run at most, as on a page of the folder, his messages 149 and 311: "try to reduce the number of words per slide ... and/or split them on multiple slides"
+WORDS_SLIDE = 60          # the words of the sentences of one slide of a run at most, as on a page of the folder
 
 
 def split_points(points: list, cap: int = WORDS_SLIDE) -> list:
@@ -1341,7 +1332,7 @@ def _points(fig, points: list, top: float, left: float = 0.06, width: float = 0.
     y = top
     for k, point in enumerate(points):
         body = pages.wrapped(point, size, width * meeting.SIZE[0] / pages.SIZE[0])
-        fig.text(left, y - 0.004, "●", fontsize=size, color=pages.GREY, va="top")          # one colour: the bullets took the colours that the slide of the phases gives the package and the analyst (the red team of his message 328, minor)
+        fig.text(left, y - 0.004, "●", fontsize=size, color=pages.GREY, va="top")          # one colour: the bullets took the colours that the slide of the phases gives the package and the analyst
         fig.text(left + 0.03, y, body, fontsize=size, color=pages.INK, va="top", linespacing=1.25)
         y -= 0.058 * size / 24.0 * (body.count("\n") + 1) + gap
     return y
@@ -1364,8 +1355,7 @@ def _boxes(fig, boxes: list, y: float, colours: list | None = None) -> None:
 
 
 def _chart(fig, nodes: list, arrows: list, bottom: float = 0.10) -> object:
-    """A figure of boxes and arrows in the room of a slide below its title, his message 311: "use visual explanations to
-    decrease the number of words per slide". Each node is (x, y, width, height, words, colour), its centre and size as
+    """A figure of boxes and arrows in the room of a slide below its title, a visual explanation in few words. Each node is (x, y, width, height, words, colour), its centre and size as
     shares of the room, its words on lines of its own, and each arrow (from, to, words) between two points of the room,
     its words beside its middle. Returns the axes."""
     from matplotlib.patches import FancyBboxPatch
@@ -1386,7 +1376,7 @@ def _chart(fig, nodes: list, arrows: list, bottom: float = 0.10) -> object:
 
 
 def _algorithm_slide(title: str, foot: str, words: dict):
-    """The procedure of a turn as a figure, his messages 248 and 311: the fit, the twin and the report, the stop where no
+    """The procedure of a turn as a figure: the fit, the twin and the report, the stop where no
     deviation stands beyond the twin, then the three proposals for the model, the analyst's term with its reason, the
     decision with the three proposals for the experiment, and the next turn. Blue boxes are twinfit's, orange the
     analyst's, green the end."""
@@ -1407,7 +1397,7 @@ def _algorithm_slide(title: str, foot: str, words: dict):
 
 
 def _modes_slide(title: str, foot: str, words: dict, by_hand: bool = False):
-    """The two modes of use as two lanes of boxes, his messages 247, 310 and 311: without an agent, the commands and what
+    """The two modes of use as two lanes of boxes: without an agent, the commands and what
     the researcher does, and with one, what the agent and its red team do, each turn going back to the loop. The run
     shown is named under its own lane."""
     from toy import meeting, pages
@@ -1472,7 +1462,7 @@ def gave_of(run: Path, decided: list, sizes: list) -> list:
     kept = [d for d in decided if d["kept"]]
     refused = [d for d in decided if not d["kept"]]
     if kept and first["chain"]:
-        out.append(f"{said_number(len(kept)).capitalize()} {'terms' if len(kept) > 1 else 'term'}, each written by the analyst after the report of the model before it, reduced it to {kept[-1]['chi'][1]:.3f}.")          # written after the report, and not motivated by it: the term of turn 1 of the run of message 310 came from the analyst's physics (the blind red team of 0.1.0rc12, stumble 2)
+        out.append(f"{said_number(len(kept)).capitalize()} {'terms' if len(kept) > 1 else 'term'}, each written by the analyst after the report of the model before it, reduced it to {kept[-1]['chi'][1]:.3f}.")          # written after the report, and not motivated by it: the term of turn 1 of one run came from the analyst's physics
     elif kept:
         out.append(f"{said_number(len(kept)).capitalize()} {'changes' if len(kept) > 1 else 'change'} of the model or of the treatment of the data, each written by the analyst after the report of the model before it, reduced it to {kept[-1]['chi'][1]:.3f}.")
     final = final_loop(run)
@@ -1490,11 +1480,11 @@ def gave_of(run: Path, decided: list, sizes: list) -> list:
     bias = [abs(float(v["bias_on_the_twin_in_bars"])) for v in best.values() if isinstance(v, dict) and v.get("bias_on_the_twin_in_bars") is not None]
     if cover and bias:
         k_last = last_model(final)
-        sets = int(json.loads((final / "best.json").read_text()).get("sets_of_the_twin") or phase_file(final, k_last, "twin").get("admission", {}).get("sets") or 0)          # the replicas of the output, as best.json counts them (review 41, minor)
+        sets = int(json.loads((final / "best.json").read_text()).get("sets_of_the_twin") or phase_file(final, k_last, "twin").get("admission", {}).get("sets") or 0)          # the replicas of the output, as best.json counts them
         values = sorted({f"{c:.2f}" for c in cover})
         covered = values[0] if len(values) == 1 else ", ".join(values[:-1]) + " and " + values[-1]
         out.append(f"On {sets} replicas drawn for the output, apart from those of its checks, every parameter came back with a coverage of {covered}" + (f", one replica being {1.0 / sets:.2f}," if sets else "")
-                   + f" and a bias of at most {max(bias):.2f} standard uncertainties.")          # a number keeps its condition (review 39, moderate 9)
+                   + f" and a bias of at most {max(bias):.2f} standard uncertainties.")          # a number keeps its condition
     if sizes:
         within = sum(1 for _, v, b, true, _, _ in sizes if abs(v - true) <= 2.0 * b)
         if len(sizes) == 1:
@@ -1523,9 +1513,9 @@ def model_parts(path: Path) -> dict:
 
 
 def sweeps_of(names: list) -> list:
-    """The curves of a run in the sweeps of his message 245, each as (its words, its names in order): for the traces of
-    the line, the temperature sweep at the highest power and the power sweep at the highest temperature, in the order of
-    his message 118, and for other curves every curve in one."""
+    """The curves of a run in the sweeps, each as (its words, its names in order): for the traces of
+    the line, the temperature sweep at the highest power and the power sweep at the highest temperature, in their
+    order, and for other curves every curve in one."""
     import re
     found = {n: re.search(r"P(\d+)mW_T(\d+)C", n) for n in names}
     if names and all(found.values()):
@@ -1592,8 +1582,7 @@ def chain_terms(run: Path, final: Path | None = None):
     def same(description: Path) -> bool:
         """Whether a project holds the data that the loop read: its first curve with as many samples as the loop's, the
         same first value and the same noise, as the two files print them, to six digits. The noise alone took the
-        project of 3001 samples a curve for its copies thinned to 376, which print the same first sample (review 44,
-        moderate 1)."""
+        project of 3001 samples a curve for its copies thinned to 376, which print the same first sample."""
         path = description.parent / first["curve"]
         if not path.exists():
             return False
@@ -1613,7 +1602,7 @@ def chain_terms(run: Path, final: Path | None = None):
         (home / "terms").mkdir()
         _, problem, _, source = loop.initial(home, with_module=True)
         built = {}
-        for path in sorted((final.parent / "terms").glob("*.py")):          # each term file by the name of the term it builds: a name that the package makes from a mechanism stands in no file, and the windows of every turn of the run of his message 310 were left out
+        for path in sorted((final.parent / "terms").glob("*.py")):          # each term file by the name of the term it builds: a name that the package makes from a mechanism stands in no file, and the windows of every turn of the run were left out
             try:
                 term = loop._module(path, f"deck_{path.stem}", getattr(source, "HELD", None), source).term
             except Exception:          # a file that does not build: no term of the chain is read from it
@@ -1635,18 +1624,18 @@ FAMILIES = ("a Gaussian width", "a Lorentzian width", "a pedestal")          # w
 
 def width_beside(shape: str, along=None, name: str | None = None, parameter: str | None = None):
     """A width of one value for every curve beside the line, a Gaussian or a Lorentzian: the families of the package
-    since version 0.0.9, `mechanisms.gaussian_width` and `mechanisms.lorentzian_width`, which lived here while the
-    count of row M250 ran on 0.0.8."""
+    since version 0.0.9, `mechanisms.gaussian_width` and `mechanisms.lorentzian_width`, which lived here while a
+    count ran on 0.0.8."""
     from twinfit import mechanisms
     return (mechanisms.gaussian_width if shape == "gaussian" else mechanisms.lorentzian_width)(along=along, name=name, parameter=parameter)
 
 
 def held_at_theory(run: Path, final: Path | None = None, limit: float = 2.0) -> list:
-    """The check of Mercury, his cloud chat's red team of message 259, row M314: each parameter of the final model of a
+    """The check of Mercury: each parameter of the final model of a
     run that is a size over its value of theory, with its distance from one in its own bars, and where that passes
     `limit` the chain fitted again with its term held at one, alone and with each of `FAMILIES` beside it, and with each
     family beside the final model, all free. Each row gives the change of the loop's criterion against the final model,
-    so that a family is kept where it falls by more than 2, the loop's own rule. In BLIND4 the transit stood at 1.150 of
+    so that a family is kept where it falls by more than 2, the loop's own rule. In one blind run the transit stood at 1.150 of
     its theory and the term that it took up was the laser noise, a Gaussian width, which the run never offered: a
     distance alone is no detector, since a fifth of the draws with no term missing raise it, and the criterion is the
     test. Nothing where the chain cannot be fitted again."""
@@ -1657,9 +1646,8 @@ def held_at_theory(run: Path, final: Path | None = None, limit: float = 2.0) -> 
 def beam_bar_of(run: Path) -> float | None:
     """The bar that the radius of the beam puts on a size over its theory, from the first description of a run that
     gives the beam with its uncertainty: twice the relative uncertainty of the radius, since the size of the transit
-    goes as one over its square. None where no description gives it. Without it the distance of BLIND4's transit from
-    its theory was said in the fit's bar alone, 7.6 where the beam of 43 +- 1 um makes it 3.0 (the red team of his
-    message 260)."""
+    goes as one over its square. None where no description gives it. Without it the distance of one blind run's transit from
+    its theory was said in the fit's bar alone, 7.6 where the beam of 43 +- 1 um makes it 3.0."""
     import tomllib
     for path in sorted(Path(run).rglob("description.toml")):
         try:
@@ -1675,8 +1663,7 @@ def checked(problem, result, terms: list, limit: float = 2.0, theory_bar: float 
     """`held_at_theory` on a chain given as its first model, its fit and its terms, (name, Mechanism): what toy/mercury.py
     counts on draws. A term that gives its theory, `theory = (centre, bar)`, is read against it, and else against one
     with `theory_bar`: the distance counts the fit's bar and the theory's together, since a theory known to 4.7 per
-    cent read in the fit's bar alone raised the check on a quarter of the draws that lack no term (the red team of his
-    message 260). Nothing where a term of the chain does not end."""
+    cent read in the fit's bar alone raised the check on a quarter of the draws that lack no term. Nothing where a term of the chain does not end."""
     from twinfit import fit, loop, mechanisms
     from twinfit.refine import develop_one
     chain = [(problem, result)]
@@ -1744,7 +1731,7 @@ def _sweep_slide(title: str, curves: dict, names: list, said: str, foot: str, un
         top.set_ylim(-0.12, 1.15)
         low = fig.add_axes([left + j * (width + gap), low_base, width, 0.18])
         low.plot(x, z, ".", ms=1.5, alpha=0.15, color=pages.GREY, rasterized=True)
-        low.plot(*smooth_mean(x, z), "-", lw=2.2, color=colour)          # 400 points, his message 247: 30 bins were "so unpleasant"
+        low.plot(*smooth_mean(x, z), "-", lw=2.2, color=colour)          # 400 points: 30 bins read poorly
         low.axhline(0.0, color=pages.INK, lw=0.8)
         reach = max(4.0, float(np.percentile(np.abs(z), 99.5)))
         low.set_ylim(-reach, reach)
@@ -1845,8 +1832,8 @@ def _how_windows_slide(problem, result, foot: str, words: dict):
 
 
 def smooth_mean(x, z, points: int = 400, share: float = 0.012) -> tuple:
-    """The local mean of the normalized residuals as a smooth curve on `points` abscissae, his message 247: "the line of
-    the residual average has too little points". Each point is the mean of the residuals weighted by a Gaussian of a
+    """The local mean of the normalized residuals as a smooth curve on `points` abscissae, since a line of the
+    residual average needs many points. Each point is the mean of the residuals weighted by a Gaussian of a
     standard deviation `share` of the span of the abscissa, so the curve is dense and follows a structure of the width of
     the line core."""
     import numpy as np
@@ -1901,7 +1888,7 @@ def detected(report: dict, most: int | None = 3, questions: tuple | None = None)
 
 def times_threshold(ratio: float) -> str:
     """An excess over the detection threshold as words: two significant digits, and three near the threshold itself, where
-    "1.0 times the threshold" was called past it (review 47)."""
+    "1.0 times the threshold" was called past it."""
     return f"{ratio:.2f}" if 0.95 <= ratio < 1.1 else plain_number(ratio)
 
 
@@ -1916,8 +1903,8 @@ def phase_strip(fig, current: int, count: int = 8) -> None:
 
 
 def model_said(loop: Path, k: int, words: dict, unit: str = "", why: bool = False) -> list:
-    """The model of one turn as sentences, his message 247: "the model used are not clearly states in each turn..., it's
-    not clear what is fixed, how the joint fits are performed, why". Its components with the turn that added each, what is
+    """The model of one turn as sentences: what is fixed, how the joint fits are performed and why,
+    stated at each turn. Its components with the turn that added each, what is
     held at a value of theory, its global and its local parameters, the samples and the degrees of freedom, and how and
     why the fit is joint."""
     parts = model_parts(Path(loop).parent / "model.py")
@@ -1933,7 +1920,7 @@ def model_said(loop: Path, k: int, words: dict, unit: str = "", why: bool = Fals
     out.append("Local parameters, one value per spectrum: " + (", ".join(own) + f", that is {len(own)} for each of the {records} spectra, {len(own) * records} in all" if own else "none") + ".")
     if intake.get("samples") and read.get("degrees_of_freedom"):
         out.append(f"Data: {intake['samples']} samples in {records} spectra, leaving {read['degrees_of_freedom']} degrees of freedom.")
-    return out + ([words["joint_how"], words["joint_why"]] if why else [])          # said at the first turn alone, and on the slide of its definitions (his message 311: fewer words a slide)
+    return out + ([words["joint_how"], words["joint_why"]] if why else [])          # said at the first turn alone, and on the slide of its definitions
 
 
 def _say(fig, y: float, text: str, colour: str | None = None, weight: str = "normal", size: float | None = None, gap: float = 0.015) -> float:
@@ -1953,8 +1940,7 @@ def plain_number(value: float) -> str:
 
 
 def _model_slide(title: str, points: list, foot: str) -> list:
-    """Phase 1 of a turn: the model stated, as `model_said` writes it, on as many slides as its words ask at sixty each
-    (his message 311)."""
+    """Phase 1 of a turn: the model stated, as `model_said` writes it, on as many slides as its words ask at sixty each."""
     from toy import meeting
     parts = split_points(points)
     figs = []
@@ -1989,8 +1975,7 @@ def _table(fig, top: float, heads: list, rows: list, columns: list, first_width:
 
 def _checks_slide(title: str, loop: Path, k: int, foot: str, words: dict, first: bool = True):
     """Phase 3 of a turn: what the identification and the replicas say of the global parameters of the model, each with
-    the band that the rule of admission sets, and whether the model is admitted. Its definition at the `first` turn alone
-    (his message 311: fewer words a slide)."""
+    the band that the rule of admission sets, and whether the model is admitted. Its definition at the `first` turn alone."""
     from toy import meeting, pages
     ident = phase_file(loop, k, "identify")
     twin = phase_file(loop, k, "twin").get("admission", {})
@@ -2017,7 +2002,7 @@ def _checks_slide(title: str, loop: Path, k: int, foot: str, words: dict, first:
     admitted = bool(twin.get("admitted"))
     verdict = (f"{twin.get('sets', 30)} replicas, fits converged on {100.0 * float(twin.get('ended', 1.0)):.0f} per cent. "
                + ("No value to return: the model has no global parameter." if not params and admitted else "Admitted: the fit returns the values put in." if admitted else "Not admitted: " + ", ".join(twin.get("failed", [])) + "."))
-    _say(fig, max(0.16, min(y, 0.22)), verdict, colour=pages.INK if not params and admitted else meeting.RIGHT if admitted else meeting.WRONG, weight="bold")          # a check with nothing to check is not said to pass (review 39, minor 12)
+    _say(fig, max(0.16, min(y, 0.22)), verdict, colour=pages.INK if not params and admitted else meeting.RIGHT if admitted else meeting.WRONG, weight="bold")          # a check with nothing to check is not said to pass
     meeting.inside(fig, title)
     return fig
 
@@ -2036,12 +2021,12 @@ def _diagnosis_slide(title: str, report: dict, chi: float, foot: str, words: dic
         for j, a in enumerate(answers):
             value = max(a["excess"] / line, 0.02)
             ax.barh(-j, value, height=0.62, color=meeting.WRONG if a.get("beyond_the_twin") else meeting.RIGHT, lw=0)
-            ax.text(max(value, 1.0) * 1.3, -j, times_threshold(value), va="center", fontsize=meeting.LEAST, color=pages.INK)          # the bars as the sentences after them say them (review 48, minor 2)
+            ax.text(max(value, 1.0) * 1.3, -j, times_threshold(value), va="center", fontsize=meeting.LEAST, color=pages.INK)          # the bars as the sentences after them say them
         ax.axvline(1.0, color=pages.INK, lw=1.6, ls="--")
         ax.set_xscale("log")
         ax.set_xlim(0.05, 40.0 * max(1.0, max(a["excess"] / line for a in answers)))
         ax.set_yticks([-j for j in range(len(answers))])
-        ax.set_yticklabels([pages.fill(short_name(f"{ASKED.get(a['question'], a['question'])}: {a['answer']}", 12), 44) for a in answers], fontsize=meeting.LEAST, linespacing=1.0)          # whole: cut at eight words, five bars read "a Gaussian width of 0.3 widths beside ..." (the red team of his message 328, moderate 6)
+        ax.set_yticklabels([pages.fill(short_name(f"{ASKED.get(a['question'], a['question'])}: {a['answer']}", 12), 44) for a in answers], fontsize=meeting.LEAST, linespacing=1.0)          # whole: cut at eight words, five bars read "a Gaussian width of 0.3 widths beside ..."
         ax.set_xlabel("excess / threshold", fontsize=meeting.LEAST)
         ax.tick_params(axis="y", length=0)
         meeting.plain(ax)
@@ -2053,7 +2038,7 @@ def _diagnosis_slide(title: str, report: dict, chi: float, foot: str, words: dic
 
 
 def _families_slide(title: str, report: dict, foot: str, words: dict) -> list:
-    """Phase 5 of a turn, the evidence of every family of statistics (the owner's messages 262 to 265): the excess over the
+    """Phase 5 of a turn, the evidence of every family of statistics: the excess over the
     threshold of each family's reading, the generalised moments of every kernel, the windows, the crossings, the
     derivatives, the ratios and the transformations of the value, beyond the threshold in red, those that read the most
     as many as the slide holds with their names apart, and on a slide of their own the candidates that the readings
@@ -2088,7 +2073,7 @@ def _families_slide(title: str, report: dict, foot: str, words: dict) -> list:
     if matched:
         head = title + ", the shapes they point to"
         fig = _frame(head, foot, 5)
-        _points(fig, [words["families_lead"]] + [f"{short_name(a['answer'], 16)}: {times_threshold(a['excess'] / line)} times the threshold." for a in matched], fig.below - 0.04, size=meeting.LEAST, gap=0.012)          # whole: two of them read alike when cut at nine words (the red team of his message 328, moderate 6)
+        _points(fig, [words["families_lead"]] + [f"{short_name(a['answer'], 16)}: {times_threshold(a['excess'] / line)} times the threshold." for a in matched], fig.below - 0.04, size=meeting.LEAST, gap=0.012)          # whole: two of them read alike when cut at nine words
         meeting.inside(fig, head)
         out.append(fig)
     return out
@@ -2098,11 +2083,11 @@ FAMILY_ROW = 0.10          # the height of the row of one family on its slide, a
 
 
 def candidate_said(j: int, c: dict, line: float, short: bool = False) -> str:
-    """One generic term that twinfit proposes for the model, as a sentence with its numbers, his message 250: "you didn't
-    explain the proposal of 3 candidate terms for the model before choosing". What it stands for and how far beyond the
+    """One generic term that twinfit proposes for the model, as a sentence with its numbers, so that the
+    proposal of three candidate terms is explained before one is chosen. What it stands for and how far beyond the
     threshold its deviation lies, its size fitted to the spectra with what it takes off the chi square, and the largest
     bias of a global parameter on the replicas without it and with it, but with `short`, where the table of the next slide
-    holds the biases (his message 311: fewer words a slide)."""
+    holds the biases."""
     package = c.get("the_term_of_the_package") or {}
     said = f"{j}. {c['term']}, of the kind {c.get('stands_for') or 'that the residuals give'}, at {times_threshold(c.get('excess_in_the_report', float('nan')) / line)} times the threshold" + (", beyond the replicas." if c.get("beyond_the_twin") else ", within the replicas.")
     if package.get("stands") and package.get("bar"):
@@ -2119,8 +2104,8 @@ def candidate_said(j: int, c: dict, line: float, short: bool = False) -> str:
 
 def _proposals_slide(title: str, report: dict, candidates: list, foot: str, words: dict, part: int = 0):
     """Phase 6 of a turn, before the table that compares them: how twinfit makes its three proposals for the model, and
-    each of them in a sentence by `candidate_said`, his message 250. With `part` 1 the first two, with 2 the third, each
-    on a slide of its own (his message 311)."""
+    each of them in a sentence by `candidate_said`. With `part` 1 the first two, with 2 the third, each
+    on a slide of its own."""
     from toy import meeting, pages
     if part:
         title = f"{title}, {part} of 2"
@@ -2136,11 +2121,11 @@ def experiment_said(proposal: dict) -> str:
     that it moves the error of the known parameters, where the package measured it."""
     factor = proposal.get("error_over_that_under_the_records")
     moved = f" On the twin, the error of the known parameters times {factor:.2f}." if isinstance(factor, (int, float)) else ""
-    return f"{str(proposal.get('his_kind', 'a change')).capitalize()}, {proposal.get('lever', '')}: {proposal.get('words', '')}.{moved}"
+    return f"{str(proposal.get('kind_in_words') or proposal.get('his_kind', 'a change')).capitalize()}, {proposal.get('lever', '')}: {proposal.get('words', '')}.{moved}"
 
 
 def _experiment_slide(title: str, table: dict, foot: str, words: dict):
-    """The end of a turn, his message 310: the three proposals for the experiment that the report of the model gives, a
+    """The end of a turn: the three proposals for the experiment that the report of the model gives, a
     better setup, a better characterisation of it or a better data collection, each measured on the twin."""
     from toy import meeting, pages
     fig = _frame(title, foot, 8)
@@ -2149,13 +2134,13 @@ def _experiment_slide(title: str, table: dict, foot: str, words: dict):
         _points(fig, [words["experiment_none"]], fig.below - 0.03, width=0.90)
         meeting.inside(fig, title)
         return fig
-    y = _say(fig, fig.below - 0.01, words["experiment_read"])          # a figure in the place of three sentences, his message 311
+    y = _say(fig, fig.below - 0.01, words["experiment_read"])          # a figure in the place of three sentences
     ax = fig.add_axes([0.50, meeting.BASE, 0.42, y - meeting.BASE - 0.02])          # half the sheet for the labels, a lever of 33 letters at 21.5 points left a sheet at 0.42
     ratios = [float(p["error_over_that_under_the_records"]) for p in chosen]
     ax.barh(range(len(chosen)), ratios, color=[meeting.PALETTE[j] for j in range(len(chosen))])
     ax.axvline(1.0, color=pages.INK, lw=2)
     ax.set_yticks(range(len(chosen)))
-    ax.set_yticklabels([f"{j}. {p.get('lever', '')}\n" + str(p.get("his_kind", "")).replace("a better ", "") for j, p in enumerate(chosen, 1)], fontsize=meeting.LEAST)          # two lines a proposal, its lever whole: three lines a proposal lay on one another under a sentence of two lines (the report of the blind run of 0.1.0rc16)          # the change on two lines at most, and its kind, setup, characterization or data collection, under it
+    ax.set_yticklabels([f"{j}. {p.get('lever', '')}\n" + str(p.get("kind_in_words") or p.get("his_kind", "")).replace("a better ", "") for j, p in enumerate(chosen, 1)], fontsize=meeting.LEAST)          # two lines a proposal, its lever whole: three lines a proposal lay on one another under a sentence of two lines          # the change on two lines at most, and its kind, setup, characterization or data collection, under it
     ax.invert_yaxis()
     for j, r in enumerate(ratios):          # each value right of its bar and of the line of no change, on its row
         ax.text(max(r, 1.0) + 0.04, j, f"× {r:.2f}", va="center", fontsize=meeting.LEAST, color=pages.INK)
@@ -2168,17 +2153,17 @@ def _experiment_slide(title: str, table: dict, foot: str, words: dict):
 
 def package_slides(where: Path, k: int) -> list:
     """The slides of the package's own visual log for model `k` of a step, its equation and what each of its terms does
-    to the curves, his message 309, read from the loop folder `where` that the step kept: none where that loop wrote no
+    to the curves, read from the loop folder `where` that the step kept: none where that loop wrote no
     equations.json, as a run of a version before 0.1.0rc8 did."""
     from twinfit import log as package_log
     import matplotlib.pyplot as plt
     if not (Path(where) / "equations.json").is_file():
         return []
-    home = Path(where).parent          # steps/NN of a run keeps no description: the project's, from the run's own folder (the dry run of the report of message 310)
+    home = Path(where).parent          # steps/NN of a run keeps no description: the project's, from the run's own folder (the dry run of the report)
     run = package_log.read_run(home, next(iter(sorted(home.parent.parent.glob("*/description.toml"))), None))
     with plt.rc_context(package_log._rc()):
         figs = package_log.slides_equation(run, k) + [package_log.slide_effects(run, k)]          # every term of the equation, on as many slides as it asks
-    for fig in figs:          # the package numbers its own eight phases from the records, and a turn of the analyst its eight from the model: the corner says whose (the red team of message 310)
+    for fig in figs:          # the package numbers its own eight phases from the records, and a turn of the analyst its eight from the model: the corner says whose
         for x in fig.texts:
             if " phase " in x.get_text() and x.get_text().startswith("model "):
                 x.set_text("twinfit's own visual log, " + x.get_text().replace("  ·  phase", ", its phase"))
@@ -2186,10 +2171,10 @@ def package_slides(where: Path, k: int) -> list:
 
 
 def _candidates_slide(title: str, report: dict, candidates: list, foot: str, words: dict, first: bool = True):
-    """Phase 6 of a turn, his message 247: "how the new terms are chosen to be attempted". Each generic term that twinfit
+    """Phase 6 of a turn: how the new terms are chosen to be tried. Each generic term that twinfit
     built for a detected deviation, with its excess over the threshold, its fitted size over its uncertainty, its gain in
     chi square, and the largest bias of a global parameter on the replicas without the term and with it, in scatters. Its
-    explanation at the `first` turn, and at the others its key alone (his message 311: fewer words a slide)."""
+    explanation at the `first` turn, and at the others its key alone."""
     from toy import meeting, pages
     fig = _frame(title, foot, 6)
     intro = pages.wrapped(words["candidates"] if first else words["candidates_key"], meeting.LEAST, 0.90 * meeting.SIZE[0] / pages.SIZE[0])
@@ -2204,10 +2189,10 @@ def _candidates_slide(title: str, report: dict, candidates: list, foot: str, wor
                       for v in c.get("known_parameters", {}).values() if v.get("without_the_term", {}).get("scatter") and v.get("with_the_term", {}).get("scatter")]
             worst = max(biases) if biases else None
             rows.append([c["term"], times_threshold(c.get("excess_in_the_report", float("nan")) / line),
-                         plain_number(package["gain_in_chi_square"]) if package.get("stands") and package.get("gain_in_chi_square") is not None else "none", "none" if worst is None else f"{plain_number(worst[0])} to {plain_number(worst[1])}"])          # the gain of the term that is fitted, or none where no term of one size is, as the proposal says (review 40, moderate 6)
+                         plain_number(package["gain_in_chi_square"]) if package.get("stands") and package.get("gain_in_chi_square") is not None else "none", "none" if worst is None else f"{plain_number(worst[0])} to {plain_number(worst[1])}"])          # the gain of the term that is fitted, or none where no term of one size is, as the proposal says
             colours.append(meeting.WRONG if c.get("beyond_the_twin") else None)
-        y = _table(fig, y, ["generic term", "excess /\nthreshold", "$\\chi^2$\ngain", "bias of a\nparameter"], rows, [0.05, 0.50, 0.65, 0.81], 0.43, colours)          # chi-squared written as LaTeX writes it (his message 314)
-        tail = (words["candidates_foot"] if any(row[3] != "none" for row in rows) else words["candidates_foot_unread"]) if first else ""          # "none, none, none" said where the model has no global parameter (review 44, minor 6)
+        y = _table(fig, y, ["generic term", "excess /\nthreshold", "$\\chi^2$\ngain", "bias of a\nparameter"], rows, [0.05, 0.50, 0.65, 0.81], 0.43, colours)          # chi-squared written as LaTeX writes it
+        tail = (words["candidates_foot"] if any(row[3] != "none" for row in rows) else words["candidates_foot_unread"]) if first else ""          # "none, none, none" said where the model has no global parameter
     else:
         tail = words["candidates_none"] if report else words["diagnosis_none"]
     if tail:
@@ -2234,12 +2219,12 @@ CLOSE = 0.8          # two settings whose excesses lie within this share of each
 
 def close_call(report: dict, problem=None) -> str:
     """Where the data rank two settings of the design almost alike, the sentence that says so, with how closely the two
-    settings go together across the records: the choice between them rests on the physics of the term, his message 257.
+    settings go together across the records: the choice between them rests on the physics of the term.
     Empty where one setting leads clearly, or where the report names one alone."""
     import numpy as np
     keys = [] if problem is None else list(problem.records[0].design)
     named = settings_named(report, keys) if problem is not None else [(a["answer"], float(a["excess"])) for a in sorted(report.get("answers", []), key=lambda a: -a["excess"]) if a["question"] == "along" and a.get("beyond_the_twin")]
-    if len(named) < 2 or named[1][1] < CLOSE * named[0][1] or named[0][1] <= 0:          # both past the threshold (review 42, minor 8)
+    if len(named) < 2 or named[1][1] < CLOSE * named[0][1] or named[0][1] <= 0:          # both past the threshold
         return ""
     (a, ea), (b, eb) = named[:2]
     line = threshold_of(report)
@@ -2252,8 +2237,8 @@ def close_call(report: dict, problem=None) -> str:
 
 def report_asked(report: dict, candidates: list) -> bool | None:
     """Whether the report of a model asked for a term: one of its proposals stands beyond the replicas. None where the
-    report was not computed. Turn 3 of BLIND4 showed its deviations and its term as the algorithm's choice where every
-    proposal stood within the replicas, and turn 3 of BLIND3 where no report was computed (review 44, moderate 2)."""
+    report was not computed. Turn 3 of one blind run showed its deviations and its term as the algorithm's choice where every
+    proposal stood within the replicas, and turn 3 of another blind run where no report was computed."""
     if not report:
         return None
     return any(c.get("beyond_the_twin") for c in candidates)
@@ -2261,9 +2246,9 @@ def report_asked(report: dict, candidates: list) -> bool | None:
 
 def page_of(run: Path, wrote: str, on: int | None = None, lines: bool = False, pattern: str = CHOICE) -> str:
     """The analyst's own words on the step that wrote a term, the section of its page under which the brief asks why: the
-    page whose first line names the term. The reason in a term's file was written while a report was read, and on BLIND4
-    turn 3 the page corrects it, "The report of model 2 asks for no term" (review 45, minor 3). Else, with `on`, the page
-    of the step of that model, where the brief asks the choice of the next term: the run of his message 310 named its
+    page whose first line names the term. The reason in a term's file was written while a report was read, and in turn 3 of one
+    blind run the page corrects it, "The report of model 2 asks for no term". Else, with `on`, the page
+    of the step of that model, where the brief asks the choice of the next term: one run named its
     terms by their files. Nothing where no page names the term."""
     steps = steps_of(run)
     for _, _, folder in steps:
@@ -2302,7 +2287,7 @@ def experiment_words(table: dict) -> list:
 def chosen_among(named: list, wrote: str) -> int | None:
     """Which of the proposals the term written is, counted from 1, by its name, or None where it is none of them."""
     w = " ".join(str(wrote or "").lower().split())
-    if len(w.split()) < 2:          # an empty or one-word name is no term: it read as proposal 1 (the red team of his message 333)
+    if len(w.split()) < 2:          # an empty or one-word name is no term: it read as proposal 1
         return None
     for i, n in enumerate(named, 1):
         m = " ".join(str(n).lower().split())
@@ -2314,7 +2299,7 @@ def chosen_among(named: list, wrote: str) -> int | None:
 def answer_in_its_words(run: Path) -> list:
     """The summary of the analyst's answer, `answer.json` of the run, in its sentences: its terms, their widths and what
     it says that the traces could not tell apart. The closing slides gave the procedure's own reading and left the
-    analyst's caveats out (the red team of his message 328)."""
+    analyst's caveats out."""
     import re
     path = Path(run) / "answer.json"
     if not path.exists():
@@ -2325,7 +2310,7 @@ def answer_in_its_words(run: Path) -> list:
 
 def red_team_of(run: Path, n: int, lines: bool = True) -> str:
     """What the red team of the analyst said of term file `n`, the section of the page of a step whose heading names it,
-    "Red team of term 01": the slides of the run cited it and did not show it (the red team of his message 328)."""
+    "Red team of term 01": the slides of the run cited it and did not show it."""
     for _, _, folder in steps_of(run):
         said = section_of(Path(folder) / "step.md", rf"\bred team of term {n:02d}\b", lines)
         if said:
@@ -2335,7 +2320,7 @@ def red_team_of(run: Path, n: int, lines: bool = True) -> str:
 
 def clauses(sentence: str, most: int = 60) -> list:
     """A sentence of the analyst in parts of at most `most` words, cut after a comma or a semicolon where it runs longer:
-    one sentence of 86 words stood alone on a slide of the run of message 310."""
+    one sentence of 86 words stood alone on a slide of the run."""
     words = sentence.split()
     if len(words) <= most:
         return [sentence]
@@ -2350,17 +2335,17 @@ def clauses(sentence: str, most: int = 60) -> list:
     return out
 
 
-REASONING = None          # the words of the analyst's reasoning that its slides carry: all of them, on as many slides as they take. At 180, three slides, a derivation was cut in the middle of its sentence, and his message 319 asks the report "really full, in particular with the clear reasoning"
+REASONING = None          # the words of the analyst's reasoning that its slides carry: all of them, on as many slides as they take. At 180, three slides, a derivation was cut in the middle of its sentence, where the report must carry the reasoning in full
 
 
 def reasoning_points(text: str, cap: int | None = REASONING) -> list:
-    """The analyst's reasoning of a step as points of slides, his message 311: "the clear reasoning and clear decision
-    making process". Each paragraph a point, each row of a table a point of its cells, the marks of the page taken off,
+    """The analyst's reasoning of a step as points of slides: the reasoning and the decision, in
+    full. Each paragraph a point, each row of a table a point of its cells, the marks of the page taken off,
     every word of it, or up to `cap` words with the last point cut at a word with three dots where the page goes on."""
     import re
     points = []
     runs = []
-    for block in re.split(r"\n\s*\n", text or ""):          # a block in runs of table lines and of text lines: a table written right under a paragraph is a table all the same (the run of message 310)
+    for block in re.split(r"\n\s*\n", text or ""):          # a block in runs of table lines and of text lines: a table written right under a paragraph is a table all the same, as a run showed
         for x in (x.strip() for x in block.splitlines() if x.strip()):
             if runs and runs[-1][0] == x.startswith("|") and runs[-1][2] is block:
                 runs[-1][1].append(x)
@@ -2369,20 +2354,20 @@ def reasoning_points(text: str, cap: int | None = REASONING) -> list:
     for table, lines, _ in runs:
         if table:
             rows = [[c.strip() for c in x.strip("|").split("|")] for x in lines if not re.fullmatch(r"\|[\s|:-]+\|?", x)]
-            if rows and len(rows[0]) > 2:          # each value with the name of its column, where a row of six numbers read as numbers alone (the red team of his message 328)
+            if rows and len(rows[0]) > 2:          # each value with the name of its column, where a row of six numbers read as numbers alone
                 points += [", ".join(f"{h} {c}" if h else c for h, c in zip(rows[0], row)) for row in rows[1:]]
             else:
                 points += [": ".join(row) for row in rows[1:]]          # the head of a table names its columns, which each row then says
         elif lines:
             group = []
-            for sentence in (part for whole in re.split(r"(?<=[.!?])\s+", " ".join(lines)) for part in (clauses(whole) if len(whole.split()) > 90 else [whole])):          # a long paragraph in points of whole sentences, of 60 words at most where its sentences allow, a longer sentence whole on its own up to 90 words, more than a slide holds only then cut at its commas: cut at 60, sentences ran across two slides (the red team of his message 333, severe 2)
+            for sentence in (part for whole in re.split(r"(?<=[.!?])\s+", " ".join(lines)) for part in (clauses(whole) if len(whole.split()) > 90 else [whole])):          # a long paragraph in points of whole sentences, of 60 words at most where its sentences allow, a longer sentence whole on its own up to 90 words, more than a slide holds only then cut at its commas: cut at 60, sentences ran across two slides
                 if group and len(" ".join(group + [sentence]).split()) > 60:
                     points.append(" ".join(group))
                     group = []
                 group.append(sentence)
             points.append(" ".join(group))
     joined = []
-    for point in points:          # a point that opens a list, on a colon, keeps its items with it on one slide: the list began on the next slide (the red team of his message 333)
+    for point in points:          # a point that opens a list, on a colon, keeps its items with it on one slide: the list began on the next slide
         if joined and joined[-1].rstrip().endswith(":") or joined and joined[-1].count("\n") and not joined[-1].rstrip().endswith((".", "!", "?")) and len(point.split()) <= 15:
             joined[-1] = joined[-1] + "\n" + point
         else:
@@ -2400,26 +2385,26 @@ def reasoning_points(text: str, cap: int | None = REASONING) -> list:
 
 def quote_room(y: float, gloss_lines: int) -> float:
     """The height that a quote of the choice may take below `y`: down to 0.10 of the slide, and higher by the lines of a
-    gloss below it with their gap. The gloss of BLIND4 turn 3 ran onto the foot under a quote that took the room."""
+    gloss below it with their gap. The gloss of turn 3 of one blind run ran onto the foot under a quote that took the room."""
     return y - 0.055 - 0.10 - (0.047 * gloss_lines + 0.01 if gloss_lines else 0.0)
 
 
 def _choice_slide(title: str, d: dict, report: dict, candidates: list, foot: str, words: dict, problem=None, page: str = "", part: int = 0):
     """Phase 7 of a turn: what the report detected and what twinfit proposed, where the data leave the choice to the
     physics, the term that the analyst wrote, and its physical rationale in the analyst's own words. With `part` 1 what
-    the report detected alone, with 2 the term and its rationale, each on a slide of its own (his message 311)."""
+    the report detected alone, with 2 the term and its rationale, each on a slide of its own."""
     from toy import meeting, pages
     if part:
         title = f"{title}, {part} of 2"
     fig = _frame(title, foot, 7)
     from twinfit.loop import ACTIONABLE
-    found = detected(report, 3, ACTIONABLE)          # the deviations that name a term, as the record names them (review 45, moderate 1)
+    found = detected(report, 3, ACTIONABLE)          # the deviations that name a term, as the record names them
     lines = [("Deviations detected by the report: " + ", and ".join(found) + ".") if found else (words["choice_unread"] if not report else "No statistic exceeds the detection threshold.")]
     asked = report_asked(report, candidates)
-    if asked is not True:          # a term that the algorithm does not ask for is said to be the analyst's own, first (review 44, moderate 2)
+    if asked is not True:          # a term that the algorithm does not ask for is said to be the analyst's own, first
         lines.insert(0, words["choice_not_computed"] if asked is None else words["choice_not_asked"])
     if close_call(report, problem):
-        lines.append(close_call(report, problem))          # the generic terms stand on the two slides of phase 6 before it, and the room goes to the physics of the choice (his message 257)
+        lines.append(close_call(report, problem))          # the generic terms stand on the two slides of phase 6 before it, and the room goes to the physics of the choice
     y = _points(fig, lines, fig.below - 0.03, width=0.90, size=meeting.LEAST, gap=0.012) if part != 2 else fig.below - 0.03
     if part == 1:          # what the report detected alone: the term and its rationale on the next slide
         meeting.inside(fig, title)
@@ -2433,7 +2418,7 @@ def _choice_slide(title: str, d: dict, report: dict, candidates: list, foot: str
     quote = fitted_quote(whole, quote_room(y, gloss.count("\n") + 1 if gloss else 0), meeting.LEAST)          # where the report asked for no term, the analyst's page of the step, which says why it went on, with room for the gloss below it
     said = pages.wrapped(quote, meeting.LEAST, 0.90 * meeting.SIZE[0] / pages.SIZE[0])
     fig.text(0.05, y - 0.055, said, fontsize=meeting.LEAST, color=pages.INK, va="top", linespacing=1.15, style="italic")
-    if gloss:          # the analyst's reading set beside the rule of the package, which reads a term asked by the answers past the threshold above (review 48, minor 6)
+    if gloss:          # the analyst's reading set beside the rule of the package, which reads a term asked by the answers past the threshold above
         _say(fig, y - 0.055 - 0.047 * (said.count("\n") + 1) - 0.01, words["choice_gloss"], colour=pages.GREY)
     meeting.inside(fig, title)
     return fig
@@ -2468,7 +2453,7 @@ def facts_of(d: dict, loop: Path, k: int, after: tuple | None, asked: bool | Non
         elif not same:
             bic = "Bayesian information criterion: not comparable, since the data of the two models differ."
     adm = phase_file(*after, "twin").get("admission", {}) if after is not None else {}
-    if d["chain"] is None and asked is False and not met:          # EXAMPLE1 adopted three turns on evidence that shows nothing, with a criterion that did not fall (review 44, moderate 3)
+    if d["chain"] is None and asked is False and not met:          # EXAMPLE1 adopted three turns on evidence that shows nothing, with a criterion that did not fall
         verdict, why, colour = "Not a term", "a test of the model. No proposal of the report stood beyond the replicas at this turn, and the criterion does not fall by more than 2.", pages.GREY
     elif d["chain"] is None and asked is False:
         verdict, why, colour = "Adopted", "by the analyst, by its own protocol. No proposal of the report stood beyond the replicas at this turn, and the criterion falls by more than 2.", meeting.RIGHT
@@ -2495,12 +2480,12 @@ def settings_named(report: dict, keys: list) -> list:
 
 
 def leading_covariate(report: dict, problem, result) -> str | None:
-    """The setting of the design along which the deviation is read, his message 257 on the steps of a decision and the
+    """The setting of the design along which the deviation is read on the steps of a decision and the
     analysis that chooses the models: the one that the report names past its threshold with the largest excess, through
     the questions "changes along" and "along". None where it names none, and no evidence along a setting is then drawn."""
     from twinfit.candidates import covariates_of
     named = settings_named(report, covariates_of(problem))
-    return named[0][0] if named else None          # no setting that the report does not name past its threshold (review 42, moderate 2)
+    return named[0][0] if named else None          # no setting that the report does not name past its threshold
 
 
 def trends_of(problem, result, key: str) -> tuple:
@@ -2532,7 +2517,7 @@ def trend_at(places: dict, place: str, lo: float) -> float | None:
 def straight_fit(z, reading, at=None):
     """The least squares straight line of the readings that are numbers against the setting, at each value of `at`, the
     values of the setting where it is None, or None where fewer than two readings are numbers: a reading is no number
-    where the fit takes a record's share of a band whole (review 43, minor 5)."""
+    where the fit takes a record's share of a band whole."""
     import numpy as np
     z, reading = np.asarray(z, dtype=float), np.asarray(reading, dtype=float)
     at = z if at is None else np.asarray(at, dtype=float)
@@ -2546,13 +2531,12 @@ def straight_fit(z, reading, at=None):
 
 def value_scale(ax, reach: float, size: float = 17.0) -> None:
     """The scale of the windowed sums of a panel of evidence, from -reach to reach: linear, or where the sums reach past
-    20, linear within the band of 2 and logarithmic beyond it, so the band is seen beside sums of hundreds (review 43,
-    minor 4). The marks of the value stand clear of the corner, where the marks of the setting are."""
+    20, linear within the band of 2 and logarithmic beyond it, so the band is seen beside sums of hundreds. The marks of the value stand clear of the corner, where the marks of the setting are."""
     import numpy as np
     ax.set_ylim(-reach, reach)
     if reach > 20.0:
         ax.set_yscale("symlog", linthresh=2.0, linscale=0.6)          # the band of 2 seen, and a decade tall enough for its marks
-        marks = [10.0 ** e for e in range(1, int(np.log10(0.75 * reach)) + 1)]          # a mark at each power of ten, so that a sum of 30 or 60 has marks to be read by (review 44, moderate 4)
+        marks = [10.0 ** e for e in range(1, int(np.log10(0.75 * reach)) + 1)]          # a mark at each power of ten, so that a sum of 30 or 60 has marks to be read by
         decade = ax.get_position().height * ax.figure.get_size_inches()[1] * 72.0 / 2.0 / (0.6 / 0.9 + np.log10(reach / 2.0))          # the height of a decade in points, on this panel
         if decade < 1.25 * size:          # a decade too short for the words of its mark keeps the largest mark alone: a caption that grew took two marks onto one another
             marks = marks[-1:]
@@ -2565,7 +2549,7 @@ def value_scale(ax, reach: float, size: float = 17.0) -> None:
 
 def edges_said(places: dict) -> tuple:
     """The edges of the inner and of the outer band of each place, in widths, as words: "0 to 0.25, 0.5 to 1 and 2 to 4"
-    and "0.25 to 0.5, 1 to 2 and 4 to 8". A title gave the span of a place alone (review 44, minor 2)."""
+    and "0.25 to 0.5, 1 to 2 and 4 to 8". A title gave the span of a place alone."""
     def said(j: int) -> str:
         parts = [f"{bands[j][0]:g} to {bands[j][1]:g}" for bands in places.values() if len(bands) > j]
         return ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1] if parts else ""
@@ -2574,8 +2558,7 @@ def edges_said(places: dict) -> tuple:
 
 def ranking_said(report: dict, keys: list) -> str:
     """The settings that the report names past its threshold, the largest first, each with its excess over the
-    threshold: on turn 1 of BLIND4 a slide drew the deviation along the temperature with no word of why that setting
-    (review 44, minor 4). Nothing where it names none."""
+    threshold: on turn 1 of one blind run a slide drew the deviation along the temperature with no word of why that setting. Nothing where it names none."""
     named = settings_named(report, keys)
     if not named:
         return ""
@@ -2587,7 +2570,7 @@ def ranking_said(report: dict, keys: list) -> str:
 def scale_before(scales: dict, seen: tuple, places: dict) -> float:
     """The half height of the slide of evidence drawn for a model, where one was drawn, at its own phase 5 or as the slide
     after the term of the turn before, or else that of its own sums: the slide after the next term is drawn on it. EXAMPLE1
-    slide 37 took the reach of a slide of phase 5 that was never drawn (review 47, moderate 1)."""
+    slide 37 took the reach of a slide of phase 5 that was never drawn."""
     return scales.get(seen, reach_of(places))
 
 
@@ -2598,33 +2581,33 @@ def reach_of(places: dict) -> float:
 
 
 def _evidence_slide(title: str, problem, result, key: str, foot: str, text: str, phase: int, scale: str = "", ranked: str = "", at_least: float = 0.0):
-    """The evidence of a deviation along a setting of the design, his message 257: for the core, the flanks and the wings,
+    """The evidence of a deviation along a setting of the design: for the core, the flanks and the wings,
     the windowed sum of each spectrum in each band against the setting, the grey band of plus or minus 2 that a complete
     model leaves them in, and the trend of each band as a line and as a number above its panel."""
     import numpy as np
     from toy import meeting, pages
     z, places = trends_of(problem, result, key)
-    reach = max(reach_of(places), at_least)          # the slide after a term on the scale of the slide before it, so that the two are read together (review 44, moderate 4)
+    reach = max(reach_of(places), at_least)          # the slide after a term on the scale of the slide before it, so that the two are read together
     inner, outer = edges_said(places)
-    text = text.format(key=key, inner=inner, outer=outer) + (" " + scale if reach > 20.0 and scale else "") + (" " + ranked if ranked else "")          # the scale said where it is not plain (review 44, moderate 4)
+    text = text.format(key=key, inner=inner, outer=outer) + (" " + scale if reach > 20.0 and scale else "") + (" " + ranked if ranked else "")          # the scale said where it is not plain
     fig = _frame(title, foot, phase)
     top = _say(fig, fig.below - 0.02, text) - 0.07          # room for the one line of each panel's title, and no more
     logx = bool(np.all(z > 0) and z.max() / z.min() > 10.0)
-    along = np.geomspace(z.min(), z.max(), 40) if logx else np.linspace(z.min(), z.max(), 40)          # each line drawn at forty points, so that it stays straight on any scale (review 44, moderate 4)
+    along = np.geomspace(z.min(), z.max(), 40) if logx else np.linspace(z.min(), z.max(), 40)          # each line drawn at forty points, so that it stays straight on any scale
     for j, (place, bands) in enumerate(places.items()):
-        ax = fig.add_axes([0.09 + j * 0.31, 0.19, 0.25, top - 0.19])          # panels as tall as the foot allows: a decade must hold the words of its mark (review 46, moderate 3)
+        ax = fig.add_axes([0.09 + j * 0.31, 0.19, 0.25, top - 0.19])          # panels as tall as the foot allows: a decade must hold the words of its mark
         ax.axhspan(-2.0, 2.0, color=pages.GREY, alpha=0.18, lw=0)
         ax.axhline(0.0, color=pages.INK, lw=0.8)
         for b, (_, _, reading, t) in enumerate(bands):
             colour = meeting.PALETTE[b % len(meeting.PALETTE)]
             ax.plot(z, reading, "os"[b % 2], ms=10, color=colour, ls="none")
             line = straight_fit(z, reading, along)
-            if line is not None:          # the straight fit of the band to the setting (review 42, moderate 3)
+            if line is not None:          # the straight fit of the band to the setting
                 ax.plot(along, line, "-", lw=2.4, color=colour)
         if logx:
             ax.set_xscale("log")
         value_scale(ax, reach, meeting.LEAST)
-        ax.set_title(f"{place}: " + " and ".join(f"{t:+.1f}" for *_, t in bands), fontsize=meeting.LEAST, color=pages.INK, loc="left", pad=8)          # one line, the place and its trends, inner first: the edges stand in the caption, and a second line took the room of the marks at 10 (review 49, moderates 1 and 2)
+        ax.set_title(f"{place}: " + " and ".join(f"{t:+.1f}" for *_, t in bands), fontsize=meeting.LEAST, color=pages.INK, loc="left", pad=8)          # one line, the place and its trends, inner first: the edges stand in the caption, and a second line took the room of the marks at 10
         ax.set_xlabel(key, fontsize=meeting.LEAST)
         if j == 0:
             ax.set_ylabel("windowed sum", fontsize=meeting.LEAST)
@@ -2640,7 +2623,7 @@ def deviation_after(report: dict, later: dict, k: int, names: tuple | None = Non
     """What a term did to the deviation that leads the report it was written for, where that deviation is a place or a
     shape and no setting: its excess over the threshold under the model and under the model that adds the term, each
     from its own report. The record gave the trend of one band along one setting where the deviation it named was the
-    pedestal, at 6000 times the threshold and 0.73 after (review 44, minor 5). Nothing where the leading deviation is
+    pedestal, at 6000 times the threshold and 0.73 after. Nothing where the leading deviation is
     along a setting, which the trend says, or where the later report does not read it."""
     from twinfit.loop import ACTIONABLE
     lead = max((a for a in report.get("answers", []) if a.get("beyond_the_twin") and a["question"] in ACTIONABLE), key=lambda a: a["excess"], default=None)
@@ -2658,8 +2641,7 @@ def deviation_after(report: dict, later: dict, k: int, names: tuple | None = Non
 def trend_said(key: str, before: tuple, after: float | None, k: int, largest_after: tuple | None = None, names: tuple | None = None) -> str:
     """The trend of the band that leads along a setting, under a model and under the model that adds the term, as a
     sentence: what the term did to the evidence that it was written for. `before` is a band of `largest_trend`, and
-    `largest_after` the band of `largest_trend` after the term, said where it is larger than the band quoted (review 42,
-    minor 7). `names` names the two models where they are no models of one chain (minor 9)."""
+    `largest_after` the band of `largest_trend` after the term, said where it is larger than the band quoted. `names` names the two models where they are no models of one chain."""
     place, lo, hi, t = before
     first, second = names or (f"model {k}", f"model {k + 1}")
     said = f"Along {key}, the band from {lo:g} to {hi:g} widths has a trend of {t:+.1f} under {first}"
@@ -2678,7 +2660,7 @@ FOOT_TOP = 0.085          # the height of a slide, from its bottom, that its foo
 def record_gap(heights: list, top: float) -> float:
     """The room between the rows of a record of a decision: 0.014 of the slide's height, or less where the rows would
     then come within `FOOT_CLEAR` of the bottom, never under none. A record of six lines of test ended a line's height
-    above the foot of the slide (review 43, minor 6)."""
+    above the foot of the slide."""
     room = top - FOOT_CLEAR - sum(heights)
     return max(0.0, min(0.014, room / max(len(heights) - 1, 1)))
 
@@ -2686,7 +2668,7 @@ def record_gap(heights: list, top: float) -> float:
 def quoted_within(words: list, room: float, size: float, share: float) -> str:
     """The words of a quote between quotation marks, wrapped to `share` of the slide's width at `size` points, at most
     QUOTE of them and fewer where their lines would take more than `room` of the slide's height, with ... where they are
-    cut. The record of the run added to the slide of the termination took the reason of BLIND4 onto its foot."""
+    cut. The record of the run added to the slide of the termination took the reason of one blind run onto its foot."""
     from toy import pages
     most = max(int(room / (0.058 * size / 24.0 * 1.2 / 1.25)), 1)
     n = min(len(words), QUOTE)
@@ -2699,23 +2681,23 @@ def quoted_within(words: list, room: float, size: float, share: float) -> str:
 
 def deviations_said(report: dict, words: dict) -> str:
     """The deviations of a report as the record of a decision says them: the two largest past the threshold, and how many
-    more the slide of the diagnosis shows, so that two are not read as the whole list. On BLIND4 the record of turn 2
+    more the slide of the diagnosis shows, so that two are not read as the whole list. In one blind run the record of turn 2
     named the density and the temperature, and its diagnosis showed the wings past the threshold as well."""
     from twinfit.loop import ACTIONABLE
     found = detected(report, 2, ACTIONABLE)          # the answers that name a term, as the package counts them: a family of statistics seen past its line names none
     more = len(detected(report, None, ACTIONABLE)) - len(found)
     if found:
-        return "The report detects a deviation " + ", and ".join(found) + (f", and {said_number(more)} more {'answers' if more > 1 else 'answer'} of the report past the threshold" if more else "") + "."          # the diagnosis draws five statistics, and not every answer (review 45, moderate 1)
+        return "The report detects a deviation " + ", and ".join(found) + (f", and {said_number(more)} more {'answers' if more > 1 else 'answer'} of the report past the threshold" if more else "") + "."          # the diagnosis draws five statistics, and not every answer
     return words["choice_unread"] if not report else "The report detects no deviation above the threshold."
 
 
-SPLIT_ABOVE = 60          # the words of sentences above which a slide of a turn goes on two halves, each on a slide of its own (his message 311), 60 as his message 149 asks of a page, where 80 left 31 of 140 slides above it (review 87, moderate 2)
+SPLIT_ABOVE = 60          # the words of sentences above which a slide of a turn goes on two halves, each on a slide of its own, 60 the most for a page, where 80 left 31 of 140 slides above it
 
 
 def in_halves(make, *args, **kwargs) -> list:
     """A slide of a turn as `make` draws it, whole where its sentences hold `SPLIT_ABOVE` words at most, else its two
     halves, `make(..., part=1)` and `make(..., part=2)`, each on a slide of its own: every sentence kept, fewer on each
-    slide (his message 311: "split them on multiple slides")."""
+    slide."""
     import matplotlib.pyplot as plt
     whole = make(*args, **kwargs)
     if slide_words([whole])["sentences"][0] <= SPLIT_ABOVE:
@@ -2725,17 +2707,17 @@ def in_halves(make, *args, **kwargs) -> list:
 
 
 def _record_slide(title: str, d: dict, k: int, turn: int, report: dict, candidates: list, chi: float, facts: dict, foot: str, words: dict, trend: str = "", name: str | None = None, part: int = 0):
-    """The decision of a turn in one view, his message 248: "The log has to tell a (clear, and data-driven and physics-driven
-    decision making!!) story". The evidence that the data give, the hypothesis that the physics gives, the test that the
+    """The decision of a turn in one view: a clear story of the decision, driven
+    by the data and by the physics. The evidence that the data give, the hypothesis that the physics gives, the test that the
     statistics give, and the verdict with the model that the next turn starts from. With `part` 1 the evidence and the
     hypothesis alone, with 2 the test and the verdict, each on a slide of its own where the whole holds more words than
-    one slide should (his message 311)."""
+    one slide should."""
     from toy import meeting, pages
     if part:
         title = f"{title}, {part} of 2"
     fig = _frame(title, foot)
-    evidence = [f"Reduced chi-squared of {name or f'model {k}'}: {chi:.3f}.", deviations_said(report, words)]          # a step's model by its step: every loop of EXAMPLE1 starts at a model 0 (review 44)
-    lead = next((c for c in candidates if c.get("beyond_the_twin")), None)          # a proposal within the replicas is no deviation of the data, and its bias is not quoted (review 44, moderate 2)
+    evidence = [f"Reduced chi-squared of {name or f'model {k}'}: {chi:.3f}.", deviations_said(report, words)]          # a step's model by its step: every loop of EXAMPLE1 starts at a model 0
+    lead = next((c for c in candidates if c.get("beyond_the_twin")), None)          # a proposal within the replicas is no deviation of the data, and its bias is not quoted
     if report and lead is None:
         evidence.append(words["record_not_asked"])
     biases = [(abs(v["without_the_term"]["bias"]) / v["without_the_term"]["scatter"], abs(v["with_the_term"]["bias"]) / v["with_the_term"]["scatter"], name)
@@ -2748,13 +2730,13 @@ def _record_slide(title: str, d: dict, k: int, turn: int, report: dict, candidat
     if back:
         test.append(f"Every value comes back within {max(abs(v['bias_in_scatters']) for v in back.values()):.2f} scatters on {facts['cand'].get('read', 30)} replicas that contain the term.")
     if facts["bic"]:
-        test.append(facts["bic"] if "not comparable" in facts["bic"] else facts["bic"].replace("Bayesian information criterion: ", "The Bayesian information criterion ").replace(", where a decrease of more than 2 is required.", ", where a fall of more than 2 is required."))          # a rise reads as a rise against the rule (review 42, moderate 5)
+        test.append(facts["bic"] if "not comparable" in facts["bic"] else facts["bic"].replace("Bayesian information criterion: ", "The Bayesian information criterion ").replace(", where a decrease of more than 2 is required.", ", where a fall of more than 2 is required."))          # a rise reads as a rise against the rule
     if facts["admitted"] is not None:
         test.append("The replicas admit the enlarged model." if facts["admitted"] else "The replicas do not admit the enlarged model.")
-    if trend:          # what the term did to the evidence that it was written for, his message 257
+    if trend:          # what the term did to the evidence that it was written for
         test.append(trend)
     if d["chain"] is None:
-        nxt = "The model stays as it was." if facts["verdict"] == "Not a term" else "The next step starts from the model that the analyst adopted."          # a test of the model adopts none (review 45, minor 4)
+        nxt = "The model stays as it was." if facts["verdict"] == "Not a term" else "The next step starts from the model that the analyst adopted."          # a test of the model adopts none
     else:
         nxt = f"Turn {turn + 1} starts from model {k + 1}." if d["kept"] else f"The model stays model {k}."
     def laid(test: list) -> tuple:
@@ -2762,8 +2744,8 @@ def _record_slide(title: str, d: dict, k: int, turn: int, report: dict, candidat
                 (words["record_heads"][2], " ".join(test) or "No statistical test was recorded.", pages.INK), (words["record_heads"][3], f"{facts['verdict']}: {facts['why']} {nxt}", facts["colour"])]
         bodies = [pages.wrapped(text, meeting.LEAST, 0.68 * meeting.SIZE[0] / pages.SIZE[0], "bold" if j == 3 else "normal") for j, (_, text, _) in enumerate(rows)]
         heads = [pages.wrapped(head, meeting.LEAST, 0.22 * meeting.SIZE[0] / pages.SIZE[0], "bold") for head, _, _ in rows]
-        return rows, bodies, heads, [0.044 * max(body.count("\n") + 1, head.count("\n") + 1) for body, head in zip(bodies, heads)]          # each row as tall as its body or its wrapped head, at the height of a line as it is drawn, measured on BLIND4
-    if part == 1:          # the first half leaves the biases to the table of the proposals, which shows them (his message 311)
+        return rows, bodies, heads, [0.044 * max(body.count("\n") + 1, head.count("\n") + 1) for body, head in zip(bodies, heads)]          # each row as tall as its body or its wrapped head, at the height of a line as it is drawn, measured in one blind run
+    if part == 1:          # the first half leaves the biases to the table of the proposals, which shows them
         evidence = [x for x in evidence if not x.startswith("On the replicas, a deviation of this kind left unmodelled biases")]
     rows, bodies, heads, heights = laid(test if not (part and trend) else test[:-1] + [trend.split(". ")[0].rstrip(".") + "."])          # a half keeps the first sentence of the trend, which the slide of evidence before it holds whole
     for shorter in ([trend.split(". ")[0].rstrip(".") + "."], []) if trend and not part else ():          # a record too long for its slide keeps the first sentence of its trend, then none: the whole stands on the slide of evidence before it
@@ -2785,8 +2767,7 @@ def _decision_slide(title: str, d: dict, loop: Path, k: int, after: tuple | None
     """Phase 8 of a turn: the new term on replicas that contain it, analysed by the whole procedure, the gain in chi square
     on the data beside the replicas, the Bayesian information criterion against its rule, whether the replicas admit the
     enlarged model, and the verdict. `after` is the loop and the model of the enlarged model, where it was fitted. With
-    `part` 1 the replicas that contain the term alone, with 2 the criterion, the admission and the verdict (his message
-    311)."""
+    `part` 1 the replicas that contain the term alone, with 2 the criterion, the admission and the verdict."""
     from toy import meeting, pages
     if part:
         title = f"{title}, {part} of 2"
@@ -2819,9 +2800,9 @@ def _decision_slide(title: str, d: dict, loop: Path, k: int, after: tuple | None
 
 
 def recorded_model(loop: Path, where: Path, k: int) -> int | None:
-    """The model of a loop on his recorded traces whose chain of terms is that of model k of `where`, the loop of the
-    synthetic traces, or None where the loop on his traces kept no such model: his message 288, each model of a run shown
-    on his traces too."""
+    """The model of a loop on the author's recorded traces whose chain of terms is that of model k of `where`, the loop of the
+    synthetic traces, or None where the loop on the author's traces kept no such model: each model of a run is shown
+    on the author's traces too."""
     chain = chain_of(where, k)
     found = [j for j in range(len(chain) + 2) if (Path(loop) / f"model_{j}.json").exists() and chain_of(loop, j) == chain]
     return found[0] if found else None
@@ -2839,7 +2820,7 @@ def _normalized_slide(title: str, stages: list, foot: str, unit: str):
         z = np.concatenate([v[3] for v in curves_of(where, k).values()])
         ax.plot(x, z, ".", ms=2, alpha=0.08, color=pages.GREY, rasterized=True)
         inner = (x >= np.percentile(x, 1)) & (x <= np.percentile(x, 99))
-        ax.plot(*smooth_mean(x[inner], z[inner]), "-", lw=2.5, color=meeting.PALETTE[0])          # the dense local mean, his message 247
+        ax.plot(*smooth_mean(x[inner], z[inner]), "-", lw=2.5, color=meeting.PALETTE[0])          # the dense local mean
         ax.axhline(0.0, color=pages.INK, lw=1.0)
         reach = max(5.0, float(np.percentile(np.abs(z), 99.5)))
         ax.set_ylim(-reach, reach)
@@ -2862,7 +2843,7 @@ def said_of(artist) -> str:
 
 def slide_words(figs: list) -> dict:
     """The words of each slide, every text drawn on it numbers and names of axes included, as a reader counts them, and
-    the foot of each: what row M370 reads of a deck."""
+    the foot of each: what a check of a deck reads."""
     import re
     words, feet, titles, sentences = [], [], [], []
     for fig in figs:
@@ -2873,13 +2854,13 @@ def slide_words(figs: list) -> dict:
         own = [x.get_text() for x in fig.texts if x.get_visible() and x.get_text() not in (titles[-1].replace(" ", "\n"), feet[-1]) and x.get_text().replace("\n", " ") != titles[-1]
                and 0.08 <= x.get_position()[1] <= 0.92]          # the frame of a slide, its corner, the strip of its phases and its foot, in the bands at its top and its bottom, is no sentence
         own += [x.get_text() for ax in fig.axes for x in ax.texts if x.get_visible()] + [said_of(c) for ax in fig.axes for table in ax.tables for c in table.get_celld().values()]
-        sentences.append(sum(1 for x in own for w in x.split() if re.search(r"[A-Za-z]", w)))          # a word holds a letter: the signs of a formula and the numbers are no words          # what a reader reads as sentences and tables: the title, the foot, the marks of the phases, the numbers along the axes and the keys left out (his message 311)
+        sentences.append(sum(1 for x in own for w in x.split() if re.search(r"[A-Za-z]", w)))          # a word holds a letter: the signs of a formula and the numbers are no words          # what a reader reads as sentences and tables: the title, the foot, the marks of the phases, the numbers along the axes and the keys left out
     return {"titles": titles, "words": words, "feet": feet, "sentences": sentences}
 
 
 def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = None, visual: bool = False) -> list:
-    """A blind run as slides for a reader who knows neither the line nor the package, his messages 239, 243 and 247: "the
-    whole point of the report is to make clear the decision making process... don't give anything for granted". In the
+    """A blind run as slides for a reader who knows neither the line nor the package, whose
+    point is to make the decision making clear and to take nothing for granted. In the
     look of the slides of the group meeting, by `toy/meeting.py`: the question, the physical problem, what the agent was
     told and what was hidden, the two modes of use, the eight phases of a turn, the first model and why, and the terms
     the phases use, each defined. Then each turn phase by phase: its model with what is fixed, global and local, its joint
@@ -2902,11 +2883,11 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
         raise SystemExit(f"REFUSED: {run} keeps no model in any step: no slide has anything to show")
     words = tomllib.loads((Path(root) / "toy" / "words.toml").read_text())
     mine = dict(words["run_slides"], **(words["run_slides_by_hand"] if ran.get("by_hand") else {}))
-    mine_recorded = final_loop(Path(recorded)) if recorded is not None else None          # the loop of the same run on his recorded traces, his message 288          # a walk by hand says what it was, and is no blind test (the walk of 2026-10-20)
+    mine_recorded = final_loop(Path(recorded)) if recorded is not None else None          # the loop of the same run on the author's recorded traces # a walk by hand says what it was, and is no blind test (the walk of 2026-10-20)
     title = run.parent.name if run.name == "live" else run.name
     foot = "twinfit, a blind test on a hidden project." if ran.get("project") else mine["foot"] if ran.get("by_hand") else f"twinfit, a blind test on synthetic traces, draw {ran.get('draw')}."
-    his_foot = mine.get("foot_his", "twinfit, on his 8 recorded traces.")          # a slide of his recorded traces says so at its foot (review 71, moderate 5)
-    texts = []          # the slides made of sentences alone, which the visual form leaves out (his message 297)
+    his_foot = mine.get("foot_his", "twinfit, on the 8 recorded traces.")          # a slide of the author's recorded traces says so at its foot
+    texts = []          # the slides made of sentences alone, which the visual form leaves out
     project = ran.get("project")
     unit = unit_of(run)
     acts = actions_of(next(p for p in (run / "stream.jsonl", run / "stream.jsonl.gz") if p.exists()))
@@ -2914,7 +2895,7 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
     if ran.get("by_hand"):          # a walk by hand keeps no stream of commands: its record says how often it ran the loop (the walk of 2026-10-20)
         tally["package"] = int(ran.get("loops", 0))
     minutes = round(float(ran["seconds"]) / 60) if "seconds" in ran else None
-    ended = "ended by the analyst" if not ran.get("stopped") else "stopped before the analyst ended it, as the slide of its termination says"          # the record of the run says why (review 42, moderate 6)
+    ended = "ended by the analyst" if not ran.get("stopped") else "stopped before the analyst ended it, as the slide of its termination says"          # the record of the run says why
     what = "a hidden project of another field" if project else f"8 synthetic traces of the 5S to 6S line, draw {ran.get('draw')}"
     described = {}
     for path in sorted(run.rglob("description.toml")):
@@ -2957,10 +2938,10 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
     fig = _frame(mine["known_title"], foot)
     if project:
         told = [str(v.get("words", k)) for k, v in described.get("setup", {}).items() if isinstance(v, dict)][:4] or ["the curves and the first model alone"]
-        hidden = ["what the curves hold beyond the first model, and its size: it stands after the answer, at the end"]          # the truth after the answer alone (the fresh red team of 0.1.0rc16, mislead 5)
+        hidden = ["what the curves hold beyond the first model, and its size: it stands after the answer, at the end"]          # the truth after the answer alone
     else:
         told = mine["known"]
-        hidden = mine.get("hidden") or [withheld(words["detail"][str(config["parameter"][n]["enters"])]["short"], config["parameter"][n], w) for const, config in [model.load(Path(root) / "toy", root)] for n, w in truth(const, config).items()]          # what was withheld, and the truth after the answer alone (the fresh red team of 0.1.0rc16, mislead 5). A walk by hand, whose researcher knew the truth, names each term by its symbol (his message 317)
+        hidden = mine.get("hidden") or [withheld(words["detail"][str(config["parameter"][n]["enters"])]["short"], config["parameter"][n], w) for const, config in [model.load(Path(root) / "toy", root)] for n, w in truth(const, config).items()]          # what was withheld, and the truth after the answer alone. A walk by hand, whose researcher knew the truth, names each term by its symbol
     fig.text(0.06, fig.below - 0.02, mine["known_head"], fontsize=BODY, fontweight="bold", color=pages.INK, va="top")
     left_end = _points(fig, told, fig.below - 0.09, width=0.40, size=BODY - 2.0)
     fig.text(0.53, fig.below - 0.02, mine["hidden_head"], fontsize=BODY, fontweight="bold", color=pages.INK, va="top")
@@ -2970,8 +2951,8 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
     meeting.inside(fig, mine["known_title"])
     slides.append(fig)
     texts.append(fig)
-    slides.append(_modes_slide(mine["use_title"], foot, mine, by_hand=bool(ran.get("by_hand"))))          # with an agent and without one, as two lanes, his messages 247 and 311
-    fig = _frame(mine["phases_title"], foot)          # the phases of a turn, at the start, his message 247
+    slides.append(_modes_slide(mine["use_title"], foot, mine, by_hand=bool(ran.get("by_hand"))))          # with an agent and without one, as two lanes
+    fig = _frame(mine["phases_title"], foot)          # the phases of a turn, at the start
     who = [meeting.PALETTE[1] if p[1] == "analyst" else meeting.PALETTE[0] for p in mine["phases"]]
     _boxes(fig, [f"{j + 1}. {p[0]}" for j, p in enumerate(mine["phases"][:4])], fig.below - 0.14, colours=who[:4])
     _boxes(fig, [f"{j + 5}. {p[0]}" for j, p in enumerate(mine["phases"][4:])], fig.below - 0.43, colours=who[4:])
@@ -2986,7 +2967,7 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
     ax.set_title(f"one spectrum, reduced\nchi-squared {first['chi']:.3g}", fontsize=meeting.LEAST, loc="left", color=pages.INK, pad=8)
     meeting.inside(fig, mine["first_title"])
     slides.append(fig)
-    def points_slide(head: str, points: list, size: float = BODY, at_foot: str | None = None, kept: bool = False) -> None:          # a slide of sentences: a definition, or one step of the argument, on as many slides as its words ask (his message 311)
+    def points_slide(head: str, points: list, size: float = BODY, at_foot: str | None = None, kept: bool = False) -> None:          # a slide of sentences: a definition, or one step of the argument, on as many slides as its words ask
         parts = split_points(points)
         for j, part in enumerate(parts, 1):
             title = head if len(parts) == 1 else f"{head}, {j} of {len(parts)}"
@@ -2999,23 +2980,23 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
     points_slide(mine["notation_title"], mine["notation"], BODY - 2.0)
     points_slide(mine["for_title"], mine["for"])
     points_slide(mine["replicas_title"], mine["replicas"])
-    if rebuilt_first := initial_of(run, chained, stages):          # how a window is read, on the initial model of the run, his message 245: "show how the windowing is performed and used to detect deviation from a complete model", and not on the first model of the last step's loop (review 45, moderate 2)
+    if rebuilt_first := initial_of(run, chained, stages):          # how a window is read, on the initial model of the run: it shows how the windowing is performed and used to detect a deviation from a complete model, and not on the first model of the last step's loop
         slides.append(_how_windows_slide(*rebuilt_first[0], foot, mine))
     points_slide(mine["line_title"], mine["line"])
     points_slide(mine["report_title"], mine["report"])
     for half in (0, 4):          # each phase defined, with who performs it, now that its terms are
         points_slide(mine["phases_title"] + f", {half + 1} to {half + 4}", [f"{half + j + 1}. {p[0][:1].upper() + p[0][1:]}, by {'the analyst' if p[1] == 'analyst' else 'twinfit'}: {p[2]}" for j, p in enumerate(mine["phases"][half:half + 4])], meeting.LEAST)
-    slides.append(_algorithm_slide(mine["algorithm_title"], foot, mine))          # the procedure as a figure, his messages 248 and 311
+    slides.append(_algorithm_slide(mine["algorithm_title"], foot, mine))          # the procedure as a figure
     drawn = set()          # the figures of evidence drawn already
     scales = {}          # the half height that each figure of evidence was drawn at, so that the slide after a term reads beside the slide drawn before it
-    loops = {}          # the fits of the models of each loop, made again once: the windows, the evidence and the record read them. Each turn phase by phase, his message 247: "logging turn by turn, phase by phase, focusing in particular to the core issues of the package: how the analysis is performed and how the new terms are chosen to be attempted"
+    loops = {}          # the fits of the models of each loop, made again once: the windows, the evidence and the record read them. Each turn phase by phase, on the core of the package: how the analysis is performed and how the new terms are chosen to be tried
 
     def fitted(where: Path, k: int):
         if Path(where) not in loops:
             loops[Path(where)] = rebuilt(run) if chained else rebuilt(run, where)
         return next(iter(loops[Path(where)][k:k + 1]), None)
     names = [p[0] for p in mine["phases"]]
-    each = []          # whether the report asked for a term, turn by turn: the turn from which the first clause held is said at the termination (review 45, minor 4)
+    each = []          # whether the report asked for a term, turn by turn: the turn from which the first clause held is said at the termination
     for at, (where, k) in enumerate(stages):
         def head(p: int, what: str = "") -> str:
             return f"Turn {at + 1}, phase {p}: {names[p - 1]}" + (f", {what}" if what else "")
@@ -3024,61 +3005,61 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
         table = json.loads((Path(where) / f"model_{k}.json").read_text())
         chi = table["chi_square"] / max(table["degrees_of_freedom"], 1)
         slides.extend(_model_slide(f"Turn {at + 1}, phase 1: " + (f"model {k}" if chained else f"the model of step {turns[at]['step']}"), model_said(where, k, mine, unit, why=at == 0), foot))
-        slides.extend(package_slides(where, k))          # its equation and what each term does, from the package's own log, his message 309          # turns from 1 and models from 0 (review 39, moderate 7)
+        slides.extend(package_slides(where, k))          # its equation and what each term does, from the package's own log # turns from 1 and models from 0
         said = joint_said(parts, fit_of(where, k), chi, len(curves), unit)
         for words_of, order in sweeps_of(list(curves)):
             slides.append(_sweep_slide(head(2, words_of), curves, order, said, foot, unit, 2))
-        if mine_recorded is not None:          # the same model on his recorded traces, its terms decided on the synthetic ones, his message 288
+        if mine_recorded is not None:          # the same model on the author's recorded traces, its terms decided on the synthetic ones
             j = recorded_model(mine_recorded, where, k)
             if j is None:
-                points_slide(head(2, "his recorded traces"), [mine["recorded_none"]], at_foot=his_foot)
+                points_slide(head(2, "the recorded traces"), [mine["recorded_none"]], at_foot=his_foot)
             else:
                 got = curves_of(mine_recorded, j)
                 held = json.loads((Path(mine_recorded) / f"model_{j}.json").read_text())
                 theirs = mine["recorded_said"] + " " + joint_said(model_parts(Path(mine_recorded).parent / "model.py"), fit_of(mine_recorded, j), held["chi_square"] / max(held["degrees_of_freedom"], 1), len(got), unit)
                 for words_of, order in sweeps_of(list(got)):
-                    slides.append(_sweep_slide(head(2, words_of + ", his traces"), got, order, theirs, his_foot, unit, 2))
-                his_report = proposed(recorded, mine_recorded, j)[0]          # and what the report reads in his traces against their own twin, which the statistics of the package are for (his message 289)
+                    slides.append(_sweep_slide(head(2, words_of + ", recordings"), got, order, theirs, his_foot, unit, 2))
+                his_report = proposed(recorded, mine_recorded, j)[0]          # and what the report reads in the author's traces against their own twin, which the statistics of the package are for
                 if his_report:
-                    slides.append(_diagnosis_slide(head(5, "his traces"), his_report, held["chi_square"] / max(held["degrees_of_freedom"], 1), his_foot, mine))
+                    slides.append(_diagnosis_slide(head(5, "recordings"), his_report, held["chi_square"] / max(held["degrees_of_freedom"], 1), his_foot, mine))
         slides.append(_checks_slide(head(3), where, k, foot, mine, first=at == 0))
         windows = fitted(where, k)
         if windows:
-            slides.append(_windows_slide(head(4), *windows, foot, mine["model_windows"].format(model=f"model {k}" if chained else f"the model of step {turns[at]['step']}"), 4))          # every loop of a step starts at a model 0 (review 45, minor 6)
+            slides.append(_windows_slide(head(4), *windows, foot, mine["model_windows"].format(model=f"model {k}" if chained else f"the model of step {turns[at]['step']}"), 4))          # every loop of a step starts at a model 0
         read_at = turns[at]["loop"] if at < len(turns) and turns[at]["model"] == k and chain_of(turns[at]["loop"], k) == chain_of(where, k) else where
-        report, candidates = proposed(run, read_at, k)          # the report and the proposals that the analyst read at this turn, in the loop of its own step: the last run held other proposals for model 0, since a term file then stood beside it (the red team of his message 333, severe 1)
+        report, candidates = proposed(run, read_at, k)          # the report and the proposals that the analyst read at this turn, in the loop of its own step: the last run held other proposals for model 0, since a term file then stood beside it
         if not report and read_at != where:          # a step that kept no report of the model: the last run's, as before
             report, candidates = proposed(run, where, k)
         slides.append(_diagnosis_slide(head(5), report, chi, foot, mine))
-        if report and any(a["question"] == "seen by" for a in report.get("answers", [])):          # the evidence of every family of statistics, his messages 262 to 265
+        if report and any(a["question"] == "seen by" for a in report.get("answers", [])):          # the evidence of every family of statistics
             slides.extend(_families_slide(head(5, "every family of statistics"), report, foot, mine))
         key = leading_covariate(report, *windows) if windows else None
         seen = (key, tuple(round(t, 1) for bands in trends_of(*windows, key)[1].values() for *_, t in bands)) if key else None
-        if key and seen not in drawn:          # the deviation along the setting that the report names, spectrum by spectrum, his message 257, and a model unchanged since an earlier turn drawn once (review 42, minor 12)
+        if key and seen not in drawn:          # the deviation along the setting that the report names, spectrum by spectrum, and a model unchanged since an earlier turn drawn once
             drawn.add(seen)
             scales[seen] = reach_of(trends_of(*windows, key)[1])
             slides.append(_evidence_slide(f"Turn {at + 1}, phase 5: along {key}", *windows, key, foot, mine["evidence"], 5, mine["evidence_scale"], ranking_said(report, covariates_of(windows[0]))))
-        slides.extend(in_halves(_proposals_slide, f"Turn {at + 1}, phase 6: three proposals", report, candidates, foot, mine))          # each proposal explained before the choice, his message 250, on two slides where their words ask it (his message 311)
+        slides.extend(in_halves(_proposals_slide, f"Turn {at + 1}, phase 6: three proposals", report, candidates, foot, mine))          # each proposal explained before the choice, on two slides where their words ask it
         slides.append(_candidates_slide(f"Turn {at + 1}, phase 6: the proposals compared", report, candidates, foot, mine, first=at == 0))
         for d in [d for d in decided if d["on"] == at]:
             asked = report_asked(report, candidates)
             each.append((at + 1, clause_held(report, phase_file(where, k, "twin").get("admission", {}).get("admitted"))))
             page = page_of(run, d["wrote"], d["on"])
             slides.extend(in_halves(_choice_slide, head(7), d, report, candidates, foot, mine, windows[0] if windows else None, page if asked is not True else ""))
-            if reasoned := reasoning_points(page_of(run, d["wrote"], d["on"], lines=True)):          # and the analyst's reasoning in its own words, which choice it took and why (his messages 310 and 311)
+            if reasoned := reasoning_points(page_of(run, d["wrote"], d["on"], lines=True)):          # and the analyst's reasoning in its own words, which choice it took and why
                 points_slide(head(7, "the analyst's reasoning"), reasoned, BODY - 2.0, kept=True)
             named = [c["term"] for c in candidates[:3] if isinstance(c, dict) and c.get("term")]
-            if named:          # the term written against the three proposals, where the slides never said that it was none of them (the red team of his message 328)
+            if named:          # the term written against the three proposals, where the slides never said that it was none of them
                 which = chosen_among(named, d["wrote"])
                 points_slide(head(7, "the term chosen against the three proposals"),
                              ["The three proposals of the report: " + ", ".join(f"{i + 1}. {n}" for i, n in enumerate(named)) + ".",
                               f"The term written, {d['wrote']}, is proposal {which}." if which else f"The term written, {d['wrote']}, is none of the three: the analyst chose it on its own reading, as its reasoning says."],
                              BODY - 2.0, kept=True)
-            if read := reasoning_points(page_of(run, d["wrote"], d["on"], lines=True, pattern=r"\bparameters of the best model\b")):          # the table that the reasoning cites as below (the red team of his message 328)
+            if read := reasoning_points(page_of(run, d["wrote"], d["on"], lines=True, pattern=r"\bparameters of the best model\b")):          # the table that the reasoning cites as below
                 points_slide(head(7, "the values that the analyst read"), read, BODY - 2.0, kept=True)
             if team := reasoning_points(red_team_of(run, at + 1)):          # and what its red team said of the term, before its fit, which the slides cited and did not show
                 points_slide(head(7, "the red team of the term, in its words"), team, BODY - 2.0, kept=True)
-            else:          # a turn with no red team says so, where the deck went on in silence (the red team of his message 333, P6)
+            else:          # a turn with no red team says so, where the deck went on in silence
                 points_slide(head(7, "the red team of the term"), ["The analyst wrote no red team of this term before its fit: its page of the step holds none."], BODY - 2.0, kept=True)
             after = ((final, k + 1) if d["kept"] else None) if d["chain"] else ((turns[at + 1]["loop"], turns[at + 1]["model"]) if at + 1 < len(turns) else None)
             slides.extend(in_halves(_decision_slide, head(8), d, where, k, after, foot, mine, asked))
@@ -3093,22 +3074,22 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
                                    None if d["chain"] else (f"step {turns[at]['step']}", f"step {d.get('step')}"))
                 if later is not None:          # the same evidence on the enlarged model: the term is borne out where the trend that it was written for has gone
                     at_least = scale_before(scales, seen, trends_of(*windows, key)[1])
-                    drawn.add((key, tuple(round(t, 1) for bands in places_after.values() for *_, t in bands)))          # and its figure is not drawn again at the next turn (review 43, minor 3)
+                    drawn.add((key, tuple(round(t, 1) for bands in places_after.values() for *_, t in bands)))          # and its figure is not drawn again at the next turn
                     scales[(key, tuple(round(t, 1) for bands in places_after.values() for *_, t in bands))] = max(reach_of(places_after), at_least)
                     slides.append(_evidence_slide(f"Turn {at + 1}, phase 8: along {key}, " + (f"model {k + 1}" if d["chain"] else f"step {d.get('step')}"), *enlarged, key, foot, mine["evidence_after"], 8, mine["evidence_scale"], "", at_least))
-            trend = " ".join(s for s in (shape, trend) if s)          # what the term did to the deviation that it was written for, first, then to the trend along the setting (review 44, minor 5)
-            slides.extend(in_halves(_record_slide, f"Turn {at + 1}: the decision in one view", d, k, at + 1, report, candidates, chi, facts_of(d, where, k, after, asked), foot, mine, trend, None if d["chain"] else f"the model of step {turns[at]['step']}"))          # his message 248: the story of the decision, from the data, the physics and the test
+            trend = " ".join(s for s in (shape, trend) if s)          # what the term did to the deviation that it was written for, first, then to the trend along the setting
+            slides.extend(in_halves(_record_slide, f"Turn {at + 1}: the decision in one view", d, k, at + 1, report, candidates, chi, facts_of(d, where, k, after, asked), foot, mine, trend, None if d["chain"] else f"the model of step {turns[at]['step']}"))          # the story of the decision, from the data, the physics and the test
         before = len(slides)
-        slides.append(_experiment_slide(f"Turn {at + 1}, phase 8: three proposals for the experiment", table, foot, mine))          # at the end of each turn, decided or not, his message 310
-        if said_of_them := experiment_words(table):          # each proposal in words, where the bars gave a label alone (the red team of his message 328)
+        slides.append(_experiment_slide(f"Turn {at + 1}, phase 8: three proposals for the experiment", table, foot, mine))          # at the end of each turn, decided or not
+        if said_of_them := experiment_words(table):          # each proposal in words, where the bars gave a label alone
             points_slide(f"Turn {at + 1}, phase 8: the three proposals for the experiment, in words", said_of_them, BODY - 2.0, kept=True)
         experiment_slides = len(slides) - before
     stop = next((section_of(Path(folder) / "step.md", r"\bstop\b") for _, _, folder in reversed(steps_of(run)) if section_of(Path(folder) / "step.md", r"\bstop\b")), "") or stop_in_notes(run)
     final_turn = len(stages)
-    closing = [slides.pop() for _ in range(experiment_slides)][::-1]          # the three proposals for the experiment end the last turn too, after its choice to stop and its decision: the last turn had no slide of reasoning nor of decision of its own, and its stop stood in the closing slides (his message 328)
+    closing = [slides.pop() for _ in range(experiment_slides)][::-1]          # the three proposals for the experiment end the last turn too, after its choice to stop and its decision: the last turn had no slide of reasoning nor of decision of its own, and its stop stood in the closing slides
     reason_title, record_title = f"Turn {final_turn}, phase 7: choice, the analyst's reason to stop", f"Turn {final_turn}, phase 8: decision, the procedure ends"
     cut = stop.split()
-    if cut:          # the analyst's reason on a slide of its own: under the record of the run it took the slide to 102 words (the red team of his message 320)
+    if cut:          # the analyst's reason on a slide of its own: under the record of the run it took the slide to 102 words
         fig = _frame(reason_title, foot, 7)
         fig.text(0.05, fig.below - 0.03, "Reason recorded by the analyst, verbatim:", fontsize=meeting.LEAST, color=pages.GREY, va="top")
         fig.text(0.05, fig.below - 0.075, quoted_within(cut, fig.below - 0.075 - FOOT_TOP, BODY - 2.0, 0.90 * meeting.SIZE[0] / pages.SIZE[0]),
@@ -3119,7 +3100,7 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
     final_report = proposed(run, *stages[-1])[0]
     record = json.loads((Path(stages[-1][0]) / "best.json").read_text()) if (Path(stages[-1][0]) / "best.json").exists() else {}
     end = _points(fig, [mine["stopping"], ended_by(final_report, stop, ran, minutes, record, phase_file(*stages[-1], "twin").get("admission", {}).get("admitted"))] + ([run_ended_said(ran["ended"])] if isinstance(ran.get("ended"), str) else [])
-                  + ([mine["held_from"].format(turn=held_from(each)[0], more=said_number(held_from(each)[1]), turns="turns" if held_from(each)[1] > 1 else "turn")] if held_from(each) else []), fig.below - 0.03, size=meeting.LEAST)          # how the run ended, beside the analyst's words of the time (review 43, minor 8)
+                  + ([mine["held_from"].format(turn=held_from(each)[0], more=said_number(held_from(each)[1]), turns="turns" if held_from(each)[1] > 1 else "turn")] if held_from(each) else []), fig.below - 0.03, size=meeting.LEAST)          # how the run ended, beside the analyst's words of the time
     if not cut and not ran.get("stopped"):          # a stopped run has said why, from its record
         _say(fig, end - 0.02, "The analyst ended the run without recording a reason.")
     meeting.inside(fig, record_title)
@@ -3128,7 +3109,7 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
     decided = decisions_of(run)
     if decided:          # every decision in one view, before what it left: the story that the slides before told one by one
         fig = _frame("Summary of the iterations", foot)
-        _boxes(fig, ["initial model"] + [short_name(d["wrote"], 9) + ("" if d["chain"] is None else ", accepted" if d["kept"] else ", rejected") for d in decided][:5], fig.below - 0.20,          # a name that names its term (review 40, minor 7)
+        _boxes(fig, ["initial model"] + [short_name(d["wrote"], 9) + ("" if d["chain"] is None else ", accepted" if d["kept"] else ", rejected") for d in decided][:5], fig.below - 0.20,          # a name that names its term
                colours=[meeting.PALETTE[0]] + [meeting.RIGHT if d["kept"] else meeting.WRONG for d in decided][:5])
         _points(fig, [f"Reduced chi-squared: {decided[0]['chi'][0]:.3g} for the initial model, then " + ", ".join(f"{d['chi'][1]:.3f}" for d in decided if d["kept"] and d["chi"][1] is not None) + ".",
                       "Green: term accepted. Orange: term rejected, with the reason stated on its slide."], fig.below - 0.45)
@@ -3136,29 +3117,29 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
         slides.append(fig)
     slides.append(_normalized_slide("Normalized residuals, initial and final models", [(first["loop"], first["model"], first["chi"], "initial model"), (last["loop"], last["model"], last["chi"], "final model")], foot, unit))
     ends = [(stage, recorded_model(mine_recorded, stage["loop"], stage["model"])) for stage in (first, last)] if mine_recorded is not None else []
-    if ends and all(j is not None for _, j in ends):          # and the same two models on his recorded traces, his message 288
+    if ends and all(j is not None for _, j in ends):          # and the same two models on the author's recorded traces
         chis = [json.loads((Path(mine_recorded) / f"model_{j}.json").read_text()) for _, j in ends]
-        slides.append(_normalized_slide("Normalized residuals of his recorded traces, initial and final models", [(mine_recorded, j, c["chi_square"] / max(c["degrees_of_freedom"], 1), label) for (_, j), c, label in zip(ends, chis, ("initial model", "final model"))], his_foot, unit))
+        slides.append(_normalized_slide("Normalized residuals of the recorded traces, initial and final models", [(mine_recorded, j, c["chi_square"] / max(c["degrees_of_freedom"], 1), label) for (_, j), c, label in zip(ends, chis, ("initial model", "final model"))], his_foot, unit))
     sizes, said = sizes_of_the_answer(run, root) if (run / "answer.json").exists() else ([], "")
-    if decided:          # what the package gave, in the numbers of this run: the slide that a reader who skips the others should read, his message 244
-        if said_by_the_analyst := answer_in_its_words(run):          # the analyst's own answer, with what it says that it could not tell apart, before what the procedure established (the red team of his message 328, severe 2)
+    if decided:          # what the package gave, in the numbers of this run: the slide that a reader who skips the others should read
+        if said_by_the_analyst := answer_in_its_words(run):          # the analyst's own answer, with what it says that it could not tell apart, before what the procedure established
             points_slide("The analyst's answer, in its words", said_by_the_analyst, BODY - 2.5, kept=True)
-        points_slide(mine["gave_title"], gave_of(run, decided, sizes), BODY - 2.5, kept=True)          # on as many slides as its words ask: a run that kept five values ran past the page (the run of his message 310). A slide that a reader who skips the others reads, kept in the visual form
+        points_slide(mine["gave_title"], gave_of(run, decided, sizes), BODY - 2.5, kept=True)          # on as many slides as its words ask: a run that kept five values ran past the page. A slide that a reader who skips the others reads, kept in the visual form
     if sizes:
-        slides.append(meeting.of_the_sizes("Comparison with the true values", said, sizes, foot, "reported / true, bars of the answer"))          # a bar of 0.040 drawn where the fit gave 0.021, and the slide did not say whose it was (the blind red team of 0.1.0rc16, mislead 8)
-        if read := biased_said(sizes, record, said, mine):          # what the comparison shows, said and not only drawn (review 46)
+        slides.append(meeting.of_the_sizes("Comparison with the true values", said, sizes, foot, "reported / true, bars of the answer"))          # a bar of 0.040 drawn where the fit gave 0.021, and the slide did not say whose it was
+        if read := biased_said(sizes, record, said, mine):          # what the comparison shows, said and not only drawn
             points_slide(mine["biased_title"], read, BODY - 2.0)
-    if checked := held_at_theory(run):          # a size far from its theory, held there with a family beside it: the check of Mercury, which reads no truth (row M314)
+    if checked := held_at_theory(run):          # a size far from its theory, held there with a family beside it: the check of Mercury, which reads no truth
         points_slide(mine["held_title"], held_said(checked, unit, mine), meeting.LEAST)
     fig = _frame("Computational cost and limitations", foot)
-    _points(fig, cost_said(minutes, ended, tally, decided) + run_said(run), fig.below - 0.04)          # the package, the model and the tokens of the run, named nowhere before (the red team of his message 328)
+    _points(fig, cost_said(minutes, ended, tally, decided) + run_said(run), fig.below - 0.04)          # the package, the model and the tokens of the run, named nowhere before
     meeting.inside(fig, "Computational cost and limitations")
     slides.append(fig)
     out.mkdir(parents=True, exist_ok=True)
     paths = []
-    if visual:          # his message 297: mainly figures, the slides of sentences alone left out, the recorded slide that has no model kept
+    if visual:          # mainly figures, the slides of sentences alone left out, the recorded slide that has no model kept
         slides = [f for f in slides if not any(f is t for t in texts) or any(his_foot == x.get_text() for x in f.texts)]
-    (out / "slides.json").write_text(json.dumps(slide_words(slides), indent=1) + "\n")          # the words and the foot of each slide, which row M370 reads
+    (out / "slides.json").write_text(json.dumps(slide_words(slides), indent=1) + "\n")          # the words and the foot of each slide, which a check of a deck reads
     with PdfPages(out / f"{title}.pdf", metadata={"Creator": None, "Producer": None, "CreationDate": None}) as pdf:
         for j, fig in enumerate(slides, 1):
             path = out / f"slide {j:02d}.png"
@@ -3170,16 +3151,16 @@ def run_slides(run: Path, out: Path, root: Path = ROOT, recorded: Path | None = 
 
 
 def ended_by(final_report: dict, stop: str, ran: dict, minutes, record: dict | None = None, admitted: bool | None = None) -> str:
-    """Which clause of the stopping rule of the brief ended a run (review 40, moderate 5), read from the record of the
+    """Which clause of the stopping rule of the brief ended a run, read from the record of the
     run and from the package's own record of its final loop, `best.json`, which says whether one answer only just
-    passes the threshold (review 42, moderate 1), and never from the analyst's words alone: a run stopped before the
+    passes the threshold, and never from the analyst's words alone: a run stopped before the
     analyst ended it, no deviation above the threshold, one answer only just past it, or neither."""
     from twinfit.loop import ACTIONABLE
-    found = detected(final_report, None, ACTIONABLE)          # every answer of the questions that name a term, as the package counts them (review 43, minor 2)
+    found = detected(final_report, None, ACTIONABLE)          # every answer of the questions that name a term, as the package counts them
     record = record or {}
     if ran.get("stopped"):
         return f"The run was stopped before the analyst ended it, after {minutes} minutes, so no clause of the rule ended it. Its record says why: \u201c{ran['stopped']}\u201d" if isinstance(ran["stopped"], str) else f"The run was stopped before the analyst ended it, after {minutes} minutes, so no clause of the rule ended it."
-    if final_report and not found and admitted is not False:          # the first clause holds with the admission of the replicas, as `clause_held` reads it (review 48, minor 3)
+    if final_report and not found and admitted is not False:          # the first clause holds with the admission of the replicas, as `clause_held` reads it
         return "The run ended on the first clause: the replicas admit the final model and its report detects no deviation above the threshold." if admitted else "The run ended on the first clause: the report on the final model detects no deviation above the threshold."
     if final_report and not found:
         return "The report on the final model detects no deviation above the threshold, but the replicas do not admit the model, so the first clause does not hold: the analyst ended the run on its own reading, below."
@@ -3187,7 +3168,7 @@ def ended_by(final_report: dict, stop: str, ran: dict, minutes, record: dict | N
         return "The report on the final model detects one answer only just past the threshold, " + found[0] + ", as the package's record of the loop says: the run ended on the second clause."
     if found:
         whose = (f"The package's record does not count {'them' if len(found) > 1 else 'it'} as one answer only just past" if record
-                 else "No record of the final loop was read, so the second clause is not read from one")          # a record said read where none was (review 44, minor 1)
+                 else "No record of the final loop was read, so the second clause is not read from one")          # a record said read where none was
         return (f"The report on the final model detects {said_number(len(found))} {'answers' if len(found) > 1 else 'answer'} past the threshold: " + ", and ".join(found[:3]) + (", and more" if len(found) > 3 else "")
                 + f". {whose}, so neither of the first two clauses holds, and the analyst ended the run on its own reading, below.")
     return "The report was not computed for the final model, so the rule was not read on it."
@@ -3197,7 +3178,7 @@ def initial_of(run: Path, chained: bool, stages: list) -> list:
     """The initial model of a run, refitted, as a list of one (problem, fit) or none: the first model of the chain of a
     chained run, and for a run that wrote its model anew at each step, the model of its first stage, from that stage's
     own loop. The slide that teaches a window drew the first model of the last step's loop of EXAMPLE1, which leaves
-    nothing, as the initial model (review 45, moderate 2)."""
+    nothing, as the initial model."""
     if not stages:
         return []
     where, k = stages[0]
@@ -3206,9 +3187,8 @@ def initial_of(run: Path, chained: bool, stages: list) -> list:
 
 def clause_held(report: dict, admitted: bool | None = None) -> bool | None:
     """Whether the first clause of the stopping rule held on a model: the replicas admit it, where their admission is
-    read, and its report finds no deviation above the threshold, no answer of the questions that name a term past it
-    (review 47). None where the report was not computed. The termination of BLIND4 read the clause from the proposals,
-    none beyond the replicas, where its report had two answers past the threshold (review 46, moderate 1)."""
+    read, and its report finds no deviation above the threshold, no answer of the questions that name a term past it. None where the report was not computed. The termination of one blind run read the clause from the proposals,
+    none beyond the replicas, where its report had two answers past the threshold."""
     from twinfit.loop import ACTIONABLE
     if not report:
         return None
@@ -3218,8 +3198,7 @@ def clause_held(report: dict, admitted: bool | None = None) -> bool | None:
 def held_from(held: list) -> tuple | None:
     """From which turn the first clause of the stopping rule held at every decision to the last, and at how many
     decisions the analyst went on there, from (turn, held) pairs in their order: each decision from it was the analyst's
-    own protocol. None where the clause did not hold at the last decision, or its report was not computed (review 45,
-    minor 4)."""
+    own protocol. None where the clause did not hold at the last decision, or its report was not computed."""
     run = []
     for turn, one in held:
         run = run + [turn] if one is True else []
@@ -3229,18 +3208,18 @@ def held_from(held: list) -> tuple | None:
 def run_ended_said(ended: str) -> str:
     """How a run ended, from its record, in plain words: a record that ended by itself in 69 minutes of the 105 is "The
     analyst ended the run itself, after 69 of its 105 minutes." The words of a log, its exit code and its zone of time,
-    stood on a slide for his PI (review 44, minor 8). A record of another form is quoted as it stands."""
+    stood on a slide. A record of another form is quoted as it stands."""
     import re
     found = re.search(r"in (\d+) minutes of the (\d+)", ended)
     if ended.startswith("by itself") and found:
         return f"The analyst ended the run itself, after {found.group(1)} of its {found.group(2)} minutes."
-    return f"The run ended at {ended}, by the record of the session." if re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d(:\d\d)?", ended.strip()) else f"The record of the run: \u201c{ended}\u201d."          # a time alone, with no word of what it is, stood on the last slide of a turn (the red team of his message 328, minor)
+    return f"The run ended at {ended}, by the record of the session." if re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d(:\d\d)?", ended.strip()) else f"The record of the run: \u201c{ended}\u201d."          # a time alone, with no word of what it is, stood on the last slide of a turn
 
 
 def cost_said(minutes, ended: str, tally: dict, decided: list) -> list:
     """What a run cost and what it shows, in sentences: its minutes and how it ended, the runs of twinfit, the terms that
     the loop tried as the summary slide counts them, accepted and rejected, the fits made outside twinfit, and what one run
-    on one data set can show. A command that writes a term file is no count of terms (review 39, moderate 8)."""
+    on one data set can show. A command that writes a term file is no count of terms."""
     chained = bool(decided) and decided[0]["chain"] is not None
     kept = sum(1 for d in decided if d["kept"])
     tried = (f"The loop tried {said_number(len(decided))} {'terms' if len(decided) != 1 else 'term'}: {said_number(kept)} accepted and {said_number(len(decided) - kept)} rejected."
@@ -3258,7 +3237,7 @@ def term_why(path: Path) -> str:
 
 
 def toy_said(const: dict, config: dict, root: Path = ROOT) -> str:
-    """How the line of the toy is built and each of its terms, for a reader who red teams it (his message 230): the
+    """How the line of the toy is built and each of its terms, for a reader who red teams it: the
     docstring of toy/terms, which writes the line as the Fourier transform of one function of time, then for each term
     its file, the value with which the traces are made, its uncertainty, where that value comes from, and whether the
     fit of the last detail holds it or frees it."""
@@ -3280,8 +3259,7 @@ def toy_said(const: dict, config: dict, root: Path = ROOT) -> str:
 
 
 def loop_report(home: Path, out: Path, parameters: dict | None = None, title: str = "", root: Path = ROOT) -> Path:
-    """The loop of the package on the toy as one page, his message 230: "I would like to see a full report (with the same
-    level of details as the one to send to my PI) on the toy model before analysing the real traces". `home` is the
+    """The loop of the package on the toy as one page, the full report of the toy before any recorded trace is analysed. `home` is the
     folder of a run of the loop with the toy's terms written in its order, as `toy/chosen.py` keeps it. For each model:
     the term that it adds and its physics, the first answers of the report beside what the physics of each term that the
     model still lacks would leave, written in `EXPECTED` before any run, and the page of the model by `step_page`. It opens
@@ -3347,7 +3325,7 @@ def unmet(got: dict) -> list:
     """What a noiseless run must show and its run does not, as written at the head of this program before it ran: the
     run ended, the four terms kept and the fifth refused, under each model that lacks terms a first answer of the report
     that one of them explains, under the right model nothing, and each parameter of the best model within two of its own
-    bars of the value that made the traces. A run that falls short fails its proof (the red team of his message 160)."""
+    bars of the value that made the traces. A run that falls short fails its proof."""
     if "failed" in got:
         return [f"the run did not end: {got['failed']}"]
     out = []
@@ -3389,7 +3367,7 @@ def check(root: Path = ROOT) -> list:
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if args == ["run"]:          # a computation of about an hour, which goes through the queue (his messages 147 and 178): it ran bare on 2026-10-16
+    if args == ["run"]:          # a computation of about an hour, which goes through the queue: it ran bare on 2026-10-16
         print("REFUSED: the noiseless run is a computation of about an hour: `python3 tools/autoqueue.py add toy/noiseless.py`, the queue runs it as one unit of its own", file=sys.stderr)
         sys.exit(1)
     elif args == ["units"]:          # one unit, the whole loop: it keeps nothing until it ends, so no wave can cut it
@@ -3397,7 +3375,7 @@ if __name__ == "__main__":
         print(json.dumps([{"condition": "loop", "units": [] if made else [1], "after": [], "kind": "loop"}]))
     elif args[:1] == ["slice"] and len(args) >= 4:
         if not os.environ.get("TOY_QUEUE"):
-            print("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/noiseless.py` (his message 147)", file=sys.stderr)
+            print("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/noiseless.py`", file=sys.stderr)
             sys.exit(1)
         import resource
         began, done = time.time(), []
@@ -3422,7 +3400,7 @@ if __name__ == "__main__":
         ran = Path(args[1]) / "run.json"
         held = json.loads(ran.read_text())["parameters"] if ran.exists() else json.loads((ROOT / "toy" / "chosen.json").read_text())["report"]["one"].get("parameters")
         print(loop_report(Path(args[1]), Path(args[2]), parameters=held, title="draw 1 at the toy's noise"))
-    elif args[:1] == ["run-slides"] and len([a for a in args if a != "--visual"]) in (3, 5) and (len([a for a in args if a != "--visual"]) == 3 or [a for a in args if a != "--visual"][3] == "--recorded"):          # a blind run as slides, his message 239, with --recorded the same run on his recorded traces beside it, his message 288, and with --visual its figures alone, his message 297
+    elif args[:1] == ["run-slides"] and len([a for a in args if a != "--visual"]) in (3, 5) and (len([a for a in args if a != "--visual"]) == 3 or [a for a in args if a != "--visual"][3] == "--recorded"):          # a blind run as slides, with --recorded the same run on the author's recorded traces beside it, and with --visual its figures alone
         plain = [a for a in args if a != "--visual"]
         print("\n".join(str(p) for p in run_slides(Path(plain[1]), Path(plain[2]), recorded=Path(plain[4]) if len(plain) == 5 else None, visual="--visual" in args)))
     elif len(args) == 3 and args[0] == "report":

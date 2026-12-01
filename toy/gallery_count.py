@@ -1,5 +1,4 @@
-"""Another field: where the report of the package points on the projects of its gallery, row M443 of the plan, the red team
-of his message 331, moderate 2 ("The package is model agnostic!", his messages 141 and 331).
+"""Another field: where the report of the package points on the projects of its gallery.
 
 The gallery of the package, twinfit/examples, holds eleven projects of other fields, each with a truth that its folder
 does not hold. Here each is drawn again on `DRAWS` draws of its noise, its first model is run through the loop once, and
@@ -7,7 +6,7 @@ the first answers of its report are read against `KEY`, written from the truth o
 any count: where its misfit shows, of which kind, along which setting, and which shape of the noise. A question that
 the truth does not settle is not asked of that project.
 
-    python3 tools/autoqueue.py add toy/gallery_count.py   the count, through the queue (his message 147): each draw of
+    python3 tools/autoqueue.py add toy/gallery_count.py   the count, through the queue: each draw of
                                                          each project a unit, kept in runs/ as it ends
     python toy/gallery_count.py table                     writes toy/gallery.json, which `tools/met.py M443` reads
     python toy/gallery_count.py --check                   ends without error when toy/gallery.json holds the shares of
@@ -35,7 +34,7 @@ from toy import power  # noqa: E402
 
 DRAWS = 40          # a share near one half known to 0.11 a project, and to 0.04 pooled
 SETS = 30          # the sets of the twin of the first model, those of the loop and of the command line
-KEY = {          # written again 2026-10-23 for the blind report, from the truth of each project and its physics, before any count of it (the red team of his message 343, S1): the first answer that each question should have, or the answers that the physics admits where a width moves the core and the flanks together. A question absent is not asked of that project
+KEY = {          # written again 2026-10-23 for the blind report, from the truth of each project and its physics, before any count of it: the first answer that each question should have, or the answers that the physics admits where a width moves the core and the flanks together. A question absent is not asked of that project
     "pedestal": {"where": "the wings"},
     "satellite": {"where": "the asymmetry"},
     "saturation": {"changes along": ("the core along power", "the flanks along power")},
@@ -88,8 +87,7 @@ MAKES = ("DRAWS", "SETS", "KEY", "written", "one")
 
 def code_of(package: Path) -> str:
     """The digest of what the package runs, its code and its data, by name and bytes: its pages run nothing of the gallery,
-    and the digest of the whole package made a page written for a reader, as 0.1.0.post1's, a count to make again (his
-    messages 441 and 442, the bus test)."""
+    and the digest of the whole package made a page written for a reader, as 0.1.0.post1's, a count to make again."""
     h = hashlib.sha256()
     for p in sorted(Path(package).rglob("*")):
         name = p.relative_to(package).as_posix()
@@ -195,7 +193,7 @@ if __name__ == "__main__":
         print(json.dumps(units()))
     elif args[:1] == ["slice"] and len(args) >= 4:
         if not os.environ.get("TOY_QUEUE"):
-            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/gallery_count.py` (his message 147)")
+            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/gallery_count.py`")
         print(json.dumps(slice_of(args[1], int(args[2]), int(args[3]), float(args[5]) if args[4:5] == ["--for"] else float("inf"))))
     elif args == ["progress"]:
         print(progress())

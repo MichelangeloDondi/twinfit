@@ -1,4 +1,4 @@
-"""The six proposals that end an iteration, the owner's message 142: three ways to improve the model and three ways to
+"""The six proposals that end an iteration: three ways to improve the model and three ways to
 improve the design of the experiment, each measured on the twin by the bias and the scatter of each known parameter.
 
     out = proposals(problem, result, report, levers, sets=50)
@@ -11,13 +11,12 @@ residuals are shaped, those beyond the twin first and then by their excess: for 
 with the shape that the residuals hold there (`empirical`, `shape_read`), made into a term of one free size
 (`term_of`). The term is fitted, and the twin is drawn from the model with the term at its fitted size: on each set the
 working model and the model with the term are fitted. Each proposal gives, for each known parameter, its bias and its
-scatter on those sets without the term and with it. No list of terms is read and no term file is written (the owner's
-messages 337 and 340): which term of physical origin fills a direction is the researcher's choice.
+scatter on those sets without the term and with it. No list of terms is read and no term file is written: which term of physical origin fills a direction is the researcher's choice.
 
 For the experiment. The levers are those of the description, and beside them the package adds
 those that every design has, `DEFAULTS`, a quieter setup, more samples, more repeats and a wider span, of the kinds that
 the description does not hold, and a better measured value for each value that it holds. Each lever is one of the three
-ways of the owner's message 142, a better setup, a better characterization of the setup or a better data collection,
+ways, a better setup, a better characterization of the setup or a better data collection,
 and the output says which. Each enters the twin in one of six ways:
 
     noise      the noise of every sample times `factor`: a better stabilisation, a better instrument, a better gain
@@ -68,8 +67,8 @@ KINDS = {"noise": "the noise of every sample is multiplied by the factor",
          "covariate": "records are added at the new values of one covariate, each with the own parameters of the record nearest in that covariate",
          "characterization": "the uncertainty of a value held by the description is multiplied by the factor, and the records stay as they are",
          "setup": "a change of an item of the setup: where the model holds a value of that name, its uncertainty is multiplied by the factor, a half where none is given, and otherwise the change is named and not measured"}
-HIS_KINDS = {"noise": "a better setup", "characterization": "a better characterization of the setup", "samples": "a better data collection",
-             "span": "a better data collection", "repeats": "a better data collection", "covariate": "a better data collection", "setup": "a better setup"}          # the three ways of his message 142
+KINDS_IN_WORDS = {"noise": "a better setup", "characterization": "a better characterization of the setup", "samples": "a better data collection",
+             "span": "a better data collection", "repeats": "a better data collection", "covariate": "a better data collection", "setup": "a better setup"}          # the three ways
 DEFAULTS = ({"name": "a quieter setup", "kind": "noise", "factor": 0.5, "words": "the noise of every sample halved: a better stabilisation, a better instrument or a better gain, or, for counts, four times the time of counting"},
             {"name": "more samples", "kind": "samples", "factor": 2.0, "words": "twice the samples over the same span of each record: a slower scan or a faster recorder, and not, for counts, twice the channels of a histogram in the same time, which halves the counts of each"},
             {"name": "more repeats", "kind": "repeats", "factor": 2, "words": "each record taken twice, each with its own noise"},
@@ -79,7 +78,7 @@ TERM = "size of the term"          # what a lever is measured by where the worki
 
 
 def from_the_description(problem, setup: dict | None, levers: list) -> list:
-    """The levers that the description itself gives, where the researcher wrote none of them (row M251): for each setting
+    """The levers that the description itself gives, where the researcher wrote none of them: for each setting
     along which the records vary and that no lever of kind covariate names, records half its range past the largest
     value measured, and past the smallest where that stays on the side of zero of the values measured; and for each item
     of the setup known as "assumed" or "not recorded", a lever of kind setup that measures it, which the twin measures
@@ -104,8 +103,7 @@ def from_the_description(problem, setup: dict | None, levers: list) -> list:
 
 def by_gain(model: list) -> list:
     """The proposals for the model by the gain in chi square that the shape of each brings, those beyond the twin first
-    and those with no gain last: in the order of the excess alone the first was an impostor that the loop kept (the cold
-    tests of row M169, round 2)."""
+    and those with no gain last: in the order of the excess alone the first was an impostor that the loop kept."""
     return sorted(model, key=lambda r: (not r.get("beyond_the_twin"), not r.get("of_your_list"), -r.get("gain_in_chi_square", -math.inf)))          # a term of the researcher's list beyond the twin first: it is a term of physics, and a shape read on the residuals gains on their noise too
 
 
@@ -146,7 +144,7 @@ def _shape(shapes, x, design):
 def held_near(parameter: str | None, shared, unit: float) -> bool:
     """Whether the model holds a term of the kind of `parameter` at nearly its number: the same name but for its last
     number, within a tenth of it, or for a distance within a quarter of the width of the curves. A second component at
-    -203 was proposed beside one kept at -204.6 (round 13 of the cold tests). Two powers of a level are two terms."""
+    -203 was proposed beside one kept at -204.6. Two powers of a level are two terms."""
     import re
     form = r"(.*?)\s*(-?\d+(?:\.\d+)?)"
     m = re.fullmatch(form, parameter or "")
@@ -176,7 +174,7 @@ def line_parameter(line: str | None) -> str | None:
 
 def refused_before(line: str | None, refused) -> str | None:
     """The file and the reason of the last refusal of the term that a line writes, by the parameter that it adds, or
-    None: level(1) was proposed again after its refusal, with no word (round 8 of the cold tests)."""
+    None: level(1) was proposed again after its refusal, with no word."""
     added = line_parameter(line)
     before = [r for r in refused if added is not None and r.get("parameter") == added]
     return f"{before[-1]['file']}: {before[-1]['why']}" if before else None
@@ -192,9 +190,8 @@ def empirical(lin, place: str, along: str | None = None) -> Candidate:
     times the covariate centred and scaled over the records, so that the shape changes along it. Then it is freed of what
     the fit absorbs: the part that lies in the fit's own directions, which the window and the smoothing put back, is
     taken out, so the shape holds what the residuals can show and its cost on the twin is a lower bound at first
-    order (his message 529).
-    Its size of one is the residuals' own less that part: a model proposal of the default is measured with it (the
-    owner's message 337)."""
+    order.
+    Its size of one is the residuals' own less that part: a model proposal of the default is measured with it."""
     pr = lin.problem
     unit = float(np.median([lin.width_of(k) for k in range(len(pr.records))]))
     z = None
@@ -219,7 +216,7 @@ def empirical(lin, place: str, along: str | None = None) -> Candidate:
             band = (u <= CORE) if place == "the core" else (u > CORE) & (u <= WINGS) if place == "the flanks" else (u > WINGS)
             col = r * band
         cols.append(col * (1.0 if z is None else z[k]))
-    seen = lin.visible(cols)          # freed of what the fit absorbs: the window and the smoothing put back a part of the fit's own directions, which cost the width 2.63 scatters on planted wings (his message 529)
+    seen = lin.visible(cols)          # freed of what the fit absorbs: the window and the smoothing put back a part of the fit's own directions, which cost the width 2.63 scatters on planted wings
     cols = [np.asarray(rec.sd, dtype=float) * seen[lin.rows_of(k)] for k, rec in enumerate(pr.records)]
     return Candidate(f"the shape that the residuals hold in {place}" + (f", changing along {along}" if along else ""), "empirical", [cols],
                      "odd" if place == "the asymmetry" else "even")
@@ -229,7 +226,7 @@ def shape_read(lin, said: str) -> Candidate | None:
     """The shape that the report read as `said`, any of `where.SHAPES_READ`, as the candidate that read it."""
     from .where import SHAPES_READ, shape_candidate
     kind = dict((answer, kind) for kind, answer in SHAPES_READ).get(said)
-    return shape_candidate(lin, kind) if kind is not None else None          # every shape of the report by one function, row M589
+    return shape_candidate(lin, kind) if kind is not None else None          # every shape of the report by one function
 
 
 def period_of(problem, result, periods: int = 600) -> dict | None:
@@ -238,8 +235,7 @@ def period_of(problem, result, periods: int = 600) -> dict | None:
     coherence of the records at that period, the share of the summed power that stays when the records are added with
     their phases, about the abscissa itself and about the centre of each curve. A ripple of the instrument, fixed to the
     abscissa, agrees from curve to curve at equal abscissa, which the term of the package, placed about each centre, does
-    not hold. The proposal gave the width of the curves, 2.82, as the period of a ripple of 0.35 (round 14 of the cold
-    tests). None where the records are too short to read one."""
+    not hold. The proposal gave the width of the curves, 2.82, as the period of a ripple of 0.35. None where the records are too short to read one."""
     series = []
     for k, rec in enumerate(problem.records):
         x, r = np.asarray(rec.x, dtype=float), np.asarray(problem.whitened(k, result.shared, result.own[k]), dtype=float)
@@ -273,7 +269,7 @@ def follows(problem, result, amplitude, bars) -> dict | None:
     the chi square of that law on its degrees of freedom, for the own parameter that holds it best, where its chi square
     is within three of its standard deviations of its degrees of freedom. None elsewhere, and None where one value in every record holds the sizes as well, since such sizes follow any own value that does not change. A step under a peak, of a size
     in proportion to its height, was proposed as a level along the angle that the height followed, and the loop kept it
-    and moved the width 30 bars (round 8 of the cold tests): the sizes read against each own value say what they
+    and moved the width 30 bars: the sizes read against each own value say what they
     follow, which the settings say only through it."""
     a, s = np.asarray(amplitude, dtype=float), np.asarray(bars, dtype=float)
     n = a.size
@@ -281,12 +277,12 @@ def follows(problem, result, amplitude, bars) -> dict | None:
         return None
     w = 1.0 / s ** 2
     if float(np.sum(w * (a - np.sum(w * a) / np.sum(w)) ** 2)) <= (n - 1) + 3.0 * math.sqrt(2.0 * (n - 1)):
-        return None          # sizes of one value in every record follow any own value that does not change: a share of a baseline of 0.1 in every curve read as a lead (round 12 of the cold tests)
+        return None          # sizes of one value in every record follow any own value that does not change: a share of a baseline of 0.1 in every curve read as a lead
     best = None
     for j, name in enumerate(problem.own):
         v = np.array([float(result.own[k][j]) for k in range(n)])
         if np.any(v == 0.0) or np.ptp(v) <= 1e-9 * np.max(np.abs(v)) or (v.min() < 0.0 < v.max()):
-            continue          # an own value that does not change from record to record tells nothing apart from a constant, and one that changes sign is a place and not a size: the worked NMR read a slope as a share of its places, the trace of a misfit at each place (round 9 of the cold tests)
+            continue          # an own value that does not change from record to record tells nothing apart from a constant, and one that changes sign is a place and not a size: the worked NMR read a slope as a share of its places, the trace of a misfit at each place
         w = 1.0 / s ** 2
         share = float(np.sum(w * a * v) / np.sum(w * v * v))
         chi = float(np.sum(w * (a - share * v) ** 2))
@@ -299,9 +295,9 @@ def sizes_apart(lin, cand) -> tuple | None:
     """The size of a direction in each record against one shape common to all records, with its bar: the mean of the
     records' shapes on the abscissa counted in widths from each centre. A shape built from the residuals of each record
     has a size of one in every record by construction, so its sizes say nothing of what they follow: against the common
-    shape, a misfit in proportion to an own value of the model has sizes in that proportion (round 8 of the cold tests).
+    shape, a misfit in proportion to an own value of the model has sizes in that proportion.
     None where the records share no span or the common shape is nought. A shape built from each fitted curve, the part
-    in quadrature of row M589, follows the height by construction, so what each record holds of it is read on that
+    in quadrature, follows the height by construction, so what each record holds of it is read on that
     record's residuals against the common shape: its own column read a share of height with a chi square of 0.0 on 3
     in the tutorial's chromatography."""
     pr = lin.problem
@@ -330,19 +326,18 @@ def sizes_apart(lin, cand) -> tuple | None:
     return sizes, bars
 
 
-SAME = 0.99          # two proposals whose shapes, as the records see them, have a cosine beyond this are one shape, proposed once (row M589)
+SAME = 0.99          # two proposals whose shapes, as the records see them, have a cosine beyond this are one shape, proposed once
 
 
 def model_terms(problem, result, report, most: int = 3, exclude=(), terms=()) -> list:
     """The directions of the model proposals, in the order of the report, at most `most`: the answers on the mean, where,
     which place changes along which setting, and how the residuals are shaped, those beyond the twin first and then by
-    their excess, each measured with the shape that the residuals hold there. No list of terms is read (the owner's
-    messages 337 and 340): the term of physical origin that fills a direction is the researcher's. `exclude` is kept
+    their excess, each measured with the shape that the residuals hold there. No list of terms is read: the term of physical origin that fills a direction is the researcher's. `exclude` is kept
     for the callers that name the terms of the model. `terms`: the researcher's list, whose terms beyond the twin in the
-    question matched come first, each under its own name, since the researcher wrote it (the owner's message 342). A
+    question matched come first, each under its own name, since the researcher wrote it. A
     direction whose shape, as the records see it, has a cosine beyond `SAME` with one already proposed is the same shape
     and is skipped: on curves of one centre the two frames of a periodic structure, at a cosine of 1.000, took two of
-    the three proposals, and the slow trend that a pedestal in the wings asks was left out (row M589). Shapes the records
+    the three proposals, and the slow trend that a pedestal in the wings asks was left out. Shapes the records
     do not tell apart, beyond `where.SIMILAR`, are both proposed, since each is a basis of its own with its own cost: the
     trend and the periodic structure of two cycles stood at 0.922 there."""
     lin = Linear(problem, result)
@@ -389,7 +384,7 @@ def _designed(problem, result, lever) -> list:
             half = 0.5 * (x.max() - x.min()) * float(lever["factor"])
             new = np.arange(middle - half, middle + half + 0.5 * step, step)
             order = np.argsort(x)
-            out.append((new, np.interp(new, x[order], sd[order]), rec.design, own, k))          # the noise of the nearest sample, the edges carried past the ends: the median gave the peak of a curve of counts the noise of its tail (round 14 of the cold tests)
+            out.append((new, np.interp(new, x[order], sd[order]), rec.design, own, k))          # the noise of the nearest sample, the edges carried past the ends: the median gave the peak of a curve of counts the noise of its tail
         elif kind == "repeats":
             out += [(x, sd, rec.design, own, k)] * int(lever["factor"])
         elif kind in ("covariate", "characterization"):
@@ -437,8 +432,8 @@ def _on_design(problem, result, designed, term, sets: int, seed: int, max_iter: 
             if term is not None:
                 shapes, size = term
                 mean = mean + size * _shape(shapes, x, problem.records[k].design)
-            phi = correlation_at(problem.records[k].correlation, problem.records[k].x, x)          # the correlation over the abscissa kept on closer samples, the fourth reading of 0.1.3rc2
-            recs.append(Record(x, mean + sd * drawn(rng, x, phi), sd, design, "", phi))          # the noise of the record it is made from, row M592
+            phi = correlation_at(problem.records[k].correlation, problem.records[k].x, x)          # the correlation over the abscissa kept on closer samples
+            recs.append(Record(x, mean + sd * drawn(rng, x, phi), sd, design, "", phi))          # the noise of the record it is made from
         for into, make, start in ((est, problem.with_records, result.shared), (held, larger, None if term is None else np.append(result.shared, term[1]))):
             if make is None:
                 continue
@@ -474,7 +469,7 @@ def noise_leads(answers: list) -> str | None:
     """The kind read in the noise of each sample, glitches, a noise that grows with the signal or a noise correlated
     from sample to sample, where it is the first answer of what beyond the twin and its excess passes that of every
     answer of the mean beyond the twin, else None. A term file cannot hold it, and the loop said write the next term
-    file all the same, so a blind agent kept a cosine that fitted 16 spikes (round 7 of the cold tests). A misfit of the
+    file all the same, so a blind agent kept a cosine that fitted 16 spikes. A misfit of the
     mean far larger than the noise reading leaves part of itself in that reading: on the worked clock the core
     changed along the power at an excess of 28522 and a noise that grows with the signal stood at 9.6, so the term comes
     first and the noise is read again once the mean holds."""
@@ -489,7 +484,7 @@ def leads_with_noise(report: dict) -> str | None:
     """The kind of noise that leads the report, by the one rule of the page, `noise_leads`: the first kind of the
     question what beyond the twin, where its excess passes every answer of the mean. The proposals for the experiment read
     the first kind alone, whatever the misfit of the mean, so that they said the noise leads under a page that put a term
-    first (the blind red team of 0.1.0rc19, misleads 7 and 3). The rule stands here, where the loop reads it, so that a
+    first. The rule stands here, where the loop reads it, so that a
     counted row reads no file of the loop through it."""
     return noise_leads(report["answers"])
 
@@ -501,29 +496,28 @@ def proposals(problem, result, report, levers=(), sets: int = 50, seed: int | No
     lever, so that a quieter detector is not proposed where the theory sets the bar, and a lever of kind
     characterization, which narrows one of them, is measured by it. The bar of theory is that of the fit of the records,
     for every lever: a lever that adds records at other values of a held covariate would move it, and that is not
-    measured here (review 22, minor 15). `refused`: the terms that the loop refused, each with its file, its parameter and
-    why: a proposal of a term refused before says so, since level(1) was proposed again after its refusal with no word
-    (round 8 of the cold tests). `setup`: the items of the description's setup, from which `from_the_description` draws
-    levers that no lever of the description names (row M251). `workers`: the twins of the proposals side by side, as
-    `twinfit.pool.how_many` reads it, with the same numbers as on one worker (his message 316). A proposal is a direction
-    of search and writes no term file (the owner's messages 337 and 340)."""
-    seed = seed_of(problem, 41) if seed is None else seed          # proposals: drawn from the records, the old seed its salt (row M582)
+    measured here. `refused`: the terms that the loop refused, each with its file, its parameter and
+    why: a proposal of a term refused before says so, since level(1) was proposed again after its refusal with no word. `setup`: the items of the description's setup, from which `from_the_description` draws
+    levers that no lever of the description names. `workers`: the twins of the proposals side by side, as
+    `twinfit.pool.how_many` reads it, with the same numbers as on one worker. A proposal is a direction
+    of search and writes no term file."""
+    seed = seed_of(problem, 41) if seed is None else seed          # proposals: drawn from the records, the old seed its salt
     lin = Linear(problem, result)
     unit = float(np.median([lin.width_of(k) for k in range(len(problem.records))]))
 
     def measured(c):
-        """One proposal for the model, measured on its own twin: run side by side with the others (his message 316)."""
+        """One proposal for the model, measured on its own twin: run side by side with the others."""
         mechanism = term_of(problem, c["candidate"], c["entry"]["amplitude"])
         developed = develop_one(problem, result, mechanism, max_iter)
         row = {"term": c["candidate"].name, "stands_for": c["stands_for"], "direction": c["stands_for"], "beyond_the_twin": c["beyond_the_twin"],
                "excess_in_the_report": c["excess"], "as_a_term_file": None, "no_term_of_the_package": NO_LINE, "of_your_list": c.get("of_your_list", False),
-               "cost_is_a_lower_bound": c["candidate"].family == "empirical"}          # a shape read on the residuals and freed of the fit's directions holds none of what the fit absorbed, so it costs nothing at first order (review 227 of his message 529): at 0.1.2, unfreed, it cost the width 2.63 scatters on planted wings (the page of row M579)
-        if len(problem.records) >= 3 and len(c["candidate"].columns) == 1:          # the size of the direction in each record: a size in proportion to an own value of the model, as a step under a peak in proportion to its height, follows every setting that value follows (round 8 of the cold tests)
+               "cost_is_a_lower_bound": c["candidate"].family == "empirical"}          # a shape read on the residuals and freed of the fit's directions holds none of what the fit absorbed, so it costs nothing at first order: at 0.1.2, unfreed, it cost the width 2.63 scatters on planted wings
+        if len(problem.records) >= 3 and len(c["candidate"].columns) == 1:          # the size of the direction in each record: a size in proportion to an own value of the model, as a step under a peak in proportion to its height, follows every setting that value follows
             apart = sizes_apart(lin, c["candidate"])
             got = follows(problem, result, *apart) if apart else None
             if got:
                 row["follows"] = got
-        if c["candidate"].family == "periodic":          # the period read from the residuals and the frame of the ripple, fixed to the abscissa as an instrument's or about each curve (round 14 of the cold tests)
+        if c["candidate"].family == "periodic":          # the period read from the residuals and the frame of the ripple, fixed to the abscissa as an instrument's or about each curve
             row["ripple"] = period_of(problem, result)          # where to search, how the residuals are shaped there and along which setting: the term is the researcher's
         if not developed["ended"]:
             row["why_not_measured"] = developed.get("why_not", "its fit did not end")
@@ -535,38 +529,38 @@ def proposals(problem, result, report, levers=(), sets: int = 50, seed: int | No
             back, shows = twin["what_the_whole_procedure_returns"], twin["what_the_working_model_shows"]
             row["known_parameters"] = {name: {"without_the_term": {"bias": shows[name]["mean_on_these_sets"] - back[name]["put_in"], "scatter": shows[name]["scatter"]},
                                               "with_the_term": {"bias": back[name]["mean"] - back[name]["put_in"], "scatter": back[name]["scatter"]},
-                                              "the_records_in_scatters": shows[name]["the_records_in_scatters_from_that_mean"]}          # where the working model reads the records far from what it reads on this twin, the twin of the term does not make the records, and the cost is not the term's (round 20 of the tests of the tutorial)
+                                              "the_records_in_scatters": shows[name]["the_records_in_scatters_from_that_mean"]}          # where the working model reads the records far from what it reads on this twin, the twin of the term does not make the records, and the cost is not the term's
                                        for name in problem.shared}
         row["_term"] = (shapes_of(problem, c["candidate"], c["entry"]["amplitude"]), developed["parameter"]["value"])
         return row
     model = by_gain(side_by_side(measured, model_terms(problem, result, report, exclude=exclude, terms=terms), workers))
     leading = sorted([a for a in report["answers"] if a["question"] == "what" and a["beyond_the_twin"]], key=lambda a: -a["excess"])
-    noisy = bool(leading) and leads_with_noise(report) is not None          # a second component measured in the twin of the levers, under a report that led with a correlated noise (round 15 of the cold tests)
+    noisy = bool(leading) and leads_with_noise(report) is not None          # a second component measured in the twin of the levers, under a report that led with a correlated noise
     chosen = None if noisy else next((r for r in model if "_term" in r and r["beyond_the_twin"]), None)
     term = chosen["_term"] if chosen else None          # a proposal within the twin is not put into the twin of the levers: the report does not ask for it
     moved = theory_moves(result, held, max_iter)
     levers = list(levers)
-    kinds = {lever["kind"] for lever in levers}          # the levers of the design that every problem has, of each kind that the description does not name: three named levers left none of them, against the guide (round 16 of the cold tests)
+    kinds = {lever["kind"] for lever in levers}          # the levers of the design that every problem has, of each kind that the description does not name: three named levers left none of them, against the guide
     levers += [dict(d, from_the_package=True) for d in DEFAULTS if d["kind"] not in kinds]
-    levers += from_the_description(problem, setup, levers)          # the covariates past their range and the items of the setup that are only assumed, row M251
+    levers += from_the_description(problem, setup, levers)          # the covariates past their range and the items of the setup that are only assumed
     named = {lever.get("of") for lever in levers if lever["kind"] in ("characterization", "setup")}
     levers += [{"name": f"{name} measured better", "kind": "characterization", "of": name, "factor": 0.5, "words": "its uncertainty halved", "from_the_package": True} for name in moved if name not in named]
     names = list(problem.shared) or [TERM]          # where the model shares no parameter, a lever is measured by the size of the term that the report proposes first
     on_its_design = [lever for lever in levers if not (lever["kind"] in ("characterization", "setup"))]          # a characterization leaves the records as they are, and reads the twin under them
     twins = side_by_side(lambda lever: _on_design(problem, result, _designed(problem, result, lever), term, sets, seed, max_iter),
-                         [{"kind": "noise", "factor": 1.0}] + on_its_design, workers)          # the twin under the records and that of each design, side by side (his message 316)
+                         [{"kind": "noise", "factor": 1.0}] + on_its_design, workers)          # the twin under the records and that of each design, side by side
     here, of = twins[0], {id(lever): got for lever, got in zip(on_its_design, twins[1:])}
     experiment = []
     for lever in levers:
-        row = {"lever": lever["name"], "kind": lever["kind"], "his_kind": HIS_KINDS[lever["kind"]], "words": lever.get("words", ""), "how_it_enters_the_twin": KINDS[lever["kind"]],
+        row = {"lever": lever["name"], "kind": lever["kind"], "kind_in_words": KINDS_IN_WORDS[lever["kind"]], "words": lever.get("words", ""), "how_it_enters_the_twin": KINDS[lever["kind"]],
                "from_the_package": bool(lever.get("from_the_package")), "measured_by": "the known parameters" if problem.shared else f"the {TERM} that the report proposes first, since the model shares no parameter"}
-        row.update({k: lever[k] for k in ("factor", "covariate", "values", "of") if k in lever})          # which value a characterization narrows (review 22, minor 15)
+        row.update({k: lever[k] for k in ("factor", "covariate", "values", "of") if k in lever})          # which value a characterization narrows
         if lever["kind"] == "covariate":
             row["assumes"] = "the term of the first model proposal keeps, on a new record, the shape that it has on the record nearest in that covariate"
         narrowed = lever.get("of") if lever["kind"] in ("characterization", "setup") else None
         if narrowed is not None and narrowed not in moved:
             row["why_not_measured"] = (f"no value of the model reads {narrowed!r} of the setup: a term that reads it, with its value held in HELD of the model and in an ansatz, lets the twin measure this change"
-                                       if lever["kind"] == "setup" else f"the model holds no value {narrowed!r} from the description: a better characterization of it narrows nothing here")          # a lever of the setup that no term reads, named and not measured (his message 184, row M216)
+                                       if lever["kind"] == "setup" else f"the model holds no value {narrowed!r} from the description: a better characterization of it narrows nothing here")          # a lever of the setup that no term reads, named and not measured
             experiment.append(row)
             continue
         got = here if narrowed is not None else of[id(lever)]          # a characterization leaves the records as they are
@@ -582,11 +576,11 @@ def proposals(problem, result, report, levers=(), sets: int = 50, seed: int | No
                     totals = [(math.hypot(got[label][n]["error"], bar(j, narrowed, factor)), math.hypot(here[label][n]["error"], bar(j))) for j, n in enumerate(names)]
                     ratios = [a / b for a, b in totals if b > 0]
                     row[label]["error_over_that_under_the_records"] = float(np.exp(np.mean(np.log(ratios)))) if ratios else None
-                    row[label]["of_each"] = {n: a / b for (a, b), n in zip(totals, names) if b > 0}          # which known parameter the change helps (round 3 of the cold tests)
+                    row[label]["of_each"] = {n: a / b for (a, b), n in zip(totals, names) if b > 0}          # which known parameter the change helps
             first = "with_the_term" if "with_the_term" in row else "with_the_working_model"
             row["error_over_that_under_the_records"] = row[first]["error_over_that_under_the_records"] if first in row else None
             row["of_each"] = row[first]["of_each"] if first in row else {}
-            if row["error_over_that_under_the_records"] is not None and lever["kind"] in ("samples", "span", "repeats", "covariate"):          # each error is read on `sets` sets of noise of their own, so the ratio of two moves by about one over the root of that number: 0.90 at 30 sets read 0.71 at 100 in a cold test (round 3). A noise lever scales the same draws, and a characterization reads the same sets, so theirs does not move
+            if row["error_over_that_under_the_records"] is not None and lever["kind"] in ("samples", "span", "repeats", "covariate"):          # each error is read on `sets` sets of noise of their own, so the ratio of two moves by about one over the root of that number: 0.90 at 30 sets read 0.71 at 100 in a test. A noise lever scales the same draws, and a characterization reads the same sets, so theirs does not move
                 row["known_within"] = row["error_over_that_under_the_records"] / math.sqrt(max(sets - 1, 1))
             if first not in row:
                 row["why_not_measured"] = "the model shares no parameter and no term was proposed for it, so nothing measures the lever"
@@ -601,4 +595,4 @@ def proposals(problem, result, report, levers=(), sets: int = 50, seed: int | No
             "mode": "default",
             "fewer_than_three": [f"{len(model)} for the model: the report holds no more"] * (len(model) < 3)
             + [f"{len(ranked[:3])} for the experiment: the description holds {sum(not r['from_the_package'] for r in experiment)} levers and the package added {sum(r['from_the_package'] for r in experiment)}, of which {len(ranked)} were measured"] * (len(ranked) < 3),
-            "kinds_proposed": sorted({r["his_kind"] for r in ranked[:3]})}
+            "kinds_proposed": sorted({r["kind_in_words"] for r in ranked[:3]})}

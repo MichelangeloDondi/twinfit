@@ -25,7 +25,7 @@ def at_truth(detail: int, conditions: list, const: dict, config: dict, traces_of
     when they are not those of config.toml. `noise` gives another standard deviation for the samples of a trace than
     the noise law, from the trace: it is used to ask what another weighting of the traces would tell. It is made by
     hand and not by `fits.problem_of`, so a value of theory may be free in it on a sweep alone: it holds the true
-    values and no data, and gives no value of its own to a trace, so `fits.one_value_for_all` does not ask it (review 15)."""
+    values and no data, and gives no value of its own to a trace, so `fits.one_value_for_all` does not ask it."""
     made = detail if traces_of is None else traces_of
     free = list(config["detail"][str(detail)]["free"] if free is None else free)
     entries, values = [config["parameter"][name] for name in free], model.truth(config)

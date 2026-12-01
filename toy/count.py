@@ -1,4 +1,4 @@
-"""A count of the toy run on any machine, without the queue of the author's own (his messages 441 and 442, the bus test).
+"""A count of the toy run on any machine, without the queue of the author's own.
 Every count of the toy speaks one protocol, which the queue spoke: `python toy/PROGRAM.py units` lists what is left, by
 condition, each condition with the conditions it waits for, `TOY_QUEUE=... python toy/PROGRAM.py slice CONDITION FROM TO`
 makes units FROM to TO of one condition and keeps each row in runs/ as it ends, and `python toy/PROGRAM.py table` counts

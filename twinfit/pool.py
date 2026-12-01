@@ -141,8 +141,7 @@ def _one_thread() -> None:
     for it. A forked process holds the one thread that forked it, and a library that hands a large matrix to threads
     of its own then ends the process. Where the call is absent nothing is done, and a lost worker is met by `in_order`.
     A worker starts no workers of its own: `how_many` gives one inside it. And a worker ends once the process that started
-    it is gone: a run killed with ten workers left them computing for minutes, orphans whose rows nothing would read (his
-    message 316 of the repository it is made in, measured on the first timing of the twins side by side)."""
+    it is gone: a run killed with ten workers left them computing for minutes, orphans whose rows nothing would read."""
     import os
     import threading
     import time
@@ -210,7 +209,7 @@ def asking(n: int | None):
 def side_by_side(fn, items, workers: int | None = None) -> list:
     """fn of each item, in their order, on `how_many(workers, len(items))` forked workers: the twins of a model's
     proposals, one for each term proposed and one for each change of the experiment, which were 845 of the 864 seconds
-    of a turn of the loop on one core (his message 316 of the repository it is made in: "change the package now"). Each
+    of a turn of the loop on one core. Each
     draws its sets from seeds of its own, so the numbers are those of one worker. A program that reads the sets of a
     twin elsewhere, by `reading`, is not asked: these items are no sets."""
     items = list(items)

@@ -22,7 +22,7 @@ PROGRAMS = {"pointing": "toy/pointing.py", "power": "toy/power.py", "scoreboard"
 
 def pm(share: float, se: float, n: int | None = None) -> str:
     """A share with its standard error, and at none or all of the draws, where that error is zero, its one-sided bound at
-    95 per cent from the n draws (the 13th reading of 0.2.0: "1.000 ± 0" of 400 draws claimed an error of zero)."""
+    95 per cent from the n draws (a reading of 0.2.0 found "1.000 ± 0" of 400 draws, which claimed an error of zero)."""
     if se <= 0 and n and share >= 1.0:
         return f"{share:.3f}, at least {0.05 ** (1.0 / n):.3f} at 95 percent"
     if se <= 0 and n and share <= 0.0:
@@ -104,9 +104,14 @@ def page(root: Path = ROOT) -> str:
                 rows.append(f"| {name} | {r['reading']} | {share} | {r['of']} | {bound(r)} | {mark} |")
                 if not r["met"]:
                     unmet.append(f"{name}, {r['reading']}: {share} of {r['of']} draws, against {bound(r)}")
+    setting_said = "a share that is not read here, its table being absent"
+    for r in met.met(next(x for x in ROWS if "C4" in met.met(x, root)["criteria"]), root)["criteria"]["C4"].get("readings", []):          # the setting of the report: its share is read from the table, never typed
+        if isinstance(r.get("share"), (int, float)):
+            setting_said = f"{pm(r['share'], r['standard_error'], r.get('of') if isinstance(r.get('of'), int) else None)} of {r['of']} draws, against a mark of {bound(r)}" + (", met" if r["met"] else ", which is not met")
+            break
     return f"""# What the package was measured to do
 
-The report says where on the curves the model misses, what shape the misfit has, and which experimental setting it follows, at rates measured on synthetic curves and some of them under their marks, each below.
+The report says where on the curves the model misses, what shape the misfit has, and which experimental setting it follows, at rates measured on synthetic curves and some of them under their marks, each below: the setting is named first on {setting_said}.
 
 C1, the place of a hidden term, scores the report's first place against the place that the package reads on noiseless traces of the same term, a tie of two places credited, so that one place of four agrees by chance on a quarter of the draws and on a half where two tie.
 

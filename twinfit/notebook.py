@@ -109,9 +109,9 @@ class Notebook:
         Everything is read from the table of the report of `after` on record, under `default_choice`, as
         `criteria.choose` writes it: the term under `chosen`, and what the choice rests on under `rests_on`. Nothing is
         taken from the caller: the first two forms of this method took the term, then its ground and its level, from
-        whoever called it (reviews 45 and 46). Refused: a rung `after` with no report, a rung that is already open, a
+        whoever called it. Refused: a rung `after` with no report, a rung that is already open, a
         report at which the researcher made a choice of their own, a report whose default choice is not a table, a report
-        that already opened a rung by default (review 47), a
+        that already opened a rung by default, a
         report that chose no term or does not say what its choice rests on, a term that was not read on synthetic
         records that hold it, a ground of fewer than three words, and a guess whose level in the family is above 0.05
         or rests on fewer than 19 synthetic sets. What it cannot check is that the table of the report is true: it
@@ -184,8 +184,8 @@ class Notebook:
     def note(self, name: str, text: str) -> dict:
         """A dated note beneath a prediction, on the record: what changed after the stamp and before its result, such as a
         run that is no longer made. Refused where no such prediction was stamped, once it is graded, once the run under
-        it is on record (review 47), and for a note of fewer than six words. The notebook knows a run to be under a prediction
-        by the stamp that its step names: a run recorded with no stamp is not seen here (review 48). The stamp itself is never written again."""
+        it is on record, and for a note of fewer than six words. The notebook knows a run to be under a prediction
+        by the stamp that its step names: a run recorded with no stamp is not seen here. The stamp itself is never written again."""
         path = self._stamp_path(name)
         if not path.exists():
             self._refuse(f"the prediction '{name}' was never stamped: there is nothing to write a note beneath")

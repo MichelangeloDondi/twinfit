@@ -1,6 +1,6 @@
 {
- "digest": "b80b19e99a73071d4c671340e66787a7ff066f26dc43c5e0b3c700a685d1b8ed",
- "package": "0.2.0",
+ "digest": "67489914856739624a4be4c145155fd176580ef6521df277e67c394e1eb933d2",
+ "package": "0.2.1",
  "weights": {
   "law": 1.0,
   "clean": 0.001
@@ -153870,7 +153870,7 @@
    "the fit under every chi function: how far each shared parameter moves from the fit by the square, in the spread that a right model gives": 1
   }
  },
- "draw_digest": "b4972bb5e6634203f6ec28a07fd7fce048f59f1943db84f6f7dda054dc0ff0ca",
+ "draw_digest": "65a6f467374abf99448cb9c4707e13c4fec0ec666b8b185f04310bc085fd2de3",
  "counted_draws": {
   "law": {
    "bench": {

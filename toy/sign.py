@@ -1,9 +1,9 @@
-"""The chance that the sign names the kernel of a missing width, row M348 and paper A, `PAPERS.md`: "the chance that the
-sign names the right kernel against the size of the width and the noise, with the scores of the tie in a file".
+"""The chance that the sign names the kernel of a missing width: the chance that the sign names the right kernel against
+the size of the width and the noise, with the scores of the tie in a file.
 
 After a fit that fits the line's own width, a small missing Gaussian width and a small missing Lorentzian width leave
 residuals along nearly one direction with opposite signs, so their scores tie, and the package refuses a width beside the
-line whose size the residuals ask negative (`propose._one`, his message 269). Here each kernel is planted in turn on the
+line whose size the residuals ask negative (`propose._one`). Here each kernel is planted in turn on the
 eight traces of the fifth detail of the toy, at each size of SIZES and at each level of NOISES of the toy's law, and the
 traces are fitted by the model that lacks it and fits the width of the other kind: the laser noise missing, a Gaussian,
 with the permeated gas free, and the permeated gas missing, a Lorentzian, with the laser noise free. The six widths beside
@@ -38,8 +38,8 @@ DETAIL = 5
 KINDS = {"Gaussian": ("laser_noise", "gas_width"), "Lorentzian": ("gas_width", "laser_noise")}          # the kernel planted: the parameter of the toy that carries it, and the width of the other kind that the fit frees
 SIZES = (0.05, 0.1, 0.2, 0.4)          # the planted parameter, in MHz: the toy's laser noise is 0.369 and its permeated gas 0.037
 NOISES = (0.1, 0.3, 1.0, 3.0)          # the noise, over the toy's law
-DRAWS = 400          # the third stage, his message 502 on decision 27. 200 at the second stage of row M529, his message 468
-RUNGS = (0.03, 0.1, 0.3)          # the widths beside the line that the toy's bench reads, in widths of the curve: the package holds no list of terms (the owner's message 340), and this study of named widths keeps its own
+DRAWS = 400          # the third stage. 200 at the second stage
+RUNGS = (0.03, 0.1, 0.3)          # the widths beside the line that the toy's bench reads, in widths of the curve: the package holds no list of terms, and this study of named widths keeps its own
 
 
 def widths(lin, rungs=RUNGS) -> list:
@@ -215,7 +215,7 @@ if __name__ == "__main__":
         print(json.dumps(units()))
     elif args[:1] == ["slice"] and len(args) >= 4:
         if not os.environ.get("TOY_QUEUE"):
-            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/sign.py` (his message 147)")
+            sys.exit("REFUSED: a slice is a wave of the queue: `python3 tools/autoqueue.py add toy/sign.py`")
         print(json.dumps(slice_of(args[1], int(args[2]), int(args[3]), float(args[5]) if args[4:5] == ["--for"] else float("inf"))))
     elif args == ["progress"]:
         print(progress())

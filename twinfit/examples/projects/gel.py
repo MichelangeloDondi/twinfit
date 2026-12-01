@@ -25,7 +25,7 @@ for k, v in enumerate(voltages):
     d = x - place
     band = np.exp(-0.5 * (d / width) ** 2)
     tail = np.exp(-0.5 * (d / (3.0 * width)) ** 2) / 3.0 * 0.5 * (1.0 + np.tanh(-d / 0.02))          # the band three times wider, over three, on the side of slower migration alone, rising over one sample as the tail of the package does
-    y = height * (band + 0.15 * tail) + base + noise(rng, 0.004, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives, his message 194
+    y = height * (band + 0.15 * tail) + base + noise(rng, 0.004, x.size)          # noqa: F821  the noise at the level and of the kind that the gallery gives
     name = f"traces/v{int(v)}.csv"
     (home / name).write_text("distance,fluorescence\n" + "".join(f"{a:g},{b:.6f}\n" for a, b in zip(x, y)))
     text += ['[[trace]]', f'file = "{name}"', 'columns = ["distance", "fluorescence"]', f'voltage = {v:g}', '']
