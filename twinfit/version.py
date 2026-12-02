@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -196,6 +196,11 @@ VERSIONS = {
         "the words of one warning of `plane.py`, of one error message of `losses.py`, of one sentence of the report written by `loop.py`, and of the description of the rubidium example, and slides 4 to 6 of RUBIDIUM.md that name the recorded traces",
         "the version history of the versions up to 0.1.0rc22 cut to their numbers, 0.0.7 named as the first on PyPI",
         "the number 0.2.1, which the two tutorials print in their section 2, and the links of README.md to the tag v0.2.1",
+    )},
+    "0.2.2": {"digest": "b93333076386c8d6a33faa88857e1ec7b444060a3a9288acb65c9dacc6fbe25a", "changes": (
+        "the code of 0.2.1, with a short first page for PyPI and the repository, twinfit/PAGE.md: what the package reports, why a missing effect biases a fit while it hides from its residuals, the method, an example, the measured rates, the installation, the use of AI and the citation",
+        "the DOI of every version on Zenodo in the manual's citation and in pyproject's links, and the reason for Python 3.12 on both pages",
+        "the number 0.2.2, which the two tutorials print in their section 2",
     )},
 }
 

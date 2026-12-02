@@ -1,20 +1,20 @@
 # twinfit
 
-[![PyPI](https://img.shields.io/pypi/v/twinfit)](https://pypi.org/project/twinfit/) [![the five-minute example on Python 3.12](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml/badge.svg)](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/MichelangeloDondi/twinfit/blob/main/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/twinfit)](https://pypi.org/project/twinfit/) [![the five-minute example on Python 3.12 to 3.15](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml/badge.svg)](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/MichelangeloDondi/twinfit/blob/main/LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24731495.svg)](https://doi.org/10.5281/zenodo.24731495)
 
-twinfit tests whether a fitted model misses an effect, and where, by reading the fit's residuals against a digital twin of the measurement. You fit one model to several measured curves, for example spectra taken at different powers or temperatures. twinfit compares the residuals with those of a digital twin: synthetic data drawn from the fitted model with the noise estimated from the data, then fitted and analyzed in the same way. Where the real residuals stand out, it reports where on the curves the misfit sits (line core, flanks, wings or asymmetry), what shape it has, and which experimental setting it follows. It does not name the missing physics. You write the candidate term, and twinfit keeps it where its fit ends inside its bounds, the Bayesian information criterion falls by more than 2 and the twin admits the new model. A wrong term that mimics the missing one can also meet these conditions. Its rates are measured on synthetic curves: [docs/VALIDATION.md](https://github.com/MichelangeloDondi/twinfit/blob/v0.2.1/docs/VALIDATION.md).
+twinfit tests whether a fitted model misses an effect, and where, by reading the fit's residuals against a digital twin of the measurement. You fit one model to several measured curves, for example spectra taken at different powers or temperatures. twinfit compares the residuals with those of a digital twin: synthetic data drawn from the fitted model with the noise estimated from the data, then fitted and analyzed in the same way. Where the real residuals stand out, it reports where on the curves the misfit sits (line core, flanks, wings or asymmetry), what shape it has, and which experimental setting it follows. It does not name the missing physics. You write the candidate term, and twinfit keeps it where its fit ends inside its bounds, the Bayesian information criterion falls by more than 2 and the twin admits the new model. A wrong term that mimics the missing one can also meet these conditions. Its rates are measured on synthetic curves: [docs/VALIDATION.md](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/VALIDATION.md).
 
 ```
 pip install twinfit
 ```
 
-Linux and macOS, Python 3.12 or later.
+Linux and macOS, Python 3.12 or later, the oldest Python that numpy 2.5 runs on (see Requirements and installation).
 
-![Public cavity ring-down spectra of CO2: what the Voigt profile and the authors' profile leave](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/v0.2.1/twinfit/examples/figures/co2_residuals.png)
+![Public cavity ring-down spectra of CO2: what the Voigt profile and the authors' profile leave](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/twinfit/examples/figures/co2_residuals.png)
 
 *Public cavity ring-down spectra of CO2 (Mondelain et al. 2023, Zenodo record 7687926): the R(24) line at 245 K and three pressures. Left, the Voigt profile, and right, the authors' speed-dependent profile, both fitted here to every temperature at once, without the authors' drift correction. On this line, the one of four where it does so, twinfit puts the Voigt's misfit first at the line center, with the wings changing along the pressure. Over all temperatures the authors' profile lowers this line's reduced chi square from 78.6 to 7.4, and still leaves a misfit beyond its twin, for which this refit is the first suspect.*
 
-Every result, the criteria it met and missed, and which of them came after a fit: [docs/ANALYSES.md](https://github.com/MichelangeloDondi/twinfit/blob/v0.2.1/docs/ANALYSES.md).
+Every result, the criteria it met and missed, and which of them came after a fit: [docs/ANALYSES.md](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/ANALYSES.md).
 
 The package grew out of the analysis of a two-photon line of rubidium, `python -m twinfit guide rubidium`.
 
@@ -48,7 +48,7 @@ twinfit starts from the data. It computes statistics of the residuals and compar
 
 In the terms of statistics, the twin is a parametric bootstrap from the fitted model (Efron and Tibshirani 1993). The report as a whole is a specification test by weighted moments of the residuals, calibrated by that bootstrap. A statistic stands out where it passes a familywise critical value: the 95th percentile, over the bootstrap sets, of each set's largest standardized statistic. The whole report is the family (Westfall and Young 1993). A term is kept where, among its conditions, the Bayesian information criterion (Schwarz 1978) falls by more than 2, positive evidence on the scale of Kass and Raftery (1995). Section 1 of `twinfit/TUTORIAL.md` maps the words of these pages to the names that the statistics literature uses, with the references.
 
-The shares below were counted on the code of 0.1.3. Version 0.2.0 changes no file that four of those counts ran, and adds one module, read only when a description asks for it. The gallery's count was made again on the code of 0.2.0, each of its 440 draws equal to 0.1.3's. Version 0.2.1 changes words and one key of a proposal, and no number that a count reads: the tables of the counts are keyed to it. The shares come from synthetic curves drawn from a model of the author's own line, whose recorded case `python -m twinfit guide rubidium` shows, and from eleven synthetic projects of other fields. No share is counted on recorded data. They are in full in `docs/VALIDATION.md` of the repository, and the changes of each version in its `CHANGELOG.md`.
+The shares below were counted on the code of 0.1.3. Version 0.2.0 changes no file that four of those counts ran, and adds one module, read only when a description asks for it. The gallery's count was made again on the code of 0.2.0, each of its 440 draws equal to 0.1.3's. Version 0.2.1 changes words and one key of a proposal, and no number that a count reads: the tables of the counts are keyed to it. Version 0.2.2 changes pages alone. The shares come from synthetic curves drawn from a model of the author's own line, whose recorded case `python -m twinfit guide rubidium` shows, and from eleven synthetic projects of other fields. No share is counted on recorded data. They are in full in `docs/VALIDATION.md` of the repository, and the changes of each version in its `CHANGELOG.md`.
 
 ## For a model you already use
 
@@ -62,7 +62,7 @@ So the value that you quote comes with a check of the model behind it, and a ter
 
 ## Continuing this work
 
-Source and the bench the shares were counted on, with the checks of its counts: https://github.com/MichelangeloDondi/twinfit. `twinfit/CONTINUING.md`, beside the file that the last line of `python -m twinfit guide readme` names, is for a researcher who takes the work over. To cite twinfit: `CITATION.cff` of the repository, which GitHub shows as "Cite this repository", with the version that `python -m twinfit --version` prints. Once a version is archived on Zenodo, the repository's page gives its DOI. It is under the MIT license, `twinfit/LICENSE`.
+Source and the bench the shares were counted on, with the checks of its counts: https://github.com/MichelangeloDondi/twinfit. `twinfit/CONTINUING.md`, beside the file that the last line of `python -m twinfit guide readme` names, is for a researcher who takes the work over. To cite twinfit: `CITATION.cff` of the repository, which GitHub shows as "Cite this repository", with the version that `python -m twinfit --version` prints, or the DOI of every version, https://doi.org/10.5281/zenodo.24731495. It is under the MIT license, `twinfit/LICENSE`.
 
 ## Method
 
@@ -71,7 +71,7 @@ Source and the bench the shares were counted on, with the checks of its counts: 
 3. The report keeps what the fitted parameters cannot produce and says where the model misses and along which setting.
 4. You, or an agent in your place, write the effect as a term. twinfit keeps it if its fit ends inside its bounds, the Bayesian information criterion falls by more than 2, and the twin admits the new model. A term of solid physical ground is better added whatever any information criterion says. In its file, `keep = True` keeps it without the criterion, and `hold = True` with its theory holds it at that value. Each turn ends with three proposals for the model and three for the experiment.
 
-![A fit that looks right, read against its twin](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/v0.2.1/twinfit/examples/figures/against_the_twin.png)
+![A fit that looks right, read against its twin](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/twinfit/examples/figures/against_the_twin.png)
 
 *The best of three early blind runs of an agent on eight synthetic curves of the line of `RUBIDIUM.md`. (a, b) Turn 2, model 1, chi square 1.014 a degree of freedom. (c, d) The residuals summed in pairs of windows at six scales along the density. On a set of the twin the sums are noise about zero. (e, f) Model 1 lies beyond all 100 sets of its twin, model 3 within them.*
 
@@ -79,7 +79,7 @@ Source and the bench the shares were counted on, with the checks of its counts: 
 
 The best model and, for each parameter, its uncertainty in five parts kept separate. Three are its uncertainty: the standard error of the fit, the uncertainty carried from theory, and the spread over the models the records cannot tell apart. Two check the first: its coverage on the twin and its bias there. No bar is given where the records fix only a combination. best.md adds what the records tell apart of parameters correlated beyond 0.9: each combination they hold, with the bar to quote. It also gives the values in windows about the center and off the peak, each set against the fit.
 
-![Turn by turn](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/v0.2.1/twinfit/examples/figures/turn_by_turn.png)
+![Turn by turn](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/twinfit/examples/figures/turn_by_turn.png)
 
 *The same run, turn by turn. With model 1 the size of its term reads 31 bars too large at a chi square of 1.014. A width that varies along the density takes it to 6.9 bars, a width of each curve to 0.7, within its bars. The run found three of the four terms and missed the smallest. It is the best of three early runs, and one run scored against its truth found two of the four.*
 
@@ -115,7 +115,7 @@ Each share with its standard error. Three stand outside their thresholds, read a
 
 ## Requirements and installation
 
-Python 3.12 or later, numpy 2.5 or later, scipy 1.16 or later, and matplotlib for the visual log. The bench of the repository reads its tables on the Python that made them, 3.14. On another version, its checks, except the gallery's, whose digest hashes bytes, report the tables as made from other files, and a count made again keeps its own rows. On Windows the loop cannot start, because it locks its files with `fcntl`. pip replaces older versions of numpy and scipy, so use a virtual environment of its own.
+Python 3.12 or later, numpy 2.5 or later, scipy 1.16 or later, and matplotlib for the visual log. numpy 2.5 is the oldest numpy taken, since it convolves 12.5 times faster than numpy 1.26 on the Mac where the package was counted, and numpy 2.5 does not run on Python 3.11. The package's own code starts on Python 3.11. The bench of the repository reads its tables on the Python that made them, 3.14. On another version, its checks, except the gallery's, whose digest hashes bytes, report the tables as made from other files, and a count made again keeps its own rows. On Windows the loop cannot start, because it locks its files with `fcntl`. pip replaces older versions of numpy and scipy, so use a virtual environment of its own.
 
 ```
 python -m venv .venv
@@ -143,7 +143,7 @@ On another machine, use the uv download for that machine. `UV_PYTHON_INSTALL_DIR
 
 ## Five minutes: an atomic clock at five probe powers
 
-![The five-minute example: the misfit of one Lorentzian line against its twin](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/v0.2.1/twinfit/examples/figures/clock_where.png)
+![The five-minute example: the misfit of one Lorentzian line against its twin](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/twinfit/examples/figures/clock_where.png)
 
 *The five-minute example below, as twinfit draws it. Five spectra of a clock transition, at probe powers from 2 to 10 µW, are fitted with one Lorentzian line whose center is the same at every power. Each row is one spectrum's residuals in units of the noise, orange past 1.96. The report finds the asymmetry and the flanks beyond the band that the twin's 30 synthetic data sets span. The misfit is antisymmetric about the center, and its sign flips from low to high power, so the center moves with the probe power. A probe light shift is the usual cause, and a reference drifting while the powers are taken in order would look the same.*
 

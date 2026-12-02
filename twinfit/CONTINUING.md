@@ -27,7 +27,7 @@ The recorded curves and the author's notes are not public. Comments in the code 
 
 ## What was measured
 
-`docs/VALIDATION.md`, written from the tables by `docs/validation.py`, lists every criterion. Three are not met at 0.1.3, whose code 0.2.0 and 0.2.1 keep, and one is not read, its table made at another version than the one the page reads.
+`docs/VALIDATION.md`, written from the tables by `docs/validation.py`, lists every criterion. Three are not met at 0.1.3, whose code 0.2.0, 0.2.1 and 0.2.2 keep, and one is not read, its table made at another version than the one the page reads.
 
 | criterion | share | threshold |
 |---|---|---|
