@@ -1,58 +1,67 @@
-# Two atoms in one cloud, a published pair of two branches, fitted with one
+# A synthetic test on the constants of a published Rydberg pair
 
-*An example that the package runs on a case out of the literature, made with version 0.2.0. Its marks were fixed before any draw (`MARKS.md`). Nothing here is recorded data.*
+*An example of what the package reports, made with version 0.2.0 on synthetic curves. It takes two interaction constants from "Fast preparation and detection of a Rydberg qubit using atomic ensembles", Phys. Rev. Lett. 127, 050501 (2021), arXiv:2105.11050, uses none of that experiment's data and does not model that experiment. Its criteria were fixed before any draw (`MARKS.md`).*
 
-**Fitted with C6 / R^6 alone, the published pair is read as C6 = 2789 GHz um^6 and a line of 1.86 MHz at 351 shots a point, for 6310 and 1 in truth**, the medians of 98 draws, and the chi square rejects 88 percent of these fits. At 117 shots the fits read 3712 and 1.80, and the chi square accepts 79 percent of them. The C6 is wide and biased low: its bar on log C6 is a median 0.57 at 351 shots and 0.89 at 117, the fit sits a median 1.4 and 0.6 of these bars below the published value, and no fit with a bar is more than 2.9 bars from it. 4 of the 92 fits at 117 shots and 0 at 351 end at the lower bound that the fit allows C6, 1 GHz um^6, where they have no bar. The width is confidently wrong: it sits a median 7.7 of its own bars above the planted 1 MHz at 351 shots (the least 5.1) and 4.2 at 117 (the least 2.2).
+## Summary
 
-![left, the two branches of the pair's shift at theta = 0, where g = 1, and the first model's one branch, at the published C6 and at the median C6 fitted at 351 shots a point. Middle and right, the C6 and the width that the first model returns on each draw, black bars the medians, the planted values in orange: the planted C6 is the published one](fits.png)
+- A model without the exchange term, fitted to curves drawn with it at 351 shots per point, returns over 98 draws a median C₆ of 2800 GHz µm⁶ and a median line width of 1.9 MHz, against true values of 6310 GHz µm⁶ and 1 MHz. The χ² test at 5 percent rejects 88 percent of these fits at 351 shots and 21 percent at 117.
+- The best of seven usual residual checks detects the missing term at least as often as the package. At 351 shots it flags 94 percent of the draws and the package 86, a difference of -8 [-16, -1] points. The page shows what the package reports on such a case, not an advantage over those checks.
 
-**The usual checks detect the missing branch as well as the package or better.** The best check of the same residuals, chosen again in each resample of the interval, flags 94 percent of the effects against the package's 86 at 351 shots (-8 [-16, -1] points, the interval below zero), and 29 against 21 at 117. What the package adds is the setting: it names the cloud's size first on 68 percent of the effects whose fit ended at 351 shots and 10 at 117, a question that none of the checks answers. The marks, fixed before any draw (`MARKS.md`), are met, so the example stands in the documents: the third asks the package's share less the best check's to be no lower than -10 points, and it is met on the point estimate, not on the whole interval.
+![The pair shift and the fitted values](fits.png)
+
+*Left, the two branches of the pair's shift at θ = 0, where g = 1, and the shift C₆/R⁶ of the model without exchange, at the published C₆ and at the median C₆ fitted at 351 shots per point. Middle and right, the C₆ and the width that this model returns on each draw, black bars the medians, the true values in orange.*
 
 ## The case
 
-One probe atom and one partner drawn from the same isotropic Gaussian cloud, of rms 6, 8, 12 and 16 um, the setting of the four curves, the line of the probe against the detuning, counts of shots a point. The pair's energy has two branches, C6 / R^6 + C3 g / R^3 and C6 / R^6 - C3 g / R^3, half the shots in each, with the constants published for the pair of states 92S1/2 and 91P3/2 of rubidium at theta = 0, C6/h = 6310 GHz um^6 and C3/h = 23.6 GHz um^3 (arXiv:2105.11050, Fig. S6), the exchange's angular factor g = |3 cos^2 theta - 1| / 2 over an isotropic angle, and C6 the same at every angle, a simplification of a fine-structure pair. The probe's line is a Lorentzian of 1 MHz, an assumption. The two terms are equal at 6.4 um at theta = 0, and the exchange, at its angle, is the larger on 70, 83, 93 and 96 percent of the pairs of the four clouds. A real pair of these two states has more branches than two, by its Zeeman sublevels, and its C6 has an angular law of its own, which the example does not keep: C6 is taken as the positive constant printed at theta = 0 and the same at every angle. The example tests the package on a line of two branches built from published constants, and it is not a model of that pair.
+A probe atom and a partner atom are drawn from the same isotropic Gaussian cloud. Its rms per axis is 6, 8, 12 or 16 µm, one value per curve, so the rms distance between the two atoms is 14.7, 19.6, 29.4 or 39.2 µm. Each curve is the probe atom's excitation against the detuning from its unshifted line, counted over the shots of each point.
 
-The first model is the one a researcher would start from who expects a van der Waals shift: C6 / R^6 alone, one shared C6, one shared width and one shared center, a height and a floor for each curve. On the noiseless curves at 100 shots a point it leaves a chi square of 15.4 on 244 points, and returns C6 = 4200 GHz um^6 and a width of 1.8 MHz: a number that the exchange makes and not the C6 of the atoms.
+The pair's shift has two branches, C₆/R⁶ + C₃g/R³ and C₆/R⁶ − C₃g/R³, with the constants published for the pair of rubidium states 92S₁/₂, m_j = 1/2 and 91P₃/₂, m_j = 3/2 at θ = 0: C₆/h = 6310 GHz µm⁶ and C₃/h = 23.6 GHz µm³ (arXiv:2105.11050, Fig. S6). θ is the angle of the pair to the quantization axis, and g = |3cos²θ − 1|/2 is the exchange's angular factor, over an isotropic angle. Each pair is taken in an equal superposition of the two branches, so each branch carries half of the line's weight. C₆ is taken the same at every angle, a simplification of a fine-structure pair, and the probe's line is a Lorentzian of 1 MHz full width at half maximum, of height 0.45 over a floor of 0.03 in excitation, an assumption. The letter writes both terms of the pair's shift. The fitted model leaves the exchange out on purpose, to show what the package reports when a model lacks a term: it has the one shift C₆/R⁶, one shared C₆, one shared width and one shared center, a height and a floor for each curve.
 
-![one draw at 351 shots a point, the first model fitted, and its residuals in units of the noise](example.png)
+In the four clouds the median exchange shift, |C₃g|/R³, is 3.47, 1.46, 0.43 and 0.18 MHz, against the line's 1 MHz: several widths of the line in the smallest cloud, a fraction of one in the largest.
 
-## What the package says of one draw
+The ensemble of arXiv:2105.11050 is smaller: its per-axis rms is 2.4, 4.6 and 2.9 µm and its rms pair distance 8.4 µm (its supplement). Its detection reads the transmission of a probe through the ensemble under electromagnetically induced transparency, and its supplement puts the detection blockade radii of the two branches at 12.7 and 6.2 µm. The clouds here are larger and the line is that of one atom, so the example is not a model of that experiment.
+
+## What the package reports on one draw
 
 | draw | where the misfit stands | its shape | what it changes along |
 |---|---|---|---|
 | control | nothing beyond the twin | - | - |
 | effect | the flanks | - | the flanks along cloud |
 
-"Along cloud" is the package's way of saying that the misfit on the flanks changes from curve to curve with the setting, the size of the cloud. A dash is a question that the report leaves without answer.
+"Along cloud" means that the misfit on the line's flanks changes from curve to curve with the cloud's size. A dash is a question that the report leaves without an answer.
 
-## The count, at one false alarm
+![One draw and its residuals](example.png)
 
-Two conditions: 117 shots a point, where the noiseless misfit is 18, and 351, three times it. 120 controls with no exchange and 100 effects each. The package's share of the effects beside the best of the checks of the same residuals (`../checks`), each read at the level at which it alarms on the package's own share of the controls, with the 95 percent interval of the difference.
+*One draw at 351 shots per point, the model without exchange fitted, and its residuals in units of the noise.*
 
-| condition | shots a point | controls and effects | false alarm of the package, percent | effects that it flags, percent | the best check and its share, percent | difference, points | names the cloud's size first, percent of the fits that ended |
+## The count
+
+A draw is one synthetic set of the four curves. A control is a draw with no exchange, an effect a draw with it. The twin is the package's synthetic copy of a fitted model, against which it reads the residuals. Each usual check reads the same residuals: the χ² of the residuals in bins, the χ² of their mean in bins of each curve (map χ²), and the trend of a bin's mean residual along the setting, among others (`../checks`). Each is read at the level at which it flags the package's own share of the controls.
+
+| condition | shots per point | controls and effects | package's false alarms, percent | effects flagged by the package, percent | best usual check and its share, percent | difference, points | cloud's size named first, percent of the fits that ended |
 |---|---|---|---|---|---|---|---|
 | marginal | 117 | 120 and 100 | 5 | 21 | map chi square: 29 | -8 [-25, +4] | 10 |
 | triple | 351 | 120 and 100 | 6 | 86 | bins: 94 | -8 [-16, -1] | 68 |
 
-Draws on which a fit did not end, counted as no flag for every method: 10.
+Draws on which a fit did not end, counted as not flagged by any method: 10. With one setting, the trend check names the same setting as the package whenever it flags.
 
-| mark | asked | read |
+| criterion, fixed before the draws | asked | read |
 |---|---|---|
-| E1 | false alarm between 2 and 12 percent in both conditions | met: 5 and 6 percent |
-| E2 | at 351 shots at least 80 percent of the effects flagged, and the cloud's size named first in at least half of them | met: 86 and 68 percent |
-| E3 | at 351 shots the package's share less the best check's not below -10 points | met: -8 [-16, -1] |
+| E1 | false alarms between 2 and 12 percent in both conditions | met: 5 and 6 percent |
+| E2 | at 351 shots, at least 80 percent of the effects flagged, and the cloud's size named first in at least half of them | met: 86 and 68 percent |
+| E3 | at 351 shots, the package's share less the best check's not below −10 points | met: -8 [-16, -1] |
 
-## What the first model says of its own fit
+## The fits of the model without the exchange
 
-| draws | number | chi square accepted at 5 percent, percent | accepted with a C6 more than three bars from the published one, percent (mark E4) | median fitted C6, GHz um^6 | median fitted width, MHz |
+| draws | number | χ² accepted at 5 percent, percent | accepted with a C₆ more than three bars from the published one, percent | median fitted C₆, GHz µm⁶ | median fitted width, MHz |
 |---|---|---|---|---|---|
 | marginal control | 120 | 95 | 0.0 | 6265 | 0.99 |
 | marginal effect | 92 | 79 | 0.0 | 3712 | 1.80 |
 | triple control | 120 | 98 | 0.8 | 6193 | 1.00 |
 | triple effect | 98 | 12 | 0.0 | 2789 | 1.86 |
 
-At 351 shots the chi square of the first model's fit rejects it on most draws, and at 117 it accepts it on 79 percent while the fitted C6 sits at 0.59 of the published one and the width at 1.8 MHz for a line of 1.
+The fourth column is a reading after the count and not a criterion. At 117 shots the χ² test accepts 79 percent of the fits of the effects. Their C₆ is then a median 0.6 of its own bars below the published value, within its uncertainty, while their width is a median 4.2 bars above 1 MHz: the missing exchange shows in the width and not in C₆.
 
 ## To do it again
 
-`MARKS.md` is printed as it was committed before the first draw, its words unchanged but one path, `../checks/confirm.py` in place of the folder where the count ran; the command `sizes` that it names, and the programs that wrote `branches_sizes.json`, `example/first.json` and `example/residuals.csv`, are not released here, and those files are kept as they were made. `python write_fits.py` writes `fits.csv` from the draws kept in `kept/`. `python branches.py pilot triple effect 7001` makes one draw, `python branches.py run "triple effect" 7001 7010` ten, and `python branches.py table` the table of a whole count. A draw takes about three minutes on one core. The statistics, the checks and the drawing of the curves are those of `../checks/confirm.py`, and `python make_page.py` writes this page.
+`MARKS.md` is printed as it was committed before the first draw, with one path changed and a note added on 2 December. The programs that wrote `branches_sizes.json`, `example/first.json` and `example/residuals.csv` are not released here, and those files are kept as they were made. `python write_fits.py` writes `fits.csv` from the kept draws, which are not released. With twinfit 0.2.0 or later installed, `python branches.py pilot triple effect 7001` makes one draw, `python branches.py run "triple effect" 7001 7010` ten, and `python branches.py table` the table of the count, once all 440 draws are made. The statistics, the checks and the drawing of the curves are those of `../checks/confirm.py`, and `python make_page.py` writes this page.

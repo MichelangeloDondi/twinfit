@@ -1,23 +1,20 @@
 cff-version: 1.2.0
 message: "If you use twinfit, please cite it as below."
 type: software
-title: "twinfit"
+title: "twinfit: a test of whether a fitted model misses an effect, from the residuals of a joint fit against a digital twin"
 abstract: "twinfit reads the residuals of a joint fit of one model to several measured curves against a digital twin of the experiment. The twin is synthetic curves drawn from the fitted model with the noise estimated from the data, fitted and read in the same way. Its report says where the model misses, what shape the misfit has and along which setting of the experiment it changes. It names no physical term: the researcher, or an AI agent, writes the term. twinfit keeps it where its fit ends inside its bounds, the Bayesian information criterion falls by more than 2 and the twin admits the new model, conditions that a wrong term which mimics the missing one can also meet. The rotation curves of SPARC that the repository analyses are under CC BY 4.0. In the terms of statistics, the twin is a parametric bootstrap and the report a specification test by weighted moments of the residuals, with a familywise critical value over every statistic it reads."
 authors:
   - family-names: "Dondi"
     given-names: "Michelangelo"
     orcid: "https://orcid.org/0009-0006-9050-2881"
     affiliation: "University of Bologna"
-version: "0.2.1"
-date-released: "2026-12-01"
+version: "0.2.2"
+date-released: "2026-12-02"
 doi: "10.5281/zenodo.24731495"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24731495"
     description: "Every version of twinfit on Zenodo"
-  - type: doi
-    value: "10.5281/zenodo.24731496"
-    description: "Version 0.2.1 on Zenodo"
 license: MIT
 repository-code: "https://github.com/MichelangeloDondi/twinfit"
 url: "https://pypi.org/project/twinfit/"

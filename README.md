@@ -1,53 +1,79 @@
-# twinfit
+# Twinfit
 
-[![PyPI](https://img.shields.io/pypi/v/twinfit)](https://pypi.org/project/twinfit/) [![the five-minute example on Python 3.12](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml/badge.svg)](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24731495.svg)](https://doi.org/10.5281/zenodo.24731495)
+[![PyPI](https://img.shields.io/pypi/v/twinfit)](https://pypi.org/project/twinfit/) [![The five-minute example](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml/badge.svg)](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/MichelangeloDondi/twinfit/blob/main/LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24731495.svg)](https://doi.org/10.5281/zenodo.24731495)
 
-twinfit tests whether a fitted model misses an effect, and where, by reading the fit's residuals against a digital twin of the measurement.
+**Locate what your model is missing.**
 
-You fit one model to several measured curves at once. twinfit computes many statistics of the residuals and compares each with its value on a digital twin. The twin is synthetic data drawn from the fitted model with the noise estimated from the data, fitted and analyzed in the same way. The report says where on the curves the model misses, what shape the misfit has, and which experimental setting it follows. The setting is the weaker answer: on synthetic curves it is named first on about half of the draws of the count of `docs/VALIDATION.md`, below its mark, and on 1 to 46 percent of the effects of the seven conditions of `docs/analyses/checks`. It names no physical term. You write the term, and twinfit keeps it where its fit ends inside its bounds, the Bayesian information criterion falls by more than 2 and the twin admits the new model. A wrong term that mimics the missing one can also meet these conditions. Its rates are measured on synthetic curves: [docs/VALIDATION.md](https://github.com/MichelangeloDondi/twinfit/blob/v0.2.1/docs/VALIDATION.md). In statistical terms, the twin is a parametric bootstrap from the fitted model, and the report is a specification test by weighted moments of the residuals. Section 1 of the tutorial, [`twinfit/TUTORIAL.md`](twinfit/TUTORIAL.md), maps the package's words to those of the statistics literature.
+Twinfit is a Python package for the joint fit of one model to several measured curves, such as spectra recorded at different powers, temperatures or pressures. It compares the residuals of the fit with those of a digital twin, synthetic data drawn from the fitted model with the noise of the measurement. It reports where the model misses, with what shape, and along which setting.
 
-<!-- calibration -->
-On seven kinds of synthetic controls its line, the 95th percentile of the twin and a nominal 5 percent, flags 5 to 9 percent of the fits whose model misses nothing. The highest, 9, is on counts of Rabi flopping, and 8 is where the noise of neighboring points is correlated 0.4 and the description says so. The count, its marks and those that were not met: [docs/analyses/checks](docs/analyses/checks/README.md). A worked example on a published pair of Rydberg states, where a usual check flags more and the package names the setting: [docs/analyses/two-atoms](docs/analyses/two-atoms/README.md).
+## Motivation
 
-To install:
+A fit splits a missing effect in two. The free parameters absorb one part, which biases them and never appears in the residuals. The other part stays in the residuals. The bias comes from the part that cannot be seen. The part that can be seen is the clue: Twinfit uses it to locate the effect, so that the right term can be added to the model.
+
+![The part of a missing effect that a fit absorbs, the part left in the residuals, and the bias](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/absorbed.png)
+
+*A Lorentzian line with a weak satellite, 3.5 percent of its height, fitted with the Lorentzian alone. The center and the width move by 4 standard errors.*
+
+## Method
+
+Twinfit draws synthetic sets from the fit and its noise, fits each in the same way, and compares weighted moments of the residuals with theirs, under one critical value for the whole family. In statistics this is a parametric bootstrap.
+
+![A fit with a good chi square, and its residuals against the twin](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/twin.png)
+
+*The same line, one noisy set. The reduced chi square is 1.06, and the residuals stand beyond the twin.*
+
+The report names no physics. You, or an AI agent, propose the term. Twinfit keeps it when the Bayesian information criterion falls by more than 2 and the twin of the new model admits it. A wrong term that mimics the effect can pass as well.
+
+## Example
+
+```python
+import json
+from twinfit import loop
+from twinfit.examples import gallery
+
+gallery.write("clock", "clock")        # five synthetic spectra of a clock, with a light shift planted
+loop.run("clock", n=0, sets=30)        # the fit, its twin and the report, about a minute
+first = json.load(open("clock/loop/model_0.json"))["where"]["first_of_each_question"]
+print(first["where"], "|", first["changes along"])
+# the asymmetry | the core along power
+```
+
+The misfit of a Lorentzian line follows the power of the probe, as a light shift does.
+
+## Validation
+
+| On synthetic curves | Result |
+|---|---|
+| False alarms, nominal 5 percent | 5 to 9 percent on seven kinds of controls |
+| Right setting named first | 55 percent of 800 draws of the bench's synthetic line (target 60), 21 percent over seven other kinds of effect |
+| Detection against the best of seven usual checks | Better on one kind of effect of seven, and not distinguishable on the others |
+
+The counts, with the criteria that were not met, are in [VALIDATION](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/VALIDATION.md) and in the [comparison with the usual checks](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/analyses/checks/README.md). Two public datasets, CO2 spectra and galaxy rotation curves, are in [ANALYSES](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/ANALYSES.md).
+
+## Installation
 
 ```bash
 pip install twinfit
 ```
 
-Linux and macOS, Python 3.12 or later.
+Linux and macOS, Python 3.12 or later, the versions that numpy 2.5 supports. Twinfit takes numpy 2.5 as its oldest numpy: in one timing on each machine it convolved 12.5 times faster than numpy 1.26 on Apple silicon, the operation behind the terms that broaden a line, and 1.2 times slower on Linux x86-64.
 
-![Public cavity ring-down spectra of CO2: what the Voigt profile and the authors' profile leave](twinfit/examples/figures/co2_residuals.png)
+## Use of AI
 
-*Public cavity ring-down spectra of CO2 (Mondelain et al. 2023, Zenodo record 7687926): the R(24) line at 245 K and three pressures. Left, the Voigt profile, and right, the authors' speed-dependent profile, both fitted here to every temperature at once, without the authors' drift correction. On this line, the one of four where it does so, twinfit puts the Voigt's misfit first at the line center, with the wings changing along the pressure. Over all temperatures the authors' profile lowers this line's reduced chi square from 78.6 to 7.4, and still leaves a misfit beyond its twin, for which this refit is the first suspect.*
+Twinfit was developed with Claude Code, which wrote code, tests and documentation under my direction. The aims, the physics and the scientific decisions are my own, as is the responsibility for the content. Every rate of the validation table is computed by a program of this repository from its counts.
 
-Every result, the criteria it met and missed, and which of them came after a fit: [docs/ANALYSES.md](docs/ANALYSES.md).
+In use AI is optional: an agent can propose terms as a researcher does, and both are tested in the same way.
 
-The page of the package, with a first run of five minutes, is [`twinfit/README.md`](twinfit/README.md). It is also the page of the package on PyPI.
+## Documentation
 
-The same five minutes as a notebook, [`notebooks/five_minutes.ipynb`](notebooks/five_minutes.ipynb), whose first cell installs the package with pip and whose commands run through the shell. It is checked on Python 3.12 and 3.14 and not yet in a hosted notebook such as Colab, which opens it at https://colab.research.google.com/github/MichelangeloDondi/twinfit/blob/main/notebooks/five_minutes.ipynb. To cite the package, [`CITATION.cff`](CITATION.cff), which GitHub shows as "Cite this repository".
-
-## Contents of this repository
-
-| folder | contents |
+| | |
 |---|---|
-| [`twinfit/`](twinfit/) | the package as PyPI ships it, with its tutorial, its gallery of other fields and the card of an agent |
-| [`toy/`](toy/README.md) | the bench of the package: a model of five terms of the author's own line, the two photon line of rubidium from 5S to 6S, from which synthetic traces of known truth are drawn, the programs that count what the package does on them, and their tables |
-| [`runs/`](runs/) | the kept row of each draw of three of the counts behind the shares of the README (the pointing, with the place, the setting and the right models, the gallery, and power), from which a table is counted again and a draw made again |
-| [`tools/met.py`](tools/met.py) | the reader of every criterion of `toy/thresholds.toml` on the tables |
-| [`docs/`](docs/) | [`ANALYSES.md`](docs/ANALYSES.md), two public datasets, the cavity ring-down spectra of four lines of CO2 and the rotation curves of twelve galaxies, every result and its limits, the failures first, [`VALIDATION.md`](docs/VALIDATION.md), what the package was measured to do, [`analyses/probe-line`](docs/analyses/probe-line/README.md), a worked example of which settings make the parameters of a line identifiable, with its own program, [`ROADMAP.md`](docs/ROADMAP.md), the versions that follow, [`DECISIONS.md`](docs/DECISIONS.md), the decisions taken and the questions left open, and [`BUS_TEST.md`](docs/BUS_TEST.md), whether another researcher, a person or an agent, continues the work from PyPI and this repository alone |
-| [`data/noise/`](data/noise/) | the law of the noise of each recorded trace of the author, read from the traces, without any sample of them |
+| [Tutorial](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/TUTORIAL.md) | From a first project to the best model |
+| [Manual](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/README.md) | Every command, file and term |
+| [Examples](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/EXAMPLES.md) | Projects of other fields |
+| [Contents](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/CONTENTS.md) | What each folder of the repository holds |
+| [Agents](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/agent/AGENT.md) | How an AI agent runs the loop |
 
-The recorded traces of the author are not in this repository. The package does not need them, and the bench draws its traces from the model of five terms.
+## Citation
 
-## Versions and citation
-
-The changes of each version are in [`CHANGELOG.md`](CHANGELOG.md). To cite twinfit: M. Dondi, twinfit, version 0.2.1 (2026), Zenodo, https://doi.org/10.5281/zenodo.24731496. Every version together is https://doi.org/10.5281/zenodo.24731495. GitHub's "Cite this repository" reads [`CITATION.cff`](CITATION.cff), which carries the DOI of every version together.
-
-## Taking the work over
-
-[`twinfit/CONTINUING.md`](twinfit/CONTINUING.md) is written for a researcher who continues this work. It states where each part is, what to run in the first hour, and where each line of work starts. In an installed package it stands beside the README, in the folder that `python -m twinfit guide readme` names.
-
-## Licence
-
-MIT, [`LICENSE`](LICENSE).
+M. Dondi, *Twinfit*, https://doi.org/10.5281/zenodo.24731495. MIT license.

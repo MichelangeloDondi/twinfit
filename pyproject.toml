@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "twinfit"
 dynamic = ["version"]
 description = "twinfit tests whether a fitted model misses an effect, and where, by reading the residuals of the fit against a digital twin of the measurement"
-readme = "twinfit/README.md"
+readme = "twinfit/PAGE.md"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["twinfit/LICENSE"]          # the licence as an expression alone: setuptools 77 refuses a licence classifier beside it (PEP 639), and the build of 0.0.7 failed on one, 2026-10-18
@@ -37,6 +37,7 @@ Source = "https://github.com/MichelangeloDondi/twinfit"
 Documentation = "https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/TUTORIAL.md"
 Tutorial = "https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/TUTORIAL.md"
 Changelog = "https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md"
+DOI = "https://doi.org/10.5281/zenodo.24731495"
 
 [project.optional-dependencies]
 log = ["matplotlib"]          # the visual log of a run, `python -m twinfit log DIR`, and the picture of the residuals of a report: no floor is stated, since none was measured
@@ -48,7 +49,7 @@ twinfit = "twinfit.__main__:entry"
 packages = ["twinfit", "twinfit.examples", "twinfit.examples.projects"]
 
 [tool.setuptools.package-data]
-twinfit = ["agent/*.md", "agent/*.py", "agent/*.toml", "agent/skill/*.md", "TUTORIAL.md", "README.md", "EXAMPLES.md", "RUBIDIUM.md", "CONTINUING.md", "LICENSE", "examples/gallery.json", "examples/rubidium/*.png", "examples/rubidium_twin/*.toml", "examples/rubidium_twin/*.json", "examples/rubidium_twin/model.txt", "examples/rubidium_twin/traces/*.csv", "examples/figures/*.png"]
+twinfit = ["agent/*.md", "agent/*.py", "agent/*.toml", "agent/skill/*.md", "TUTORIAL.md", "PAGE.md", "README.md", "EXAMPLES.md", "RUBIDIUM.md", "CONTINUING.md", "LICENSE", "examples/gallery.json", "examples/rubidium/*.png", "examples/rubidium_twin/*.toml", "examples/rubidium_twin/*.json", "examples/rubidium_twin/model.txt", "examples/rubidium_twin/traces/*.csv", "examples/figures/*.png"]
 
 [tool.setuptools.dynamic]
 version = {attr = "twinfit.version.__version__"}

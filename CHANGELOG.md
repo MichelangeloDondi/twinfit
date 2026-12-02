@@ -2,6 +2,14 @@
 
 Each version of the package carries the digest of its code and pages in `twinfit/version.py`, which `twinfit.version.check()` verifies, with the full list of what changed.
 
+## 0.2.2
+
+- A short first page for PyPI and the repository, `twinfit/PAGE.md`, with two figures in `docs/figures` and their program: what the package reports, why a missing effect biases a fit while it hides from its residuals, the method, an example, the measured rates, the installation, the use of AI and the citation. The long page of the package stays as its manual, `twinfit/README.md`.
+- The DOI of every version on Zenodo in the citation file, the manual and the project's links, and the reason for Python 3.12 on the first pages.
+- The page `docs/analyses/two-atoms` written again after two readings against the published letter whose constants it uses, and the contents of the repository on a page of their own, `docs/CONTENTS.md`.
+- GitHub's check runs the five-minute example on Python 3.12, 3.13, 3.14 and 3.15.
+- The code of 0.2.1 otherwise, and the tables of its counts unchanged: their digests read the code, which did not move.
+
 ## 0.2.1
 
 - The kind of each proposal for the experiment is written under the key `kind_in_words`, where 0.2.0 and earlier wrote `his_kind`, and the table of those kinds is `proposals.KINDS_IN_WORDS`. Every reader of the package takes either key, so a proposals file written by an earlier version reads as before.

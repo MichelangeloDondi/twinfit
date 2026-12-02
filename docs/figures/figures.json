@@ -1,0 +1,14 @@
+{
+ "chi": 1.0550701012218335,
+ "bias_in_standard_errors": {
+  "height": 0.40038562734389904,
+  "center": 3.9648545655542544,
+  "width": 4.193963263959487,
+  "background": -0.020552282702786983
+ },
+ "share_of_the_effect_absorbed": 0.7245861518910192,
+ "largest_statistic": 4.377205274594349,
+ "critical": 2.677225259927849,
+ "seed": 680,
+ "sigma": 0.02
+}
