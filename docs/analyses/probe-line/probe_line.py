@@ -199,7 +199,7 @@ def figure():
     import matplotlib.pyplot as plt
     a, f = json.loads((HERE / "first.json").read_text()), json.loads((HERE / "fits.json").read_text())
     plt.rcParams.update({"font.size": 14})
-    fig, ax = plt.subplots(1, 3, figsize=(17, 5.2), gridspec_kw={"width_ratios": [1.1, 1.1, 1.3]})
+    fig, ax = plt.subplots(1, 3, figsize=(17, 6.6), gridspec_kw={"width_ratios": [1.1, 1.1, 1.3]})
     u = a["unit_in_micrometers"]
     for axis, (name, curves) in zip(ax[:2], PLANS.items()):
         colors = plt.get_cmap("viridis")(np.linspace(0, 0.85, len(curves)))
@@ -207,7 +207,7 @@ def figure():
             axis.plot(DELTA, line(kind, TRUTH, d), color=c, lw=2.4, ls="-" if kind == "cloud" else "--", label=f"{'cloud' if kind == 'cloud' else 'point'} at {d * u:.1f} µm")
         axis.set_title(name, fontsize=14)
         axis.set_xlabel("detuning (widths of the line)")
-        axis.legend(fontsize=11, loc="upper right")
+        axis.legend(fontsize=11, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)          # under the panel: at the upper right it crossed the tallest curve of each (his rule relayed on 3 December, no overlap in a figure)
     ax[0].set_ylabel("share excited")
     names = ["C", "size of the cloud", "jitter"]
     x = np.arange(3)
