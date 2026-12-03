@@ -65,7 +65,7 @@ def exchange_share(size, k=4000):
 share_x = {sz: exchange_share(sz) for sz in (6, 8, 12, 16)}
 co = T["coefficient"]
 plt.rcParams.update({"font.size": 15, "legend.frameon": True})
-fig, ax = plt.subplots(1, 3, figsize=(17, 5.4))
+fig, ax = plt.subplots(1, 3, figsize=(17, 6.6))
 R = [6.0 + 0.05 * k for k in range(681)]
 ax[0].plot(R, [C6 / r ** 6 + C3 / r ** 3 for r in R], "-", color="#0072B2", lw=2.5, label="C₆/R⁶ + C₃/R³")
 ax[0].plot(R, [C6 / r ** 6 - C3 / r ** 3 for r in R], "-", color="#D55E00", lw=2.5, label="C₆/R⁶ − C₃/R³")
@@ -76,7 +76,7 @@ ax[0].axhline(0, color="grey", lw=1)
 ax[0].set_ylim(-30, 30)
 ax[0].set_xlabel("distance R, µm", fontsize=15)
 ax[0].set_ylabel("pair shift at θ = 0, MHz", fontsize=15)
-ax[0].legend(fontsize=13, loc="upper right")
+ax[0].legend(fontsize=13, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)          # under the panel: inside it the legend crossed a branch at the upper right and at the lower right (his rule relayed on 3 December, no overlap in a figure)
 for j, (key, unit, truth) in enumerate([("log_C6_MHz_um6", "fitted C₆, GHz µm⁶", 6310.0), ("width_MHz", "fitted width, MHz", 1.0)]):
     a = ax[j + 1]
     for i, n in enumerate(("marginal", "triple")):
@@ -88,13 +88,14 @@ for j, (key, unit, truth) in enumerate([("log_C6_MHz_um6", "fitted C₆, GHz µm
             a.plot([i + dx - 0.1, i + dx + 0.1], [sorted(v)[len(v) // 2]] * 2, "-", color="black", lw=3)
     a.axhline(truth, color="#D55E00", lw=2, label="true value")
     if key.startswith("log") and bound["marginal"]:
-        a.annotate(f"{bound['marginal']} fits at the lower bound", (0.1, 1.15), xytext=(-0.3, 12.0), fontsize=13, arrowprops={"arrowstyle": "->"})
+        a.annotate(f"{bound['marginal']} fits at the lower bound", (0.1, 1.15), xytext=(0.3, 12.0), ha="left", fontsize=13, arrowprops={"arrowstyle": "->"})          # right of the points, off the axis
     a.set_xticks([0, 1])
     a.set_xticklabels([f"{shots['marginal']} shots", f"{shots['triple']} shots"], fontsize=15)
     a.set_ylabel(unit, fontsize=15)
     if key.startswith("log"):
         a.set_yscale("log")
-    a.legend(fontsize=13, loc="lower right" if key.startswith("log") else "upper left")
+    if key.startswith("log"):
+        a.legend(fontsize=13, loc="lower right")          # one legend for the two panels of fitted values, which share their marks: on the widths it covered points wherever it stood
 fig.tight_layout()
 fig.savefig(HERE / "fits.png", dpi=100)
 fig_fits = f"\n![The pair shift and the fitted values](fits.png)\n\n*Left, the two branches of the pair's shift at θ = 0, where g = 1, and the shift C₆/R⁶ of the model without exchange, at the published C₆ and at the median C₆ fitted at {shots['triple']} shots per point. Middle and right, the C₆ and the width that this model returns on each draw, black bars the medians, the true values in orange.*\n"
@@ -115,8 +116,9 @@ if (ex / "residuals.csv").exists():
         ax[1, j].set_xlabel("detuning, MHz", fontsize=15)
     ax[0, 0].set_ylabel("excitation", fontsize=15)
     ax[1, 0].set_ylabel("residual / noise", fontsize=15)
-    ax[0, 0].legend(fontsize=13, loc="upper left")
-    fig.tight_layout()
+    handles, labels = ax[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=13, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0))          # above the panels: in the first it covered the top of the peak
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
     fig.savefig(HERE / "example.png", dpi=100)
     fig_line = f"\n![One draw and its residuals](example.png)\n\n*One draw at {shots['triple']} shots per point, the model without exchange fitted, and its residuals in units of the noise.*\n"
 def median_exchange(size, k=4000, m=200):
