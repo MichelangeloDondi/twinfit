@@ -1,4 +1,6 @@
-"""A published pair of Rydberg states whose pair energy has two branches, fitted with a model that holds one: the example that the package runs on a case out of the literature, with the marks of MARKS.md fixed before any draw.
+"""The pair of a published letter on its full fine and Zeeman structure, fitted with a model that holds one C6 and no exchange: the example that the package runs on a case out of the literature, with the marks of FULL_STRUCTURE_MARKS.md fixed before any draw. The curves are drawn from the 16 Zeeman pair states of 92S1/2 and 91P3/2 of rubidium (the effects) and from the 4 of 92S1/2 twice (the controls) at 9 G, from `pairinteraction` 2.7.0 through the effective Hamiltonians of `field_scan_tables.jsonl`, and no two-branch model is assumed. The count of 0.2.2, on the two-branch model with one C6 that MARKS.md describes, is in this repository's history.
+
+As it was written for the count of 0.2.2:
 
 One probe atom and one partner in the same isotropic Gaussian cloud, the line of the probe against the detuning at four sizes of the cloud. The pair's shift is C6 / R^6 +- C3 g(theta) / R^3, with the two constants published for the pair of states 92S1/2 and 91P3/2 of rubidium at theta = 0 (C6/h = 6310 GHz um^6, C3/h = 23.6 GHz um^3, arXiv:2105.11050, Fig. S6), the exchange's angular factor g = |3 cos^2 theta - 1| / 2 and the C6 taken the same at every angle, an assumption. The first model holds the C6 branch alone. The statistics and the draws are those of `../checks/confirm.py`, which this program reads.
 
@@ -30,7 +32,7 @@ import confirm as K  # noqa: E402
 KEPT, WORK, SIZES, FIRST_JSON = HERE / "kept", HERE / "work", HERE / "branches_sizes.json", HERE / "first.json"
 SETS = 30
 N = {"control": 120, "effect": 100}
-FIRST = 7001          # seeds that no earlier count used
+FIRST = 7501          # seeds that no earlier count used: the count of 0.2.2 drew 7001 to 7120
 NONCENTRALITY = {"marginal": 18.0, "triple": 54.0}          # the noiseless misfit of the first model at the shots of a condition
 C6_MHZ, C3_MHZ = 6310.0e3, 23.6e3          # MHz um^6 and MHz um^3
 WIDTH, AMP, OFF = 1.0, 0.45, 0.03          # the full width of the probe's line in MHz, its height and its floor: assumptions
@@ -66,17 +68,57 @@ COSINES, WEIGHTS = 0.5 * (ANGLES + 1.0), 0.5 * ANGLE_W          # the cosine of 
 FACTORS = np.abs(3.0 * COSINES ** 2 - 1.0) / 2.0          # the exchange over its value at theta = 0, as 1 at theta = 0, zero at the magic angle and 1/2 at theta = 90 degrees. The C6 is taken the same at every angle
 
 
-@lru_cache(maxsize=None)
-def noiseless_curve(s, size):
-    """The noiseless curve of a cloud: the exchange at `size` of its published strength, averaged over the direction of the pair. Kept once made."""
+def noiseless_two_branch(s, size):
+    """runs/branches_030's noiseless curve, the two-branch model with one C6, kept to set the two side by side and drawn by no draw of this count."""
     out = np.zeros(X.size)
     for f, wt in zip(FACTORS, WEIGHTS):
         out += wt * lines(X, float(s), C6_MHZ, size * C3_MHZ * f, WIDTH)
     return OFF + AMP * out
 
 
+TABLES = HERE / "field_scan_tables.jsonl"          # the effective Hamiltonians of the field scan of the two-atom page, `field_scan.py tables`, copied here unchanged
+FIELD = 9.0          # G, the letter's field
+NODES, NODE_W = np.polynomial.legendre.leggauss(16)
+COS, COS_W = 0.5 * (NODES + 1.0), 0.5 * NODE_W          # cos theta uniform from 0 to 1, the nodes of the tables
+NR_FULL = 240          # bins of the distance of equal probability, the field scan's
+
+
+@lru_cache(maxsize=None)
+def tables():
+    out = {}
+    for line in TABLES.read_text().splitlines():
+        if line.strip():
+            x = json.loads(line)
+            if float(x["field"]) == FIELD:
+                out[(x["pair"], round(x["cos_theta"], 12))] = (np.array(x["E_MHz"]), np.array(x["A_re"]) + 1j * np.array(x["A_im"]), np.array(x["C_re"]) + 1j * np.array(x["C_im"]), x["excited"])
+    return out
+
+
+def distances(s, nr=NR_FULL):
+    """The midpoints of `nr` bins of equal probability of the distance of a pair in a Gaussian cloud of rms `s`, from 2 um to 12 s, as in field_scan.py."""
+    edges = np.linspace(2.0, 12.0 * s, 4000)
+    c = cdf(edges, s)
+    c = (c - c[0]) / (c[-1] - c[0])
+    return np.interp((np.arange(nr) + 0.5) / nr, c, edges)
+
+
+@lru_cache(maxsize=None)
+def noiseless_curve(s, size):
+    """The noiseless curve of a cloud on the full structure, as `truth` of field_scan.py: over the distances and the nodes of cos theta, the sum over every eigenstate of the pair's Zeeman states of its weight on the excited pair state times a Lorentzian of WIDTH at its energy. `size` 1 is the pair of the letter, 92S1/2 m_j = 1/2 with 91P3/2 m_j = 3/2, with its exchange, and 0 the pair 92S1/2 m_j = 1/2 twice, which has none. Kept once made."""
+    name = "exchange" if size else "vdw"
+    tab = tables()
+    line = np.zeros(X.size)
+    for c, wc in zip(COS, COS_W):
+        e, A, Cc, k0 = tab[(name, round(float(c), 12))]
+        for r in distances(float(s)):
+            w, v = np.linalg.eigh(np.diag(e) + A / r ** 3 + Cc / r ** 6)
+            weight = np.abs(v[k0, :]) ** 2
+            line += wc / NR_FULL * (weight[None, :] * (WIDTH / 2) ** 2 / ((X[:, None] - w[None, :]) ** 2 + (WIDTH / 2) ** 2)).sum(axis=1)
+    return OFF + AMP * line
+
+
 def mean_branch(x, s, size):
-    """`size` is the strength of the exchange branch over its published value: 1 is the published pair, 0 has none. The curve is the one at the abscissa X of the plan, which every draw shares."""
+    """`size` 1 is the pair of the letter on its full structure, 0 the van der Waals pair 92S1/2 twice. The curve is the one at the abscissa X of the plan, which every draw shares."""
     if np.asarray(x).size != X.size or not np.allclose(x, X):
         raise ValueError("the curves are made at the abscissa of the plan")
     return noiseless_curve(float(s), float(size)).copy()

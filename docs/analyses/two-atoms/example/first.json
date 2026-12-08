@@ -1,6 +1,6 @@
 {
  "control": {
-  "where": null,
+  "where": "the core",
   "shape": null,
   "what": null,
   "changes along": null,
@@ -8,11 +8,11 @@
   "noise": null
  },
  "effect": {
-  "where": "the flanks",
-  "shape": null,
+  "where": null,
+  "shape": "a structure in one place and at one scale, a wavelet of the residuals",
   "what": null,
-  "changes along": "the flanks along cloud",
-  "seen by": "moments: powers 0 to 4",
+  "changes along": null,
+  "seen by": "ratios of moments of the distance: orders 0.5 to 4 over order 0",
   "noise": null
  }
 }

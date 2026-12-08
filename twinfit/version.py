@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -201,6 +201,12 @@ VERSIONS = {
         "the code of 0.2.1, with a short first page for PyPI and the repository, twinfit/PAGE.md: what the package reports, why a missing effect biases a fit while it hides from its residuals, the method, an example, the measured rates, the installation, the use of AI and the citation",
         "the DOI of every version on Zenodo in the manual's citation and in pyproject's links, and the reason for Python 3.12 on both pages",
         "the number 0.2.2, which the two tutorials print in their section 2",
+    )},
+    "0.2.3": {"digest": "59e3f24e1f7f61aa2cf0de9d3785a3219d7c7cc259fe3f77f810973ea10b5acd", "changes": (
+        "the code of 0.2.2, with the legend of the figure of a model's effects that twinfit/log.py draws placed where its curves leave room, not over their tails",
+        "the page docs/analyses/two-atoms on the pair's full fine and Zeeman structure from pairinteraction 2.7.0: the published constants reproduced, its Monte Carlo study made again on that structure, and a model selection over the magnetic field that tells a 1/R3 interaction from a 1/R6 one without the cloud's geometry",
+        "the first page, twinfit/PAGE.md, in the standard terms of statistics: simulated realizations, Monte Carlo studies, false-positive and detection rates",
+        "the number 0.2.3, which the two tutorials print in their section 2",
     )},
 }
 

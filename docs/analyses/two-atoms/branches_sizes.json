@@ -1,10 +1,12 @@
 {
- "noiseless_misfit_at_100_shots": 15.390821695163812,
- "noiseless_fitted_C6_GHz_um6": 4199.604734335605,
- "noiseless_fitted_width_MHz": 1.789106427054827,
- "noiseless_misfit_of_the_control": 0.008003407782937757,
+ "noiseless_misfit_at_100_shots": 5.239610449723196,
+ "noiseless_fitted_C6_GHz_um6": 22013.00824469551,
+ "noiseless_fitted_width_MHz": 1.4485108145332946,
+ "noiseless_misfit_of_the_control": 0.020135197699704677,
+ "noiseless_fitted_C6_of_the_control_GHz_um6": 21949.02049662086,
+ "noiseless_fitted_width_of_the_control_MHz": 1.0004534112114147,
  "shots": {
-  "marginal": 117,
-  "triple": 351
+  "marginal": 344,
+  "triple": 1031
  }
 }

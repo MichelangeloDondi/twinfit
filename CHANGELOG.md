@@ -2,6 +2,14 @@
 
 Each version of the package carries the digest of its code and pages in `twinfit/version.py`, which `twinfit.version.check()` verifies, with the full list of what changed.
 
+## 0.2.3
+
+0.2.2 was stamped and not released, and 0.2.3 is released in its place, with what 0.2.2 holds.
+
+- The legend of the figure of a model's effects, which `twinfit/log.py` draws, placed where the curves leave room, not over their tails. No result of the Monte Carlo studies moves, and their tables are keyed to this code.
+- The page `docs/analyses/two-atoms` on the pair's full fine and Zeeman structure from `pairinteraction` 2.7.0: the published constants reproduced, the page's Monte Carlo study made again on that structure, 440 realizations, and a model selection over the magnetic field that tells a 1/R³ interaction from a 1/R⁶ one without the cloud's geometry, each with its success criteria fixed before its first realization.
+- The first page, `twinfit/PAGE.md`, and the two-atom page in the standard terms of statistics: simulated realizations, Monte Carlo studies, false-positive and detection rates.
+
 ## 0.2.2
 
 - A short first page for PyPI and the repository, `twinfit/PAGE.md`, with two figures in `docs/figures` and their program: what the package reports, why a missing effect biases a fit while it hides from its residuals, the method, an example, the measured rates, the installation, the use of AI and the citation. The long page of the package stays as its manual, `twinfit/README.md`.

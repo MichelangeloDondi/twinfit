@@ -4,7 +4,7 @@
 
 **Locate what your model is missing.**
 
-Twinfit is a Python package for the joint fit of one model to several measured curves, such as spectra recorded at different powers, temperatures or pressures. It compares the residuals of the fit with those of a digital twin, synthetic data drawn from the fitted model with the noise of the measurement. It reports where the model misses, with what shape, and along which setting.
+Twinfit is a Python package for the joint fit of one model to several measured curves, such as spectra recorded at different powers, temperatures or pressures. It compares the residuals of the fit with those of a digital twin, synthetic data drawn from the fitted model with the noise of the measurement. It reports where the model misses, with what shape, and along which setting, at the rates measured below on synthetic curves.
 
 ## Motivation
 
@@ -22,7 +22,7 @@ Twinfit draws synthetic sets from the fit and its noise, fits each in the same w
 
 *The same line, one noisy set. The reduced chi square is 1.06, and the residuals stand beyond the twin.*
 
-The report names no physics. You, or an AI agent, propose the term. Twinfit keeps it when the Bayesian information criterion falls by more than 2 and the twin of the new model admits it. A wrong term that mimics the effect can pass as well.
+The report names no physics. You, or an AI agent, propose the term. Twinfit keeps it when the Bayesian information criterion falls by more than 2 and the residuals of the new model pass against its own twin. A wrong term that mimics the effect can pass as well.
 
 ## Example
 
@@ -38,17 +38,18 @@ print(first["where"], "|", first["changes along"])
 # the asymmetry | the core along power
 ```
 
-The misfit of a Lorentzian line follows the power of the probe, as a light shift does.
+The residuals are odd about the line center and their sign flips with the probe power: the center moves with the power, as a probe light shift moves it. The printed line is that of the example's seeded noise. Over 40 noise seeds the report names the power in all 40, "the asymmetry along power" 25 times and "the core along power" 15 times.
 
 ## Validation
 
 | On synthetic curves | Result |
 |---|---|
-| False alarms, nominal 5 percent | 5 to 9 percent on seven kinds of controls |
-| Right setting named first | 55 percent of 800 draws of the bench's synthetic line (target 60), 21 percent over seven other kinds of effect |
-| Detection against the best of seven usual checks | Better on one kind of effect of seven, and not distinguishable on the others |
+| False-positive rate, nominal 5 percent | 5 to 9 percent on seven kinds of null simulations, above 5 by an exact test on two: Rabi flopping, 9 percent, and correlated noise, 8 percent |
+| Correct place on the curves ranked first, or tied for first | 76 percent of 1600 simulated data sets of a vapor-cell line (target 60), 45 percent for its collisional term |
+| Correct control parameter ranked first | 55 percent of 800 simulated data sets of a vapor-cell line (target 60), 21 percent over seven other kinds of effect |
+| Detection rate against the best of seven standard residual tests | Higher on one kind of effect of seven, a width that grows with the pressure, by 33 points [+18, +43]. On the six others the 95 percent interval of the difference reaches zero, and the criteria for claiming a higher rate were not met |
 
-The counts, with the criteria that were not met, are in [VALIDATION](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/VALIDATION.md) and in the [comparison with the usual checks](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/analyses/checks/README.md). Two public datasets, CO2 spectra and galaxy rotation curves, are in [ANALYSES](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/ANALYSES.md).
+The Monte Carlo studies, with the criteria that were not met, are in [VALIDATION](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/VALIDATION.md) and in the [comparison with the standard tests](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/analyses/checks/README.md). Two public datasets, CO2 spectra and galaxy rotation curves, and a design study on a published Rydberg pair are in [ANALYSES](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/ANALYSES.md).
 
 ## Installation
 
@@ -60,7 +61,7 @@ Linux and macOS, Python 3.12 or later, the versions that numpy 2.5 supports. Twi
 
 ## Use of AI
 
-Twinfit was developed with Claude Code, which wrote code, tests and documentation under my direction. The aims, the physics and the scientific decisions are my own, as is the responsibility for the content. Every rate of the validation table is computed by a program of this repository from its counts.
+Twinfit was developed with Claude Code, which wrote code, tests and documentation under my direction. The aims, the physics and the scientific decisions are my own, as is the responsibility for the content. Every rate of the validation table is computed by a program of this repository from its Monte Carlo studies. The studies ran on earlier versions, and their tables are keyed to the code they counted, which this version keeps.
 
 In use AI is optional: an agent can propose terms as a researcher does, and both are tested in the same way.
 

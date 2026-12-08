@@ -44,5 +44,5 @@ def start_own(record):
 
 
 def variance(mean, record, own):
-    p = np.clip(mean, 0.5 / 351, 1.0 - 0.5 / 351)
-    return p * (1.0 - p) / 351
+    p = np.clip(mean, 0.5 / 1031, 1.0 - 0.5 / 1031)
+    return p * (1.0 - p) / 1031
