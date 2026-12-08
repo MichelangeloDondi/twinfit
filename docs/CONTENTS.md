@@ -1,18 +1,21 @@
-# Contents and hand-over
+# Contents of the repository
 
-## Contents of the repository
-
-| folder | contents |
+| path | contents |
 |---|---|
-| [`twinfit/`](../twinfit/) | the package as PyPI ships it, with its tutorial, its gallery of other fields and the card of an agent |
-| [`toy/`](../toy/README.md) | the bench of the package: a model of five terms of the author's own line, the two photon line of rubidium from 5S to 6S, from which synthetic traces of known truth are drawn, the programs that count what the package does on them, and their tables |
-| [`runs/`](../runs/) | the kept row of each draw of three of the counts behind the shares of the README (the pointing, with the place, the setting and the right models, the gallery, and power), from which a table is counted again and a draw made again |
-| [`tools/met.py`](../tools/met.py) | the reader of every criterion of `toy/thresholds.toml` on the tables |
-| [`docs/`](.) | [`ANALYSES.md`](ANALYSES.md), two public datasets, the cavity ring-down spectra of four lines of CO2 and the rotation curves of twelve galaxies, every result and its limits, the failures first, [`VALIDATION.md`](VALIDATION.md), what the package was measured to do, [`analyses/probe-line`](analyses/probe-line/README.md), a worked example of which settings make the parameters of a line identifiable, with its own program, [`ROADMAP.md`](ROADMAP.md), the versions that follow, [`DECISIONS.md`](DECISIONS.md), the decisions taken and the questions left open, and [`BUS_TEST.md`](BUS_TEST.md), whether another researcher, a person or an agent, continues the work from PyPI and this repository alone |
-| [`data/noise/`](../data/noise/) | the law of the noise of each recorded trace of the author, read from the traces, without any sample of them |
+| [`twinfit/`](../twinfit/) | the package as PyPI distributes it, with its manual, tutorial, gallery of examples from other fields, and the pages for an AI agent |
+| [`notebooks/five_minutes.ipynb`](../notebooks/five_minutes.ipynb) | the five-minute example of the manual as a notebook |
+| [`toy/`](../toy/README.md) | the test bench: a five-term model of the two-photon line of rubidium from 5S to 6S, from which synthetic traces of known truth are drawn, the programs of the Monte Carlo studies run on them, and their tables |
+| [`runs/`](../runs/) | the result of each realization of three of those studies, from which their tables are recomputed |
+| [`tools/met.py`](../tools/met.py) | the comparison of every criterion of `toy/thresholds.toml` with the tables |
+| [`data/noise/`](../data/noise/) | the noise law of each of the author's recorded traces, without any sample of them |
+| [`docs/VALIDATION.md`](VALIDATION.md) | the rates the package was measured to achieve on synthetic data, with the criteria met and not met |
+| [`docs/ANALYSES.md`](ANALYSES.md) | the analyses of two public datasets and of synthetic cases, with their limits |
+| [`docs/analyses/`](analyses/) | one folder per analysis, with its page, data, programs and figures |
+| [`docs/figures/`](figures/) | the figures of the first page and their program |
+| [`docs/ROADMAP.md`](ROADMAP.md) | the next versions, known issues and the rules for a new version |
+| [`docs/DECISIONS.md`](DECISIONS.md) | the design decisions and the thresholds set after results were seen |
+| [`docs/BUS_TEST.md`](BUS_TEST.md) | the test of whether a newcomer can continue the work from PyPI and this repository alone, and its results |
 
-The recorded traces of the author are not in this repository. The package does not need them, and the bench draws its traces from the model of five terms.
+The author's recorded traces are not in the repository. The package does not need them, and the test bench draws its traces from the five-term model.
 
-## Taking the work over
-
-[`twinfit/CONTINUING.md`](../twinfit/CONTINUING.md) is written for a researcher who continues this work. It states where each part is, what to run in the first hour, and where each line of work starts. In an installed package it stands beside the README, in the folder that `python -m twinfit guide readme` names.
+A researcher taking over the work starts with [`twinfit/CONTINUING.md`](../twinfit/CONTINUING.md): where each part is, what to run in the first hour, and where each line of work starts. In an installed package it stands beside the manual, in the folder that `python -m twinfit guide readme` names.

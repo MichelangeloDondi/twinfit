@@ -45,7 +45,7 @@ The residuals are odd about the line center and their sign flips with the probe 
 | On synthetic curves | Result |
 |---|---|
 | False-positive rate, nominal 5 percent | 5 to 9 percent on seven kinds of null simulations, above 5 by an exact test on two: Rabi flopping, 9 percent, and correlated noise, 8 percent |
-| Correct place on the curves ranked first, or tied for first | 76 percent of 1600 simulated data sets of a vapor-cell line (target 60), 45 percent for its collisional term |
+| Correct place on the curves ranked first, or tied for first | 76 percent of 1600 simulated data sets of a vapor-cell line (target 60), 45 percent for a width that grows steeply along a control parameter |
 | Correct control parameter ranked first | 55 percent of 800 simulated data sets of a vapor-cell line (target 60), 21 percent over seven other kinds of effect |
 | Detection rate against the best of seven standard residual tests | Higher on one kind of effect of seven, a width that grows with the pressure, by 33 points [+18, +43]. On the six others the 95 percent interval of the difference reaches zero, and the criteria for claiming a higher rate were not met |
 
@@ -57,7 +57,7 @@ The Monte Carlo studies, with the criteria that were not met, are in [VALIDATION
 pip install twinfit
 ```
 
-Linux and macOS, Python 3.12 or later, the versions that numpy 2.5 supports. Twinfit takes numpy 2.5 as its oldest numpy: in one timing on each machine it convolved 12.5 times faster than numpy 1.26 on Apple silicon, the operation behind the terms that broaden a line, and 1.2 times slower on Linux x86-64.
+Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or later.
 
 ## Use of AI
 
@@ -78,3 +78,5 @@ In use AI is optional: an agent can propose terms as a researcher does, and both
 ## Citation
 
 M. Dondi, *Twinfit*, https://doi.org/10.5281/zenodo.24731495. MIT license.
+
+Related work by the same author: [EIT cooling of ⁸⁷Rb in a hollow-core fiber](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling), [Rb 5S→6S two-photon spectroscopy and its digital twin](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis).

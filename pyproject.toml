@@ -9,25 +9,22 @@ description = "twinfit tests whether a fitted model misses an effect, and where,
 readme = "twinfit/PAGE.md"
 requires-python = ">=3.12"
 license = "MIT"
-license-files = ["twinfit/LICENSE"]          # the licence as an expression alone: setuptools 77 refuses a licence classifier beside it (PEP 639), and the build of 0.0.7 failed on one, 2026-10-18
+license-files = ["twinfit/LICENSE"]          # the licence as an expression alone (PEP 639): setuptools 77 refuses a licence classifier beside it
 authors = [{name = "Michelangelo Dondi"}]
-# The floor of numpy is a choice, measured on one machine. np.convolve, with which the term
-# `widened` convolves each curve with its kernel, took 10.0 ms on numpy 1.26.4 and 0.80 ms on 2.5.2 for 9000 by 2001
-# points, one thread on a Mac with an arm64 processor, 2026-10-18. On Linux with an x86_64 processor a second measurement read
-# 1.74 ms on 1.26.4 and 2.11 ms on 2.5.0: the speed-up is the build of numpy on the Mac, not the call. numpy 2.5 is kept
-# as the floor for the Mac and because the clean legs below ran on it. The rest follows: numpy 2.5 asks Python 3.12, and
-# scipy before 1.16 refuses numpy 2.5. What the code calls asks less, tomllib Python 3.11, default_rng numpy 1.17 and
-# voigt_profile scipy 1.4. Each floor is what a clean leg pins and runs: Python 3.12 with numpy 2.5.0 and scipy 1.16.0,
-# beside Python 3.14 with numpy 2.5.2 and scipy 1.18.0, each running the five minutes of the README and the gallery.
+# numpy 2.5 is the oldest version tested, and it requires Python 3.12, and scipy 1.16 is the oldest scipy that accepts it.
+# The code itself calls nothing newer than Python 3.11, numpy 1.17 and scipy 1.4.
 dependencies = ["numpy>=2.5", "scipy>=1.16"]
-keywords = ["curve fitting", "joint fit", "residual analysis", "model misspecification", "specification test", "parametric bootstrap"]          # the names under which the literature of statistics files the method
+keywords = ["curve fitting", "joint fit", "residual analysis", "model misspecification", "specification test", "parametric bootstrap", "digital twin", "precision spectroscopy"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
     "Operating System :: MacOS",
     "Operating System :: POSIX",
 ]

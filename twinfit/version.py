@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.3"
+__version__ = "0.2.4"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -207,6 +207,12 @@ VERSIONS = {
         "the page docs/analyses/two-atoms on the pair's full fine and Zeeman structure from pairinteraction 2.7.0: the published constants reproduced, its Monte Carlo study made again on that structure, and a model selection over the magnetic field that tells a 1/R3 interaction from a 1/R6 one without the cloud's geometry",
         "the first page, twinfit/PAGE.md, in the standard terms of statistics: simulated realizations, Monte Carlo studies, false-positive and detection rates",
         "the number 0.2.3, which the two tutorials print in their section 2",
+    )},
+    "0.2.4": {"digest": "a148b347a38e8a1b194667547dc78df22a5b4f36909c3769e89d89247268c54b", "changes": (
+        "the code of 0.2.3",
+        "the manual, twinfit/README.md, with its result and limits first, one table of rates in the standard terms of statistics, no history of versions, and its references to the rewritten roadmap and decisions",
+        "the hand-over page, twinfit/CONTINUING.md, without internal labels, its tables of sources and of criteria in the standard terms",
+        "the number 0.2.4, which the two tutorials print in their section 2",
     )},
 }
 

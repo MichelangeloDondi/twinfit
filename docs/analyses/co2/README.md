@@ -1,6 +1,6 @@
 # Four lines of CO2 by cavity ring-down, against their authors' own analysis
 
-Written on 2026-11-27 by a program that reads every number from the files of the projects and of their loops.
+The spectra are public, Zenodo record 7687926. The programs that built the twinfit projects from them, ran the fits and wrote this page from their output files are in the author's private analysis repository and are not yet released here, so the tables cannot yet be regenerated from this repository alone ([`ROADMAP.md`](../../ROADMAP.md)).
 
 **The data.** Zenodo record 7687926, doi:10.5281/zenodo.7687926, comb-referenced cavity ring-down spectra of the P(16) and P(28) lines of the 20012-00001 band and the R(24) and R(30) lines of the 20013-00001 band of 12CO2 in air, at 245 to 330 K and 50 to 750 Torr, by D. Mondelain, A. Campargue, H. Fleurbaey, S. Kassi and S. Vasilchenko, CC BY 4.0. The first analysis read 262 of the record's 272 spectra, each its own curve with its own area, centre and straight baseline: its reader of the files missed the ten of R(30) at 296 K, whose names part their words with underscores, as the second analysis found. **The reference.** Table 2 of their paper, J. Quant. Spectrosc. Radiat. Transf. 298 (2023) 108485, read in its accepted manuscript, HAL hal-04221921v1.
 

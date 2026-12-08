@@ -67,19 +67,16 @@ def grouping(root: Path) -> str:
     held = json.loads((root / "toy" / "grouping.json").read_text())
     t, real = held["tally"], held["public_data"]
     line = lambda c: f"{t[c]['named']} of {t[c]['draws']}"          # noqa: E731
-    return (f"A covariate that the description marks `group = true` is read even where it takes two values, by the module `twinfit/groups.py`. "
-            f"It changes no file that four of the counts above ran, so their digests and their check stand. "
-            f"The gallery's count, which reads every file of the package, was made again on the code of 0.2.0, each of its "
-            f"{json.loads((root / 'toy' / 'gallery.json').read_text())['summary']['pooled']['of']} draws equal to 0.1.3's. "
-            f"Its own count, `toy/grouping.py`, draws twelve Lorentzian curves in two series, the second carrying a bump at the line center, the series marked. "
-            f"The report names the series first, beyond its twin, on {line('G')} draws with a bump 6.7 times the noise at its peak, against a pass mark of 24. "
-            f"With no bump, an answer along the series stands beyond its twin on {t['Z']['series_beyond']} of {t['Z']['draws']} draws, against a pass mark of at most 5. "
-            f"With smaller bumps, it names the series on {line('H3')} at 3 times the noise, {line('H2')} at 2 times and {line('H1')} at the noise itself, read with no mark. "
-            f"Each pass mark was committed before its draws, and the {len(held['rows'])} rows were drawn on the code that the count runs in 0.2.0. "
-            f"The twins plant one shape, a bump at the line center on Lorentzian curves. "
-            f"On public data, {real['record']}, a person found that the files fall in two series. "
-            f"Against marks committed before the fits, a field that parts the series came first on {real['second_mark_met'][0]} of {real['second_mark_met'][1]} lines with the step alone marked. "
-            f"With every field of the record marked, it came first on {real['third_mark_met'][0]} of {real['third_mark_met'][1]}, as [its page](analyses/co2-series/README.md) reads.")
+    return (f"A covariate marked `group = true` in the description is read even where it takes two values, by the optional module `twinfit/groups.py`, added in 0.2.0. "
+            f"It changes no file that the studies above use, except the gallery's, which was run again on the code of 0.2.0 with identical results on its "
+            f"{json.loads((root / 'toy' / 'gallery.json').read_text())['summary']['pooled']['of']} realizations. "
+            f"Its own study, `toy/grouping.py`, draws twelve Lorentzian curves in two marked series, the second with a bump at the line center. "
+            f"The report ranks the series first, beyond the bootstrap critical value, on {line('G')} realizations with a bump 6.7 times the noise at its peak, against a threshold of 24. "
+            f"With no bump, a statistic along the series exceeds the critical value on {t['Z']['series_beyond']} of {t['Z']['draws']} realizations, against a threshold of at most 5. "
+            f"With smaller bumps it ranks the series first on {line('H3')} at 3 times the noise, {line('H2')} at 2 times and {line('H1')} at the noise level, with no threshold. "
+            f"The thresholds were fixed before the realizations, and the bootstrap plants one shape only, a bump at the line center. "
+            f"On public data, the CO2 spectra of [`analyses/co2-series`](analyses/co2-series/README.md), the series were identified by the author before the criteria were fixed, so that test is not blind: "
+            f"a covariate that separates them was ranked first on {real['second_mark_met'][0]} of {real['second_mark_met'][1]} lines with the step alone marked, and on {real['third_mark_met'][0]} of {real['third_mark_met'][1]} with every field marked.")
 
 
 def page(root: Path = ROOT) -> str:
@@ -103,55 +100,50 @@ def page(root: Path = ROOT) -> str:
                 held[name][1] += 1
                 rows.append(f"| {name} | {r['reading']} | {share} | {r['of']} | {bound(r)} | {mark} |")
                 if not r["met"]:
-                    unmet.append(f"{name}, {r['reading']}: {share} of {r['of']} draws, against {bound(r)}")
+                    unmet.append(f"{name}, {r['reading']}: {share} of {r['of']} realizations, against {bound(r)}")
     setting_said = "a share that is not read here, its table being absent"
     for r in met.met(next(x for x in ROWS if "C4" in met.met(x, root)["criteria"]), root)["criteria"]["C4"].get("readings", []):          # the setting of the report: its share is read from the table, never typed
         if isinstance(r.get("share"), (int, float)):
-            setting_said = f"{pm(r['share'], r['standard_error'], r.get('of') if isinstance(r.get('of'), int) else None)} of {r['of']} draws, against a mark of {bound(r)}" + (", met" if r["met"] else ", which is not met")
+            setting_said = f"{pm(r['share'], r['standard_error'], r.get('of') if isinstance(r.get('of'), int) else None)} of {r['of']} realizations, against a threshold of {bound(r)}" + (", met" if r["met"] else ", not met")
             break
-    return f"""# What the package was measured to do
+    met_n, all_n = sum(m for m, _ in held.values()), sum(n for _, n in held.values())
+    return f"""# Validation on synthetic data
 
-The report says where on the curves the model misses, what shape the misfit has, and which experimental setting it follows, at rates measured on synthetic curves and some of them under their marks, each below: the setting is named first on {setting_said}.
+The rates at which the report of twinfit does what it is meant to do, measured in Monte Carlo studies on synthetic data drawn from the toy model of `toy/`, a five-term model of a rubidium line with known truth. No rate on this page is measured on recorded data.
 
-C1, the place of a hidden term, scores the report's first place against the place that the package reads on noiseless traces of the same term, a tie of two places credited, so that one place of four agrees by chance on a quarter of the draws and on a half where two tie.
+Each study draws realizations, omits one term of the model or none, runs the package on each realization and compares its report with the truth. A rate is the fraction of realizations on which the report does what the criterion asks, with its standard error, the square root of p(1 - p)/n. The thresholds were drafted before the studies, and those set or changed after results were seen are listed in [`DECISIONS.md`](DECISIONS.md). The location criterion C1 is scored against the location that the package reads on noiseless traces of the same term, not against an independent truth, and a tie of two locations is credited: one location of four agrees by chance on a quarter of the realizations, and on a half where two tie. The control parameter along which the omitted term changes is ranked first on {setting_said}.
 
-Every share of the first table below is read by `tools/met.py` from the tables of the counts in `toy/`, against the thresholds of `toy/thresholds.toml`, for the release {release}. This page is written by `python docs/validation.py` from those tables, and `python docs/validation.py --check` says whether it still is the page they give. No number here is typed.
+The studies were run on the code of 0.1.3, which no later version changes in the parts they use, and the tables are read for the release {release}. This page is written by `python docs/validation.py` from the tables, and `python docs/validation.py --check` verifies that it still is. [`toy/README.md`](../toy/README.md) says how each study is run and how one realization is made again.
 
-A count draws synthetic traces from the toy model of `toy/` with a known truth, hides a term or none, runs the package on each draw and reads what its report says. A share is the fraction of draws on which the report did what the criterion asks, with its standard error, the square root of p(1 - p)/n over its n draws. A threshold was drafted before the counts, and the header of `toy/thresholds.toml` and `docs/DECISIONS.md` say which were set again after tables were read. `toy/README.md` says how each count is made and how to make one draw of it again.
+## Summary
 
-## Met at this release
-
-{sum(m for m, _ in held.values())} of the {sum(n for _, n in held.values())} readings of the criteria are met.
-
-{chr(10).join(f'- {name}: {m} of {n} reading{chr(115) if n != 1 else chr(32).strip()} met' for name, (m, n) in held.items())}
-
-## Not met at this release
+{met_n} of the {all_n} readings of the criteria are met. Not met:
 
 {chr(10).join("- " + u for u in unmet) or "- none"}
 
 ## Every criterion
 
-| criterion | reading | share | draws | threshold | |
+| criterion | reading | rate | realizations | threshold | |
 |---|---|---|---|---|---|
 {chr(10).join(rows)}
 
-## What each criterion measures, and where it is counted
+## What each criterion measures, and where it is estimated
 
-| criterion | what it measures | the count |
+| criterion | what it measures | the study |
 |---|---|---|
 {chr(10).join(dict.fromkeys(defs))}
 
-## Shares that the README quotes beside the criteria
+## Rates quoted in the manual that no criterion reads
 
-No criterion of `toy/thresholds.toml` reads these, so `tools/met.py` does not print them. Each is read here from its source.
+`tools/met.py` does not print these. Each is read here from its source.
 
-| reading | share | draws | source |
+| reading | rate | realizations | source |
 |---|---|---|---|
 {chr(10).join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in quoted(root))}
 
-What was not measured at all, an outside user, the agentic version and terms after the fifth, is said in `twinfit/CONTINUING.md`.
+Not measured at all: use by a researcher outside the project, the agent-driven workflow, and terms beyond the fifth ([`CONTINUING.md`](../twinfit/CONTINUING.md)).
 
-## The opt-in grouping reading of 0.2.0
+## The optional grouping covariate
 
 {grouping(root)}
 

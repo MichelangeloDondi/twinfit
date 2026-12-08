@@ -1,6 +1,6 @@
 # The CO2 spectra in two series: the second and third analyses
 
-Written on 2026-11-27 by a program that reads every number from the files of the projects and of their loops.
+The spectra are public, Zenodo record 7687926. The programs that built the twinfit projects from them, ran the fits and wrote this page from their output files are in the author's private analysis repository and are not yet released here, so the tables cannot yet be regenerated from this repository alone ([`ROADMAP.md`](../../ROADMAP.md)).
 
 ## What a person found before these analyses
 

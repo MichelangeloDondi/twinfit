@@ -1,37 +1,22 @@
-# What the package was measured to do
+# Validation on synthetic data
 
-The report says where on the curves the model misses, what shape the misfit has, and which experimental setting it follows, at rates measured on synthetic curves and some of them under their marks, each below: the setting is named first on 0.551 ± 0.018 of 800 draws, against a mark of at least 0.60, which is not met.
+The rates at which the report of twinfit does what it is meant to do, measured in Monte Carlo studies on synthetic data drawn from the toy model of `toy/`, a five-term model of a rubidium line with known truth. No rate on this page is measured on recorded data.
 
-C1, the place of a hidden term, scores the report's first place against the place that the package reads on noiseless traces of the same term, a tie of two places credited, so that one place of four agrees by chance on a quarter of the draws and on a half where two tie.
+Each study draws realizations, omits one term of the model or none, runs the package on each realization and compares its report with the truth. A rate is the fraction of realizations on which the report does what the criterion asks, with its standard error, the square root of p(1 - p)/n. The thresholds were drafted before the studies, and those set or changed after results were seen are listed in [`DECISIONS.md`](DECISIONS.md). The location criterion C1 is scored against the location that the package reads on noiseless traces of the same term, not against an independent truth, and a tie of two locations is credited: one location of four agrees by chance on a quarter of the realizations, and on a half where two tie. The control parameter along which the omitted term changes is ranked first on 0.551 ± 0.018 of 800 realizations, against a threshold of at least 0.60, not met.
 
-Every share of the first table below is read by `tools/met.py` from the tables of the counts in `toy/`, against the thresholds of `toy/thresholds.toml`, for the release 0.2.3. This page is written by `python docs/validation.py` from those tables, and `python docs/validation.py --check` says whether it still is the page they give. No number here is typed.
+The studies were run on the code of 0.1.3, which no later version changes in the parts they use, and the tables are read for the release 0.2.4. This page is written by `python docs/validation.py` from the tables, and `python docs/validation.py --check` verifies that it still is. [`toy/README.md`](../toy/README.md) says how each study is run and how one realization is made again.
 
-A count draws synthetic traces from the toy model of `toy/` with a known truth, hides a term or none, runs the package on each draw and reads what its report says. A share is the fraction of draws on which the report did what the criterion asks, with its standard error, the square root of p(1 - p)/n over its n draws. A threshold was drafted before the counts, and the header of `toy/thresholds.toml` and `docs/DECISIONS.md` say which were set again after tables were read. `toy/README.md` says how each count is made and how to make one draw of it again.
+## Summary
 
-## Met at this release
+19 of the 22 readings of the criteria are met. Not met:
 
-19 of the 22 readings of the criteria are met.
-
-- C1: 4 of 5 readings met
-- C4: 0 of 1 reading met
-- C5: 1 of 1 reading met
-- C5c: 1 of 1 reading met
-- C2: 0 of 1 reading met
-- C2b: 1 of 1 reading met
-- C5b: 1 of 1 reading met
-- C6: 2 of 2 readings met
-- C7: 8 of 8 readings met
-- C11: 1 of 1 reading met
-
-## Not met at this release
-
-- C1, the place, collisions: 0.448 ± 0.025 of 400 draws, against at least 0.60
-- C4, the setting, pooled over the terms that change along one: 0.551 ± 0.018 of 800 draws, against at least 0.60
-- C2, the kind on the bench: 0.480 ± 0.079 of 40 draws, against at least 0.50
+- C1, the place, collisions: 0.448 ± 0.025 of 400 realizations, against at least 0.60
+- C4, the setting, pooled over the terms that change along one: 0.551 ± 0.018 of 800 realizations, against at least 0.60
+- C2, the kind on the bench: 0.480 ± 0.079 of 40 realizations, against at least 0.50
 
 ## Every criterion
 
-| criterion | reading | share | draws | threshold | |
+| criterion | reading | rate | realizations | threshold | |
 |---|---|---|---|---|---|
 | C1 | the place, pooled over the hidden terms | 0.760 ± 0.011 | 1600 | at least 0.60 | met |
 | C1 | the place, collisions | 0.448 ± 0.025 | 400 | at least 0.60 | **not met** |
@@ -54,12 +39,12 @@ A count draws synthetic traces from the toy model of `toy/` with a known truth, 
 | C7 | one bar holds the truth, gas_width, the toy's law of the noise | 0.722 ± 0.023 | 396 | 0.62 to 0.75 | met |
 | C7 | one bar holds the truth, laser_noise, the toy's law of the noise | 0.708 ± 0.023 | 390 | 0.62 to 0.75 | met |
 | C7 | one bar holds the truth, transit, the toy's law of the noise | 0.707 ± 0.023 | 399 | 0.62 to 0.75 | met |
-| C10 | toy/benchmark.json was made at 0.1.1, not at 0.2.3 | | | not read |
+| C10 | toy/benchmark.json was made at 0.1.1, not at 0.2.4 | | | not read |
 | C11 | pooled | 0.730 ± 0.021 | 440 | at least 0.50 | met |
 
-## What each criterion measures, and where it is counted
+## What each criterion measures, and where it is estimated
 
-| criterion | what it measures | the count |
+| criterion | what it measures | the study |
 |---|---|---|
 | C1 | the place of each term of tiers 2 to 5, hidden at the size of the twin, put first or tied for first by the report | `toy/pointing.py`, its table `toy/pointing.json` |
 | C4 | the setting along which the hidden term changes, named first where it changes along one | `toy/pointing.py`, its table `toy/pointing.json` |
@@ -73,21 +58,21 @@ A count draws synthetic traces from the toy model of `toy/` with a known truth, 
 | C10 | the package sees a hidden term more often than the best usual check of an analyst by two standard errors of their difference, each usual check set at a false alarm of 5 percent on the right model of its case and the package at its own, pooled over the terms at the size of the twin, on the draws of toy/power.py | `toy/benchmark.py`, its table `toy/benchmark.json` |
 | C11 | another field: place, shape of the residuals and setting pooled over the projects of the gallery, against keys that name no term | `toy/gallery_count.py`, its table `toy/gallery.json` |
 
-## Shares that the README quotes beside the criteria
+## Rates quoted in the manual that no criterion reads
 
-No criterion of `toy/thresholds.toml` reads these, so `tools/met.py` does not print them. Each is read here from its source.
+`tools/met.py` does not print these. Each is read here from its source.
 
-| reading | share | draws | source |
+| reading | rate | realizations | source |
 |---|---|---|---|
 | the place of a hidden term at half the size of the twin, pooled over the four | 0.0838 ± 0.0069 | 1600 | `toy/pointing.json` |
 | a false alarm on a right model against its own twin at 100 sets | not counted at this version | 0 | `runs/pointing_own100_*` |
 | the place on the gallery of eleven projects of other fields | 0.662 ± 0.037 | 160 | `toy/gallery.json` |
 
-What was not measured at all, an outside user, the agentic version and terms after the fifth, is said in `twinfit/CONTINUING.md`.
+Not measured at all: use by a researcher outside the project, the agent-driven workflow, and terms beyond the fifth ([`CONTINUING.md`](../twinfit/CONTINUING.md)).
 
-## The opt-in grouping reading of 0.2.0
+## The optional grouping covariate
 
-A covariate that the description marks `group = true` is read even where it takes two values, by the module `twinfit/groups.py`. It changes no file that four of the counts above ran, so their digests and their check stand. The gallery's count, which reads every file of the package, was made again on the code of 0.2.0, each of its 440 draws equal to 0.1.3's. Its own count, `toy/grouping.py`, draws twelve Lorentzian curves in two series, the second carrying a bump at the line center, the series marked. The report names the series first, beyond its twin, on 30 of 30 draws with a bump 6.7 times the noise at its peak, against a pass mark of 24. With no bump, an answer along the series stands beyond its twin on 0 of 30 draws, against a pass mark of at most 5. With smaller bumps, it names the series on 30 of 30 at 3 times the noise, 24 of 30 at 2 times and 9 of 30 at the noise itself, read with no mark. Each pass mark was committed before its draws, and the 150 rows were drawn on the code that the count runs in 0.2.0. The twins plant one shape, a bump at the line center on Lorentzian curves. On public data, the CO2 spectra of Zenodo record 7687926, a person found that the files fall in two series. Against marks committed before the fits, a field that parts the series came first on 0 of 4 lines with the step alone marked. With every field of the record marked, it came first on 1 of 4, as [its page](analyses/co2-series/README.md) reads.
+A covariate marked `group = true` in the description is read even where it takes two values, by the optional module `twinfit/groups.py`, added in 0.2.0. It changes no file that the studies above use, except the gallery's, which was run again on the code of 0.2.0 with identical results on its 440 realizations. Its own study, `toy/grouping.py`, draws twelve Lorentzian curves in two marked series, the second with a bump at the line center. The report ranks the series first, beyond the bootstrap critical value, on 30 of 30 realizations with a bump 6.7 times the noise at its peak, against a threshold of 24. With no bump, a statistic along the series exceeds the critical value on 0 of 30 realizations, against a threshold of at most 5. With smaller bumps it ranks the series first on 30 of 30 at 3 times the noise, 24 of 30 at 2 times and 9 of 30 at the noise level, with no threshold. The thresholds were fixed before the realizations, and the bootstrap plants one shape only, a bump at the line center. On public data, the CO2 spectra of [`analyses/co2-series`](analyses/co2-series/README.md), the series were identified by the author before the criteria were fixed, so that test is not blind: a covariate that separates them was ranked first on 0 of 4 lines with the step alone marked, and on 1 of 4 with every field marked.
 
 ## Read it again
 

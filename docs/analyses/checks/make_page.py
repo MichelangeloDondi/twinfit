@@ -51,67 +51,74 @@ c2 = [above(T[k]) for k in ("osc", "width")]
 c3 = [nothing(T[k]) for k in ("ramsey", "flop")]
 fa = T["tof_colored"]["false_alarm_twinfit"]
 pooled = sum(T[k]["names_the_setting"] * T[k]["effects"] for k in ORDER) / sum(T[k]["effects"] for k in ORDER)
-page = f"""# The package against checks of the same residuals
+bonf = {k: min(1.0, len(ORDER) * level[k]) for k in ORDER}          # a Bonferroni correction for the seven conditions
+page = f"""# twinfit against standard residual tests
 
-*A count on synthetic sets of curves, made with version 0.2.0 of the package. It is no claim on recorded data and no claim that the package beats standard practice: of its three deciding marks one was not met and one was partly met. The programs in this folder give the same result, digit for digit, with the package of this repository, on four draws that were compared.*
+*A Monte Carlo study on synthetic curves, made with version 0.2.0 of the package, whose code later versions keep in the parts it uses. It makes no claim about recorded data.*
 
-**False alarm.** The package's line is the 95th percentile of its own twin, a nominal 5 percent. On the 400 controls of each of seven kinds it alarms on {min(fas.values()):.0f} to {max(fas.values()):.0f} percent of fits whose model misses nothing. Two of the seven stand above 5 by an exact test: Rabi flopping at {fas['flop']:.0f} percent (p = {level['flop']:.1g}) and the correlated noise at {fas['tof_colored']:.0f} percent (p = {level['tof_colored']:.1g}), which the package is told of by its description. Ramsey and flopping are counts, and their twin draws them by a binomial law that `shots.py` adds and the package does not have.
+**Result.** At matched false-positive rates, twinfit detects the omitted term more often than the best of seven standard residual tests on one condition of seven, a line width that grows with the pressure, by {line(T['width'])} percentage points. A trend test of a few lines, the mean residual in bins regressed on the control parameter, matches it on time of flight and trap loss, where the residual structure is a trend along that parameter. The success criteria fixed before the study were not all met, so the study does not support a claim that twinfit outperforms standard practice.
 
-**How often the setting is named.** The package names the setting that the misfit follows on {min(setting.values()):.0f} to {max(setting.values()):.0f} percent of the effects whose fit ended, {100 * pooled:.0f} percent in all, and on the oscillation, where the misfit grows along it, on only {setting['osc']:.0f} percent.
+![Detection rates of twinfit and of the best standard test, and twinfit's false-positive rate](checks.png)
 
-![the shares of the effects that the package and the best check flag](checks.png)
+## Design
 
-## The marks, fixed before any draw
+Seven conditions, each with 400 null realizations, which omit nothing, and 300 signal realizations, which omit one term, 4900 realizations in all, at seeds not used before. Seven tests read the same residuals: the χ² of the residuals, the residuals in bins, the runs test, the correlation of neighboring residuals (`twinfit.standard.serial`, two-sided), the χ² after whitening by the lag-one correlation, the χ² of the mean residual in six bins of the abscissa of each curve (binned-mean χ²), and the largest trend of a bin's mean residual along the control parameter. Each test is set at the level at which its false-positive rate on the null realizations equals twinfit's, so the comparison is of power at matched size. The best of the seven is chosen on these realizations, and the 95 percent interval of the difference resamples the null and signal realizations and chooses it again. The whitened χ² equals the χ² at the matched level in every condition, so the seven tests are six distinct ones.
 
-Committed to a local repository before the first draw, its time attested by no third party. 400 controls (nothing left out) and 300 draws with an effect for each of seven conditions, 4900 in all, at seeds that no earlier count used. Each of seven checks of the same residuals is read at the level at which it alarms on the package's own share of the controls: the chi square, the residuals in bins, the runs test, the correlation of neighboring residuals (`twinfit.standard.serial`, two-sided), the chi square of the residuals whitened by their own lag-one correlation, the chi square of the mean residual in six bins of the abscissa in each curve (the map), and the largest trend of a bin's mean residual along the setting. The best of the seven, chosen on these draws, is the rival, and the 95 percent interval of the difference resamples the controls and the effects and chooses it again. The whitened chi square came out equal to the chi square at the matched level in every condition, since whitening by the residuals' own correlation leaves their sum of squares nearly unchanged, so the seven are six distinct checks, and the best of them is unchanged by it.
+The criteria were committed to a local git repository before the first realization. That time is not attested by a third party.
 
-| mark | asked | read |
+| criterion | requirement | result |
 |---|---|---|
-| C1 | tof and loss: the package's share less the best rival's above zero with its lower bound above zero, on both | {met(all(c1))} |
-| C2 | osc and width, the stated property (a misfit that grows along the setting): the same on both, one of the two being partly met | {'met' if all(c2) else 'partly met' if any(c2) else '**not met**'}: osc {met(c2[0])}, width {met(c2[1])} |
-| C3 | ramsey and flop, expected to add nothing: a difference between -15 and +10 points, or an interval that holds zero, on both | {met(all(c3))} |
-| C4 | on tof with correlated noise the package's false alarm between 2 and 12 percent | {met(0.02 <= fa <= 0.12)} |
+| C1 | time of flight and trap loss: twinfit's detection rate minus the best test's above zero, with its lower bound above zero, on both | {met(all(c1))} |
+| C2 | oscillation and line width, where the residual structure grows along the control parameter: the same, on both | {'met' if all(c2) else 'partly met' if any(c2) else '**not met**'}: oscillation {met(c2[0])}, line width {met(c2[1])} |
+| C3 | Ramsey fringes and Rabi flopping, where no gain is expected: a difference between -15 and +10 points, or an interval containing zero, on both | {met(all(c3))} |
+| C4 | time of flight with correlated noise: twinfit's false-positive rate between 2 and 12 percent | {met(0.02 <= fa <= 0.12)} |
 
-The sentence that the marks would have licensed, that the package flags the missing term more often than the best of seven checks, asks C1, C2 and C4 all met, and is not licensed.
+A claim that twinfit detects the omitted term more often than the best standard test required C1, C2 and C4 to be met.
 
-## The table
+## Results
 
-The differences are in points of the share of the 300 effects, with their 95 percent interval, the exact lower bound on osc being {100 * T['osc']['interval'][0]:.1f}. The sizes of the effects were set before the draws. The last column is the share of the effects whose fit ended for which the package names the setting that the misfit follows.
+The differences are in percentage points of the 300 signal realizations, with their 95 percent interval. The exact lower bound on the oscillation is {100 * T['osc']['interval'][0]:.1f}. The sizes of the omitted terms were set before the study. The last column is the fraction of the converged signal realizations on which twinfit ranks first the control parameter along which the residual structure changes.
 
-| condition | what the model leaves out | false alarm of the package, percent | effects that it flags, percent | the best check and its share, percent | difference, points | names the setting, percent |
+| condition | omitted term | false-positive rate of twinfit, percent | detection rate of twinfit, percent | best test and its detection rate, percent | difference, points | control parameter ranked first, percent |
 |---|---|---|---|---|---|---|
 {rows}
 
-Draws on which a fit did not end: {sum(T[k]['failed'] for k in ORDER)}.
+Realizations whose fit did not converge: {sum(T[k]['failed'] for k in ORDER)}.
 
-## The checks at their own 5 percent
+## False-positive rates
 
-On the 400 controls of each condition, in percent. The trend along the setting has no nominal level. The correlation of neighboring residuals alarms on 6 to 14 percent where the noise is white, since a fit leaves some correlation in its residuals, so its nominal level is not its level. The comparison above reads each check at the package's own share of alarms and not at its nominal level.
+twinfit's critical value is the 95th percentile of its parametric bootstrap, a nominal 5 percent. On the null realizations it rejects {min(fas.values()):.0f} to {max(fas.values()):.0f} percent. Two conditions exceed 5 percent by a two-sided exact binomial test, Rabi flopping at {fas['flop']:.0f} percent (p = {level['flop']:.1g}) and correlated noise at {fas['tof_colored']:.0f} percent (p = {level['tof_colored']:.1g}), and after a Bonferroni correction for seven conditions {'both remain significant' if max(bonf['flop'], bonf['tof_colored']) <= 0.05 else 'only Rabi flopping remains significant' if bonf['flop'] <= 0.05 else 'neither remains significant'}. Ramsey fringes and Rabi flopping are counted events, which the simulation draws from a binomial law that the package does not model.
 
-| check | {" | ".join(ORDER)} |
+The standard tests at their own nominal 5 percent, on the null realizations of each condition, in percent:
+
+| test | {" | ".join(ORDER)} |
 |---|{"---|" * len(ORDER)}
 {naive}
 
-Where the noise is correlated (tof_colored) the bins, the runs and the neighbors' correlation alarm on {n5['bins'] * 100:.0f}, {n5['runs'] * 100:.0f} and {n5['neighbours'] * 100:.0f} percent, while the chi square alarms on {n5['chi square'] * 100:.0f} and the package, told of the correlation, on {100 * fa:.0f}. A script that first whitens the residuals by their own correlation would not alarm there, and no check here is told of it. The package is not credited with that.
+The trend test has no nominal level. The correlation of neighboring residuals rejects 6 to 14 percent under white noise, because a fit leaves some correlation in its residuals. Under correlated noise the binned residuals, the runs test and the neighbor correlation reject {n5['bins'] * 100:.0f}, {n5['runs'] * 100:.0f} and {n5['neighbours'] * 100:.0f} percent, the χ² {n5['chi square'] * 100:.0f}, and twinfit, whose description declares the correlation, {100 * fa:.0f}. A script that whitens the residuals first would not reject there, so twinfit is not credited with that difference.
 
-## Why C1 fails, read after the draws and with no mark
+## Localization
 
-A first count of the same cases (100 draws a cell, no marks on its shares, not published) compared the package with four of these checks, the chi square, the residuals in bins, the runs test and the correlation of neighbors. On the draws of this page the same four give the package a difference of {older}. The trend along the setting, a script of a few lines, was added in this count: it flags {100 * T['tof']['power_rivals']['trend along the setting']:.0f} and {100 * T['loss']['power_rivals']['trend along the setting']:.0f} percent on time of flight and trap loss, the map {100 * T['tof']['power_rivals']['map chi square']:.0f} and {100 * T['loss']['power_rivals']['map chi square']:.0f}, and the package {100 * T['tof']['power_twinfit']:.0f} and {100 * T['loss']['power_twinfit']:.0f}. So where the misfit is a trend along the setting that a few-line script can test, that script does as well. On the line whose width grows with the pressure the package is ahead of the best check by {line(T['width'])} points.
+twinfit ranks first the control parameter along which the residual structure changes on {min(setting.values()):.0f} to {max(setting.values()):.0f} percent of the converged signal realizations, {100 * pooled:.0f} percent overall, and on {setting['osc']:.0f} percent for the oscillation, where the structure grows along it.
 
-## To do it again
+## A reading after the study
 
-`python confirm.py pilot tof effect 6001` makes one draw, `python confirm.py run "tof effect" 6001 6010` ten, kept in `kept/`, and `python confirm.py table` the table of a whole count, written to `confirm_again.json` to set beside `confirm.json`, refused where draws are missing. A draw takes from ten seconds to a minute on one core. `cases.py` holds four of the cases, `confirm.py` the other two and what is read, and `confirm_sizes.json` and `confirm_older.json` are kept as they were made, by programs not released here, and `python make_page.py` writes this page from `confirm.json` and `confirm_older.json`.
+An earlier, unpublished study of the same conditions, 100 realizations each, without criteria, compared twinfit with four of these tests, the χ², the binned residuals, the runs test and the neighbor correlation. Against those four, the realizations of this page give differences of {older}. The trend test, added in this study, detects {100 * T['tof']['power_rivals']['trend along the setting']:.0f} and {100 * T['loss']['power_rivals']['trend along the setting']:.0f} percent on time of flight and trap loss, the binned-mean χ² {100 * T['tof']['power_rivals']['map chi square']:.0f} and {100 * T['loss']['power_rivals']['map chi square']:.0f}, and twinfit {100 * T['tof']['power_twinfit']:.0f} and {100 * T['loss']['power_twinfit']:.0f}. Where the residual structure is a trend along a control parameter, a short script testing that trend performs as well as twinfit.
+
+## Reproducing
+
+With twinfit installed, `python confirm.py pilot tof effect 6001` makes one realization, `python confirm.py run "tof effect" 6001 6010` ten, kept in `kept/`, and `python confirm.py table` the table of a complete study, written to `confirm_again.json` beside `confirm.json`. A realization takes ten seconds to a minute on one core, so the 4900 take about 14 to 80 core hours. `cases.py` holds four of the cases and `confirm.py` the other two, with what is read. `confirm_sizes.json` and `confirm_older.json` were made by programs not released here and cannot be regenerated. The released programs reproduce the tables digit for digit on four realizations that were compared, a spot check. `python make_page.py` writes this page and its figure.
 """
 (HERE / "README.md").write_text(page)
 plt.rcParams.update({"font.size": 15, "legend.frameon": True})
 fig, ax = plt.subplots(figsize=(11.5, 5.8))
 x = range(len(ORDER))
 ax.bar([i - 0.2 for i in x], [100 * T[k]["power_twinfit"] for k in ORDER], 0.4, color="#0072B2", label="twinfit")
-ax.bar([i + 0.2 for i in x], [100 * max(T[k]["power_rivals"].values()) for k in ORDER], 0.4, color="#E69F00", label="the best of the checks")
-ax.plot(list(x), [fas[k] for k in ORDER], "k_", markersize=26, markeredgewidth=3, label="false alarm of twinfit on its controls")
+ax.bar([i + 0.2 for i in x], [100 * max(T[k]["power_rivals"].values()) for k in ORDER], 0.4, color="#E69F00", label="best standard test")
+ax.plot(list(x), [fas[k] for k in ORDER], "k_", markersize=26, markeredgewidth=3, label="false-positive rate of twinfit")
 ax.set_xticks(list(x), [SHORT[k] for k in ORDER])
 ax.tick_params(axis="x", labelsize=13)
-ax.set_ylabel("percent of the draws", fontsize=16)
+ax.set_ylabel("percent of realizations", fontsize=16)
 ax.set_ylim(0, 105)
 ax.legend(fontsize=14, frameon=True)
 fig.tight_layout()

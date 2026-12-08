@@ -4,7 +4,21 @@ This folder holds the bench on which [`twinfit`](../twinfit/README.md) was measu
 
 ## 1. The toy and its words
 
-The toy has five *details* (`const.toml` [details]): detail $k$ holds the first $k$ terms of section 2. A *trace* is the signal in V against the frequency $\nu$ in MHz at one power $P$ in mW and one temperature $T_\mathrm{C}$ in °C, a *draw* the 8 synthetic traces of one number. A *right model* is fitted to traces of its own detail. A *hidden term* is one the fitted model lacks: the model of detail $k-1$, keeping the free parameters of detail $k$ but the new term (none for $k=3$: `3 hidden under 2 with nothing free`), fitted to traces of detail $k$. [`TUTORIAL.md`](../twinfit/TUTORIAL.md) section 1 defines the package's words, except its *place*, where the report points: the core, the flanks, the wings or the asymmetry. A *set* is a synthetic copy of the traces from a twin, a *false alarm* some answer beyond the twin on a right model, a *share* the fraction of draws on which something happens. *The twin of a case* is made once from the case's first draw, *the twin of a draw's own fit* for each draw. A *unit* is a draw or a part of a twin, a *condition* a named group of units, a *row* one JSON line of [`../runs/`](../runs/) in a file named with the *digest*, a hash of the code and values it depends on. The author's *queue*, not public, ran units in *waves*.
+The toy has five nested levels, called *details* in `const.toml` [details]: detail $k$ holds the first $k$ terms of section 2. A trace is the signal in V against the frequency $\nu$ in MHz at one power $P$ in mW and one temperature $T_\mathrm{C}$ in °C. The programs and tables of the bench use their own short names, which this page keeps so that it matches what they print:
+
+| name in the bench | standard term |
+|---|---|
+| draw | a realization: the 8 synthetic traces drawn from one seed |
+| right model | the true model, fitted to traces of its own detail |
+| hidden term | the omitted term: the model of detail $k-1$, with the free parameters of detail $k$ but the new term, fitted to traces of detail $k$ (none for $k=3$) |
+| set | a bootstrap realization, a synthetic copy of the traces drawn from the fitted model, the twin |
+| false alarm | a false positive: a statistic beyond the bootstrap critical value on a true model |
+| share | a rate: the fraction of realizations on which something happens |
+| place | the location of the residual structure that the report names: the core, the flanks, the wings or the asymmetry |
+| count | a Monte Carlo study |
+| unit, condition, row | a realization or a part of a bootstrap, a named group of units, one JSON line of [`../runs/`](../runs/) in a file named with the digest of the code and values it depends on |
+
+The twin of a case is drawn once from the case's first realization, the twin of a realization's own fit for each realization. Section 1 of [`TUTORIAL.md`](../twinfit/TUTORIAL.md) defines the package's terms.
 
 **Environment.** Every command ran on an arm64 Mac, not on Linux, with Python 3.14.6, numpy 2.5.2 and scipy 1.18.0, and every check passed again with Python 3.14.10, numpy 2.5.4 and scipy 1.18.1. The wheel on PyPI holds `twinfit/` alone, so the bench is obtained by cloning https://github.com/MichelangeloDondi/twinfit and running from its root. The digest of a count hashes the syntax tree of its code, which differs between versions of Python, so under another version of Python the checks of the counts whose digest hashes that tree report their tables as made from other files, while `gallery_count.py` hashes bytes and passes on both (the stamp reading of 0.1.1 recomputed its digest on Python 3.12.13 and 3.14.6): the tables are read on the Python that made them, 3.14, and a count made again on another Python keeps its own rows under its own digest.
 
@@ -65,18 +79,18 @@ python toy/draws.py --check
 python docs/validation.py --check
 ```
 
-At this release `pointing`, `chosen`, `sign`, `convergence`, `power` and `scoreboard` print `from the files as they are`, the last two counted again at 0.1.1, `gallery_count` reports its table as made from other files at 0.1.2 until it is counted again at its stamp, since the program that writes the tutorials changed, that of `draws.py` says `every model passes`, the last names `docs/VALIDATION.md`. `convergence` prints it on the author's tree alone: its digest reads `toy/scale.py`, `toy/scale_asked.json` and `data/recorded/INDEX.json`, which do not leave with the public repository, where its check ends on the first file it does not find. Each of the five compares the digest of its code with that of its table and sums again the rows that the table holds, so a pass says that the table matches the code and reads nothing of `runs/`, whose kept rows `again.py` and `count.py` read.
+On Python 3.14 each check prints that its table was made `from the files as they are`, `draws.py` prints `every model passes`, and the last names `docs/VALIDATION.md`. On another version of Python the checks that hash syntax trees report their tables as made from other files. `convergence` passes on the author's tree alone, since its digest reads files that are not public.
 
 ```bash
 python tools/met.py M456,M505,M457,M458,M441,M444,M459 --counted
 ```
 
-It prints the 23 readings of [`../docs/VALIDATION.md`](../docs/VALIDATION.md). Each label is a row of the author's plan and names the criteria whose `row` field in `thresholds.toml` holds it, so one label reads one group of criteria. Three end NOT MET:
+It prints the 23 readings of [`../docs/VALIDATION.md`](../docs/VALIDATION.md), grouped by the `row` field of `thresholds.toml`. Three are not met, and C10 is not read, its table having been made at 0.1.1:
 
 ```text
-  C7, one bar holds the truth, collisions, the toy's law of the noise: 0.820 +- 0.038 on 100, at least 0.56 and at most 0.81: NOT MET
-  C1, the place, collisions: 0.440 +- 0.050 on 100, at least 0.60: NOT MET
-  C5c, a false alarm on a right model against its own twin at the default sets, pooled: 0.188 +- 0.025 on 250, at most 0.12: NOT MET
+  C1, the place, collisions: 0.448 +- 0.025 on 400, at least 0.60: NOT MET
+  C4, the setting, pooled over the terms that change along one: 0.551 +- 0.018 on 800, at least 0.60: NOT MET
+  C2, the kind on the bench: 0.480 +- 0.079 on 40, at least 0.50: NOT MET
 ```
 
 `again.py` makes one draw of `pointing.py` again from its seed, and lists the 13 cases given no argument.
