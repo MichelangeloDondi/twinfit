@@ -79,6 +79,49 @@ def grouping(root: Path) -> str:
             f"a covariate that separates them was ranked first on {real['second_mark_met'][0]} of {real['second_mark_met'][1]} lines with the step alone marked, and on {real['third_mark_met'][0]} of {real['third_mark_met'][1]} with every field marked.")
 
 
+TERMS = (          # the words of tools/met.py and of the tables, and those of the README, longest first
+    ("one bar of each parameter of the final model holds its truth", "the truth within one standard error of each parameter of the final model"),
+    ("one bar holds the truth", "the truth within one standard error"),
+    ("the place of each term of tiers 2 to 5, hidden at the size of the twin,", "the location of each of the four terms beyond the natural width, hidden at its size in the toy model,"),
+    ("the place of a hidden term at half the size of the twin", "the location of a hidden term at half its size in the toy model"),
+    ("pooled over the terms at the size of the twin", "pooled over the terms at their size in the toy model"),
+    ("the kind on the bench", "the kind of effect on the benchmark"),
+    ("the kind on the held-out questions", "the kind of effect on the held-out questions"),
+    ("at the toy's noise", "at the noise of the toy model"),
+    ("set at a false alarm of 5 percent", "set at a false-positive rate of 5 percent"),
+    ("the bench of planted shapes", "the benchmark of planted shapes"),
+    ("under the bench", "below the benchmark"),
+    ("reached_the_fifth", "the loop reaches the fifth model"),
+    ("refused_the_absent", "the loop refuses the term that the toy model lacks"),
+    ("gas_width", "gas width"),
+    ("laser_noise", "laser noise"),
+    ("the toy's law of the noise", "the toy model's noise law"),
+    ("the noise from neighboring samples", "the noise estimated from neighboring samples"),
+    ("the best usual check of an analyst", "the best standard test"),
+    ("each usual check", "each standard test"),
+    ("a false alarm", "a false positive"),
+    ("the false alarm", "the false-positive rate"),
+    ("false alarm", "false positive"),
+    ("another field: place,", "another field: location,"),
+    ("the place and the setting", "the location and the control parameter"),
+    ("the setting along which", "the control parameter along which"),
+    ("the place", "the location"),
+    ("the setting", "the control parameter"),
+    ("and setting pooled", "and control parameter pooled"),
+    ("on the draws of toy/power.py", "on the realizations of toy/power.py"),
+    ("makes one draw of that count again", "makes one realization of that study again"),
+    ("the three shares of the third table", "the three rates of the third table"),
+    ("on noiseless traces of the same term", "on noiseless curves of the same term"),
+)
+
+
+def plain(text: str) -> str:
+    """The page in the README's terms."""
+    for a, b in TERMS:
+        text = text.replace(a, b)
+    return text
+
+
 def page(root: Path = ROOT) -> str:
     thresholds = tomllib.loads((root / "toy" / "thresholds.toml").read_text())
     release = thresholds["release"]
@@ -161,12 +204,12 @@ python toy/pointing.py --check
 python toy/again.py "2 hidden under 1" 7
 ```
 
-The first prints every criterion of this page, and not the three shares of the third table, which no criterion reads. The second compares the digest of the code of the count of the place and the setting with that of its table and sums again the rows that the table holds. The third makes one draw of that count again from its seed and sets it beside its kept row.
+The first prints every criterion of this page from the seven tables of the studies, named by their identifiers, and not the three shares of the third table, which no criterion reads. The second compares the digest of the code of the count of the place and the setting with that of its table and sums again the rows that the table holds. The third makes one draw of that count again from its seed and sets it beside its kept row.
 """
 
 
 if __name__ == "__main__":
-    text = page()
+    text = plain(page())
     if sys.argv[1:] == ["--check"]:
         same = PAGE.exists() and PAGE.read_text() == text
         print("docs/VALIDATION.md is the page that the tables give" if same else "docs/VALIDATION.md is not the page that the tables give: python docs/validation.py")

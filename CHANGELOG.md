@@ -33,7 +33,7 @@ Not released on PyPI. Its changes are listed under 0.2.3.
 ## 0.2.1
 
 - The kind of each proposal for the experiment is written under the key `kind_in_words`, formerly `his_kind`. Files written by earlier versions are read as before.
-- Comments, docstrings and pages no longer refer to the author's working notes. No estimated rate changed.
+- Pages no longer refer to the author's working notes. Some comments in the code and in `twinfit/version.py` still cite them by number, as [`DECISIONS.md`](docs/DECISIONS.md) says. No estimated rate changed.
 - Three worked analyses on synthetic data in `docs/analyses/`: a comparison with seven standard residual tests, an example on a published pair of Rydberg states, and the identifiability of the parameters of a probe line.
 
 ## 0.2.0

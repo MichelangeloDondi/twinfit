@@ -1,6 +1,6 @@
 # Four lines of CO2 by cavity ring-down, against their authors' own analysis
 
-The spectra are public, Zenodo record 7687926. The programs that built the twinfit projects from them, ran the fits and wrote this page from their output files are in the author's private analysis repository and are not yet released here, so the tables cannot yet be regenerated from this repository alone ([`ROADMAP.md`](../../ROADMAP.md)).
+The spectra are public, Zenodo record 7687926. The programs that built the twinfit projects from them, ran the fits and wrote this page from their output files are in the author's private analysis repository. They read paths of the author's machine and are not yet released here, so the tables cannot yet be regenerated from this repository alone ([`ROADMAP.md`](../../ROADMAP.md)).
 
 **The data.** Zenodo record 7687926, doi:10.5281/zenodo.7687926, comb-referenced cavity ring-down spectra of the P(16) and P(28) lines of the 20012-00001 band and the R(24) and R(30) lines of the 20013-00001 band of 12CO2 in air, at 245 to 330 K and 50 to 750 Torr, by D. Mondelain, A. Campargue, H. Fleurbaey, S. Kassi and S. Vasilchenko, CC BY 4.0. The first analysis read 262 of the record's 272 spectra, each its own curve with its own area, center and straight baseline: its reader of the files missed the ten of R(30) at 296 K, whose names part their words with underscores, as the second analysis found. **The reference.** Table 2 of their paper, J. Quant. Spectrosc. Radiat. Transf. 298 (2023) 108485, read in its accepted manuscript, HAL hal-04221921v1.
 
@@ -11,6 +11,8 @@ The spectra are public, Zenodo record 7687926. The programs that built the twinf
 Fitted with the authors' own profile, the residuals that the package reads give the largest share of the misfit to the spectra recorded at 296 K: they carry 31 to 51 percent of the chi square of every line whose 296 K spectra the first analysis read, and on each of those lines the largest chi square per sample, 14 to 72, and they stay poor even when fitted alone, a reduced chi square of 70 on P(16). At 500 and 750 Torr their residual holds a peak at the line center about one Doppler width wide, 2 samples of the step at those pressures, which the profile does not hold. Through the authors' procedure, one fit per temperature and then their power laws, run with the package after the pass mark, γ0 differs from their Table 2 by -0.52 to +0.16 percent, still outside the 0.1 percent of the mark on 4 of 4 lines. The cause of the misfit at 296 K is not known. The figure shows R(24) at 245 K at three pressures, as the Voigt profile and the authors' profile leave it, both fitted to every temperature at once.
 
 ![R(24) at 245 K at three pressures: the data less the Voigt profile and less the authors' profile, in 1e-10 cm-1](co2_residuals.png)
+
+**Fig. 1. The residuals of R(24) at 245 K.** *The data less the fitted Voigt profile (left) and less the authors' profile (right), at 50, 250 and 750 Torr, offset for clarity, in units of 10⁻¹⁰ cm⁻¹.*
 
 ## The registered result
 
@@ -62,7 +64,7 @@ Against Table 2 the Voigt profile reads its width -1.58 to -1.15 percent, as exp
 
 ## The authors' route, added after the pass mark
 
-The authors fit each temperature on its own and the laws afterwards. A route modeled on theirs through the package, one project for each line and temperature, then the power laws fitted to their values, each value with its bar scaled by its reduced chi square. It differs from theirs in a free center for each spectrum, the neighbours of HITRAN2024 where they used HITRAN2020, these bars where they weight by their final uncertainties, and the spectra as the record holds them, without their correction of the drift:
+The authors fit each temperature on its own and the laws afterwards. A route modeled on theirs through the package, one project for each line and temperature, then the power laws fitted to their values, each value with its bar scaled by its reduced chi square. It differs from theirs in a free center for each spectrum, the neighbors of HITRAN2024 where they used HITRAN2020, these bars where they weight by their final uncertainties, and the spectra as the record holds them, without their correction of the drift:
 
 | line | temperatures | γ0 at 296 K | against Table 2, percent | difference in combined bars | nγ0 | aw | β (cm-1/atm) | ζ (1/atm) |
 |---|---|---|---|---|---|---|---|---|

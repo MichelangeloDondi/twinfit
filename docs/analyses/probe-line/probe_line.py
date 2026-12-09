@@ -207,7 +207,7 @@ def figure():
             axis.plot(DELTA, line(kind, TRUTH, d), color=c, lw=2.4, ls="-" if kind == "cloud" else "--", label=f"{'cloud' if kind == 'cloud' else 'point'} at {d * u:.1f} µm")
         axis.set_title(name, fontsize=14)
         axis.set_xlabel("detuning (widths of the line)")
-        axis.legend(fontsize=11, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)          # under the panel: at the upper right it crossed the tallest curve of each (his rule relayed on 3 December, no overlap in a figure)
+        axis.legend(fontsize=11, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)          # under the panel: at the upper right it crossed the tallest curve of each, and no figure overlaps
     ax[0].set_ylabel("share excited")
     names = ["C", "size of the cloud", "jitter"]
     x = np.arange(3)

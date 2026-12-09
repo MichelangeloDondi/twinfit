@@ -15,6 +15,8 @@ not: it is run once, and its results are kept in pair_structure.json, which the 
     python pair_structure.py angles          C3 and C6 over the angle from two pair states alone, which diverges away from θ = 0
     python pair_structure.py manifold        the 16 Zeeman pair states at the letter's 9 G over four angles and seven distances, about 10 minutes
     python pair_structure.py fields          the effective C6 at 90° against the field, 3, 9 and 27 G
+    python pair_structure.py letter          where the letter's 6310 may come from: the windows from 3 to 7 GHz, and the
+                                             letter's two-term model fitted at short distances, a few minutes
 """
 import json
 import sys
@@ -177,6 +179,24 @@ def fields(window_ghz: float = 12.0, theta: float = 90.0, values=(3.0, 9.0, 27.0
     return {"window_GHz": window_ghz, "rows": rows, "seconds": round(time.time() - t, 1)}
 
 
+def letter(windows=(3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0), window_ghz: float = 12.0, short=(4.0, 5.0, 6.0, 7.0, 8.0, 10.0)) -> dict:
+    """Two computations that bound the difference between the letter's C6, 6310 GHz µm⁶, and the converged 5795. First,
+    C6 read off at 20 and 30 µm as the energy window of the pair basis steps from 3 to 7 GHz, between the windows of the
+    convergence where C6 moves from 4126 at 2 GHz to 6210 at 5 GHz and 5700 at 8 GHz. Second, the letter's model
+    A/R⁶ ± B/R³ fitted at the converged window to the two branches at 4 to 10 µm, where terms of higher order than R⁻⁶
+    would enter a two-term fit."""
+    t = time.time()
+    rows = [read_off(potentials(window_ghz=w, distances=[20.0, 30.0]), {"window_ghz": w}) for w in windows]
+    near = potentials(window_ghz=window_ghz, distances=list(short))
+    R = np.array([x["R_um"] for x in near["rows"]])
+    mean = np.array([(x["plus_GHz"] + x["minus_GHz"]) / 2 for x in near["rows"]])
+    half = np.array([(x["plus_GHz"] - x["minus_GHz"]) / 2 for x in near["rows"]])
+    fit = {"window_GHz": window_ghz, "R_um": R.tolist(), "A_C6_GHz_um6": float(np.linalg.lstsq((R ** -6.0)[:, None], mean, rcond=None)[0][0]),
+           "B_C3_GHz_um3": float(np.linalg.lstsq((R ** -3.0)[:, None], half, rcond=None)[0][0]),
+           "C6_at_each_R_GHz_um6": (mean * R ** 6).tolist(), "weights": [min(x["plus_weight"], x["minus_weight"]) for x in near["rows"]]}
+    return {"letter": LETTER, "windows": rows, "short_distance_fit": fit, "seconds": round(time.time() - t, 1)}
+
+
 def read_off(result: dict, kw: dict) -> dict:
     c6 = [(x["plus_GHz"] + x["minus_GHz"]) / 2 * x["R_um"] ** 6 for x in result["rows"]]
     c3 = [(x["plus_GHz"] - x["minus_GHz"]) / 2 * x["R_um"] ** 3 for x in result["rows"]]
@@ -197,6 +217,8 @@ def main(argv):
         kept["angles"] = angles(float(argv[2]) if len(argv) > 2 else 16.0)
     elif word == "convergence":
         kept["convergence"] = convergence()
+    elif word == "letter":
+        kept["letter"] = letter()
     elif word == "potentials":
         window = float(argv[2]) if len(argv) > 2 else 2.0
         kept["potentials"] = potentials(window)

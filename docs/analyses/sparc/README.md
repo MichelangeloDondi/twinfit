@@ -1,6 +1,6 @@
 # Twelve galaxies of SPARC: the package against a planted relation, a negative control and a halo
 
-The curves are in [`../sparc-12`](../sparc-12/README.md). The programs that drew the simulated realizations, ran the fits and wrote this page from their output files are in the author's private analysis repository and are not yet released here, so the tables cannot yet be regenerated from this repository alone ([`ROADMAP.md`](../../ROADMAP.md)).
+The curves are in [`../sparc-12`](../sparc-12/README.md). The programs that drew the simulated realizations, ran the fits and wrote this page from their output files are in the author's private analysis repository. They read paths of the author's machine and are not yet released here, so the tables cannot yet be regenerated from this repository alone ([`ROADMAP.md`](../../ROADMAP.md)).
 
 **The curves.** The rotation curves of twelve disk galaxies of the SPARC database, F. Lelli, S. S. McGaugh and J. M. Schombert, SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves, Astron. J. 152 (2016) 157, doi:10.3847/0004-6256/152/6/157, its files in Zenodo record 16284118 under CC BY 4.0, chosen from its 175 by the cuts of the program that made the project: the highest quality flag, an inclination of 30 degrees at least, no bulge and 15 points at least, then twelve at even steps of their luminosity, the faintest and the brightest among them. The first model is the gas and the stellar disk by Newtonian gravity, with one mass to light ratio Υ for every galaxy. **The literature.** S. S. McGaugh, F. Lelli and J. M. Schombert, Radial Acceleration Relation in Rotationally Supported Galaxies, Phys. Rev. Lett. 117 (2016) 201101, doi:10.1103/PhysRevLett.117.201101, held in its arXiv version 1609.05917. With Υ held at 0.50, it fits the radial acceleration relation g = g_bar / (1 - exp(-sqrt(g_bar / g†))) to 153 galaxies, at g† = 1.20 ± 0.02 (random) ± 0.24 (systematic) × 10^-10 m s^-2.
 
@@ -29,7 +29,7 @@ The loop keeps the relation's term on 30 of 30, at least 0.90 at 95 percent of t
 
 ![The reduced chi square left by the relation's term on each draw of three twins, and on the real curves](sparc_chi2.png)
 
-Each point is one draw: the relation alone (R), the relation with each galaxy's curve scaled by its inclination (I), and an NFW halo (H). The dashed line is the real curves.
+**Fig. 1. The reduced χ² of the relation's term.** Each point is one realization: the relation alone (R), the relation with each galaxy's curve scaled by its inclination (I), and an NFW halo (H). The dashed line is the real curves.
 
 ## The real curves
 

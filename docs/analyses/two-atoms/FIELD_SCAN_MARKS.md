@@ -1,6 +1,6 @@
 # Does a scan of the field tell 1/R⁶ from 1/R³ without the geometry? The plan, fixed before any draw
 
-Written on 3 December 2026, before any draw of this count was made or read, on his 687 and the coordinating session's
+Written on 3 December 2026, before any draw of this count was made or read, on the author's
 request. `field_scan.py`, beside this file, holds the case, the draws and what is read. No number below is a result.
 
 ## The question
@@ -62,7 +62,7 @@ At the noiseless rung the misfit is read as the χ² that 351 shots a point woul
 | F3 | printed, no mark: the same at 117 shots, and at each cloud apart |
 
 **(a)** if F1 and F2 hold at every cloud. **(b)** if F2 fails at every cloud. **(c)** otherwise, with the clouds, the
-shots and the fields where it holds. Whatever the count says, the page and the coordinating session receive it as it
+shots and the fields where it holds. Whatever the count says, the page receives it as it
 falls, and the sentence on the geometry is rewritten from it.
 
 ## A note added on 3 December 2026, after the noiseless rung and before any noisy draw
@@ -137,3 +137,5 @@ by a parabola. Every fit's status is counted, and each reading keeps the number 
 reading is made again from its kept points, its data drawn again and checked, the rows before kept as
 `*.unscanned.jsonl`. The shares sent on 5 December at 00:16 are withdrawn until then. The marks, F1 to F3, and the
 readings of the first note are unchanged.
+
+*Edited on 9 December 2026 in the words of its provenance alone, which named the author's working notes. The marks, the sizes and the dated notes are as committed before the first realization, in this repository's history.*

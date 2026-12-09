@@ -23,6 +23,8 @@ An atom is excited and probed on a narrow line. Near it sits an ensemble of atom
 
 ![lines of the two plans, and the bars and the scatter of fits for the three parameters](probe_line.png)
 
+**Fig. 1. The two plans of measurement.** *Left and middle, the probe's line at the five distances of one cloud, and at one cloud with one point-like partner. Right, for the three parameters, the first-order standard error and the scatter of 200 fits, in percent of the truth, and the share of fits whose interval of 1.96 standard errors holds the truth.*
+
 The two plans use the same number of shots, {a['detunings']} detunings and {5 * a['shots_a_detuning_of_a_unit']} shots at each in all.
 
 | parameter | five distances of one cloud: first-order bar | scatter of the fits | 1.96 bars hold it on | one cloud and one point: first-order bar | scatter of the fits | 1.96 bars hold it on |

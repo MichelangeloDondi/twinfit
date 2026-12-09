@@ -325,8 +325,7 @@ def draws(n=40, seed=8101, only=None):
 
 
 def single(n=40, seed=8201, shots=117, only=None):
-    """One field alone at the page's 117 shots a point, the realistic least of one measurement, asked by the coordinating
-    session on 3 December: for each pair `n` draws at 9 G, the two laws' χ² and the fitted C3, kept in
+    """One field alone at the page's 117 shots a point, the realistic least of one measurement, asked on 3 December: for each pair `n` draws at 9 G, the two laws' χ² and the fitted C3, kept in
     field_scan_single.jsonl."""
     tab = load()
     kept = HERE / "field_scan_single.jsonl"

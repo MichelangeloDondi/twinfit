@@ -13,7 +13,7 @@ The researcher, a person or an AI agent, writes a report in six steps. Each step
 5. Reproduce at least one validation rate and one realization of a Monte Carlo study with the documented commands, and compare.
 6. Take the first planned next step as far as possible, and say what is needed to go further.
 
-A mark of 10 means the step was completed from the documentation alone, without guessing. Each obstacle is listed with its rating, BLOCKS (the work cannot continue without the author), MISLEADS (a statement that is wrong or contradicts another), SLOWS (time lost) or POLISH, and with the exact words that caused it. `python tools/bus_score.py REPORT.md` reads the marks and the obstacles. A run passes at 60 of 60 with no block, no mislead and a positive verdict. The criterion is deliberately strict.
+A mark of 10 means the step was completed from the documentation alone, without guessing. Each obstacle is listed with its rating, BLOCKS (the work cannot continue without the author), MISLEADS (a statement that is wrong or contradicts another), SLOWS (time lost) or POLISH, and with the exact words that caused it. `python tools/bus_score.py REPORT.md` reads the marks and the obstacles. A run passes at 60 of 60 with no block, no mislead and a positive verdict.
 
 A person needs Python 3.14 for the checks of step 5, which compare syntax trees that differ between Python versions. The package itself runs on Python 3.12 or later. An agent receives the text of [`BUS_TEST_BRIEF.md`](BUS_TEST_BRIEF.md) as its only instruction, in a folder holding the wheel, the source distribution, the PyPI page and this repository.
 

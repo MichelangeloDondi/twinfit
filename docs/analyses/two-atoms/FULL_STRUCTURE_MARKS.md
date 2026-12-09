@@ -1,6 +1,6 @@
 # The published pair on its full structure, fitted with one C6: the plan, fixed before any draw
 
-Written at 02:40 of 8 December 2026, before any draw of the count was made or read. It is the plan of `runs/branches_030/MARKS.md` of 1 December, the count of the two-atom page, made again with the curves drawn from the pair's full fine and Zeeman structure, his rule relayed on 3 December. Everything that is not said here to change is as there: the fitted model, the statistics, the rival checks, the number of draws and the marks. `branches.py` holds the case, the shots, the draws and what is read, `branches_sizes.json` the shots, `field_scan_tables.jsonl` the pair's structure. Seeds of the count start at 7501. Two pilot draws, of seeds 9960 and 9961, will be run after this page to time a unit, and no mark, size or check is changed for their answers.
+Written at 02:40 of 8 December 2026, before any draw of the count was made or read. It is the plan of `runs/branches_030/MARKS.md` of 1 December, the count of the two-atom page, made again with the curves drawn from the pair's full fine and Zeeman structure, as the author asked on 3 December. Everything that is not said here to change is as there: the fitted model, the statistics, the rival checks, the number of draws and the marks. `branches.py` holds the case, the shots, the draws and what is read, `branches_sizes.json` the shots, `field_scan_tables.jsonl` the pair's structure. Seeds of the count start at 7501. Two pilot draws, of seeds 9960 and 9961, will be run after this page to time a unit, and no mark, size or check is changed for their answers.
 
 ## The case, and what changes
 
@@ -34,3 +34,5 @@ As in runs/branches_030: the package's reports, its loop with 30 sets, as `confi
 ## Note of 8 December 2026
 
 After the first realizations, the name of the author's own record of this plan was taken out of its first paragraph for the public repository. Nothing of the plan changed.
+
+*Edited on 9 December 2026 in the words of its provenance alone, which named the author's working notes. The marks, the sizes and the dated notes are as committed before the first realization, in this repository's history.*
