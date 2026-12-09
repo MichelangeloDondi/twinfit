@@ -2,16 +2,23 @@
 
 Each version records a digest of the package in `twinfit/version.py`, which `twinfit.version.check()` verifies, with the full list of its changes. The rates of [`docs/VALIDATION.md`](docs/VALIDATION.md) were estimated on the code of 0.1.3, which no later version changes in the parts that the Monte Carlo studies use.
 
+## 0.2.5
+
+0.2.5 includes the changes of 0.2.2, 0.2.3 and 0.2.4, which were not released.
+
+- The first page states how the location rate is scored and its chance level, and the manual gives the range of the coverage readings.
+
 ## 0.2.4
 
-0.2.4 includes the changes of 0.2.2 and 0.2.3, which were not released.
+Not released on PyPI.
 
-- The manual and the hand-over page, and the public pages of the repository, written in the standard terms of statistics with each result and its limits first: the roadmap, the design decisions, the analyses, the validation, the comparison with standard residual tests and the bus test.
+- The manual, the hand-over page and the first page rewritten with each result and its limits first, and the public pages of the repository with them: the roadmap, the design decisions, the analyses, the validation, the comparison with standard residual tests and the bus test.
+- Everything listed under 0.2.3: the two-atom page on the full structure of a published Rydberg pair, with its Monte Carlo study and its model selection, and the first page for PyPI.
 - The code of 0.2.3, and the tables of the Monte Carlo studies unchanged.
 
 ## 0.2.3
 
-Not released on PyPI.
+Not released on PyPI. It includes the changes of 0.2.2, which was not released either.
 
 - A short first page for PyPI and the repository, `twinfit/PAGE.md`, with its two figures in `docs/figures`. The long page stays as the manual, `twinfit/README.md`.
 - The first page and the analysis pages written in the standard terms of statistics: realizations, Monte Carlo studies, false-positive and detection rates.

@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.4"
+__version__ = "0.2.5"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -213,6 +213,11 @@ VERSIONS = {
         "the manual, twinfit/README.md, with its result and limits first, one table of rates in the standard terms of statistics, no history of versions, and its references to the rewritten roadmap and decisions",
         "the hand-over page, twinfit/CONTINUING.md, without internal labels, its tables of sources and of criteria in the standard terms",
         "the number 0.2.4, which the two tutorials print in their section 2",
+    )},
+    "0.2.5": {"digest": "6a5b62759b0ca40406d86a4261e97fd5358d39e3dc5a26becdaf4db3ba19d7da", "changes": (
+        "the code of 0.2.4",
+        "the first page states how the location rate is scored and its chance level, the manual gives the range of the eight coverage readings, and the hand-over page with them, after a cold read of 0.2.4",
+        "the number 0.2.5, which the two tutorials print in their section 2",
     )},
 }
 

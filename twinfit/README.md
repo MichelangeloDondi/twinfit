@@ -26,7 +26,7 @@ from twinfit import loop
 from twinfit.examples import gallery
 
 gallery.write("clock", "clock")                # the curves, their description and the first model, in the folder clock
-loop.run("clock", n=0, sets=30)                # the fit, its twin of 30 synthetic sets and the report, about a minute
+loop.run("clock", n=0, sets=30)                # the fit, its twin of 30 synthetic sets and the report, one to two minutes
 first = json.load(open("clock/loop/model_0.json"))["where"]["first_of_each_question"]
 print(first["where"], "|", first["changes along"])
 # the asymmetry | the core along power
@@ -94,7 +94,7 @@ Each rate is given with its standard error. Three fall below their thresholds. T
 | control parameter along which the term varies ranked first | 0.551 ± 0.018 | 800 | at least 0.60, **not met** |
 | first answer on a bench of planted shapes, pooled over location, shape, noise and control parameter | 0.480 ± 0.079 | 40 | at least 0.50, **not met** |
 | false positives against the bootstrap of the case, five true models | 0.0815 ± 0.0061 | 2000 | at most 0.12, met |
-| coverage of the standard error of the steep width, under a noise law read from the author's recorded traces | 0.744 ± 0.022 | 399 | 0.62 to 0.75, met, band set after earlier tables were read |
+| coverage of the standard errors of the four omitted terms, under two noise laws read from the author's recorded traces, eight readings | 0.689 to 0.744 | 390 to 400 each | 0.62 to 0.75, met, band set after earlier tables were read |
 | an unneeded term refused (a pedestal four times wider than the line) | 1.000, at least 0.993 at 95 percent | 400 | at least 0.85, met |
 | the fifth term of the model reached | 0.9725 ± 0.0082 | 400 | at least 0.80, met |
 | eleven projects of other fields, pooled over every question | 0.730 ± 0.021 | 440 | at least 0.50, met |
@@ -157,7 +157,7 @@ On another machine, use the uv download for that machine. `UV_PYTHON_INSTALL_DIR
 
 This example is simplified. A clock line probed by a Rabi pulse is not a Lorentzian, its height or width changes with the probe power, and its noise is the projection noise of the atoms. The example keeps only a center that moves with the power, on white noise. The first model's misfit is plain, a reduced chi-square far above one, and the example shows where the package puts it.
 
-Reading the first example: a core that changes alone could be a width that grows with power. An odd residual whose sign flips with power is a center that moves. You name the cause, here the probe light shift. The answer printed above is that of the example's seeded noise. Over 40 noise seeds the second field always names the power, "the asymmetry along power" 25 times and "the core along power" 15 times, so the line printed above is the less common answer. The report also reads "a noise that grows with the signal". Here that reading is false: the example draws white noise, and what grows is the misfit of the mean. Read the answers on the noise after the mean is fixed. On the command line the same is `python -m twinfit example clock clock`, then `python -m twinfit loop clock`. An AI agent can also drive the loop, choosing each term itself: `twinfit/agent/AGENT.md`. No agent has yet worked this example, and the agent-driven use is not validated (`docs/ROADMAP.md` of the repository, version 0.4.0). The folder must not exist yet: `gallery.write` refuses one that holds a project.
+Reading the first example: a core that changes alone could be a width that grows with power. An odd residual whose sign flips with power is a center that moves. You name the cause, here the probe light shift. The answer printed above is that of the example's seeded noise. Over 40 noise seeds the second field names the power on all 40, "the asymmetry along power" 25 times and "the core along power" 15 times, so the line printed above is the less common answer. The report also reads "a noise that grows with the signal". Here that reading is false: the example draws white noise, and what grows is the misfit of the mean. Read the answers on the noise after the mean is fixed. On the command line the same is `python -m twinfit example clock clock`, then `python -m twinfit loop clock`. An AI agent can also drive the loop, choosing each term itself: `twinfit/agent/AGENT.md`. No agent has yet worked this example, and the agent-driven use is not validated (`docs/ROADMAP.md` of the repository, version 0.4.0). The folder must not exist yet: `gallery.write` refuses one that holds a project.
 
 ```
 pip install twinfit
@@ -211,7 +211,7 @@ The clock frequency is the center at no power, in Hz from the nominal frequency.
 
 On the first model that `example clock` writes, whose center is a shared parameter, a term file `clock/terms/01.py` with `term = mechanisms.along("center", "power")` finds the same light shift. It reads it as the line of the center along the power that `best.md` derives from the size of the term. It finds the same clock frequency at power 0 to the digit, but does not carry the 2 percent calibration. It also scales the center about its value at the mean power, so it fails where that center sits at the nominal frequency (`twinfit/TUTORIAL.md`, section 14). Where the physics gives the law, write it in `model.py`.
 
-Each run takes about a minute on a laptop. The loop writes `clock/loop/` again at each run, so copy it to keep a report. `best.md` may ask for more synthetic sets, here `--sets 100`, before a value is quoted. `python -m twinfit guide tutorial` prints the tutorial and `python -m twinfit guide examples` the gallery.
+Each run takes one to two minutes on a laptop. The loop writes `clock/loop/` again at each run, so copy it to keep a report. `best.md` may ask for more synthetic sets, here `--sets 100`, before a value is quoted. `python -m twinfit guide tutorial` prints the tutorial and `python -m twinfit guide examples` the gallery.
 
 `python -m twinfit guide rubidium` shows a real case: recorded traces of the two photon line of rubidium, as plots, with what the package reads on them.
 

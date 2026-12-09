@@ -4,7 +4,7 @@ The rates at which the report of twinfit does what it is meant to do, measured i
 
 Each study draws realizations, omits one term of the model or none, runs the package on each realization and compares its report with the truth. A rate is the fraction of realizations on which the report does what the criterion asks, with its standard error, the square root of p(1 - p)/n. The thresholds were drafted before the studies, and those set or changed after results were seen are listed in [`DECISIONS.md`](DECISIONS.md). The location criterion C1 is scored against the location that the package reads on noiseless traces of the same term, not against an independent truth, and a tie of two locations is credited: one location of four agrees by chance on a quarter of the realizations, and on a half where two tie. The control parameter along which the omitted term changes is ranked first on 0.551 ± 0.018 of 800 realizations, against a threshold of at least 0.60, not met.
 
-The studies were run on the code of 0.1.3, which no later version changes in the parts they use, and the tables are read for the release 0.2.4. This page is written by `python docs/validation.py` from the tables, and `python docs/validation.py --check` verifies that it still is. [`toy/README.md`](../toy/README.md) says how each study is run and how one realization is made again.
+The studies were run on the code of 0.1.3, which no later version changes in the parts they use, and the tables are read for the release 0.2.5. This page is written by `python docs/validation.py` from the tables, and `python docs/validation.py --check` verifies that it still is. [`toy/README.md`](../toy/README.md) says how each study is run and how one realization is made again.
 
 ## Summary
 
@@ -39,7 +39,7 @@ The studies were run on the code of 0.1.3, which no later version changes in the
 | C7 | one bar holds the truth, gas_width, the toy's law of the noise | 0.722 ± 0.023 | 396 | 0.62 to 0.75 | met |
 | C7 | one bar holds the truth, laser_noise, the toy's law of the noise | 0.708 ± 0.023 | 390 | 0.62 to 0.75 | met |
 | C7 | one bar holds the truth, transit, the toy's law of the noise | 0.707 ± 0.023 | 399 | 0.62 to 0.75 | met |
-| C10 | toy/benchmark.json was made at 0.1.1, not at 0.2.4 | | | not read |
+| C10 | toy/benchmark.json was made at 0.1.1, not at 0.2.5 | | | not read |
 | C11 | pooled | 0.730 ± 0.021 | 440 | at least 0.50 | met |
 
 ## What each criterion measures, and where it is estimated

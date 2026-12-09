@@ -1,13 +1,13 @@
 # Roadmap
 
-Twinfit 0.2.3 is the current release. Its code is that of 0.1.3, with an optional reading of grouping covariates added in 0.2.0, and the rates of [`VALIDATION.md`](VALIDATION.md) were estimated on that code. Commands are run from the root of the repository, with Python 3.12 or later.
+The current release is 0.2.5. Its code is that of 0.1.3, with an optional reading of grouping covariates added in 0.2.0, and the rates of [`VALIDATION.md`](VALIDATION.md) were estimated on that code. Commands are run from the root of the repository, with Python 3.12 or later.
 
 ## Next versions
 
 | version | content | acceptance criteria |
 |---|---|---|
 | 0.3.0 | Recorded data without the toy model: a model written as a formula where one line suffices, any number of curves, bootstrap realizations drawn with the noise of real detectors (correlated samples, counted events), a run of seconds on ten curves, installation on Windows | the clock example of [`EXAMPLES.md`](../twinfit/EXAMPLES.md) with twenty curves in under a minute on a laptop, the coverage of the standard errors (criterion C7) held under correlated and under counted noise, and two public datasets of other fields analysed from their files alone |
-| 0.4.0 | Bounds on the global parameters before the missing term is identified, within a declared class of terms, and an AI agent in the researcher's place, validated by blind runs | a criterion on the coverage of the bound, fixed in advance and met, and blind runs scored on realizations of known truth |
+| 0.4.0 | Bounds on the global parameters before the missing term is identified, within a declared class of terms, and an AI agent in the researcher's place, validated by blind runs | a criterion on the coverage of the bound (C12), fixed in advance and met, and blind runs scored on realizations of known truth |
 | 1.0 | Stable files, commands and pages, a paper, a documentation site | a paper submitted and three analyses by other researchers |
 
 ## Open technical work
@@ -24,7 +24,7 @@ At first order $S_{p,s}$ is a standard normal variable and $C_p$ a χ² variable
 
 - `python -m twinfit terms` omits `exponential_width` from its table of terms, although the term exists. The repair, about an hour of work and the first step for a successor: add its entry to the docstring of `twinfit/mechanisms.py`, between `lorentzian_width` and `pedestal(stretch)`, add a test that every named term is in the table, move the version number by rule 1 below, run `python -m twinfit.tutorial --write` and `--check`, and stamp the version with `python -m twinfit.version --stamp`. The gallery's study then reports its table as made from other files and is run again on the same seeds, by rule 2.
 - The programs that built the CO2 and SPARC projects of [`ANALYSES.md`](ANALYSES.md) from the public data, ran their fits and wrote their pages are in the author's private analysis repository. Released here with a test run, they would make those tables reproducible from this repository.
-- The criteria C6 and C7 are estimated on the author's recorded traces, which are not public. At a new version they cannot be estimated again outside the author's machine, and `tools/met.py` reports them as not met. A version that reads them from the last estimate made with the traces, or estimates them on the synthetic project of `python -m twinfit example rubidium DIR`, removes this limit.
+- The criteria C6 and C7 are rates on synthetic data, but the study that estimates them, `toy/chosen.py`, also runs on the author's recorded traces, which are not public. At a new version it cannot be run again outside the author's machine, and `tools/met.py` then reports C6 and C7 as not met. A version that reads them from the last estimate made with the traces, or estimates them on the synthetic project of `python -m twinfit example rubidium DIR`, removes this limit.
 
 ## Rules for a new version
 

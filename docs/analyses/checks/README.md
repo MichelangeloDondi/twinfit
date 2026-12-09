@@ -27,13 +27,13 @@ The differences are in percentage points of the 300 signal realizations, with th
 
 | condition | omitted term | false-positive rate of twinfit, percent | detection rate of twinfit, percent | best test and its detection rate, percent | difference, points | control parameter ranked first, percent |
 |---|---|---|---|---|---|---|
-| tof | time of flight of a cloud, a second component that grows with the time | 6 | 55 | trend along the setting: 48 | +7 [-4, +16] | 25 |
-| loss | trap loss, a two-body term that grows with the density | 7 | 58 | trend along the setting: 61 | -3 [-13, +9] | 46 |
-| osc | dipole oscillation, the frequency grows with the amplitude | 6 | 40 | bins: 27 | +13 [+0, +25] | 2 |
-| width | an absorption line, the width grows with the pressure | 5 | 62 | trend along the setting: 29 | +33 [+18, +43] | 43 |
-| ramsey | Ramsey fringes, a thermal spread of the light shift (counts) | 7 | 80 | bins: 86 | -6 [-12, +7] | 18 |
-| flop | Rabi flopping, a spread of the drive (counts) | 9 | 21 | bins: 26 | -5 [-17, +3] | 1 |
-| tof_colored | time of flight with noise correlated 0.4 between neighboring points, the description saying so | 8 | 27 | trend along the setting: 20 | +7 [-6, +12] | 11 |
+| tof | time of flight of a cloud, a second component that grows with the time | 6 | 55 | trend test: 48 | +7 [-4, +16] | 25 |
+| loss | trap loss, a two-body term that grows with the density | 7 | 58 | trend test: 61 | -3 [-13, +9] | 46 |
+| osc | dipole oscillation, the frequency grows with the amplitude | 6 | 40 | binned residuals: 27 | +13 [+0, +25] | 2 |
+| width | an absorption line, the width grows with the pressure | 5 | 62 | trend test: 29 | +33 [+18, +43] | 43 |
+| ramsey | Ramsey fringes, a thermal spread of the light shift (counts) | 7 | 80 | binned residuals: 86 | -6 [-12, +7] | 18 |
+| flop | Rabi flopping, a spread of the drive (counts) | 9 | 21 | binned residuals: 26 | -5 [-17, +3] | 1 |
+| tof_colored | time of flight with noise correlated 0.4 between neighboring points, the description saying so | 8 | 27 | trend test: 20 | +7 [-6, +12] | 11 |
 
 Realizations whose fit did not converge: 0.
 
@@ -45,12 +45,12 @@ The standard tests at their own nominal 5 percent, on the null realizations of e
 
 | test | tof | loss | osc | width | ramsey | flop | tof_colored |
 |---|---|---|---|---|---|---|---|
-| chi square | 5 | 4 | 5 | 4 | 6 | 6 | 2 |
-| bins | 5 | 4 | 6 | 6 | 6 | 7 | 87 |
-| runs | 6 | 6 | 7 | 6 | 6 | 6 | 98 |
-| neighbours | 12 | 8 | 14 | 12 | 10 | 6 | 100 |
-| prewhitened chi square | 5 | 4 | 4 | 4 | 6 | 6 | 2 |
-| map chi square | 0 | 0 | 0 | 0 | 0 | 2 | 15 |
+| χ² | 5 | 4 | 5 | 4 | 6 | 6 | 2 |
+| binned residuals | 5 | 4 | 6 | 6 | 6 | 7 | 87 |
+| runs test | 6 | 6 | 7 | 6 | 6 | 6 | 98 |
+| neighbor correlation | 12 | 8 | 14 | 12 | 10 | 6 | 100 |
+| whitened χ² | 5 | 4 | 4 | 4 | 6 | 6 | 2 |
+| binned-mean χ² | 0 | 0 | 0 | 0 | 0 | 2 | 15 |
 
 The trend test has no nominal level. The correlation of neighboring residuals rejects 6 to 14 percent under white noise, because a fit leaves some correlation in its residuals. Under correlated noise the binned residuals, the runs test and the neighbor correlation reject 87, 98 and 100 percent, the χ² 2, and twinfit, whose description declares the correlation, 8. A script that whitens the residuals first would not reject there, so twinfit is not credited with that difference.
 

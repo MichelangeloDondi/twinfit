@@ -18,4 +18,4 @@
 
 The author's recorded traces are not in the repository. The package does not need them, and the test bench draws its traces from the five-term model.
 
-A researcher taking over the work starts with [`twinfit/CONTINUING.md`](../twinfit/CONTINUING.md): where each part is, what to run in the first hour, and where each line of work starts. In an installed package it stands beside the manual, in the folder that `python -m twinfit guide readme` names.
+A researcher taking over the work starts with [`twinfit/CONTINUING.md`](../twinfit/CONTINUING.md): where each part is, what to run in the first hour, and where each line of work starts. In an installed package it stands beside the manual, in the folder of the package, which `python -m twinfit guide readme` prints.

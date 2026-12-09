@@ -8,7 +8,7 @@ Twinfit is a Python package for the joint fit of one model to several measured c
 
 ## Motivation
 
-A fit splits a missing effect in two. The free parameters absorb one part, which biases them and never appears in the residuals. The other part stays in the residuals. The bias comes from the part that cannot be seen. The part that can be seen is the clue: Twinfit uses it to locate the effect, so that the right term can be added to the model.
+A fit splits a missing effect in two. The free parameters absorb one part, which biases them and never appears in the residuals. The other part stays in the residuals. The absorbed part biases the parameters, and only the remainder shows in the residuals. That remainder is the clue: Twinfit uses it to locate the effect, so that the right term can be added to the model.
 
 ![The part of a missing effect that a fit absorbs, the part left in the residuals, and the bias](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/absorbed.png)
 
@@ -32,7 +32,7 @@ from twinfit import loop
 from twinfit.examples import gallery
 
 gallery.write("clock", "clock")        # five synthetic spectra of a clock, with a light shift planted
-loop.run("clock", n=0, sets=30)        # the fit, its twin and the report, about a minute
+loop.run("clock", n=0, sets=30)        # the fit, its twin and the report, one to two minutes
 first = json.load(open("clock/loop/model_0.json"))["where"]["first_of_each_question"]
 print(first["where"], "|", first["changes along"])
 # the asymmetry | the core along power
@@ -45,7 +45,7 @@ The residuals are odd about the line center and their sign flips with the probe 
 | On synthetic curves | Result |
 |---|---|
 | False-positive rate, nominal 5 percent | 5 to 9 percent on seven kinds of null simulations, above 5 by an exact test on two: Rabi flopping, 9 percent, and correlated noise, 8 percent |
-| Correct place on the curves ranked first, or tied for first | 76 percent of 1600 simulated data sets of a vapor-cell line (target 60), 45 percent for a width that grows steeply along a control parameter |
+| Location of the omitted term ranked first or tied, against the location the package reads on noiseless curves (chance 25 to 50 percent) | 76 percent of 1600 simulated data sets of a vapor-cell line (target 60), 45 percent for a width that grows steeply along a control parameter |
 | Correct control parameter ranked first | 55 percent of 800 simulated data sets of a vapor-cell line (target 60), 21 percent over seven other kinds of effect |
 | Detection rate against the best of seven standard residual tests | Higher on one kind of effect of seven, a width that grows with the pressure, by 33 points [+18, +43]. On the six others the 95 percent interval of the difference reaches zero, and the criteria for claiming a higher rate were not met |
 
@@ -61,7 +61,7 @@ Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or late
 
 ## Use of AI
 
-Twinfit was developed with Claude Code, which wrote code, tests and documentation under my direction. The aims, the physics and the scientific decisions are my own, as is the responsibility for the content. Every rate of the validation table is computed by a program of this repository from its Monte Carlo studies. The studies ran on earlier versions, and their tables are keyed to the code they counted, which this version keeps.
+Twinfit was developed with Claude Code, which wrote code, tests and documentation under my direction. The aims, the physics and the scientific decisions are my own, as is the responsibility for the content. The rates were estimated by programs of the repository on the code of 0.1.3, which later versions do not change in the parts the studies use.
 
 In use AI is optional: an agent can propose terms as a researcher does, and both are tested in the same way.
 

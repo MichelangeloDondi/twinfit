@@ -1,6 +1,6 @@
 # The bus test
 
-The bus test asks whether another researcher can continue this work from what PyPI distributes and this repository alone, without contacting the author.
+The bus test asks whether another researcher can continue this work from what PyPI distributes and this repository alone, without contacting the author. Its eight runs were made on versions 0.1.0 and 0.1.1rc1, and none on a 0.2 version.
 
 ## Protocol
 
@@ -38,4 +38,4 @@ No run passed. The first run wrote no marks, and the others scored 43 to 53 of 6
 
 - No run has been made on a 0.2 version, whose pages differ from those the runs read.
 - All runs were made by agents of one model family, the one used to develop the package. No run by a person is on record.
-- C6 and C7, two criteria of [`VALIDATION.md`](VALIDATION.md), need the author's recorded traces, so a successor cannot estimate them again at a new version ([`ROADMAP.md`](ROADMAP.md)).
+- The study behind C6 and C7, two criteria of [`VALIDATION.md`](VALIDATION.md), also runs on the author's recorded traces, so a successor cannot run it again at a new version ([`ROADMAP.md`](ROADMAP.md)).

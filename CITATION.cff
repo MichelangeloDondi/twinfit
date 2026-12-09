@@ -8,7 +8,7 @@ authors:
     given-names: "Michelangelo"
     orcid: "https://orcid.org/0009-0006-9050-2881"
     affiliation: "University of Bologna"
-version: "0.2.4"
+version: "0.2.5"
 date-released: "2026-12-09"
 doi: "10.5281/zenodo.24731495"
 identifiers:

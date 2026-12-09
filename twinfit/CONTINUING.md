@@ -42,7 +42,7 @@ Comments in the code cite the author's private notes by number. None of them is 
 | C4, control parameter along which the omitted term changes, ranked first | 0.551 ± 0.018 | 800 | at least 0.60 |
 | C2, first answer on a bench of planted shapes, pooled over its questions | 0.480 ± 0.079 | 40 | at least 0.50 |
 
-The other criteria are met, among them the location of an omitted term pooled over four terms, 0.760 ± 0.011 of 1600 realizations, the false-positive rate at the default of 30 bootstrap realizations, 0.080 ± 0.017 of 250, and the coverage of one standard error of the steep width under the noise law of the recorded curves, 0.744 ± 0.022 of 399. The eleven projects of other fields give 0.730 ± 0.021 of 440. Not yet validated: the agent-driven workflow, use by researchers other than the author, and terms beyond the fifth of the model.
+The other criteria are met, among them the location of an omitted term pooled over four terms, 0.760 ± 0.011 of 1600 realizations, the false-positive rate at the default of 30 bootstrap realizations, 0.080 ± 0.017 of 250, and the coverage of the standard errors, 0.689 to 0.744 over eight readings under noise laws read from the recorded curves. The eleven projects of other fields give 0.730 ± 0.021 of 440. Not yet validated: the agent-driven workflow, use by researchers other than the author, and terms beyond the fifth of the model.
 
 ## The first hour
 
@@ -71,7 +71,7 @@ python tools/met.py M456,M505,M457,M458,M441,M444,M459 --counted
 python toy/again.py "2 hidden under 1" 7
 ```
 
-Each check compares the digest of a study's code with that of its table and sums the table's rows again, and passes with "made from the files as they are". `draws.py` refits the kept fits of each model on its 100 realizations, makes three again, and ends with "every model passes, and three fits of each were made again". `tools/met.py` prints the 23 readings of `docs/VALIDATION.md`, grouped by the `row` field of `toy/thresholds.toml`, and reports C10 as not read. `toy/again.py` makes realization 7 of that case again from its seed, in seconds to a few minutes, and ends with "the kept row, field for field".
+Each check compares the digest of a study's code with that of its table and sums the table's rows again, and passes with "made from the files as they are". `draws.py` refits the kept fits of each model on its 100 realizations, makes three again, and ends with "every model passes, and three fits of each were made again". `tools/met.py` prints the 23 readings of `docs/VALIDATION.md`, grouped by the `row` field of `toy/thresholds.toml`: 22 read, and C10 not read. `toy/again.py` makes realization 7 of that case again from its seed, in seconds to a few minutes, and ends with "the kept row, field for field".
 
 ## Three lines of work
 
