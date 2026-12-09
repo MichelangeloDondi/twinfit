@@ -227,7 +227,7 @@ fixed = (("The success criteria of the Monte Carlo study of the line without exc
          + "The plan of the model selection, `FIELD_SCAN_MARKS.md`, asked for 100 realizations per cloud and a verdict among three, and its dated notes changed what is read before the results: the model selection below is a smaller study, 20 or 40 realizations per condition over the four clouds together, and is not graded against that plan.")          # reading of his 692
 study_bullets = (
     f"- **A fit without the exchange term widens the line and returns a C₆ far from the PRL's.** A model with one C₆ and no 1/R³ term, fitted to realizations of the PRL pair at {shots['triple']} shots per detuning, returns over {co['triple effect']['draws']} realizations a median C₆ of {co['triple effect']['fitted_C6_GHz_um6_median']:.0f} GHz µm⁶, {co['triple effect']['fitted_C6_GHz_um6_median'] / letter['C6_GHz_um6']:.1f} times the PRL's, and a median width of {co['triple effect']['width_median_MHz']:.2f} MHz, for a probe width of {WIDTH:g} MHz. The χ² test at 5 percent rejects {100 * (1 - co['triple effect']['chi_square_accepted']):.0f} percent of these fits at {shots['triple']} shots and {100 * (1 - co['marginal effect']['chi_square_accepted']):.0f} percent at {shots['marginal']}.\n"
-    f"- **{versus(tri)}.** At {shots['triple']} shots twinfit detects the missing term in {100 * tri['power_twinfit']:.0f} percent of the realizations and the best test in {100 * best('triple'):.0f} percent, a difference of {line(tri)} percentage points.\n"
+    f"- **{versus(tri)}.** At {shots['triple']} shots twinfit detects the missing term in {100 * tri['power_twinfit']:.0f} percent of the realizations and the best test in {100 * best('triple'):.0f} percent, a difference of {line(tri)} percentage points. At {shots['marginal']} shots the rates are {100 * S['marginal']['power_twinfit']:.0f} and {100 * best('marginal'):.0f} percent, a difference of {line(S['marginal'])}.\n"
 ) if STUDY else ""
 study_sections = f"""
 ## Fitting the line without the exchange term
@@ -327,7 +327,7 @@ Below about 12 µm and away from the axis the two states mix with the rest of th
 row = ("| Synthetic curves of a published Rydberg pair on its full fine and Zeeman structure, `docs/analyses/two-atoms` | whether a probe atom's line tells a 1/R³ interaction from a 1/R⁶ one without the cloud's geometry, and whether it sets the strength C₃"
        + (", and what twinfit reports when a fit leaves the exchange out" if STUDY else "")
        + f" | the power law is identified, in {k9} of {n9} realizations at 9 G and 117 shots per detuning and in {'all' if rest_full else 'most'} with three fields or more shots, whose thresholds rest on 20 null realizations. C₃ is not bounded without the geometry"
-       + (f". {versus(tri)}, {line(tri)} percentage points at {shots['triple']} shots" if STUDY else "")
+       + (f". {versus(tri)}, {line(tri)} percentage points at {shots['triple']} shots and {line(S['marginal'])} at {shots['marginal']}" if STUDY else "")
        + ": [the page](analyses/two-atoms/README.md) |")          # the row of the analyses' table, written here so that its numbers are read and not typed (red team of his 691)
 index = HERE.parents[1] / "ANALYSES.md"
 lines = index.read_text().split("\n")

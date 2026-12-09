@@ -36,11 +36,11 @@ On the package of 0.2.0 the report is the same on 4 of 4 lines, its first answer
 
 The authors' profile fitted to the dated spectra, every temperature at once, γ0 at 296 K less the bias that its twin measures, against Table 2 of the authors, in cm-1 atm-1.
 
-| line | γ0 less the twin's bias | Table 2 | per cent | combined bars | chi square a degree of freedom | quotable by the report |
+| line | γ0 less the twin's bias | Table 2 | percent | combined bars | chi square a degree of freedom | quotable by the report |
 |---|---|---|---|---|---|---|
 | P(16) | 0.07532 ± 0.00002 | 0.07531 | +0.02 | 0.5 | 2.5 | no |
 | P(28) | 0.06980 ± 0.00001 | 0.06986 | -0.08 | 1.1 | 3.3 | no |
 | R(24) | 0.07057 ± 0.00001 | 0.07049 | +0.12 | 3.8 | 5.9 | no |
 | R(30) | 0.06841 ± 0.00004, no bias measured by its twin | 0.06890 | -0.71 | 10.8 | 10.8 | no |
 
-These numbers test no mark: the authors' route on the same dated series, previewed before the second mark and named in it, had already given P(16) -0.01, P(28) -0.07, R(24) +0.13, R(30) -0.70 per cent from Table 2. The bars are the fits' own, scaled by the root of a chi square a degree of freedom of 2.5 to 10.8.
+These numbers test no mark: the authors' route on the same dated series, previewed before the second mark and named in it, had already given P(16) -0.01, P(28) -0.07, R(24) +0.13, R(30) -0.70 percent from Table 2. The bars are the fits' own, scaled by the root of a chi square a degree of freedom of 2.5 to 10.8.

@@ -1,6 +1,6 @@
 # Roadmap
 
-The current release is 0.2.5. Its code is that of 0.1.3, with an optional reading of grouping covariates added in 0.2.0, and the rates of [`VALIDATION.md`](VALIDATION.md) were estimated on that code. Commands are run from the root of the repository, with Python 3.12 or later.
+The current release is 0.2.5. The parts of its code that the Monte Carlo studies use are those of 0.1.3, on which the rates of [`VALIDATION.md`](VALIDATION.md) were estimated, and 0.2.0 added an optional reading of grouping covariates. Commands are run from the root of the repository, with Python 3.12 or later.
 
 ## Next versions
 

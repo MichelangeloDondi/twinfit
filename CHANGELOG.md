@@ -26,6 +26,10 @@ Not released on PyPI. It includes the changes of 0.2.2, which was not released e
 - The legend of the figure of a model's effects, drawn by `twinfit/log.py`, no longer covers the curves.
 - The DOI of each version in the citation file, and GitHub's check of the five-minute example on Python 3.12, 3.13, 3.14 and 3.15.
 
+## 0.2.2
+
+Not released on PyPI. Its changes are listed under 0.2.3.
+
 ## 0.2.1
 
 - The kind of each proposal for the experiment is written under the key `kind_in_words`, formerly `his_kind`. Files written by earlier versions are read as before.

@@ -8,18 +8,18 @@
 
 ## Design
 
-Seven conditions, each with 400 null realizations, which omit nothing, and 300 signal realizations, which omit one term, 4900 realizations in all, at seeds not used before. Seven tests read the same residuals: the χ² of the residuals, the residuals in bins, the runs test, the correlation of neighboring residuals (`twinfit.standard.serial`, two-sided), the χ² after whitening by the lag-one correlation, the χ² of the mean residual in six bins of the abscissa of each curve (binned-mean χ²), and the largest trend of a bin's mean residual along the control parameter. Each test is set at the level at which its false-positive rate on the null realizations equals twinfit's, so the comparison is of power at matched size. The best of the seven is chosen on these realizations, and the 95 percent interval of the difference resamples the null and signal realizations and chooses it again. The whitened χ² equals the χ² at the matched level in every condition, so the seven tests are six distinct ones.
+Seven conditions, each with 400 null realizations, which omit nothing, and 300 signal realizations, which omit one term, 4900 realizations in all, at seeds not used before. Seven tests read the same residuals: the χ² of the residuals, the residuals in bins, the runs test, the correlation of neighboring residuals (`twinfit.standard.serial`, two-sided), the χ² after whitening by the lag-one correlation, the χ² of the mean residual in six bins of the abscissa of each curve (binned-mean χ²), and the largest trend of a bin's mean residual along the control parameter. Each test is set at the level at which its false-positive rate on the null realizations equals twinfit's, so the comparison is of power at matched size. The best of the seven is chosen on these realizations, and the 95 percent interval of the difference resamples the null and signal realizations and chooses it again. At the matched level the whitened χ² detects exactly as often as the χ² in every condition, so the seven tests are six distinct ones.
 
 The criteria were committed to a local git repository before the first realization. That time is not attested by a third party.
 
 | criterion | requirement | result |
 |---|---|---|
-| C1 | time of flight and trap loss: twinfit's detection rate minus the best test's above zero, with its lower bound above zero, on both | **not met** |
-| C2 | oscillation and line width, where the residual structure grows along the control parameter: the same, on both | partly met: oscillation **not met**, line width met |
-| C3 | Ramsey fringes and Rabi flopping, where no gain is expected: a difference between -15 and +10 points, or an interval containing zero, on both | met |
-| C4 | time of flight with correlated noise: twinfit's false-positive rate between 2 and 12 percent | met |
+| K1 | time of flight and trap loss: twinfit's detection rate minus the best test's above zero, with its lower bound above zero, on both | **not met** |
+| K2 | oscillation and line width, where the residual structure grows along the control parameter: the same, on both | partly met: oscillation **not met**, line width met |
+| K3 | Ramsey fringes and Rabi flopping, where no gain is expected: a difference between -15 and +10 points, or an interval containing zero, on both | met |
+| K4 | time of flight with correlated noise: twinfit's false-positive rate between 2 and 12 percent | met |
 
-A claim that twinfit detects the omitted term more often than the best standard test required C1, C2 and C4 to be met.
+A claim that twinfit detects the omitted term more often than the best standard test required K1, K2 and K4 to be met.
 
 ## Results
 

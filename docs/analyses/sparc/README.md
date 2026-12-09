@@ -12,20 +12,20 @@ The twelve galaxies, as the project numbers them in the order of their luminosit
 
 | mark | what is counted | the count | the mark | |
 |---|---|---|---|---|
-| 1 | R, the report: the misfit first in the wings | 30 of 30, at least 0.90 at 95 per cent | at least 28 | met |
+| 1 | R, the report: the misfit first in the wings | 30 of 30, at least 0.90 at 95 percent | at least 28 | met |
 | 1 | R, the report: the wings along scale_length | 29 of 30, 0.97 ± 0.03 | at least 28 | met |
 | 2 | R, the term kept and g† within two bars of 1.2 | 29 of 30, 0.97 ± 0.03 | at least 27 | met |
-| 2 | R, Υ within two bars of 0.5 | 30 of 30, at least 0.90 at 95 per cent | at least 27 | met |
+| 2 | R, Υ within two bars of 0.5 | 30 of 30, at least 0.90 at 95 percent | at least 27 | met |
 | 3 | N, an answer beyond its twin, a false alarm | 3 of 30, 0.10 ± 0.05 | at most 5 | met |
-| 4 | N, the term refused | 30 of 30, at least 0.90 at 95 per cent | at least 29 | met |
+| 4 | N, the term refused | 30 of 30, at least 0.90 at 95 percent | at least 29 | met |
 
-The four marks of the pass mark are met, in 6 of these 6 counts. Mark 1 rests on the answer of 59 of 60 draws of the earlier twins, made before this pass mark, and the inclination's own mark below was fixed after the real curves' reduced chi square was known, since it tests that number. "The wings" is the package's own place: farther than two widths from the centre of a curve, both read by the package from the fitted curve, here the outer radii of each galaxy.
+The four marks of the pass mark are met, in 6 of these 6 counts. Mark 1 rests on the answer of 59 of 60 draws of the earlier twins, made before this pass mark, and the inclination's own mark below was fixed after the real curves' reduced chi square was known, since it tests that number. "The wings" is the package's own place: farther than two widths from the center of a curve, both read by the package from the fitted curve, here the outer radii of each galaxy.
 
 ## The specificity control, the halo
 
-On the first model, the halo's draws give the same first answers as the relation's: the wings on 30 of 30, at least 0.90 at 95 per cent, and the wings along scale_length on 30 of 30, at least 0.90 at 95 per cent. So the report's first answers on the first model do not tell a halo from the relation, and the fourth twin below shows that the misfit after the term does not tell a halo from a relation with an unmodelled inclination either. The halo and the relation both add velocity at the outer radii, and on both the package reads the excess changing most along the scale length.
+On the first model, the halo's draws give the same first answers as the relation's: the wings on 30 of 30, at least 0.90 at 95 percent, and the wings along scale_length on 30 of 30, at least 0.90 at 95 percent. So the report's first answers on the first model do not tell a halo from the relation, and the fourth twin below shows that the misfit after the term does not tell a halo from a relation with an unmodeled inclination either. The halo and the relation both add velocity at the outer radii, and on both the package reads the excess changing most along the scale length.
 
-The loop keeps the relation's term on 30 of 30, at least 0.90 at 95 per cent of the relation's draws and on 29 of 30, 0.97 ± 0.03 of the halo's, so that a term is kept does not tell them apart either. They part on what the term leaves. The relation's draws then leave an answer beyond their twin on 2 of 30, 0.07 ± 0.05, and a reduced chi square of 0.72 to 1.15. The halo's draws keep one on 29 of 30, 0.97 ± 0.03, at a reduced chi square of 30.8 to 34.3. So with the relation's term in, the package still finds a misfit beyond the twin on 29 of the halo's 30 draws, and on 2 of the relation's own. It tests no relation itself.
+The loop keeps the relation's term on 30 of 30, at least 0.90 at 95 percent of the relation's draws and on 29 of 30, 0.97 ± 0.03 of the halo's, so that a term is kept does not tell them apart either. They part on what the term leaves. The relation's draws then leave an answer beyond their twin on 2 of 30, 0.07 ± 0.05, and a reduced chi square of 0.72 to 1.15. The halo's draws keep one on 29 of 30, 0.97 ± 0.03, at a reduced chi square of 30.8 to 34.3. So with the relation's term in, the package still finds a misfit beyond the twin on 29 of the halo's 30 draws, and on 2 of the relation's own. It tests no relation itself.
 
 ![The reduced chi square left by the relation's term on each draw of three twins, and on the real curves](sparc_chi2.png)
 
@@ -39,7 +39,7 @@ On the first model the report's first answers are "the wings" and "the wings alo
 
 Its own pass mark was committed at 22:14:38 of 2026-11-25, commit 4e0480f, before any of its draws, the file `KEY_inclination.md` beside this page. Twin I plants the relation of R and scales each galaxy's whole curve by sin(i_true) / sin(i), with i_true drawn about the SPARC table's inclination with its stated error, as its description states. Its test was fixed in advance: the inclination alone accounts for the real curves' misfit if their 24.0 lies between the 2nd and the 29th of the 30 draws' reduced chi squares once the term is in.
 
-Those 30 run from 1.56 to 68.2, the 2nd at 2.40 and the 29th at 48.1. The real 24.0 lies between them, so the real curves' misfit is consistent with the inclination alone at this size. The halo of twin H leaves 30.8 to 34.3, inside the same band. So the words of the pass mark, that the inclination then accounts for the misfit, are too strong: the test does not tell the inclination from a halo, and a band this wide is passed easily, so it says only that the inclination is not excluded. One draw of 30, whose term the twin refused, gives its reduced chi square from the fall of the criterion that the loop recorded. On this twin the loop keeps the term on 29 of 30, 0.97 ± 0.03, and g† lies within two bars of the fit of its truth on 0 of 30, at most 0.10 at 95 per cent: under a scale of each curve that no term holds, the bar of the fit is no bar.
+Those 30 run from 1.56 to 68.2, the 2nd at 2.40 and the 29th at 48.1. The real 24.0 lies between them, so the real curves' misfit is consistent with the inclination alone at this size. The halo of twin H leaves 30.8 to 34.3, inside the same band. So the words of the pass mark, that the inclination then accounts for the misfit, are too strong: the test does not tell the inclination from a halo, and a band this wide is passed easily, so it says only that the inclination is not excluded. One draw of 30, whose term the twin refused, gives its reduced chi square from the fall of the criterion that the loop recorded. On this twin the loop keeps the term on 29 of 30, 0.97 ± 0.03, and g† lies within two bars of the fit of its truth on 0 of 30, at most 0.10 at 95 percent: under a scale of each curve that no term holds, the bar of the fit is no bar.
 
 ## What is missing
 
