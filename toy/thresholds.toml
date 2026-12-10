@@ -21,7 +21,7 @@
 # them. A share of usefulness lies well above what chance gives. Not repaired: min_of = 18 of C6 and C7, at which
 # the four bars of an arm pass together on 0.925, and C6's refused_at_least, fixed at any count of draws.
 
-release = "0.2.5"          # the release whose tables these are
+release = "0.2.6"          # the release whose tables these are
 
 [C1]
 row = "M456"

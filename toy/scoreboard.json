@@ -1,6 +1,6 @@
 {
  "digest": "67489914856739624a4be4c145155fd176580ef6521df277e67c394e1eb933d2",
- "package": "0.2.5",
+ "package": "0.2.6",
  "weights": {
   "law": 1.0,
   "clean": 0.001

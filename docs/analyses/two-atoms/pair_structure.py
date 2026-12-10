@@ -15,7 +15,7 @@ not: it is run once, and its results are kept in pair_structure.json, which the 
     python pair_structure.py angles          C3 and C6 over the angle from two pair states alone, which diverges away from θ = 0
     python pair_structure.py manifold        the 16 Zeeman pair states at the letter's 9 G over four angles and seven distances, about 10 minutes
     python pair_structure.py fields          the effective C6 at 90° against the field, 3, 9 and 27 G
-    python pair_structure.py letter          where the letter's 6310 may come from: the windows from 3 to 7 GHz, and the
+    python pair_structure.py letter          C6 in the pair bases cut at 3 to 7 GHz, and the
                                              letter's two-term model fitted at short distances, a few minutes
 """
 import json
@@ -180,7 +180,7 @@ def fields(window_ghz: float = 12.0, theta: float = 90.0, values=(3.0, 9.0, 27.0
 
 
 def letter(windows=(3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0), window_ghz: float = 12.0, short=(4.0, 5.0, 6.0, 7.0, 8.0, 10.0)) -> dict:
-    """Two computations that bound the difference between the letter's C6, 6310 GHz µm⁶, and the converged 5795. First,
+    """Two computations of C6 beside the letter's 6310 GHz µm⁶ and the converged 5795. First,
     C6 read off at 20 and 30 µm as the energy window of the pair basis steps from 3 to 7 GHz, between the windows of the
     convergence where C6 moves from 4126 at 2 GHz to 6210 at 5 GHz and 5700 at 8 GHz. Second, the letter's model
     A/R⁶ ± B/R³ fitted at the converged window to the two branches at 4 to 10 µm, where terms of higher order than R⁻⁶

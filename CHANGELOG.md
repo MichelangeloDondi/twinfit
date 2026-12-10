@@ -2,9 +2,16 @@
 
 Each version records a digest of the package in `twinfit/version.py`, which `twinfit.version.check()` verifies, with the full list of its changes. The rates of [`docs/VALIDATION.md`](docs/VALIDATION.md) were estimated on the code of 0.1.3, which no later version changes in the parts that the Monte Carlo studies use.
 
+## 0.2.6
+
+0.2.6 includes the changes of 0.2.2 to 0.2.5, which were not released.
+
+- The first page on PyPI is the repository's README: its status, an example on a published Rydberg pair, numbered figures with their captions, and the false-positive rates after a Bonferroni correction.
+- The two-atom page gives the pair's C₆ beside the PRL's with no statement of why they differ, and how the study was run in a last section.
+
 ## 0.2.5
 
-0.2.5 includes the changes of 0.2.2, 0.2.3 and 0.2.4, which were not released.
+Not released on PyPI.
 
 - The first page states how the location rate is scored and its chance level, and the manual gives the range of the coverage readings.
 

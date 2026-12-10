@@ -99,7 +99,7 @@ It prints the 23 readings of [`../docs/VALIDATION.md`](../docs/VALIDATION.md), g
 python toy/again.py "2 hidden under 1" 7
 ```
 
-It ends `draw 7 of '2 hidden under 1' made again in 4 s: the kept row, field for field`. The seconds here and below are those of the author's machine.
+It ends `draw 7 of '2 hidden under 1' made again in N s: the kept row, field for field`, where N was 34 seconds of one core on the author's machine on 10 December 2026. The seconds here and below are those of the author's machine.
 
 `count.py` makes a count without the queue, `--draws K` keeping units 1 to $K$ of each condition of draws, and `--only TEXT` the conditions whose name holds TEXT. In a copy, move the rows to remake aside:
 

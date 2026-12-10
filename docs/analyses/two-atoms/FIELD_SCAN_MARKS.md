@@ -139,3 +139,11 @@ reading is made again from its kept points, its data drawn again and checked, th
 readings of the first note are unchanged.
 
 *Edited on 9 December 2026 in the words of its provenance alone, which named the author's working notes. The marks, the sizes and the dated notes are as committed before the first realization, in this repository's history.*
+
+## Dated remark of 10 December 2026, on the question
+
+The first sentence of the question, that the two-atom page shows a probe's line cannot tell a 1/R⁶ interaction from a
+1/R³ one unless the geometry of the cloud is known, is the reading of the study of 0.2.2, on two branches with one C₆.
+On the full structure, with the Gaussian shape of the cloud known and its size free, the model selection of the
+two-atom page selects the 1/R³ law of the letter's pair at one field of 9 G. The sentence stays as it was written
+before the first draw.
