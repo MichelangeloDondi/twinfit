@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "If you use twinfit, please cite it as below."
 type: software
 title: "twinfit: a test of whether a fitted model misses an effect, from the residuals of a joint fit against a digital twin"
-abstract: "twinfit tests whether a model fitted jointly to several measured curves misses an effect, and locates it, by comparing the residuals with those of a parametric bootstrap of the fit, the digital twin. Its report gives where on the curves the residual structure lies, its shape and the control parameter along which it changes, under one familywise critical value. It names no physical term: the researcher writes the term, which is kept when the Bayesian information criterion falls by more than 2 and the residuals pass against the bootstrap of the larger model."
+abstract: "twinfit tests whether a model fitted jointly to several measured curves misses an effect, and locates it, by comparing the residuals with those of a parametric bootstrap of the fit, the digital twin. Its report gives where on the curves the residual structure lies, its shape and the control parameter along which it changes, under one familywise critical value. It names no physical term: the researcher writes the term, which is kept when its fit ends inside its bounds, the Bayesian information criterion falls by more than 2 and the residuals pass against the bootstrap of the larger model."
 authors:
   - family-names: "Dondi"
     given-names: "Michelangelo"
     orcid: "https://orcid.org/0009-0006-9050-2881"
     affiliation: "University of Bologna"
-version: "0.2.6"
-date-released: "2026-12-10"
+version: "0.2.7"
+date-released: "2026-12-12"
 doi: "10.5281/zenodo.24731495"
 identifiers:
   - type: doi

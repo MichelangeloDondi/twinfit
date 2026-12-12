@@ -1,1 +1,0 @@
-{"failed": "ValueError: the fit of the initial model did not end in 5 searches of 80 steps at most, its chi square 1.044 for each degree of freedom: look at its starts and its bounds before the loop"}

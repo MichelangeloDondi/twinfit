@@ -21,17 +21,10 @@ from scipy.optimize import least_squares
 
 HERE = Path(__file__).resolve().parent
 DELTA = np.linspace(-6.0, 6.0, 61)          # the detunings, in widths of the line
-C0, S0, J0 = 4.0 ** 6, 1.0, 0.25          # the coefficient, the cloud's size, the jitter, in units where the cloud's rms radius is one and the width of the line is one: the shift at a distance of 4 is one width
+C0, S0, J0 = 4.0 ** 6, 1.0, 0.25          # the coefficient, the cloud's size, the jitter, in units where the cloud's rms size along each axis is one and the width of the line is one: the shift at a distance of 4 is one width
 AMP, OFF, M = 0.45, 0.03, 400          # the height and the offset of a line, the shots at each detuning of one unit of exposure
 TRUTH = np.array([math.log(C0), S0, J0])
-C6_PUBLISHED = 1940.0          # GHz um^6, C6/h of two rubidium atoms in 91P3/2, m_j = 3/2, from exact diagonalization fitted at theta = 0, arXiv:2105.11050, Fig. S5 of the supplement (C6 = 2 pi x 1.94 THz um^6), an anisotropic interaction taken as isotropic here
-WIDTH_MHZ = 1.0          # the width of the line of the conversion to micrometers, an assumption
 PLANS = {"five distances of one cloud": [("cloud", d, 1.0) for d in (2.5, 3.5, 4.5, 5.5, 6.5)], "one cloud and one point-like partner": [("cloud", 2.75, 2.5), ("point", 3.5, 2.5)]}          # the same number of shots in all, five units of 400 a detuning
-
-
-def micrometers() -> float:
-    """The length of the unit, in micrometers, for the published coefficient and the line of WIDTH_MHZ: the distance at which the shift is one width is 4 units."""
-    return (C6_PUBLISHED * 1e3 / WIDTH_MHZ) ** (1.0 / 6.0) / 4.0
 
 
 def shape_cloud(logC, sigma, jitter, d, nodes=(1600, 64)):
@@ -146,7 +139,7 @@ def check() -> dict:
 
 
 def first() -> dict:
-    out = {"shots_a_detuning_of_a_unit": M, "detunings": int(DELTA.size), "unit_in_micrometers": micrometers(), "coefficient_in_GHz_um6": C6_PUBLISHED, "exchange_larger_beyond_um": float((6310.0 / 23.6) ** (1.0 / 3.0)), "plans": {}}
+    out = {"shots_a_detuning_of_a_unit": M, "detunings": int(DELTA.size), "truth": {"C": C0, "size": S0, "jitter": J0}, "plans": {}}
     for name, curves in PLANS.items():
         F = sum(information(kind, d, M * units) for kind, d, units in curves)
         cov = np.linalg.inv(F)
@@ -200,11 +193,10 @@ def figure():
     a, f = json.loads((HERE / "first.json").read_text()), json.loads((HERE / "fits.json").read_text())
     plt.rcParams.update({"font.size": 14})
     fig, ax = plt.subplots(1, 3, figsize=(17, 6.6), gridspec_kw={"width_ratios": [1.1, 1.1, 1.3]})
-    u = a["unit_in_micrometers"]
     for axis, (name, curves) in zip(ax[:2], PLANS.items()):
         colors = plt.get_cmap("viridis")(np.linspace(0, 0.85, len(curves)))
         for c, (kind, d, units) in zip(colors, curves):
-            axis.plot(DELTA, line(kind, TRUTH, d), color=c, lw=2.4, ls="-" if kind == "cloud" else "--", label=f"{'cloud' if kind == 'cloud' else 'point'} at {d * u:.1f} µm")
+            axis.plot(DELTA, line(kind, TRUTH, d), color=c, lw=2.4, ls="-" if kind == "cloud" else "--", label=f"{'cloud' if kind == 'cloud' else 'point'} at {d:g} units")
         axis.set_title(name, fontsize=14)
         axis.set_xlabel("detuning (widths of the line)")
         axis.legend(fontsize=11, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)          # under the panel: at the upper right it crossed the tallest curve of each, and no figure overlaps

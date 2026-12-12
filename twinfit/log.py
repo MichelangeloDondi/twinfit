@@ -533,7 +533,7 @@ def slide_effects(run: dict, k: int):
             e["how"], tail)
         ax.set_title("\n".join((textwrap.wrap(e["parameter"] if moved else e["name"], room) or [""])[:1] + [textwrap.shorten(" ".join(textwrap.wrap(e["parameter"] if moved else e["name"], room)[1:]), room, placeholder="...")] * (len(textwrap.wrap(e["parameter"] if moved else e["name"], room)) > 1)) + "\n" + said + far, fontsize=SMALL, loc="left")
         if i == 0 and keyed:
-            ax.legend(fontsize=SMALL, frameon=True, loc="best")          # which curve is which record, where the curves leave room: at the lower right it lay over their tails (his rule relayed on 3 December, no overlap in a figure)
+            ax.legend(fontsize=SMALL, frameon=True, loc="best")          # which curve is which record, where the curves leave room: at the lower right it lay over their tails, and no curve overlaps another in a figure
         if r == lines - 1 or i + cols >= n:          # the names of the axes, on the lowest panel of each column and the first of each line
             ax.set_xlabel(axis_names(run)[0], fontsize=SMALL)
         ax.tick_params(labelsize=SMALL)

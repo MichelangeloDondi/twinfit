@@ -113,7 +113,7 @@ pip install "twinfit[log]"
 python -c "import twinfit; print(twinfit.__version__)"
 ```
 
-Its first line, on this project: `0.2.6`
+Its first line, on this project: `0.2.7`
 
 ## 3. A worked project
 

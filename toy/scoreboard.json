@@ -1,6 +1,6 @@
 {
  "digest": "67489914856739624a4be4c145155fd176580ef6521df277e67c394e1eb933d2",
- "package": "0.2.6",
+ "package": "0.2.7",
  "weights": {
   "law": 1.0,
   "clean": 0.001
@@ -367,7 +367,7 @@
   }
  ],
  "later": {
-  "waist": "counted in 0.1.4, its draw made units of about 30 minutes first, his message 628: no draw of it ended in the queue, which kills a unit at 720 minutes"
+  "waist": "counted in 0.1.4, its draw made units of about 30 minutes first: no draw of it ended in the queue, which kills a unit at 720 minutes"
  },
  "reports": {
   "bench: nothing|law": {

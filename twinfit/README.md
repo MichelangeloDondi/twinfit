@@ -103,7 +103,7 @@ False alarms on a model with nothing missing, at the default of 30 sets against 
 
 The location criterion is scored against the location that the package reads on noiseless traces of the same term, and a tie of two locations is credited, so one location of four agrees by chance on a quarter of the realizations and on a half where two tie (`docs/DECISIONS.md`). An omitted term at half its full size is located first on 0.0838 ± 0.0069 of 1600 realizations. On one project of other fields, the daily returns of a stock index, the reference answer called for heavy tails in the noise, and the report located the structure first in the wings, where those tails are, on 32 of 40 realizations and gave the reference answer on none. No study has tested whether the reference or the report is at fault.
 
-In a separate study at matched false-positive rates, twinfit detected an omitted term more often than the best of seven standard residual tests on one condition of seven, and as often on the others (`docs/analyses/checks` of the repository).
+In a separate study at matched false-positive rates, twinfit detected an omitted term more often than the best of seven standard residual tests on one condition of seven, and on the six others the difference was not distinguishable from zero (`docs/analyses/checks` of the repository).
 
 ## What it cannot do
 

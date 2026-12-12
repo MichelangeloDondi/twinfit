@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.6"
+__version__ = "0.2.7"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -223,6 +223,13 @@ VERSIONS = {
         "the code of 0.2.5",
         "the first page, twinfit/PAGE.md, written as the repository's README, without the name of a broadening and with a pointer to the README's related work: its status, an example on a published Rydberg pair with what it takes as known and its intervals, the installation before the example, numbered figures with their captions, the familywise critical value, the validation's rates at the sizes of their effects with the false-positive rates after a Bonferroni correction and the target not met named, the use of AI in the third person, the version in the citation and the text of the check's badge",
         "the number 0.2.6, which the two tutorials print in their section 2",
+    )},
+    "0.2.7": {"digest": "94a0cc3f641828c8c35259a9fd80edb10142a3d9a350b32c7a098d6783d52f9f", "changes": (
+        "the code of 0.2.6",
+        "the first page, twinfit/PAGE.md, without the example on a Rydberg pair, naming the design calculation for a probe line among the analyses, saying that its example prints the less common of two answers and that a term is kept only when its fit ends inside its bounds, and saying that the familywise critical value is set for a false-positive rate of 5 percent, measured at 5 to 9 percent on seven kinds of null simulations and at 7 to 10 percent on the five right models of a simulated vapor-cell line",
+        "the page docs/analyses/two-atoms, which 0.2.1 held and the entries 0.2.3 and 0.2.6 describe, taken out of the repository while it is under revision, its results and the claims that rest on it withdrawn",
+        "a comment of twinfit/log.py in the words of the code",
+        "the number 0.2.7, which the two tutorials print in their section 2",
     )},
 }
 

@@ -1,9 +1,11 @@
 {
  "shots_a_detuning_of_a_unit": 400,
  "detunings": 61,
- "unit_in_micrometers": 2.791945675151014,
- "coefficient_in_GHz_um6": 1940.0,
- "exchange_larger_beyond_um": 6.442272912041835,
+ "truth": {
+  "C": 4096.0,
+  "size": 1.0,
+  "jitter": 0.25
+ },
  "plans": {
   "five distances of one cloud": {
    "curves": [
