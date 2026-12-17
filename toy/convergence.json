@@ -1,0 +1,1111 @@
+{
+ "digest": "8356b08c1275c257d6725e2e425f81f20783318f85f2d7cd2b98a463596d650f",
+ "draws": 400,
+ "arms": [
+  "plain",
+  "width",
+  "stretch"
+ ],
+ "truth_detail": 5,
+ "bound": "the largest of the three arms' biases, of the moves of his value to each later turn, and of its move between theory held and theory freed at the same turn. It covers the two structures planted, each trace's own laser noise and stretch, and no other",
+ "conditions": {
+  "turn 1, main": {
+   "turn": 1,
+   "fit": "main",
+   "his": {
+    "values": {
+     "natural_width": 4.890843202936665
+    },
+    "bars": {
+     "natural_width": 0.006826514655693617
+    },
+    "told": true,
+    "chi_square_a_degree": 1.4328380738893365
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.890044090859027,
+       "spread": 0.006364537886916834,
+       "bias": 1.3975063886010641,
+       "bias_in_spreads": 219.57703975237965,
+       "bias_error": 0.0003182268943458417,
+       "holds": 0.0,
+       "his": 4.890843202936665,
+       "his_bar": 0.006826514655693617
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.8916550806657195,
+       "spread": 0.006360267947696564,
+       "bias": 1.399117378407757,
+       "bias_in_spreads": 219.97774149035055,
+       "bias_error": 0.0003180133973848282,
+       "holds": 0.0,
+       "his": 4.890843202936665,
+       "his_bar": 0.006826514655693617
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.88889209434368,
+       "spread": 0.006356873163756086,
+       "bias": 1.3963543920857173,
+       "bias_in_spreads": 219.66057149717508,
+       "bias_error": 0.0003178436581878043,
+       "holds": 0.0,
+       "his": 4.890843202936665,
+       "his_bar": 0.006826514655693617
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "natural_width": {
+     "his": 4.890843202936665,
+     "his_bar": 0.006826514655693617,
+     "truth": 3.4925377022579625,
+     "bound": 1.399117378407757,
+     "bound_from": "an arm"
+    }
+   }
+  },
+  "turn 2, main": {
+   "turn": 2,
+   "fit": "main",
+   "his": {
+    "values": {
+     "natural_width": 4.785676377505436
+    },
+    "bars": {
+     "natural_width": 0.006824723706382322
+    },
+    "told": true,
+    "chi_square_a_degree": 1.4317635581908112
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.784801649348947,
+       "spread": 0.0063607234713936416,
+       "bias": 1.2922639470909845,
+       "bias_in_spreads": 203.1630447232519,
+       "bias_error": 0.00031803617356968207,
+       "holds": 0.0,
+       "his": 4.785676377505436,
+       "his_bar": 0.006824723706382322
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.786774624869782,
+       "spread": 0.006356721684433502,
+       "bias": 1.2942369226118196,
+       "bias_in_spreads": 203.60131949479228,
+       "bias_error": 0.0003178360842216751,
+       "holds": 0.0,
+       "his": 4.785676377505436,
+       "his_bar": 0.006824723706382322
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.783778084045896,
+       "spread": 0.006353433859336411,
+       "bias": 1.2912403817879339,
+       "bias_in_spreads": 203.23503956690254,
+       "bias_error": 0.0003176716929668206,
+       "holds": 0.0,
+       "his": 4.785676377505436,
+       "his_bar": 0.006824723706382322
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "natural_width": {
+     "his": 4.785676377505436,
+     "his_bar": 0.006824723706382322,
+     "truth": 3.4925377022579625,
+     "bound": 1.2942369226118196,
+     "bound_from": "an arm"
+    }
+   }
+  },
+  "turn 2, freed": {
+   "turn": 2,
+   "fit": "freed",
+   "his": {
+    "values": {
+     "natural_width": 4.787231223882213,
+     "collisions": 3.448034927646906
+    },
+    "bars": {
+     "natural_width": 0.01988961868227809,
+     "collisions": 0.6238663087519823
+    },
+    "told": true,
+    "chi_square_a_degree": 1.4318723582707762
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.7407234250407715,
+       "spread": 0.017151980976873427,
+       "bias": 1.248185722782809,
+       "bias_in_spreads": 72.77210279476047,
+       "bias_error": 0.0008575990488436713,
+       "holds": 0.0,
+       "his": 4.787231223882213,
+       "his_bar": 0.01988961868227809
+      },
+      "collisions": {
+       "truth": 3.5,
+       "mean": 4.975440682283171,
+       "spread": 0.527029847196588,
+       "bias": 1.4754406822831712,
+       "bias_in_spreads": 2.799539134512842,
+       "bias_error": 0.0263514923598294,
+       "holds": 0.05,
+       "his": 3.448034927646906,
+       "his_bar": 0.6238663087519823
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.798225606020257,
+       "spread": 0.01717371792328264,
+       "bias": 1.3056879037622942,
+       "bias_in_spreads": 76.02826071762571,
+       "bias_error": 0.0008586858961641319,
+       "holds": 0.0,
+       "his": 4.787231223882213,
+       "his_bar": 0.01988961868227809
+      },
+      "collisions": {
+       "truth": 3.5,
+       "mean": 3.1164177978522942,
+       "spread": 0.5275430690090936,
+       "bias": -0.3835822021477058,
+       "bias_in_spreads": -0.7271106847602119,
+       "bias_error": 0.02637715345045468,
+       "holds": 0.635,
+       "his": 3.448034927646906,
+       "his_bar": 0.6238663087519823
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "natural_width": {
+       "truth": 3.4925377022579625,
+       "mean": 4.781418621801845,
+       "spread": 0.017276708445983727,
+       "bias": 1.2888809195438826,
+       "bias_in_spreads": 74.60222666682238,
+       "bias_error": 0.0008638354222991864,
+       "holds": 0.0,
+       "his": 4.787231223882213,
+       "his_bar": 0.01988961868227809
+      },
+      "collisions": {
+       "truth": 3.5,
+       "mean": 3.579016251699822,
+       "spread": 0.5300192062960452,
+       "bias": 0.07901625169982207,
+       "bias_in_spreads": 0.14908186488564173,
+       "bias_error": 0.026500960314802258,
+       "holds": 0.775,
+       "his": 3.448034927646906,
+       "his_bar": 0.6238663087519823
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "natural_width": {
+     "his": 4.787231223882213,
+     "his_bar": 0.01988961868227809,
+     "truth": 3.4925377022579625,
+     "bound": 1.3056879037622942,
+     "bound_from": "an arm"
+    },
+    "collisions": {
+     "his": 3.448034927646906,
+     "his_bar": 0.6238663087519823,
+     "truth": 3.5,
+     "bound": 1.4754406822831712,
+     "bound_from": "an arm"
+    }
+   }
+  },
+  "turn 3, main": {
+   "turn": 3,
+   "fit": "main",
+   "his": {
+    "values": {
+     "gas_width": 1.2931386751129197
+    },
+    "bars": {
+     "gas_width": 0.006824723706666724
+    },
+    "told": true,
+    "chi_square_a_degree": 1.431763558498024
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 1.2922639469880328,
+       "spread": 0.006360723467417293,
+       "bias": 1.255263946988033,
+       "bias_in_spreads": 197.34609646498595,
+       "bias_error": 0.00031803617337086465,
+       "holds": 0.0,
+       "his": 1.2931386751129197,
+       "his_bar": 0.006824723706666724
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 1.2942369224953207,
+       "spread": 0.006356721680301586,
+       "bias": 1.2572369224953208,
+       "bias_in_spreads": 197.78070925950513,
+       "bias_error": 0.0003178360840150793,
+       "holds": 0.0,
+       "his": 1.2931386751129197,
+       "his_bar": 0.006824723706666724
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 1.291240381685389,
+       "spread": 0.006353433855538908,
+       "bias": 1.254240381685389,
+       "bias_in_spreads": 197.41141722785787,
+       "bias_error": 0.0003176716927769454,
+       "holds": 0.0,
+       "his": 1.2931386751129197,
+       "his_bar": 0.006824723706666724
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "gas_width": {
+     "his": 1.2931386751129197,
+     "his_bar": 0.006824723706666724,
+     "truth": 0.037,
+     "bound": 1.2572369224953208,
+     "bound_from": "an arm"
+    }
+   }
+  },
+  "turn 3, freed": {
+   "turn": 3,
+   "fit": "freed",
+   "his": {
+    "values": {
+     "collisions": 3.4480349339045024,
+     "gas_width": 1.294693521271089
+    },
+    "bars": {
+     "collisions": 0.6238663088480491,
+     "gas_width": 0.019889618684445946
+    },
+    "told": true,
+    "chi_square_a_degree": 1.431872358729263
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 4.975440683275403,
+       "spread": 0.5270298464574809,
+       "bias": 1.4754406832754032,
+       "bias_in_spreads": 2.799539140321605,
+       "bias_error": 0.026351492322874044,
+       "holds": 0.05,
+       "his": 3.4480349339045024,
+       "his_bar": 0.6238663088480491
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 1.2481857227629336,
+       "spread": 0.0171519809574899,
+       "bias": 1.2111857227629337,
+       "bias_in_spreads": 70.61491764506857,
+       "bias_error": 0.0008575990478744951,
+       "holds": 0.0,
+       "his": 1.294693521271089,
+       "his_bar": 0.019889618684445946
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 3.1164177996284934,
+       "spread": 0.5275430693326445,
+       "bias": -0.3835822003715066,
+       "bias_in_spreads": -0.7271106809473356,
+       "bias_error": 0.026377153466632226,
+       "holds": 0.635,
+       "his": 3.4480349339045024,
+       "his_bar": 0.6238663088480491
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 1.3056879036563493,
+       "spread": 0.01717371794079639,
+       "bias": 1.2686879036563494,
+       "bias_in_spreads": 73.87380577868726,
+       "bias_error": 0.0008586858970398195,
+       "holds": 0.0,
+       "his": 1.294693521271089,
+       "his_bar": 0.019889618684445946
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 3.5790162519338575,
+       "spread": 0.5300192063125343,
+       "bias": 0.07901625193385753,
+       "bias_in_spreads": 0.14908186532256404,
+       "bias_error": 0.026500960315626716,
+       "holds": 0.775,
+       "his": 3.4480349339045024,
+       "his_bar": 0.6238663088480491
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 1.2888809195480482,
+       "spread": 0.017276708439267287,
+       "bias": 1.2518809195480483,
+       "bias_in_spreads": 72.46061504995457,
+       "bias_error": 0.0008638354219633644,
+       "holds": 0.0,
+       "his": 1.294693521271089,
+       "his_bar": 0.019889618684445946
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "collisions": {
+     "his": 3.4480349339045024,
+     "his_bar": 0.6238663088480491,
+     "truth": 3.5,
+     "bound": 1.4754406832754032,
+     "bound_from": "an arm"
+    },
+    "gas_width": {
+     "his": 1.294693521271089,
+     "his_bar": 0.019889618684445946,
+     "truth": 0.037,
+     "bound": 1.2686879036563494,
+     "bound_from": "an arm"
+    }
+   }
+  },
+  "turn 4, main": {
+   "turn": 4,
+   "fit": "main",
+   "his": {
+    "values": {
+     "gas_width": 0.427077663316093,
+     "laser_noise": 1.147902319027067
+    },
+    "bars": {
+     "gas_width": 0.015093702408206401,
+     "laser_noise": 0.009721750821719803
+    },
+    "told": true,
+    "chi_square_a_degree": 1.0691841692630566
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.4248423807657053,
+       "spread": 0.015632685296362032,
+       "bias": 0.3878423807657053,
+       "bias_in_spreads": 24.809709490919147,
+       "bias_error": 0.0007816342648181016,
+       "holds": 0.0,
+       "his": 0.427077663316093,
+       "his_bar": 0.015093702408206401
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 1.1500453305188876,
+       "spread": 0.010595556382454218,
+       "bias": 0.7810453305188876,
+       "bias_in_spreads": 73.71442351175298,
+       "bias_error": 0.0005297778191227109,
+       "holds": 0.0,
+       "his": 1.147902319027067,
+       "his_bar": 0.009721750821719803
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.42649994756371007,
+       "spread": 0.01563256291873521,
+       "bias": 0.3894999475637101,
+       "bias_in_spreads": 24.915936663009035,
+       "bias_error": 0.0007816281459367604,
+       "holds": 0.0,
+       "his": 0.427077663316093,
+       "his_bar": 0.015093702408206401
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 1.150487455070753,
+       "spread": 0.010596873357903524,
+       "bias": 0.7814874550707529,
+       "bias_in_spreads": 73.7469844808414,
+       "bias_error": 0.0005298436678951762,
+       "holds": 0.0,
+       "his": 1.147902319027067,
+       "his_bar": 0.009721750821719803
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.42872406455690004,
+       "spread": 0.015626319204068692,
+       "bias": 0.39172406455690006,
+       "bias_in_spreads": 25.068223645073445,
+       "bias_error": 0.0007813159602034346,
+       "holds": 0.0,
+       "his": 0.427077663316093,
+       "his_bar": 0.015093702408206401
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 1.1466205745905844,
+       "spread": 0.010610085643386084,
+       "bias": 0.7776205745905844,
+       "bias_in_spreads": 73.29069724100889,
+       "bias_error": 0.0005305042821693042,
+       "holds": 0.0,
+       "his": 1.147902319027067,
+       "his_bar": 0.009721750821719803
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "gas_width": {
+     "his": 0.427077663316093,
+     "his_bar": 0.015093702408206401,
+     "truth": 0.037,
+     "bound": 0.39172406455690006,
+     "bound_from": "an arm"
+    },
+    "laser_noise": {
+     "his": 1.147902319027067,
+     "his_bar": 0.009721750821719803,
+     "truth": 0.369,
+     "bound": 0.7814874550707529,
+     "bound_from": "an arm"
+    }
+   }
+  },
+  "turn 4, freed": {
+   "turn": 4,
+   "fit": "freed",
+   "his": {
+    "values": {
+     "collisions": 4.513250698570913,
+     "gas_width": 0.39620884054879296,
+     "laser_noise": 1.1482343559041879
+    },
+    "bars": {
+     "collisions": 0.6305192926070808,
+     "gas_width": 0.024379433272826715,
+     "laser_noise": 0.009719530501839864
+    },
+    "told": true,
+    "chi_square_a_degree": 1.069722757991984
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 5.930191942671058,
+       "spread": 0.5646309691240948,
+       "bias": 2.4301919426710583,
+       "bias_in_spreads": 4.304035866897251,
+       "bias_error": 0.028231548456204743,
+       "holds": 0.0,
+       "his": 4.513250698570913,
+       "his_bar": 0.6305192926070808
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.35114169460866257,
+       "spread": 0.02328718020155519,
+       "bias": 0.3141416946086626,
+       "bias_in_spreads": 13.489898385708512,
+       "bias_error": 0.0011643590100777596,
+       "holds": 0.0,
+       "his": 0.39620884054879296,
+       "his_bar": 0.024379433272826715
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 1.1506635152436393,
+       "spread": 0.010579449960237415,
+       "bias": 0.7816635152436393,
+       "bias_in_spreads": 73.885080810581,
+       "bias_error": 0.0005289724980118707,
+       "holds": 0.0,
+       "his": 1.1482343559041879,
+       "his_bar": 0.009719530501839864
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 4.067069145565003,
+       "spread": 0.5649158856650693,
+       "bias": 0.5670691455650028,
+       "bias_in_spreads": 1.0038116469275746,
+       "bias_error": 0.028245794283253467,
+       "holds": 0.535,
+       "his": 4.513250698570913,
+       "his_bar": 0.6305192926070808
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.4092922178090174,
+       "spread": 0.023362983912896523,
+       "bias": 0.37229221780901744,
+       "bias_in_spreads": 15.935131368365566,
+       "bias_error": 0.0011681491956448261,
+       "holds": 0.0,
+       "his": 0.39620884054879296,
+       "his_bar": 0.024379433272826715
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 1.15065624091749,
+       "spread": 0.010594208031912416,
+       "bias": 0.7816562409174901,
+       "bias_in_spreads": 73.7814698902405,
+       "bias_error": 0.0005297104015956208,
+       "holds": 0.0,
+       "his": 1.1482343559041879,
+       "his_bar": 0.009719530501839864
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 4.356124932620913,
+       "spread": 0.5674963605585719,
+       "bias": 0.8561249326209133,
+       "bias_in_spreads": 1.5085998644612484,
+       "bias_error": 0.028374818027928593,
+       "holds": 0.35,
+       "his": 4.513250698570913,
+       "his_bar": 0.6305192926070808
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.4027917308996265,
+       "spread": 0.02335377480652843,
+       "bias": 0.3657917308996265,
+       "bias_in_spreads": 15.663066631839374,
+       "bias_error": 0.0011676887403264215,
+       "holds": 0.0,
+       "his": 0.39620884054879296,
+       "his_bar": 0.024379433272826715
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 1.146810317877479,
+       "spread": 0.010604715194375142,
+       "bias": 0.7778103178774789,
+       "bias_in_spreads": 73.34570553012476,
+       "bias_error": 0.0005302357597187571,
+       "holds": 0.0,
+       "his": 1.1482343559041879,
+       "his_bar": 0.009719530501839864
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "collisions": {
+     "his": 4.513250698570913,
+     "his_bar": 0.6305192926070808,
+     "truth": 3.5,
+     "bound": 2.4301919426710583,
+     "bound_from": "an arm"
+    },
+    "gas_width": {
+     "his": 0.39620884054879296,
+     "his_bar": 0.024379433272826715,
+     "truth": 0.037,
+     "bound": 0.37229221780901744,
+     "bound_from": "an arm"
+    },
+    "laser_noise": {
+     "his": 1.1482343559041879,
+     "his_bar": 0.009719530501839864,
+     "truth": 0.369,
+     "bound": 0.7816635152436393,
+     "bound_from": "an arm"
+    }
+   }
+  },
+  "turn 5, main": {
+   "turn": 5,
+   "fit": "main",
+   "his": {
+    "values": {
+     "gas_width": 0.037294587317877416,
+     "laser_noise": 0.36926585282523866
+    },
+    "bars": {
+     "gas_width": 0.014518659819446176,
+     "laser_noise": 0.028326969988075407
+    },
+    "told": true,
+    "chi_square_a_degree": 1.0680527250680147
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.03686535935336215,
+       "spread": 0.014177821122993574,
+       "bias": -0.0001346406466378458,
+       "bias_in_spreads": -0.009496568299869841,
+       "bias_error": 0.0007088910561496787,
+       "holds": 0.71,
+       "his": 0.037294587317877416,
+       "his_bar": 0.014518659819446176
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 0.3690266016089921,
+       "spread": 0.028679976312682223,
+       "bias": 2.660160899209396e-05,
+       "bias_in_spreads": 0.0009275324603504219,
+       "bias_error": 0.0014339988156341112,
+       "holds": 0.7025,
+       "his": 0.36926585282523866,
+       "his_bar": 0.028326969988075407
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.03986656063225782,
+       "spread": 0.014194769239455039,
+       "bias": 0.0028665606322578197,
+       "bias_in_spreads": 0.20194485615800484,
+       "bias_error": 0.000709738461972752,
+       "holds": 0.6975,
+       "his": 0.037294587317877416,
+       "his_bar": 0.014518659819446176
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 0.3679980703453456,
+       "spread": 0.028819733362951343,
+       "bias": -0.0010019296546543988,
+       "bias_in_spreads": -0.034765403344862666,
+       "bias_error": 0.0014409866681475672,
+       "holds": 0.705,
+       "his": 0.36926585282523866,
+       "his_bar": 0.028326969988075407
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.041067184352225256,
+       "spread": 0.014172180450904383,
+       "bias": 0.004067184352225257,
+       "bias_in_spreads": 0.28698366961350075,
+       "bias_error": 0.0007086090225452192,
+       "holds": 0.6875,
+       "his": 0.037294587317877416,
+       "his_bar": 0.014518659819446176
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 0.35814829770418866,
+       "spread": 0.02953170321329266,
+       "bias": -0.010851702295811338,
+       "bias_in_spreads": -0.36745941192199255,
+       "bias_error": 0.001476585160664633,
+       "holds": 0.6825,
+       "his": 0.36926585282523866,
+       "his_bar": 0.028326969988075407
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "gas_width": {
+     "his": 0.037294587317877416,
+     "his_bar": 0.014518659819446176,
+     "truth": 0.037,
+     "bound": 0.10416485225823008,
+     "bound_from": "a move of his value"
+    },
+    "laser_noise": {
+     "his": 0.36926585282523866,
+     "his_bar": 0.028326969988075407,
+     "truth": 0.369,
+     "bound": 0.07596716837595413,
+     "bound_from": "a move of his value"
+    }
+   }
+  },
+  "turn 5, freed": {
+   "turn": 5,
+   "fit": "freed",
+   "his": {
+    "values": {
+     "collisions": 2.232617767323796,
+     "gas_width": 0.1414594395761075,
+     "laser_noise": 0.4452330212011928,
+     "transit": 0.9826054475633432
+    },
+    "bars": {
+     "collisions": 0.6363613595936493,
+     "gas_width": 0.03377007014830665,
+     "laser_noise": 0.039407943058109705,
+     "transit": 0.024300653183762778
+    },
+    "told": true,
+    "chi_square_a_degree": 1.0625428942258006
+   },
+   "arms": {
+    "plain": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 3.4704185288036244,
+       "spread": 0.5692956261238663,
+       "bias": -0.029581471196375553,
+       "bias_in_spreads": -0.05196152901750781,
+       "bias_error": 0.028464781306193315,
+       "holds": 0.7425,
+       "his": 2.232617767323796,
+       "his_bar": 0.6363613595936493
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.03956482343178271,
+       "spread": 0.03457830490282195,
+       "bias": 0.0025648234317827145,
+       "bias_in_spreads": 0.07417435409256855,
+       "bias_error": 0.0017289152451410977,
+       "holds": 0.6925,
+       "his": 0.1414594395761075,
+       "his_bar": 0.03377007014830665
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 0.3710513064699811,
+       "spread": 0.04219572405926621,
+       "bias": 0.0020513064699810846,
+       "bias_in_spreads": 0.048614083908120935,
+       "bias_error": 0.0021097862029633104,
+       "holds": 0.7125,
+       "his": 0.4452330212011928,
+       "his_bar": 0.039407943058109705
+      },
+      "transit": {
+       "truth": 1.0399981409634105,
+       "mean": 1.03806971726465,
+       "spread": 0.02264946363046645,
+       "bias": -0.0019284236987604508,
+       "bias_in_spreads": -0.08514213538224685,
+       "bias_error": 0.0011324731815233226,
+       "holds": 0.7,
+       "his": 0.9826054475633432,
+       "his_bar": 0.024300653183762778
+      }
+     }
+    },
+    "width": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 2,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 1.5688605743542312,
+       "spread": 0.5594634232993797,
+       "bias": -1.9311394256457688,
+       "bias_in_spreads": -3.4517706524173946,
+       "bias_error": 0.02804336743886526,
+       "holds": 0.020100502512562814,
+       "his": 2.232617767323796,
+       "his_bar": 0.6363613595936493
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.09519787519019135,
+       "spread": 0.0346826725523351,
+       "bias": 0.05819787519019135,
+       "bias_in_spreads": 1.6780101101601246,
+       "bias_error": 0.001738485287225851,
+       "holds": 0.24371859296482412,
+       "his": 0.1414594395761075,
+       "his_bar": 0.03377007014830665
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 0.36160178206700333,
+       "spread": 0.043431777402893466,
+       "bias": -0.007398217932996665,
+       "bias_in_spreads": -0.17034112751977284,
+       "bias_error": 0.0021770382861661815,
+       "holds": 0.6909547738693468,
+       "his": 0.4452330212011928,
+       "his_bar": 0.039407943058109705
+      },
+      "transit": {
+       "truth": 1.0399981409634105,
+       "mean": 1.0422860999373629,
+       "spread": 0.02264963412169376,
+       "bias": 0.0022879589739523976,
+       "bias_in_spreads": 0.10101527299114277,
+       "bias_error": 0.0011353235717978753,
+       "holds": 0.7135678391959799,
+       "his": 0.9826054475633432,
+       "his_bar": 0.024300653183762778
+      }
+     }
+    },
+    "stretch": {
+     "draws": 400,
+     "failed": 0,
+     "not_told_apart": 0,
+     "parameters": {
+      "collisions": {
+       "truth": 3.5,
+       "mean": 1.8923479228946065,
+       "spread": 0.5720544100944226,
+       "bias": -1.6076520771053935,
+       "bias_in_spreads": -2.8103132302398235,
+       "bias_error": 0.02860272050472113,
+       "holds": 0.0475,
+       "his": 2.232617767323796,
+       "his_bar": 0.6363613595936493
+      },
+      "gas_width": {
+       "truth": 0.037,
+       "mean": 0.0934959859201286,
+       "spread": 0.03439824622681818,
+       "bias": 0.056495985920128604,
+       "bias_in_spreads": 1.6424089050238317,
+       "bias_error": 0.001719912311340909,
+       "holds": 0.2725,
+       "his": 0.1414594395761075,
+       "his_bar": 0.03377007014830665
+      },
+      "laser_noise": {
+       "truth": 0.369,
+       "mean": 0.3610771789892946,
+       "spread": 0.04346419295530824,
+       "bias": -0.007922821010705405,
+       "bias_in_spreads": -0.1822838633827158,
+       "bias_error": 0.0021732096477654122,
+       "holds": 0.7025,
+       "his": 0.4452330212011928,
+       "his_bar": 0.039407943058109705
+      },
+      "transit": {
+       "truth": 1.0399981409634105,
+       "mean": 1.0364381077329716,
+       "spread": 0.022509413534537285,
+       "bias": -0.0035600332304388527,
+       "bias_in_spreads": -0.15815752929220128,
+       "bias_error": 0.0011254706767268642,
+       "holds": 0.705,
+       "his": 0.9826054475633432,
+       "his_bar": 0.024300653183762778
+      }
+     }
+    }
+   },
+   "failed": 0,
+   "parameters": {
+    "collisions": {
+     "his": 2.232617767323796,
+     "his_bar": 0.6363613595936493,
+     "truth": 3.5,
+     "bound": 1.9311394256457688,
+     "bound_from": "an arm"
+    },
+    "gas_width": {
+     "his": 0.1414594395761075,
+     "his_bar": 0.03377007014830665,
+     "truth": 0.037,
+     "bound": 0.10416485225823008,
+     "bound_from": "a move of his value"
+    },
+    "laser_noise": {
+     "his": 0.4452330212011928,
+     "his_bar": 0.039407943058109705,
+     "truth": 0.369,
+     "bound": 0.07596716837595413,
+     "bound_from": "a move of his value"
+    },
+    "transit": {
+     "his": 0.9826054475633432,
+     "his_bar": 0.024300653183762778,
+     "truth": 1.0399981409634105,
+     "bound": 0.0035600332304388527,
+     "bound_from": "an arm"
+    }
+   }
+  }
+ }
+}

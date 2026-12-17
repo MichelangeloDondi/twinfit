@@ -1,0 +1,155 @@
+# The description of the data collection, which `python -m twinfit loop` reads.
+
+[problem]
+name = "the rotation curves of 12 disk galaxies, without a bulge"
+what = "Each curve is the circular velocity of the gas of one disk galaxy against the radius, from its 21 cm line and, at small radii for some, its H alpha line, corrected for the inclination of the disk, with the error of each point. Beside each curve the project holds, in baryons.csv, the velocity that the gas alone and the stellar disk alone would give at each radius by Newtonian gravity: the gas from the map of its 21 cm emission, times 1.33 for helium, the disk from its surface brightness at 3.6 um at a mass to light ratio of one solar unit, each as the signed root of its share of the squared velocity. The first model: the squared velocity is the sum of the gas's and of the disk's, the disk scaled by one mass to light ratio, the same in every galaxy."
+abscissa = "radius"
+abscissa_unit = "kpc"
+value = "circular velocity"
+value_unit = "km/s"
+
+[covariates.luminosity]
+unit = "1e9 solar luminosities at 3.6 um"
+
+[covariates.scale_length]
+unit = "kpc, of the exponential disk at 3.6 um"
+
+[covariates.surface_brightness]
+unit = "solar luminosities per pc2, the central surface brightness of the disk at 3.6 um"
+
+[covariates.gas_mass]
+unit = "1e9 solar masses of atomic hydrogen"
+
+[covariates.distance]
+unit = "Mpc"
+
+[covariates.inclination]
+unit = "degrees"
+
+[[trace]]
+file = "traces/g01.csv"
+columns = ["radius", "velocity"]
+luminosity = 0.028
+scale_length = 0.2
+surface_brightness = 143.49
+gas_mass = 0.182
+distance = 3.21
+inclination = 70
+[[trace]]
+file = "traces/g02.csv"
+columns = ["radius", "velocity"]
+luminosity = 0.531
+scale_length = 0.38
+surface_brightness = 913.76
+gas_mass = 0.562
+distance = 6.18
+inclination = 61
+[[trace]]
+file = "traces/g03.csv"
+columns = ["radius", "velocity"]
+luminosity = 0.988
+scale_length = 1.49
+surface_brightness = 86.46
+gas_mass = 1.379
+distance = 12
+inclination = 51
+[[trace]]
+file = "traces/g04.csv"
+columns = ["radius", "velocity"]
+luminosity = 1.307
+scale_length = 2.21
+surface_brightness = 377.42
+gas_mass = 1.116
+distance = 9.51
+inclination = 90
+[[trace]]
+file = "traces/g05.csv"
+columns = ["radius", "velocity"]
+luminosity = 2.943
+scale_length = 1.53
+surface_brightness = 297.05
+gas_mass = 1.683
+distance = 7.06
+inclination = 51
+[[trace]]
+file = "traces/g06.csv"
+columns = ["radius", "velocity"]
+luminosity = 4.292
+scale_length = 1.51
+surface_brightness = 1320.78
+gas_mass = 1.083
+distance = 13
+inclination = 74
+[[trace]]
+file = "traces/g07.csv"
+columns = ["radius", "velocity"]
+luminosity = 7.05
+scale_length = 1.21
+surface_brightness = 1068.64
+gas_mass = 0.861
+distance = 3.61
+inclination = 47
+[[trace]]
+file = "traces/g08.csv"
+columns = ["radius", "velocity"]
+luminosity = 12.02
+scale_length = 5.95
+surface_brightness = 88.89
+gas_mass = 7.431
+distance = 64.5
+inclination = 57
+[[trace]]
+file = "traces/g09.csv"
+columns = ["radius", "velocity"]
+luminosity = 21.966
+scale_length = 2.63
+surface_brightness = 1226.96
+gas_mass = 1.888
+distance = 18
+inclination = 79
+[[trace]]
+file = "traces/g10.csv"
+columns = ["radius", "velocity"]
+luminosity = 72.045
+scale_length = 3.53
+surface_brightness = 2055.09
+gas_mass = 8.783
+distance = 37
+inclination = 64
+[[trace]]
+file = "traces/g11.csv"
+columns = ["radius", "velocity"]
+luminosity = 152.922
+scale_length = 3.2
+surface_brightness = 3348.34
+gas_mass = 11.722
+distance = 9.9
+inclination = 55
+[[trace]]
+file = "traces/g12.csv"
+columns = ["radius", "velocity"]
+luminosity = 374.322
+scale_length = 5.93
+surface_brightness = 9568.2
+gas_mass = 13.335
+distance = 78.6
+inclination = 90
+
+[setup.radio]
+words = "the velocity field of the gas from interferometric maps of its 21 cm line, fitted by tilted rings, and at small radii for some galaxies a long slit or a map of the H alpha line"
+known = "measured"
+
+[setup.photometry]
+words = "the surface brightness of the stellar disk at 3.6 um from a space telescope, which the mass to light ratio turns into a mass"
+known = "measured"
+
+[setup.errors]
+words = "the error of each point is that of the tilted ring fit, the larger of the two sides of the disk and of the scatter within the ring. It leaves out the error of the inclination and of the distance of each galaxy, which scale its whole curve"
+known = "from its maker"
+
+[noise]
+from = "column"
+column = "error"
+
+[addenda]
+model = "model.py"

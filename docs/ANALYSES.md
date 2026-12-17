@@ -1,0 +1,24 @@
+# Experimental datasets and simulation benchmarks
+
+Twinfit was applied to public CO₂ spectra and galaxy rotation curves. Both datasets had been analyzed before the pass criteria were recorded. The pass criterion of the SPARC inclination was defined after the fit. These analyses are exploratory.
+
+The synthetic studies compare residual tests and examine parameter identifiability. The probe-line calculation is a separate design study.
+
+## Public datasets
+
+| dataset | question | result | page |
+|---|---|---|---|
+| Cavity ring-down spectra of four lines of CO2 in air, 245 to 330 K and 50 to 750 Torr (Mondelain et al. 2023, Zenodo record 7687926) | the air-broadening coefficient γ0 within 0.1 percent of the authors' Table 2, from one joint fit of all temperatures | Not met on any line. The authors' speed-dependent profile fitted to all temperatures at once leaves a reduced χ² of 4.9 to 24, and the γ0 of this joint fit, 0.17 to 0.86 percent from theirs, is not a measurement at that goodness of fit. This pass criterion tests the fit made here, not the report of twinfit. The largest part of the lack of fit, 31 to 51 percent, lies in the spectra recorded at 296 K | [`co2`](analyses/co2/README.md) |
+| The same Zenodo record in its two series of files | whether twinfit ranks first the covariate that separates the two series | Met on 1 of 4 lines with every provenance field of the files marked, and on 0 of 4 with the sampling step alone. I identified the series before fixing the criteria, so the test is not blind. Fitted to the dated series alone, after the data were seen, γ0 at 296 K lies within 0.02, 0.08 and 0.12 percent of Table 2 on P(16), P(28) and R(24), and 0.71 percent on R(30) | [`co2-series`](analyses/co2-series/README.md) |
+| Rotation curves of twelve galaxies of SPARC, with four simulated studies of 30 realizations each | whether an injected relation is recovered and measured and a negative control left alone, whether a halo is distinguished from the relation, and whether the inclination alone accounts for the lack of fit of the recorded curves | The four criteria met, in 6 of 6 readings on the simulated studies with the relation and with no relation. A halo is distinguished from a relation that fits, but not from a relation with an unmodeled inclination. The lack of fit of the recorded curves lies within the range of the inclination study, which also contains the halo realizations, so that test does not separate the two | [`sparc`](analyses/sparc/README.md) |
+
+The CO2 analysis differs from the authors' in five ways: one joint fit of all temperatures where they fit each separately, a free line center for each spectrum, the neighboring lines of HITRAN2024, noise weights estimated from the second differences of the residuals, which underestimate a noise correlated between neighboring samples, such as fringes, so that the reduced χ² overstate the lack of fit where such noise is present, and no correction for the drift of the mixing ratio. A procedure modeled on theirs, one fit per temperature followed by the temperature power laws, differs from Table 2 by -0.52 to +0.16 percent, still outside 0.1 percent on all four lines. The cause of the poor fit at 296 K is not identified. The authors report residuals at their noise level, so this analysis is the first suspect.
+
+D. Mondelain, A. Campargue, H. Fleurbaey, S. Kassi and S. Vasilchenko, Line shape parameters of air-broadened ¹²CO2 transitions in the 2.0 µm region, with their temperature dependence, J. Quant. Spectrosc. Radiat. Transf. 298, 108485 (2023), doi:10.1016/j.jqsrt.2023.108485. Spectra: doi:10.5281/zenodo.7687926. Neighboring lines: I. E. Gordon et al., The HITRAN2024 molecular spectroscopic database, J. Quant. Spectrosc. Radiat. Transf. 353, 109807 (2026), doi:10.1016/j.jqsrt.2026.109807.
+
+## Synthetic studies
+
+| study | question | result | page |
+|---|---|---|---|
+| Seven conditions of curves from atomic physics, 4900 realizations, `docs/analyses/checks` | whether twinfit detects an omitted term more often than the best of seven standard residual tests at the same false-positive rate | Ahead on one condition of seven, a line width growing with the pressure, by 33 [+18, +43] percentage points, and level elsewhere. The criteria were not all met, and no claim of an advantage is made. The false-positive rate is 5 to 9 percent against a nominal 5 | [the page](analyses/checks/README.md) |
+| A probe line shifted by C/r⁶, `docs/analyses/probe-line` | which experimental conditions make the interaction coefficient C, the size of the cloud and the jitter of the distance identifiable | A design calculation, without twinfit: for one cloud, one jitter and one number of shots, five distances of the cloud do not separate the cloud size from the jitter, and a plan with a point-like partner does, the two plans differing in more than the partner | [the page](analyses/probe-line/README.md) |

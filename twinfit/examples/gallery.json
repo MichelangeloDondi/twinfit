@@ -1,0 +1,5328 @@
+{
+ "pedestal": {
+  "field": "gas cell absorption lines at five pressures",
+  "truth_in_words": "truth: a pedestal 6 times wider, of relative area 0.04, under a Gaussian of width 4 MHz",
+  "truth": {
+   "width": 4.0,
+   "pedestal 6": 0.04
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one Gaussian line of one width"
+   ],
+   "chi_square_per_degree": 1.1235620459355904,
+   "beyond": [
+    "where: the wings, excess 142",
+    "where: the flanks, excess 84.5",
+    "critical value 4"
+   ],
+   "parameters": {
+    "width": {
+     "value": 4.012766559523647,
+     "bar": 0.0010519719655342852,
+     "coverage": 0.9,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    },
+    "pedestal 6": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a slow trend over the span of each curve",
+     "the shape that the residuals hold in the wings",
+     "the shape that the residuals hold in the flanks"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.74",
+     "more samples, a better data collection: the error of the known parameters times 0.97"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 1",
+   "terms": [
+    "one Gaussian line of one width",
+    "a pedestal 6 times wider than the curve"
+   ],
+   "chi_square_per_degree": 0.9936314835135519,
+   "beyond": [],
+   "parameters": {
+    "width": {
+     "value": 3.998603999038527,
+     "bar": 0.0012227486098898262,
+     "coverage": 1.0,
+     "as": "width",
+     "quotable": true,
+     "theory": null
+    },
+    "pedestal 6": {
+     "value": 0.04184149761550323,
+     "bar": 0.0018336589961217504,
+     "coverage": 0.9666666666666667,
+     "as": "pedestal 6",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a slow trend over the span of each curve",
+     "the shape that the residuals hold in the wings",
+     "the shape that the residuals hold in the flanks"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.74",
+     "more samples, a better data collection: the error of the known parameters times 0.97"
+    ]
+   },
+   "words": "the report puts the lack of fit in the wings and the flanks: in a gas cell, wings that the line lacks are a wider component under it, a pedestal, so scan its stretch and write the term at the top of the scan",
+   "done": "`python -m twinfit scan DIR \"pedestal(x)\" 3 4 6 8 12` puts its top at 6: the term file holds `term = mechanisms.pedestal(6)`",
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 0",
+   "terms": [
+    "one Gaussian line of one width"
+   ],
+   "chi_square_per_degree": 1.1235620459355904,
+   "beyond": [
+    "where: the wings, excess 142",
+    "where: the flanks, excess 84.5",
+    "critical value 4"
+   ],
+   "parameters": {
+    "width": {
+     "value": 4.012766559523647,
+     "bar": 0.0010519719655342852,
+     "coverage": 0.9,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    },
+    "pedestal 6": null
+   },
+   "refused": [
+    "width changes along pressure"
+   ],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a slow trend over the span of each curve",
+     "the shape that the residuals hold in the wings",
+     "the shape that the residuals hold in the flanks"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.74",
+     "more samples, a better data collection: the error of the known parameters times 0.97"
+    ]
+   },
+   "words": "make the width change along the pressure, an experimental condition that the report does not name",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: a pedestal 6 times wider, of relative area 0.04, under a Gaussian of width 4 MHz, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian line of one width"
+     ],
+     "chi_square_per_degree": 1.0105396794969692,
+     "beyond": [
+      "where: the flanks, excess 11.3",
+      "where: the wings, excess 11",
+      "critical value 3.4"
+     ],
+     "parameters": {
+      "width": {
+       "value": 4.011212762688069,
+       "bar": 0.0031522496199262538,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "pedestal 6": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a slow trend over the span of each curve",
+       "a periodic structure of 2.5 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.54",
+       "more repeats, a better data collection: the error of the known parameters times 0.68"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian line of one width",
+      "a pedestal 8 times wider than the curve"
+     ],
+     "chi_square_per_degree": 0.9935632136233526,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 3.997097290881515,
+       "bar": 0.0035842620566163713,
+       "coverage": 1.0,
+       "as": "width",
+       "quotable": true,
+       "theory": null
+      },
+      "pedestal 6": {
+       "value": 0.08271778898672072,
+       "bar": 0.009950822590673373,
+       "coverage": 0.9333333333333333,
+       "as": "pedestal 8",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a slow trend over the span of each curve",
+       "a periodic structure of 2.5 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.54",
+       "more repeats, a better data collection: the error of the known parameters times 0.68"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"pedestal(x)\" 3 4 6 8 12` puts its top at 8, and a finer scan about it, at -10 -4 2 8 14 20 26, at 8, and a finer scan about it, at -10 -4 2 8 14 20 26, at 8, and a finer scan about it, at -10 -4 2 8 14 20 26, at 8, and a finer scan about it, at -10 -4 2 8 14 20 26, at 8: the term file holds `term = mechanisms.pedestal(8)`",
+     "typed": "term = mechanisms.pedestal(8)",
+     "range": [
+      8.0,
+      26.0
+     ]
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "white",
+    "truth_in_words": "truth: a pedestal 6 times wider, of relative area 0.04, under a Gaussian of width 4 MHz, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian line of one width"
+     ],
+     "chi_square_per_degree": 0.1187538384658781,
+     "beyond": [
+      "where: the flanks, excess 94.7",
+      "where: the wings, excess 64.8",
+      "where: the core, excess 17.6",
+      "critical value 4.68"
+     ],
+     "parameters": {
+      "width": {
+       "value": 4.013545126605517,
+       "bar": 0.0010525836731355976,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "pedestal 6": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a slow trend over the span of each curve",
+       "a periodic structure of 2.5 cycles over the span",
+       "the shape that the residuals hold in the flanks"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.83",
+       "more repeats, a better data collection: the error of the known parameters times 0.85"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian line of one width",
+      "a pedestal 6.73 times wider than the curve"
+     ],
+     "chi_square_per_degree": 0.00012247714088117761,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 4.000545752052091,
+       "bar": 0.0012106477402825614,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "pedestal 6": {
+       "value": 0.04990937617527977,
+       "bar": 0.0022896133045029595,
+       "coverage": 0.9666666666666667,
+       "as": "pedestal 6.73",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a slow trend over the span of each curve",
+       "a periodic structure of 2.5 cycles over the span",
+       "the shape that the residuals hold in the flanks"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.83",
+       "more repeats, a better data collection: the error of the known parameters times 0.85"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"pedestal(x)\" 3 4 6 8 12` puts its top at 6.73, and a finer scan about it, at 2.62394 3.99263 5.36132 6.73 8.09868 9.46737 10.8361, at 6.73: the term file holds `term = mechanisms.pedestal(6.73)`",
+     "typed": "term = mechanisms.pedestal(6.73)",
+     "range": [
+      5.361315,
+      6.73
+     ]
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a pedestal 6 times wider, of relative area 0.04, under a Gaussian of width 4 MHz, and the noise is correlated, 0.8 from one sample to the next, which its description does not say",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian line of one width"
+     ],
+     "chi_square_per_degree": 1.0955436702044328,
+     "beyond": [
+      "where: the flanks, excess 90.7",
+      "where: the wings, excess 65.3",
+      "what: a noise correlated from sample to sample, excess 20.3",
+      "critical value 2.93"
+     ],
+     "parameters": {
+      "width": {
+       "value": 4.011642793340111,
+       "bar": 0.0010508379160490157,
+       "coverage": 0.9,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "pedestal 6": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a structure of 2 widths at +0.665 widths from the centre",
+       "a periodic structure of 2.5 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.73",
+       "a wider span, a better data collection: the error of the known parameters times 0.86"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian line of one width",
+      "a pedestal 10.1 times wider than the curve"
+     ],
+     "chi_square_per_degree": 0.9480545898369144,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 20.3",
+      "changes along: the core along pressure, excess 10.2",
+      "changes along: the flanks along pressure, excess 9.41",
+      "critical value 2.98"
+     ],
+     "parameters": {
+      "width": {
+       "value": 3.998458046397537,
+       "bar": 0.0011830443061837566,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "pedestal 6": {
+       "value": 0.14199169423952773,
+       "bar": 0.005829251791028607,
+       "coverage": 1.0,
+       "as": "pedestal 10.1",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a structure of 2 widths at +0.665 widths from the centre",
+       "a periodic structure of 2.5 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.73",
+       "a wider span, a better data collection: the error of the known parameters times 0.86"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"pedestal(x)\" 3 4 6 8 12` puts its top at 9.1, and a finer scan about it, at -2.32136 1.48576 5.29288 9.1 12.9071 16.7142 20.5214, at 10.1: the term file holds `term = mechanisms.pedestal(10.1)`",
+     "typed": "term = mechanisms.pedestal(10.1)",
+     "range": [
+      8.259903220091664,
+      12.011061403113038
+     ]
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a pedestal 6 times wider, of relative area 0.04, under a Gaussian of width 4 MHz, and the noise is correlated, 0.8 from one sample to the next, which its description does not say, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian line of one width"
+     ],
+     "chi_square_per_degree": 0.9718511596849945,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 35.8",
+      "where: the flanks, excess 18.6",
+      "where: the wings, excess 13.7",
+      "critical value 2.89"
+     ],
+     "parameters": {
+      "width": {
+       "value": 4.007866695645351,
+       "bar": 0.003142071509367843,
+       "coverage": 1.0,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "pedestal 6": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a slow trend over the span of each curve",
+       "a periodic structure of 5 cycles over the span",
+       "a periodic structure of 2.5 cycles over the span, fixed to the abscissa"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.79",
+       "pressure past its range, a better data collection: the error of the known parameters times 0.84"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian line of one width",
+      "a pedestal 56 times wider than the curve"
+     ],
+     "chi_square_per_degree": 0.9478125089533307,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 38.3",
+      "where: the asymmetry, excess 12.1",
+      "changes along: the flanks along pressure, excess 8.37",
+      "critical value 2.83"
+     ],
+     "parameters": {
+      "width": {
+       "value": 3.9930959942343947,
+       "bar": 0.00348318795394315,
+       "coverage": 1.0,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "pedestal 6": {
+       "value": 23.22659777999921,
+       "bar": 2.348400152284765,
+       "coverage": 0.9333333333333333,
+       "as": "pedestal 56",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a slow trend over the span of each curve",
+       "a periodic structure of 5 cycles over the span",
+       "a periodic structure of 2.5 cycles over the span, fixed to the abscissa"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.79",
+       "pressure past its range, a better data collection: the error of the known parameters times 0.84"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"pedestal(x)\" 3 4 6 8 12` puts its top at 12, and a finer scan about it, at 0 4 8 12 16 20 24, at 24, and a finer scan about it, at 12 16 20 24 28 32 36, at 36, and a finer scan about it, at 24 28 32 36 40 44 48, at 48, and a finer scan about it, at 36 40 44 48 52 56 60, at 56: the term file holds `term = mechanisms.pedestal(56)`",
+     "typed": "term = mechanisms.pedestal(56)",
+     "range": [
+      36.0,
+      60.0
+     ]
+    }
+   }
+  ],
+  "minutes": 13.2
+ },
+ "satellite": {
+  "field": "gas cell absorption lines with weak satellites",
+  "truth_in_words": "truth: a second component 12 MHz above, of relative area 0.08, beside a Gaussian of width 4 MHz",
+  "truth": {
+   "width": 4.0,
+   "second component at 12": 0.08
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one Gaussian line of one width"
+   ],
+   "chi_square_per_degree": 38.05058775315671,
+   "beyond": [
+    "where: the asymmetry, excess 1.35e+04",
+    "where: the wings, excess 7.62e+03",
+    "where: the flanks, excess 5.6e+03",
+    "critical value 3.46"
+   ],
+   "parameters": {
+    "width": {
+     "value": 4.116318687235775,
+     "bar": 0.0010893976487668883,
+     "coverage": 0.9666666666666667,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    },
+    "second component at 12": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a structure of 1 widths at +0.746 widths from the centre",
+     "a periodic structure of 2 cycles over the span on the right of the curves",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.67",
+     "more samples, a better data collection: the error of the known parameters times 0.75"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 1",
+   "terms": [
+    "one Gaussian line of one width",
+    "a second component 12.015 away"
+   ],
+   "chi_square_per_degree": 0.9948001092201142,
+   "beyond": [],
+   "parameters": {
+    "width": {
+     "value": 3.9988851391335505,
+     "bar": 0.0010610494620367534,
+     "coverage": 0.9666666666666667,
+     "as": "width",
+     "quotable": true,
+     "theory": null
+    },
+    "second component at 12": {
+     "value": 0.08003633754143002,
+     "bar": 0.00020596845127932378,
+     "coverage": 1.0,
+     "as": "second component at 12.015",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a structure of 1 widths at +0.746 widths from the centre",
+     "a periodic structure of 2 cycles over the span on the right of the curves",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.67",
+     "more samples, a better data collection: the error of the known parameters times 0.75"
+    ]
+   },
+   "words": "the report puts the lack of fit in the asymmetry: in a gas cell, a weak line beside each line is a second component, so scan its distance, `python -m twinfit scan DIR \"second(x)\" ...`, and write the term at the top of the scan",
+   "done": "`python -m twinfit scan DIR \"second(x)\" 6 8 10 12 14 16 18` puts its top at 11.95, and a finer scan about it, at 11.8522 11.8845 11.9167 11.949 11.9813 12.0135 12.0458, at 12.02: the term file holds `term = mechanisms.second(12.015)`",
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 1",
+   "terms": [
+    "one Gaussian line of one width",
+    "a kernel with exponential wings"
+   ],
+   "chi_square_per_degree": 28.604002255866437,
+   "beyond": [
+    "where: the asymmetry, excess 1.33e+04",
+    "where: the flanks, excess 2.07e+03",
+    "where: the wings, excess 1.31e+03",
+    "critical value 4.37"
+   ],
+   "parameters": {
+    "width": {
+     "value": 2.8430259305949286,
+     "bar": 0.0040789820833618245,
+     "coverage": 0.9333333333333333,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    },
+    "second component at 12": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a structure of 1 widths at +0.746 widths from the centre",
+     "a periodic structure of 2 cycles over the span on the right of the curves",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.67",
+     "more samples, a better data collection: the error of the known parameters times 0.75"
+    ]
+   },
+   "words": "widen the line with a kernel, as if the satellite were wings of the line",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: a second component 12 MHz above, of relative area 0.08, beside a Gaussian of width 4 MHz, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian line of one width"
+     ],
+     "chi_square_per_degree": 5.136859508846834,
+     "beyond": [
+      "where: the flanks, excess 1.33e+03",
+      "where: the asymmetry, excess 1.16e+03",
+      "where: the wings, excess 1.01e+03",
+      "critical value 2.68"
+     ],
+     "parameters": {
+      "width": {
+       "value": 4.112344841964739,
+       "bar": 0.003264363136003457,
+       "coverage": 1.0,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "second component at 12": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.745 widths from the centre",
+       "a periodic structure of 2 cycles over the span on the right of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.70",
+       "more samples, a better data collection: the error of the known parameters times 0.82"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian line of one width",
+      "a second component 12.046 away"
+     ],
+     "chi_square_per_degree": 0.9947985584063657,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 3.9966865252416333,
+       "bar": 0.003176446545079838,
+       "coverage": 1.0,
+       "as": "width",
+       "quotable": true,
+       "theory": null
+      },
+      "second component at 12": {
+       "value": 0.08010943096774704,
+       "bar": 0.0006166804275250903,
+       "coverage": 0.9666666666666667,
+       "as": "second component at 12.046",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.745 widths from the centre",
+       "a periodic structure of 2 cycles over the span on the right of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.70",
+       "more samples, a better data collection: the error of the known parameters times 0.82"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"second(x)\" 6 8 10 12 14 16 18` puts its top at 11.98, and a finer scan about it, at 11.6868 11.7835 11.8803 11.977 12.0737 12.1705 12.2672, at 12.05: the term file holds `term = mechanisms.second(12.046)`",
+     "typed": "term = mechanisms.second(12.046)",
+     "range": [
+      11.99906253404711,
+      12.092939180600892
+     ]
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "white",
+    "truth_in_words": "truth: a second component 12 MHz above, of relative area 0.08, beside a Gaussian of width 4 MHz, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian line of one width"
+     ],
+     "chi_square_per_degree": 36.944737374086635,
+     "beyond": [
+      "where: the asymmetry, excess 1.41e+04",
+      "where: the wings, excess 7.76e+03",
+      "where: the flanks, excess 7.71e+03",
+      "critical value 3.49"
+     ],
+     "parameters": {
+      "width": {
+       "value": 4.118304227664291,
+       "bar": 0.0010900348219800942,
+       "coverage": 1.0,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "second component at 12": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.746 widths from the centre",
+       "a periodic structure of 2 cycles over the span on the right of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.67",
+       "a wider span, a better data collection: the error of the known parameters times 0.71"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian line of one width",
+      "a second component 12 away"
+     ],
+     "chi_square_per_degree": 1.4552151807149629e-08,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 4.000000109366003,
+       "bar": 0.0010621627564079655,
+       "coverage": 1.0,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "second component at 12": {
+       "value": 0.08000000768299151,
+       "bar": 0.00020617086619924995,
+       "coverage": 1.0,
+       "as": "second component at 12",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.746 widths from the centre",
+       "a periodic structure of 2 cycles over the span on the right of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.67",
+       "a wider span, a better data collection: the error of the known parameters times 0.71"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"second(x)\" 6 8 10 12 14 16 18` puts its top at 11.94, and a finer scan about it, at 11.8382 11.8705 11.9027 11.935 11.9673 11.9995 12.0318, at 12: the term file holds `term = mechanisms.second(12)`",
+     "typed": "term = mechanisms.second(12)",
+     "range": [
+      11.984274901011299,
+      12.015693873975783
+     ]
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a second component 12 MHz above, of relative area 0.08, beside a Gaussian of width 4 MHz, and the noise is correlated, 0.8 from one sample to the next, which its description does not say",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian line of one width"
+     ],
+     "chi_square_per_degree": 38.13242708639344,
+     "beyond": [
+      "where: the asymmetry, excess 1.38e+04",
+      "where: the flanks, excess 1.13e+04",
+      "where: the wings, excess 7.4e+03",
+      "critical value 4.06"
+     ],
+     "parameters": {
+      "width": {
+       "value": 4.112016625084542,
+       "bar": 0.0010880192276966636,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "second component at 12": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.745 widths from the centre",
+       "a periodic structure of 2 cycles over the span on the right of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.61",
+       "more samples, a better data collection: the error of the known parameters times 0.74"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian line of one width",
+      "a second component 12.045 away"
+     ],
+     "chi_square_per_degree": 0.9388894437502948,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 27.5",
+      "changes along: the core along pressure, excess 8.35",
+      "changes along: the asymmetry along pressure, excess 7.43",
+      "critical value 4.79"
+     ],
+     "parameters": {
+      "width": {
+       "value": 3.996524701771629,
+       "bar": 0.0010588158692034784,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "second component at 12": {
+       "value": 0.08001540297166013,
+       "bar": 0.00020556377620244498,
+       "coverage": 0.9666666666666667,
+       "as": "second component at 12.045",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.745 widths from the centre",
+       "a periodic structure of 2 cycles over the span on the right of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.61",
+       "more samples, a better data collection: the error of the known parameters times 0.74"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"second(x)\" 6 8 10 12 14 16 18` puts its top at 11.98, and a finer scan about it, at 11.8791 11.9114 11.9437 11.976 12.0083 12.0406 12.0729, at 12.04: the term file holds `term = mechanisms.second(12.045)`",
+     "typed": "term = mechanisms.second(12.045)",
+     "range": [
+      12.029341626958772,
+      12.060734149904416
+     ]
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a second component 12 MHz above, of relative area 0.08, beside a Gaussian of width 4 MHz, and the noise is correlated, 0.8 from one sample to the next, which its description does not say, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian line of one width"
+     ],
+     "chi_square_per_degree": 5.128317605121958,
+     "beyond": [
+      "where: the wings, excess 1.64e+03",
+      "where: the asymmetry, excess 1.55e+03",
+      "where: the flanks, excess 474",
+      "critical value 3.79"
+     ],
+     "parameters": {
+      "width": {
+       "value": 4.099438531779833,
+       "bar": 0.003251926716880436,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "second component at 12": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.7 widths from the centre",
+       "a periodic structure of 2 cycles over the span on the right of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.59",
+       "more repeats, a better data collection: the error of the known parameters times 0.63"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian line of one width",
+      "a second component 12.136 away"
+     ],
+     "chi_square_per_degree": 0.9388427975718596,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 20.3",
+      "changes along: the asymmetry along pressure, excess 6.52",
+      "changes along: the flanks along pressure, excess 5.85",
+      "critical value 4.3"
+     ],
+     "parameters": {
+      "width": {
+       "value": 3.9895394657078955,
+       "bar": 0.0031567227746065055,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "second component at 12": {
+       "value": 0.08007356768614218,
+       "bar": 0.0006131606070530329,
+       "coverage": 0.9666666666666667,
+       "as": "second component at 12.136",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.7 widths from the centre",
+       "a periodic structure of 2 cycles over the span on the right of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.59",
+       "more repeats, a better data collection: the error of the known parameters times 0.63"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"second(x)\" 6 8 10 12 14 16 18` puts its top at 12.06, and a finer scan about it, at 11.7677 11.8648 11.9619 12.059 12.1561 12.2532 12.3503, at 12.14: the term file holds `term = mechanisms.second(12.136)`",
+     "typed": "term = mechanisms.second(12.136)",
+     "range": [
+      12.088804350911795,
+      12.182601070200194
+     ]
+    }
+   }
+  ],
+  "minutes": 16.9
+ },
+ "saturation": {
+  "field": "laser-driven resonance fluorescence at five powers",
+  "truth_in_words": "truth: full width 1.0 MHz times the root of 1 + P / 50 mW, the broadening by saturation, and height 1.5 P / (P + 50 mW), place 0.3 MHz in every curve, background 0.05, three glitches of +0.08 in the curve at 40 mW, at -9.3, 2.1 and 7.7 MHz, noise 0.004",
+  "truth": {
+   "width at no power": 1.0,
+   "saturation power": 50.0
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line of one width"
+   ],
+   "chi_square_per_degree": 12.573190730861597,
+   "beyond": [
+    "changes along: the core along power, excess 1.29e+04",
+    "changes along: the flanks along power, excess 8.45e+03",
+    "where: the core, excess 4.24e+03",
+    "critical value 2.58"
+   ],
+   "parameters": {
+    "width at no power": null,
+    "saturation power": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the core",
+     "the shape that the residuals hold in the flanks, changing along power",
+     "the shape that the residuals hold in the core, changing along power"
+    ],
+    "experiment": [
+     "more samples, a better data collection: the error of the known parameters times 0.43",
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.76"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line whose width saturates with the power"
+   ],
+   "chi_square_per_degree": 1.150334690642585,
+   "beyond": [
+    "what: glitches, excess 94.7",
+    "critical value 3.06"
+   ],
+   "parameters": {
+    "width at no power": {
+     "value": 0.9969191258779023,
+     "bar": 0.0028471801930770356,
+     "coverage": 0.8666666666666667,
+     "as": "width at no power",
+     "quotable": false,
+     "theory": null
+    },
+    "saturation power": {
+     "value": 49.35639854056187,
+     "bar": 0.42211856214948523,
+     "coverage": 0.9333333333333333,
+     "as": "saturation power",
+     "quotable": false,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the wings",
+     "the shape that the residuals hold in the flanks",
+     "the shape that the residuals hold in the core, changing along power"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.53",
+     "more samples, a better data collection: the error of the known parameters times 0.59"
+    ]
+   },
+   "words": "write the relation that the physics gives, the width saturating with the power, as shared parameters that read the power, in model.py",
+   "done": null,
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 1",
+   "terms": [
+    "one Lorentzian line of one width",
+    "width changes along power"
+   ],
+   "chi_square_per_degree": 1.2170839749490123,
+   "beyond": [
+    "what: glitches, excess 94.6",
+    "changes along: the core along power, excess 25.4",
+    "where: the flanks, excess 8.96",
+    "critical value 3.56"
+   ],
+   "parameters": {
+    "width at no power": null,
+    "saturation power": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the core",
+     "the shape that the residuals hold in the flanks, changing along power",
+     "the shape that the residuals hold in the core, changing along power"
+    ],
+    "experiment": [
+     "more samples, a better data collection: the error of the known parameters times 0.43",
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.76"
+    ]
+   },
+   "words": "a width that grows in proportion to the power, the generic term where the physics gives a relation",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: full width 1.0 MHz times the root of 1 + P / 50 mW, the broadening by saturation, and height 1.5 P / (P + 50 mW), place 0.3 MHz in every curve, background 0.05, three glitches of +0.08 in the curve at 40 mW, at -9.3, 2.1 and 7.7 MHz, noise 0.004, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one width"
+     ],
+     "chi_square_per_degree": 2.3084432101808208,
+     "beyond": [
+      "changes along: the core along power, excess 1.78e+03",
+      "changes along: the flanks along power, excess 1.01e+03",
+      "where: the core, excess 552",
+      "critical value 3.28"
+     ],
+     "parameters": {
+      "width at no power": null,
+      "saturation power": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the flanks, changing along power",
+       "the shape that the residuals hold in the core, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.54",
+       "more repeats, a better data collection: the error of the known parameters times 0.73"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line whose width saturates with the power"
+     ],
+     "chi_square_per_degree": 1.008477834779784,
+     "beyond": [
+      "what: glitches, excess 9.39",
+      "critical value 4.23"
+     ],
+     "parameters": {
+      "width at no power": {
+       "value": 0.9894161034871239,
+       "bar": 0.00858428227941101,
+       "coverage": 1.0,
+       "as": "width at no power",
+       "quotable": false,
+       "theory": null
+      },
+      "saturation power": {
+       "value": 47.92920334241124,
+       "bar": 1.2345043327493868,
+       "coverage": 1.0,
+       "as": "saturation power",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the asymmetry",
+       "the shape that the residuals hold in the flanks"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "power past its range, a better data collection: the error of the known parameters times 0.77",
+       "more repeats, a better data collection: the error of the known parameters times 0.78"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "white",
+    "truth_in_words": "truth: full width 1.0 MHz times the root of 1 + P / 50 mW, the broadening by saturation, and height 1.5 P / (P + 50 mW), place 0.3 MHz in every curve, background 0.05, three glitches of +0.08 in the curve at 40 mW, at -9.3, 2.1 and 7.7 MHz, noise 0.004, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one width"
+     ],
+     "chi_square_per_degree": 11.44475868282106,
+     "beyond": [
+      "changes along: the core along power, excess 1.13e+04",
+      "changes along: the flanks along power, excess 7.8e+03",
+      "where: the core, excess 5.36e+03",
+      "critical value 3.85"
+     ],
+     "parameters": {
+      "width at no power": null,
+      "saturation power": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at +0.104 widths from the centre",
+       "the shape that the residuals hold in the flanks, changing along power",
+       "the shape that the residuals hold in the core, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.85",
+       "more samples, a better data collection: the error of the known parameters times 0.89"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line whose width saturates with the power"
+     ],
+     "chi_square_per_degree": 0.15990843302165844,
+     "beyond": [
+      "what: glitches, excess 45.5",
+      "critical value 3.38"
+     ],
+     "parameters": {
+      "width at no power": {
+       "value": 1.0006681545605416,
+       "bar": 0.0028401040210968118,
+       "coverage": 0.9333333333333333,
+       "as": "width at no power",
+       "quotable": false,
+       "theory": null
+      },
+      "saturation power": {
+       "value": 50.08836798875569,
+       "bar": 0.4275954515594705,
+       "coverage": 0.9666666666666667,
+       "as": "saturation power",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the core",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "power past its range, a better data collection: the error of the known parameters times 0.87",
+       "more repeats, a better data collection: the error of the known parameters times 0.89"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: full width 1.0 MHz times the root of 1 + P / 50 mW, the broadening by saturation, and height 1.5 P / (P + 50 mW), place 0.3 MHz in every curve, background 0.05, three glitches of +0.08 in the curve at 40 mW, at -9.3, 2.1 and 7.7 MHz, noise 0.004, and the noise is correlated, 0.8 from one sample to the next, which its description does not say",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one width"
+     ],
+     "chi_square_per_degree": 12.877602009393698,
+     "beyond": [
+      "changes along: the core along power, excess 1.3e+04",
+      "changes along: the flanks along power, excess 9.16e+03",
+      "where: the flanks, excess 3.17e+03",
+      "critical value 3.52"
+     ],
+     "parameters": {
+      "width at no power": null,
+      "saturation power": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "the shape that the residuals hold in the flanks, changing along power",
+       "the shape that the residuals hold in the core, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.81",
+       "more samples, a better data collection: the error of the known parameters times 0.86"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line whose width saturates with the power"
+     ],
+     "chi_square_per_degree": 1.1557637806368932,
+     "beyond": [
+      "what: glitches, excess 73",
+      "what: a noise correlated from sample to sample, excess 35.3",
+      "where: the asymmetry, excess 10.2",
+      "critical value 4.26"
+     ],
+     "parameters": {
+      "width at no power": {
+       "value": 0.9892203733860219,
+       "bar": 0.0028612284050711194,
+       "coverage": 0.9666666666666667,
+       "as": "width at no power",
+       "quotable": false,
+       "theory": null
+      },
+      "saturation power": {
+       "value": 47.91994071551568,
+       "bar": 0.4114588334314077,
+       "coverage": 0.9666666666666667,
+       "as": "saturation power",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a periodic structure of 10.5 cycles over the span",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.61",
+       "more samples, a better data collection: the error of the known parameters times 0.76"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: full width 1.0 MHz times the root of 1 + P / 50 mW, the broadening by saturation, and height 1.5 P / (P + 50 mW), place 0.3 MHz in every curve, background 0.05, three glitches of +0.08 in the curve at 40 mW, at -9.3, 2.1 and 7.7 MHz, noise 0.004, and the noise is correlated, 0.8 from one sample to the next, which its description does not say, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one width"
+     ],
+     "chi_square_per_degree": 2.4076348532946446,
+     "beyond": [
+      "changes along: the core along power, excess 2.17e+03",
+      "changes along: the flanks along power, excess 1.5e+03",
+      "where: the core, excess 755",
+      "critical value 3.21"
+     ],
+     "parameters": {
+      "width at no power": null,
+      "saturation power": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the flanks, changing along power",
+       "the shape that the residuals hold in the core, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "power past its range, a better data collection: the error of the known parameters times 0.73",
+       "more samples, a better data collection: the error of the known parameters times 0.78"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line whose width saturates with the power"
+     ],
+     "chi_square_per_degree": 1.0062186197995704,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 48.4",
+      "where: the asymmetry, excess 9.54",
+      "what: glitches, excess 8.21",
+      "critical value 3.49"
+     ],
+     "parameters": {
+      "width at no power": {
+       "value": 0.9662707821114378,
+       "bar": 0.008713365198040996,
+       "coverage": 0.9666666666666667,
+       "as": "width at no power",
+       "quotable": false,
+       "theory": null
+      },
+      "saturation power": {
+       "value": 43.893202720944785,
+       "bar": 1.14596766789324,
+       "coverage": 0.9666666666666667,
+       "as": "saturation power",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a periodic structure of 10.5 cycles over the span",
+       "a structure of 1 widths at +2.22 widths from the centre"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.57",
+       "more samples, a better data collection: the error of the known parameters times 0.81"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   }
+  ],
+  "minutes": 20.5
+ },
+ "filter": {
+  "field": "absorption dips behind a detector's low-pass filter",
+  "truth_in_words": "truth: the model is whole, width 1.2 pm, and the noise is correlated from sample to sample, 0.8 from one to the next, of standard deviation 0.002 as stated",
+  "truth": {
+   "width": 1.2
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one Gaussian dip of one width"
+   ],
+   "chi_square_per_degree": 1.0284791531682926,
+   "beyond": [
+    "what: a noise correlated from sample to sample, excess 42.1",
+    "where: the flanks, excess 12.8",
+    "where: the wings, excess 12.2",
+    "critical value 3.2"
+   ],
+   "parameters": {
+    "width": {
+     "value": 1.2002434021372,
+     "bar": 0.0003301284075787662,
+     "coverage": 0.9666666666666667,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the flanks",
+     "a periodic structure of 21 cycles over the span, fixed to the abscissa",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more samples, a better data collection: the error of the known parameters times 0.53",
+     "more repeats, a better data collection: the error of the known parameters times 0.58"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 0",
+   "terms": [
+    "one Gaussian dip of one width"
+   ],
+   "chi_square_per_degree": 1.0512000729223963,
+   "beyond": [],
+   "parameters": {
+    "width": {
+     "value": 1.200688466098964,
+     "bar": 0.001278708323108136,
+     "coverage": 0.9666666666666667,
+     "as": "width",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a periodic structure of 22.5 cycles over the span",
+     "the shape that the residuals hold in the asymmetry, changing along temperature",
+     "the shape that the residuals hold in the core, changing along temperature"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.67",
+     "temperature past its range, a better data collection: the error of the known parameters times 0.75"
+    ]
+   },
+   "words": "read the correlated noise as noise: keep one sample in every few with `python -m twinfit thin DIR N`, at the span that the report gives, and run the refinement procedure on the copy",
+   "done": "`python -m twinfit thin DIR 15` writes 3 copies, and the refinement procedure runs on the first, do_thin_15_0",
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 0",
+   "terms": [
+    "one Gaussian dip of one width"
+   ],
+   "chi_square_per_degree": 1.0284791531682926,
+   "beyond": [
+    "what: a noise correlated from sample to sample, excess 42.1",
+    "where: the flanks, excess 12.8",
+    "where: the wings, excess 12.2",
+    "critical value 3.2"
+   ],
+   "parameters": {
+    "width": {
+     "value": 1.2002434021372,
+     "bar": 0.0003301284075787662,
+     "coverage": 0.9666666666666667,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    }
+   },
+   "refused": [
+    "a pedestal 6 times wider than the curve"
+   ],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the flanks",
+     "a periodic structure of 21 cycles over the span, fixed to the abscissa",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more samples, a better data collection: the error of the known parameters times 0.53",
+     "more repeats, a better data collection: the error of the known parameters times 0.58"
+    ]
+   },
+   "words": "hold the correlation with a term of the curve, a pedestal",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: the model is whole, width 1.2 pm, and the noise is correlated from sample to sample, 0.8 from one to the next, of standard deviation 0.002 as stated, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian dip of one width"
+     ],
+     "chi_square_per_degree": 1.0284786016394296,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 55.4",
+      "where: the flanks, excess 15.5",
+      "where: the wings, excess 11.4",
+      "critical value 2.8"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.2007417162800946,
+       "bar": 0.000991204025992365,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a periodic structure of 21 cycles over the span",
+       "a structure of 1 widths at -0.561 widths from the centre"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.58",
+       "more repeats, a better data collection: the error of the known parameters times 0.67"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian dip of one width"
+     ],
+     "chi_square_per_degree": 1.0511672217012034,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.2020800187114424,
+       "bar": 0.003843476361728223,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 22.5 cycles over the span",
+       "the shape that the residuals hold in the asymmetry, changing along temperature",
+       "the shape that the residuals hold in the core, changing along temperature"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.67",
+       "more samples, a better data collection: the error of the known parameters times 0.81"
+      ]
+     },
+     "done": "`python -m twinfit thin DIR 15` writes 3 copies, and the refinement procedure runs on the first, do_thin_15_0",
+     "typed": "python -m twinfit thin DIR 15",
+     "range": null
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: the model is whole, width 1.2 pm, and the noise is correlated from sample to sample, 0.8 from one to the next, of standard deviation 0.002 as stated, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian dip of one width"
+     ],
+     "chi_square_per_degree": 1.3798793512569579e-08,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.2000000906434545,
+       "bar": 0.0003299925373862974,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the wings, changing along temperature"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.56",
+       "temperature past its range, a better data collection: the error of the known parameters times 0.61"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian dip of one width"
+     ],
+     "chi_square_per_degree": 1.3847436954797544e-08,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.200000169647454,
+       "bar": 0.0012774898160236418,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "the shape that the residuals hold in the wings, changing along temperature",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.67",
+       "a wider span, a better data collection: the error of the known parameters times 0.77"
+      ]
+     },
+     "done": "`python -m twinfit thin DIR 15` writes 3 copies, and the refinement procedure runs on the first, do_thin_15_0",
+     "typed": "python -m twinfit thin DIR 15",
+     "range": null
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "white",
+    "truth_in_words": "truth: the model is whole, width 1.2 pm, and the noise is white: nothing is missing",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian dip of one width"
+     ],
+     "chi_square_per_degree": 1.0081123082535652,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.2000694095098972,
+       "bar": 0.0003300358232898151,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the core, changing along temperature"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.69",
+       "temperature past its range, a better data collection: the error of the known parameters times 0.82"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian dip of one width"
+     ],
+     "chi_square_per_degree": 1.0505698982006835,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.200044509986036,
+       "bar": 0.0012791419947382479,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "the shape that the residuals hold in the asymmetry, changing along temperature",
+       "the shape that the residuals hold in the core, changing along temperature"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.67",
+       "more samples, a better data collection: the error of the known parameters times 0.73"
+      ]
+     },
+     "done": "`python -m twinfit thin DIR 15` writes 3 copies, and the refinement procedure runs on the first, do_thin_15_0",
+     "typed": "python -m twinfit thin DIR 15",
+     "range": null
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: the model is whole, width 1.2 pm, and the noise is white: nothing is missing, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian dip of one width"
+     ],
+     "chi_square_per_degree": 1.008110113952759,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.2002094616354892,
+       "bar": 0.0009903675268646695,
+       "coverage": 1.0,
+       "as": "width",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the core, changing along temperature"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.57"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian dip of one width"
+     ],
+     "chi_square_per_degree": 1.0505257954461802,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.2001116120671969,
+       "bar": 0.0038472727176737777,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry, changing along temperature",
+       "the shape that the residuals hold in the wings, changing along temperature",
+       "the shape that the residuals hold in the core, changing along temperature"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.55",
+       "more samples, a better data collection: the error of the known parameters times 0.66"
+      ]
+     },
+     "done": "`python -m twinfit thin DIR 15` writes 3 copies, and the refinement procedure runs on the first, do_thin_15_0",
+     "typed": "python -m twinfit thin DIR 15",
+     "range": null
+    }
+   }
+  ],
+  "minutes": 10.3
+ },
+ "fano": {
+  "field": "photoionization across an autoionizing resonance at four pressures",
+  "truth_in_words": "truth: a Fano profile, q = 3 and half width 2 meV at every pressure, its top near one, and the first model is a Lorentzian, which lacks the interference",
+  "truth": {
+   "half_width": 2.0,
+   "q": 3.0
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line of one half width"
+   ],
+   "chi_square_per_degree": 475.3753212667952,
+   "beyond": [
+    "where: the asymmetry, excess 4.4e+05",
+    "changes along: the asymmetry along pressure, excess 5.92e+04",
+    "where: the core, excess 1.78e+04",
+    "critical value 3.87"
+   ],
+   "parameters": {
+    "half_width": {
+     "value": 2.2253783681726356,
+     "bar": 0.0010827704052819651,
+     "coverage": 0.9666666666666667,
+     "as": "half_width",
+     "quotable": false,
+     "theory": null
+    },
+    "q": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the asymmetry",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+     "a slow trend over the span of each curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.73",
+     "more samples, a better data collection: the error of the known parameters times 0.76"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 0",
+   "terms": [
+    "one Fano profile"
+   ],
+   "chi_square_per_degree": 1.000504324726998,
+   "beyond": [],
+   "parameters": {
+    "half_width": {
+     "value": 1.999662022428032,
+     "bar": 0.0008827433320122192,
+     "coverage": 0.9666666666666667,
+     "as": "half_width",
+     "quotable": true,
+     "theory": null
+    },
+    "q": {
+     "value": 2.9970558987261025,
+     "bar": 0.00168873446976191,
+     "coverage": 0.9,
+     "as": "q",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the asymmetry",
+     "a periodic structure of 386.5 cycles over the span",
+     "a slow trend over the span of each curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.65",
+     "more samples, a better data collection: the error of the known parameters times 0.80"
+    ]
+   },
+   "words": "the asymmetry is the line's own shape, which no term of the package holds: write the profile that the physics gives, a Fano profile, as the model",
+   "done": null,
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line of one half width"
+   ],
+   "chi_square_per_degree": 475.3753212667952,
+   "beyond": [
+    "where: the asymmetry, excess 4.4e+05",
+    "changes along: the asymmetry along pressure, excess 5.92e+04",
+    "where: the core, excess 1.78e+04",
+    "critical value 3.87"
+   ],
+   "parameters": {
+    "half_width": {
+     "value": 2.2253783681726356,
+     "bar": 0.0010827704052819651,
+     "coverage": 0.9666666666666667,
+     "as": "half_width",
+     "quotable": false,
+     "theory": null
+    },
+    "q": null
+   },
+   "refused": [
+    "a tail on the upper side, 2 times wider"
+   ],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the asymmetry",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+     "a slow trend over the span of each curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.73",
+     "more samples, a better data collection: the error of the known parameters times 0.76"
+    ]
+   },
+   "words": "a tail on one side, the generic term of an asymmetry",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: a Fano profile, q = 3 and half width 2 meV at every pressure, its top near one, and the first model is a Lorentzian, which lacks the interference, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 53.82065511736801,
+     "beyond": [
+      "where: the asymmetry, excess 7.84e+04",
+      "changes along: the asymmetry along pressure, excess 5.07e+03",
+      "where: the core, excess 1.7e+03",
+      "critical value 3.3"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 2.2254024239578194,
+       "bar": 0.0032505507750389654,
+       "coverage": 1.0,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      },
+      "q": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.58",
+       "a wider span, a better data collection: the error of the known parameters times 0.64"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Fano profile"
+     ],
+     "chi_square_per_degree": 1.0005039326923595,
+     "beyond": [],
+     "parameters": {
+      "half_width": {
+       "value": 1.9989846981939146,
+       "bar": 0.002648291516878386,
+       "coverage": 1.0,
+       "as": "half_width",
+       "quotable": true,
+       "theory": null
+      },
+      "q": {
+       "value": 2.991188230147477,
+       "bar": 0.005051460676216898,
+       "coverage": 0.9333333333333333,
+       "as": "q",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a structure of 0.5 widths at -3.74 widths from the centre",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.71",
+       "more samples, a better data collection: the error of the known parameters times 0.72"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "white",
+    "truth_in_words": "truth: a Fano profile, q = 3 and half width 2 meV at every pressure, its top near one, and the first model is a Lorentzian, which lacks the interference, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 473.8692020781181,
+     "beyond": [
+      "where: the asymmetry, excess 4.7e+05",
+      "changes along: the asymmetry along pressure, excess 2.72e+04",
+      "where: the core, excess 1.84e+04",
+      "critical value 3.12"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 2.22536650144447,
+       "bar": 0.0010823963190453722,
+       "coverage": 0.9333333333333333,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      },
+      "q": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.54",
+       "more samples, a better data collection: the error of the known parameters times 0.70"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Fano profile"
+     ],
+     "chi_square_per_degree": 5.204239605974626e-09,
+     "beyond": [],
+     "parameters": {
+      "half_width": {
+       "value": 2.0000000011817454,
+       "bar": 0.0008827321519894194,
+       "coverage": 0.9,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      },
+      "q": {
+       "value": 2.9999999044833126,
+       "bar": 0.0016912023534907802,
+       "coverage": 0.9333333333333333,
+       "as": "q",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "the shape that the residuals hold in the core, changing along pressure"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.55",
+       "more samples, a better data collection: the error of the known parameters times 0.67"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a Fano profile, q = 3 and half width 2 meV at every pressure, its top near one, and the first model is a Lorentzian, which lacks the interference, and the noise is correlated, 0.8 from one sample to the next, which its description does not say",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 476.42269459797166,
+     "beyond": [
+      "where: the asymmetry, excess 5.95e+05",
+      "changes along: the asymmetry along pressure, excess 4.32e+04",
+      "where: the core, excess 1.96e+04",
+      "critical value 3.9"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 2.225224968504545,
+       "bar": 0.0010834274023670087,
+       "coverage": 1.0,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      },
+      "q": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.66",
+       "more repeats, a better data collection: the error of the known parameters times 0.72"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Fano profile"
+     ],
+     "chi_square_per_degree": 1.000138298070619,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 93.1",
+      "where: the asymmetry, excess 10.7",
+      "changes along: the asymmetry along pressure, excess 6.73",
+      "critical value 4.85"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 1.9986950017102998,
+       "bar": 0.0008826250300596215,
+       "coverage": 0.9333333333333333,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      },
+      "q": {
+       "value": 2.9911184143731115,
+       "bar": 0.0016837118664552214,
+       "coverage": 1.0,
+       "as": "q",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a structure of 0.5 widths at -3.74 widths from the centre",
+       "a periodic structure of 8.5 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.67",
+       "more samples, a better data collection: the error of the known parameters times 0.71"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a Fano profile, q = 3 and half width 2 meV at every pressure, its top near one, and the first model is a Lorentzian, which lacks the interference, and the noise is correlated, 0.8 from one sample to the next, which its description does not say, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 54.16598904763496,
+     "beyond": [
+      "where: the asymmetry, excess 5.42e+04",
+      "changes along: the asymmetry along pressure, excess 4.55e+03",
+      "where: the core, excess 1.58e+03",
+      "critical value 3.3"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 2.2249488866235723,
+       "bar": 0.003256431407556218,
+       "coverage": 1.0,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      },
+      "q": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "more samples, a better data collection: the error of the known parameters times 0.48",
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.57"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Fano profile"
+     ],
+     "chi_square_per_degree": 1.000169093118962,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 55",
+      "where: the asymmetry, excess 10.7",
+      "changes along: the flanks along pressure, excess 7.7",
+      "critical value 3.61"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 1.9960737294256854,
+       "bar": 0.0026471847836334267,
+       "coverage": 0.9333333333333333,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      },
+      "q": {
+       "value": 2.9735478068917978,
+       "bar": 0.00500680636371125,
+       "coverage": 0.8333333333333334,
+       "as": "q",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 0.5 widths at -3.73 widths from the centre",
+       "a periodic structure of 8.5 cycles over the span",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.57",
+       "more repeats, a better data collection: the error of the known parameters times 0.58"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   }
+  ],
+  "minutes": 20.3
+ },
+ "counts": {
+  "field": "emission-line photon counts at four pump powers",
+  "truth_in_words": "truth: the model is whole, half width 1.5 GHz, and the noise is that of a counter, the root of the counts, 6.3 on the background and 40 at the top of the strongest line",
+  "truth": {
+   "half_width": 1.5
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line of one half width"
+   ],
+   "chi_square_per_degree": 4.508931441941741,
+   "beyond": [
+    "what: a noise that grows with the signal, excess 298",
+    "what: glitches, excess 75.1",
+    "changes along: the core along power, excess 21.7",
+    "critical value 4.24"
+   ],
+   "parameters": {
+    "half_width": {
+     "value": 1.5017944940725318,
+     "bar": 0.0009442360198984045,
+     "coverage": 0.8333333333333334,
+     "as": "half_width",
+     "quotable": false,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a periodic structure of 318.5 cycles over the span, fixed to the abscissa",
+     "a periodic structure of 272.5 cycles over the span",
+     "the shape that the residuals hold in the core, changing along power"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.76",
+     "more samples, a better data collection: the error of the known parameters times 0.78"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line of one half width"
+   ],
+   "chi_square_per_degree": 0.9841459613623257,
+   "beyond": [],
+   "parameters": {
+    "half_width": {
+     "value": 1.5008872559893176,
+     "bar": 0.0032013104586567503,
+     "coverage": 0.9333333333333333,
+     "as": "half_width",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a periodic structure of 246.5 cycles over the span, fixed to the abscissa",
+     "a structure of 0.25 widths at -4.73 widths from the centre",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more samples, a better data collection: the error of the known parameters times 0.61",
+     "more repeats, a better data collection: the error of the known parameters times 0.65"
+    ]
+   },
+   "words": "give each sample the noise of a counter, the root of the fitted counts, with `python -m twinfit counts DIR`, and run the refinement procedure on the copy",
+   "done": "`python -m twinfit counts DIR` writes the copy, and the refinement procedure runs on it",
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line of one half width"
+   ],
+   "chi_square_per_degree": 4.508931441941741,
+   "beyond": [
+    "what: a noise that grows with the signal, excess 298",
+    "what: glitches, excess 75.1",
+    "changes along: the core along power, excess 21.7",
+    "critical value 4.24"
+   ],
+   "parameters": {
+    "half_width": {
+     "value": 1.5017944940725318,
+     "bar": 0.0009442360198984045,
+     "coverage": 0.8333333333333334,
+     "as": "half_width",
+     "quotable": false,
+     "theory": null
+    }
+   },
+   "refused": [
+    "a pedestal 6 times wider than the curve"
+   ],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a periodic structure of 318.5 cycles over the span, fixed to the abscissa",
+     "a periodic structure of 272.5 cycles over the span",
+     "the shape that the residuals hold in the core, changing along power"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.76",
+     "more samples, a better data collection: the error of the known parameters times 0.78"
+    ]
+   },
+   "words": "hold the lack of fit at the top of the lines with a term of the curve, a pedestal",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "counts",
+    "truth_in_words": "truth: the model is whole, half width 1.5 GHz, and the noise is that of a counter, the root of the counts, 6.3 on the background and 40 at the top of the strongest line, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 4.628790991191459,
+     "beyond": [
+      "what: glitches, excess 179",
+      "what: a noise that grows with the signal, excess 173",
+      "changes along: the core along power, excess 8.1",
+      "critical value 3.23"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 1.4903005498738284,
+       "bar": 0.0027932180040868703,
+       "coverage": 0.9666666666666667,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 321 cycles over the span",
+       "a periodic structure of 369 cycles over the span, fixed to the abscissa",
+       "a structure of 0.25 widths at +1.22 widths from the centre"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "a wider span, a better data collection: the error of the known parameters times 0.69",
+       "power past its range, a better data collection: the error of the known parameters times 0.73"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 8.852823915289727,
+     "beyond": [
+      "what: glitches, excess 42.6",
+      "where: the asymmetry, excess 13.2",
+      "changes along: the core along power, excess 10",
+      "critical value 3.73"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 1.5029732179013502,
+       "bar": 0.0031974573971044165,
+       "coverage": 0.9666666666666667,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 0.25 widths at +1.24 widths from the centre",
+       "a periodic structure of 299 cycles over the span, fixed to the abscissa",
+       "a periodic structure of 299 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.51",
+       "power past its range, a better data collection: the error of the known parameters times 0.65"
+      ]
+     },
+     "done": "`python -m twinfit counts DIR` writes the copy, and the refinement procedure runs on it",
+     "typed": "python -m twinfit counts DIR",
+     "range": null
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "counts",
+    "truth_in_words": "truth: the model is whole, half width 1.5 GHz, and the noise is that of a counter, the root of the counts, 6.3 on the background and 40 at the top of the strongest line, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 7.811664478093514e-09,
+     "beyond": [],
+     "parameters": {
+      "half_width": {
+       "value": 1.4999999802541921,
+       "bar": 0.000942755617230275,
+       "coverage": 1.0,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core, changing along power",
+       "the shape that the residuals hold in the flanks, changing along power",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "power past its range, a better data collection: the error of the known parameters times 0.75",
+       "more repeats, a better data collection: the error of the known parameters times 0.77"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 3.8021927668151677e-10,
+     "beyond": [],
+     "parameters": {
+      "half_width": {
+       "value": 1.5000001518081754,
+       "bar": 0.0032000912794849126,
+       "coverage": 0.9666666666666667,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the wings, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.74",
+       "power past its range, a better data collection: the error of the known parameters times 0.84"
+      ]
+     },
+     "done": "`python -m twinfit counts DIR` writes the copy, and the refinement procedure runs on it",
+     "typed": "python -m twinfit counts DIR",
+     "range": null
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "white",
+    "truth_in_words": "truth: the model is whole, half width 1.5 GHz, and the noise white, 6.3 at every sample as stated: nothing is missing",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 0.9612623843569595,
+     "beyond": [],
+     "parameters": {
+      "half_width": {
+       "value": 1.5019204314509726,
+       "bar": 0.0009436818164372971,
+       "coverage": 1.0,
+       "as": "half_width",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the asymmetry",
+       "the shape that the residuals hold in the core, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.62",
+       "more repeats, a better data collection: the error of the known parameters times 0.67"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 0.4580814834206743,
+     "beyond": [
+      "what: a noise that grows with the signal, excess 9.7",
+      "critical value 3.42"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 1.5007530461990017,
+       "bar": 0.0032002586488731983,
+       "coverage": 0.9666666666666667,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "a periodic structure of 63.5 cycles over the span on the left of the curves",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.58",
+       "more repeats, a better data collection: the error of the known parameters times 0.69"
+      ]
+     },
+     "done": "`python -m twinfit counts DIR` writes the copy, and the refinement procedure runs on it",
+     "typed": "python -m twinfit counts DIR",
+     "range": null
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: the model is whole, half width 1.5 GHz, and the noise white, 6.3 at every sample as stated: nothing is missing, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 0.9612668151039743,
+     "beyond": [],
+     "parameters": {
+      "half_width": {
+       "value": 1.5057388263862514,
+       "bar": 0.0028365455608419504,
+       "coverage": 0.9666666666666667,
+       "as": "half_width",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "the shape that the residuals hold in the core, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.59",
+       "more samples, a better data collection: the error of the known parameters times 0.74"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one half width"
+     ],
+     "chi_square_per_degree": 4.127429838867608,
+     "beyond": [
+      "what: a noise that grows with the signal, excess 73.6",
+      "what: glitches, excess 21",
+      "where: the wings, excess 5.32",
+      "critical value 3.81"
+     ],
+     "parameters": {
+      "half_width": {
+       "value": 1.5022557308342381,
+       "bar": 0.0032005687094382967,
+       "coverage": 0.9666666666666667,
+       "as": "half_width",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 254 cycles over the span",
+       "a periodic structure of 348 cycles over the span, fixed to the abscissa",
+       "a structure of 2 widths at -1.22 widths from the centre"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.64",
+       "a wider span, a better data collection: the error of the known parameters times 0.72"
+      ]
+     },
+     "done": "`python -m twinfit counts DIR` writes the copy, and the refinement procedure runs on it",
+     "typed": "python -m twinfit counts DIR",
+     "range": null
+    }
+   }
+  ],
+  "minutes": 10.0
+ },
+ "clock": {
+  "field": "atomic clock resonance at five probe powers",
+  "truth_in_words": "truth: the center moves with the power of the probe, 0.12 Hz from the nominal frequency at no power and 0.025 Hz for each microwatt, the light shift, and the width is 1.5 Hz at every power",
+  "truth": {
+   "width": 1.5,
+   "clock frequency": 0.12,
+   "light shift": 0.025
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line of one width and one centre"
+   ],
+   "chi_square_per_degree": 31.812288375542714,
+   "beyond": [
+    "changes along: the core along power, excess 2.85e+04",
+    "changes along: the asymmetry along power, excess 2.41e+04",
+    "changes along: the flanks along power, excess 2.66e+03",
+    "critical value 2.9"
+   ],
+   "parameters": {
+    "width": {
+     "value": 1.516135677508357,
+     "bar": 0.000584511982852848,
+     "coverage": 0.9333333333333333,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    },
+    "clock frequency": null,
+    "light shift": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the flanks, changing along power",
+     "the shape that the residuals hold in the core, changing along power",
+     "the shape that the residuals hold in the asymmetry, changing along power"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.66",
+     "a wider span, a better data collection: the error of the known parameters times 0.84"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line whose centre moves with the power"
+   ],
+   "chi_square_per_degree": 0.9720618653678373,
+   "beyond": [],
+   "parameters": {
+    "width": {
+     "value": 1.4997048276157465,
+     "bar": 0.0005760691893672723,
+     "coverage": 0.9333333333333333,
+     "as": "width",
+     "quotable": true,
+     "theory": 3.781628343801913e-09
+    },
+    "clock frequency": {
+     "value": 0.11999830636839674,
+     "bar": 0.0003844442797792003,
+     "coverage": 0.9666666666666667,
+     "as": "clock frequency",
+     "quotable": true,
+     "theory": 6.923049793161606e-09
+    },
+    "light shift": {
+     "value": 0.025050520192782217,
+     "bar": 5.795052678907166e-05,
+     "coverage": 0.9666666666666667,
+     "as": "light shift",
+     "quotable": true,
+     "theory": 0.0005012091360115534
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the asymmetry",
+     "the shape that the residuals hold in the core, changing along power",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.63",
+     "more repeats, a better data collection: the error of the known parameters times 0.75",
+     "power scale measured better, a better characterization of the setup: the error of the known parameters times 0.80"
+    ]
+   },
+   "words": "write the light shift that the physics gives, the center moving in proportion to the power read through its calibration, which the description holds within 2 per cent, so that the model measures the frequency at no power and the light shift carries the standard deviation of that calibration",
+   "done": null,
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 0",
+   "terms": [
+    "one Lorentzian line of one width, its centre its own in each curve"
+   ],
+   "chi_square_per_degree": 0.97206622673931,
+   "beyond": [],
+   "parameters": {
+    "width": {
+     "value": 1.4997048003908247,
+     "bar": 0.0005760691485288127,
+     "coverage": 0.9333333333333333,
+     "as": "width",
+     "quotable": true,
+     "theory": null
+    },
+    "clock frequency": null,
+    "light shift": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the flanks",
+     "a periodic structure of 294 cycles over the span",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.65",
+     "a wider span, a better data collection: the error of the known parameters times 0.69"
+    ]
+   },
+   "words": "stop at the center of each curve freed: the fit is right, but the frequency of the clock is then in no parameter until a line through the five centers against the power, a second step, gives it",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: the center moves with the power of the probe, 0.12 Hz from the nominal frequency at no power and 0.025 Hz for each microwatt, the light shift, and the width is 1.5 Hz at every power, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one width and one centre"
+     ],
+     "chi_square_per_degree": 4.423716235560442,
+     "beyond": [
+      "changes along: the core along power, excess 3.17e+03",
+      "changes along: the asymmetry along power, excess 2.33e+03",
+      "changes along: the flanks along power, excess 352",
+      "critical value 4.21"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.5159940331876118,
+       "bar": 0.0017545067222784214,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "clock frequency": null,
+      "light shift": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks, changing along power",
+       "the shape that the residuals hold in the core, changing along power",
+       "the shape that the residuals hold in the asymmetry, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.53",
+       "more samples, a better data collection: the error of the known parameters times 0.67"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line whose centre moves with the power"
+     ],
+     "chi_square_per_degree": 0.9720643457588753,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.4991148499362723,
+       "bar": 0.0017285811092134095,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": true,
+       "theory": 4.278933185553058e-08
+      },
+      "clock frequency": {
+       "value": 0.1199920652384438,
+       "bar": 0.0011539001151918806,
+       "coverage": 0.9666666666666667,
+       "as": "clock frequency",
+       "quotable": true,
+       "theory": 1.4539651642386797e-08
+      },
+      "light shift": {
+       "value": 0.025152045301311054,
+       "bar": 0.00017389701052425384,
+       "coverage": 0.9,
+       "as": "light shift",
+       "quotable": true,
+       "theory": 0.000503236646886937
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "the shape that the residuals hold in the core, changing along power",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.62",
+       "more repeats, a better data collection: the error of the known parameters times 0.72",
+       "more samples, a better data collection: the error of the known parameters times 0.75"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "white",
+    "truth_in_words": "truth: the center moves with the power of the probe, 0.12 Hz from the nominal frequency at no power and 0.025 Hz for each microwatt, the light shift, and the width is 1.5 Hz at every power, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one width and one centre"
+     ],
+     "chi_square_per_degree": 30.72818401232766,
+     "beyond": [
+      "changes along: the asymmetry along power, excess 3.38e+04",
+      "changes along: the core along power, excess 1.46e+04",
+      "changes along: the flanks along power, excess 3.17e+03",
+      "critical value 3.7"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.5162086287029977,
+       "bar": 0.0005843509235432204,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "clock frequency": null,
+      "light shift": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks, changing along power",
+       "the shape that the residuals hold in the core, changing along power",
+       "the shape that the residuals hold in the asymmetry, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.68",
+       "more repeats, a better data collection: the error of the known parameters times 0.75"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line whose centre moves with the power"
+     ],
+     "chi_square_per_degree": 8.962080127015836e-09,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.500000272426759,
+       "bar": 0.0005760068585989899,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": 1.874611577079577e-12
+      },
+      "clock frequency": {
+       "value": 0.12000000004726212,
+       "bar": 0.0003843497566714375,
+       "coverage": 0.9333333333333333,
+       "as": "clock frequency",
+       "quotable": false,
+       "theory": 3.5578050047724297e-08
+      },
+      "light shift": {
+       "value": 0.024999999992459745,
+       "bar": 5.794293736330049e-05,
+       "coverage": 0.9666666666666667,
+       "as": "light shift",
+       "quotable": false,
+       "theory": 0.0005001946997251934
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "the shape that the residuals hold in the wings",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.63",
+       "more repeats, a better data collection: the error of the known parameters times 0.78",
+       "power scale measured better, a better characterization of the setup: the error of the known parameters times 0.80"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: the center moves with the power of the probe, 0.12 Hz from the nominal frequency at no power and 0.025 Hz for each microwatt, the light shift, and the width is 1.5 Hz at every power, and the noise is correlated, 0.8 from one sample to the next, which its description does not say",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one width and one centre"
+     ],
+     "chi_square_per_degree": 31.962916473641904,
+     "beyond": [
+      "changes along: the asymmetry along power, excess 1.87e+04",
+      "changes along: the core along power, excess 1.62e+04",
+      "changes along: the flanks along power, excess 3.24e+03",
+      "critical value 3.34"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.5157983190912399,
+       "bar": 0.0005848006603457164,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "clock frequency": null,
+      "light shift": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks, changing along power",
+       "the shape that the residuals hold in the core, changing along power",
+       "the shape that the residuals hold in the asymmetry, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.62",
+       "more samples, a better data collection: the error of the known parameters times 0.68"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line whose centre moves with the power"
+     ],
+     "chi_square_per_degree": 0.9301426263873698,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 39.2",
+      "changes along: the core along power, excess 16",
+      "where: the asymmetry, excess 11.8",
+      "critical value 3.22"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.4990012908108046,
+       "bar": 0.0005761927565668336,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": 1.4338048304196604e-08
+      },
+      "clock frequency": {
+       "value": 0.12005935930036128,
+       "bar": 0.0003846502863805254,
+       "coverage": 0.9333333333333333,
+       "as": "clock frequency",
+       "quotable": false,
+       "theory": 1.699642877134311e-08
+      },
+      "light shift": {
+       "value": 0.025138209409754336,
+       "bar": 5.7968348518853105e-05,
+       "coverage": 0.9333333333333333,
+       "as": "light shift",
+       "quotable": false,
+       "theory": 0.0005029650121300966
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a periodic structure of 12.5 cycles over the span",
+       "the shape that the residuals hold in the core, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.63",
+       "more samples, a better data collection: the error of the known parameters times 0.71",
+       "more repeats, a better data collection: the error of the known parameters times 0.77"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: the center moves with the power of the probe, 0.12 Hz from the nominal frequency at no power and 0.025 Hz for each microwatt, the light shift, and the width is 1.5 Hz at every power, and the noise is correlated, 0.8 from one sample to the next, which its description does not say, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line of one width and one centre"
+     ],
+     "chi_square_per_degree": 4.447317529777848,
+     "beyond": [
+      "changes along: the core along power, excess 2.43e+03",
+      "changes along: the asymmetry along power, excess 1.82e+03",
+      "changes along: the flanks along power, excess 254",
+      "critical value 2.76"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.5150085892538512,
+       "bar": 0.0017571329176553545,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "clock frequency": null,
+      "light shift": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks, changing along power",
+       "the shape that the residuals hold in the core, changing along power",
+       "the shape that the residuals hold in the asymmetry, changing along power"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.59",
+       "more repeats, a better data collection: the error of the known parameters times 0.66"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one Lorentzian line whose centre moves with the power"
+     ],
+     "chi_square_per_degree": 0.9301361171631445,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 50.5",
+      "changes along: the core along power, excess 17.3",
+      "where: the asymmetry, excess 8.51",
+      "critical value 2.6"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.497007452692891,
+       "bar": 0.0017296866012711611,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": 3.427155670365778e-09
+      },
+      "clock frequency": {
+       "value": 0.12015187790405031,
+       "bar": 0.0011557539189288866,
+       "coverage": 0.9666666666666667,
+       "as": "clock frequency",
+       "quotable": false,
+       "theory": 1.7794127768477885e-09
+      },
+      "light shift": {
+       "value": 0.025419111945660655,
+       "bar": 0.00017405648869940483,
+       "coverage": 0.9666666666666667,
+       "as": "light shift",
+       "quotable": false,
+       "theory": 0.0005085852514349013
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 12.5 cycles over the span",
+       "the shape that the residuals hold in the core, changing along power",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.62",
+       "more repeats, a better data collection: the error of the known parameters times 0.81",
+       "power scale measured better, a better characterization of the setup: the error of the known parameters times 0.82"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   }
+  ],
+  "minutes": 11.6
+ },
+ "gel": {
+  "field": "gel electrophoresis band at four voltages",
+  "truth_in_words": "truth: a tail on the side of slower migration, a copy of the band three times wider below its place, of size 0.15 as the tail of the package counts it, beside a Gaussian band of standard deviation 1 mm",
+  "truth": {
+   "width": 1.0,
+   "tail lower 3": 0.15
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one Gaussian band of one width"
+   ],
+   "chi_square_per_degree": 7.30434431919394,
+   "beyond": [
+    "where: the asymmetry, excess 1.69e+03",
+    "where: the flanks, excess 1.11e+03",
+    "where: the wings, excess 634",
+    "critical value 3.97"
+   ],
+   "parameters": {
+    "width": {
+     "value": 1.0212914429930258,
+     "bar": 0.00023679506362189116,
+     "coverage": 0.9,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    },
+    "tail lower 3": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a structure of 1 widths at -0.614 widths from the centre",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+     "a periodic structure of 2 cycles over the span on the left of the curves"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.62",
+     "more samples, a better data collection: the error of the known parameters times 0.73"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 1",
+   "terms": [
+    "one Gaussian band of one width",
+    "a tail on the lower side, 3.03 times wider"
+   ],
+   "chi_square_per_degree": 0.9994095969955945,
+   "beyond": [],
+   "parameters": {
+    "width": {
+     "value": 1.0002345657720206,
+     "bar": 0.0002670747155365031,
+     "coverage": 0.9333333333333333,
+     "as": "width",
+     "quotable": true,
+     "theory": null
+    },
+    "tail lower 3": {
+     "value": 0.1491825924099967,
+     "bar": 0.0008626109119115264,
+     "coverage": 0.8666666666666667,
+     "as": "tail lower 3.03",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a structure of 1 widths at -0.614 widths from the centre",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+     "a periodic structure of 2 cycles over the span on the left of the curves"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.62",
+     "more samples, a better data collection: the error of the known parameters times 0.73"
+    ]
+   },
+   "words": "the report puts the lack of fit in the flanks and the asymmetry: in a gel a band trails on the side of slower migration, a tail, so scan its stretch and write the term at the top of the scan",
+   "done": "`python -m twinfit scan DIR \"tail(x, 'lower')\" 2 3 4 5 6` puts its top at 3.29, and a finer scan about it, at 3.20106 3.23071 3.26035 3.29 3.31965 3.34929 3.37894, at 3.201, and a finer scan about it, at 3.11212 3.14177 3.17142 3.20106 3.23071 3.26035 3.29, at 3.112, and a finer scan about it, at 3.02318 3.05283 3.08248 3.11212 3.14177 3.17141 3.20106, at 3.023, and a finer scan about it, at 2.93424 2.96389 2.99354 3.02318 3.05283 3.08248 3.11212, at 3.03: the term file holds `term = mechanisms.tail(3.03, 'lower')`",
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 1",
+   "terms": [
+    "one Gaussian band of one width",
+    "a pedestal 3 times wider than the curve"
+   ],
+   "chi_square_per_degree": 5.3711550764311,
+   "beyond": [
+    "where: the asymmetry, excess 1.97e+03",
+    "what: a noise that grows with the signal, excess 79.4",
+    "changes along: the asymmetry along voltage, excess 51.9",
+    "critical value 4.09"
+   ],
+   "parameters": {
+    "width": {
+     "value": 0.9992596042818735,
+     "bar": 0.00033381534895721935,
+     "coverage": 0.9,
+     "as": "width",
+     "quotable": false,
+     "theory": null
+    },
+    "tail lower 3": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a structure of 1 widths at -0.614 widths from the centre",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+     "a periodic structure of 2 cycles over the span on the left of the curves"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.62",
+     "more samples, a better data collection: the error of the known parameters times 0.73"
+    ]
+   },
+   "words": "a pedestal under the band, wider on both sides alike",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: a tail on the side of slower migration, a copy of the band three times wider below its place, of size 0.15 as the tail of the package counts it, beside a Gaussian band of standard deviation 1 mm, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian band of one width"
+     ],
+     "chi_square_per_degree": 1.6862503381816438,
+     "beyond": [
+      "where: the asymmetry, excess 259",
+      "where: the flanks, excess 174",
+      "where: the wings, excess 101",
+      "critical value 3.61"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.0212328988616755,
+       "bar": 0.0007104045383218817,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "tail lower 3": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at -0.635 widths from the centre",
+       "a slow trend over the span of each curve",
+       "a periodic structure of 2 cycles over the span on the left of the curves"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.58",
+       "more samples, a better data collection: the error of the known parameters times 0.60"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian band of one width",
+      "a tail on the lower side, 3.06464 times wider"
+     ],
+     "chi_square_per_degree": 0.9994528194377519,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.0005427822856408,
+       "bar": 0.0007996718235941608,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": true,
+       "theory": null
+      },
+      "tail lower 3": {
+       "value": 0.14778045263909045,
+       "bar": 0.0025821770327668523,
+       "coverage": 1.0,
+       "as": "tail lower 3.06464",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at -0.635 widths from the centre",
+       "a slow trend over the span of each curve",
+       "a periodic structure of 2 cycles over the span on the left of the curves"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.58",
+       "more samples, a better data collection: the error of the known parameters times 0.60"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"tail(x, 'lower')\" 2 3 4 5 6` puts its top at 3.331, and a finer scan about it, at 3.06464 3.15343 3.24221 3.331 3.41979 3.50857 3.59736, at 3.065, and a finer scan about it, at 2.79828 2.88707 2.97585 3.06464 3.15343 3.24221 3.331, at 3.065: the term file holds `term = mechanisms.tail(3.06464, 'lower')`",
+     "typed": "term = mechanisms.tail(3.06464, 'lower')",
+     "range": [
+      3.064639,
+      3.153426
+     ]
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "white",
+    "truth_in_words": "truth: a tail on the side of slower migration, a copy of the band three times wider below its place, of size 0.15 as the tail of the package counts it, beside a Gaussian band of standard deviation 1 mm, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian band of one width"
+     ],
+     "chi_square_per_degree": 6.368010986193581,
+     "beyond": [
+      "where: the flanks, excess 2.71e+03",
+      "where: the asymmetry, excess 1.83e+03",
+      "where: the wings, excess 602",
+      "critical value 3.01"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.0213198089857716,
+       "bar": 0.00023679155663452233,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "tail lower 3": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.68",
+       "voltage past its range, a better data collection: the error of the known parameters times 0.72"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian band of one width",
+      "a tail on the lower side, 3 times wider"
+     ],
+     "chi_square_per_degree": 3.875270276354008e-09,
+     "beyond": [],
+     "parameters": {
+      "width": {
+       "value": 1.0000000268747975,
+       "bar": 0.00026752019504167214,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "tail lower 3": {
+       "value": 0.14999993404389872,
+       "bar": 0.0008642361192340016,
+       "coverage": 0.9666666666666667,
+       "as": "tail lower 3",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.68",
+       "voltage past its range, a better data collection: the error of the known parameters times 0.72"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"tail(x, 'lower')\" 2 3 4 5 6` puts its top at 3.27, and a finer scan about it, at 3.18097 3.21065 3.24032 3.27 3.29968 3.32935 3.35903, at 3.181, and a finer scan about it, at 3.09194 3.12162 3.15129 3.18097 3.21065 3.24032 3.27, at 3.092, and a finer scan about it, at 3.00291 3.03259 3.06226 3.09194 3.12162 3.15129 3.18097, at 3.003, and a finer scan about it, at 2.91388 2.94356 2.97323 3.00291 3.03259 3.06226 3.09194, at 3: the term file holds `term = mechanisms.tail(3, 'lower')`",
+     "typed": "term = mechanisms.tail(3, 'lower')",
+     "range": [
+      2.983264996206994,
+      3.0172461480977426
+     ]
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a tail on the side of slower migration, a copy of the band three times wider below its place, of size 0.15 as the tail of the package counts it, beside a Gaussian band of standard deviation 1 mm, and the noise is correlated, 0.8 from one sample to the next, which its description does not say",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian band of one width"
+     ],
+     "chi_square_per_degree": 7.18979665086055,
+     "beyond": [
+      "where: the asymmetry, excess 1.77e+03",
+      "where: the flanks, excess 1.55e+03",
+      "where: the wings, excess 783",
+      "critical value 2.72"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.021334468981304,
+       "bar": 0.00023682890334456337,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "tail lower 3": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at -0.635 widths from the centre",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a periodic structure of 2 cycles over the span on the left of the curves"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.60",
+       "more repeats, a better data collection: the error of the known parameters times 0.79"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian band of one width",
+      "a tail on the lower side, 3.101 times wider"
+     ],
+     "chi_square_per_degree": 0.9861556366242045,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 39.9",
+      "changes along: the asymmetry along voltage, excess 6.91",
+      "changes along: the flanks along voltage, excess 5.89",
+      "critical value 2.82"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.000914524072718,
+       "bar": 0.00026605167604921634,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "tail lower 3": {
+       "value": 0.14717320178474727,
+       "bar": 0.0008590331981864717,
+       "coverage": 0.9666666666666667,
+       "as": "tail lower 3.101",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a structure of 1 widths at -0.635 widths from the centre",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a periodic structure of 2 cycles over the span on the left of the curves"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.60",
+       "more repeats, a better data collection: the error of the known parameters times 0.79"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"tail(x, 'lower')\" 2 3 4 5 6` puts its top at 3.336, and a finer scan about it, at 3.24722 3.27681 3.30641 3.336 3.36559 3.39519 3.42478, at 3.247, and a finer scan about it, at 3.15843 3.18803 3.21762 3.24722 3.27681 3.30641 3.336, at 3.158, and a finer scan about it, at 3.06965 3.09924 3.12884 3.15843 3.18803 3.21762 3.24722, at 3.101: the term file holds `term = mechanisms.tail(3.101, 'lower')`",
+     "typed": "term = mechanisms.tail(3.101, 'lower')",
+     "range": [
+      3.0831713737845616,
+      3.1198054128546335
+     ]
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a tail on the side of slower migration, a copy of the band three times wider below its place, of size 0.15 as the tail of the package counts it, beside a Gaussian band of standard deviation 1 mm, and the noise is correlated, 0.8 from one sample to the next, which its description does not say, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one Gaussian band of one width"
+     ],
+     "chi_square_per_degree": 1.6440394924665895,
+     "beyond": [
+      "where: the flanks, excess 367",
+      "where: the asymmetry, excess 253",
+      "where: the wings, excess 65.9",
+      "critical value 4.22"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.021348146147561,
+       "bar": 0.0007106965556565822,
+       "coverage": 0.9333333333333333,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "tail lower 3": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a slow trend over the span of each curve",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.65",
+       "voltage past its range, a better data collection: the error of the known parameters times 0.68"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 1",
+     "terms": [
+      "one Gaussian band of one width",
+      "a tail on the lower side, 3.37339 times wider"
+     ],
+     "chi_square_per_degree": 0.985917180797455,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 37.3",
+      "changes along: the core along voltage, excess 9.5",
+      "where: the core, excess 5.11",
+      "critical value 3.82"
+     ],
+     "parameters": {
+      "width": {
+       "value": 1.0029790740753985,
+       "bar": 0.0007868650755029683,
+       "coverage": 0.9666666666666667,
+       "as": "width",
+       "quotable": false,
+       "theory": null
+      },
+      "tail lower 3": {
+       "value": 0.14231401828449544,
+       "bar": 0.0025493530248939487,
+       "coverage": 0.9666666666666667,
+       "as": "tail lower 3.37339",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a slow trend over the span of each curve",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.65",
+       "voltage past its range, a better data collection: the error of the known parameters times 0.68"
+      ]
+     },
+     "done": "`python -m twinfit scan DIR \"tail(x, 'lower')\" 2 3 4 5 6` puts its top at 3.462, and a finer scan about it, at 3.19618 3.28478 3.37339 3.462 3.55061 3.63922 3.72783, at 3.373: the term file holds `term = mechanisms.tail(3.37339, 'lower')`",
+     "typed": "term = mechanisms.tail(3.37339, 'lower')",
+     "range": [
+      3.284783,
+      3.373392
+     ]
+    }
+   }
+  ],
+  "minutes": 16.0
+ },
+ "transit": {
+  "field": "transit of an exoplanet in four filters",
+  "truth_in_words": "truth: a star darker at its limb, by a coefficient u = 0.6 - 0.3 (wavelength - 450 nm) / 350 nm, 0.6 in the blue and 0.3 at 800 nm, under a planet of depth 0.010 and half duration 1.2 h",
+  "truth": {
+   "half_duration": 1.2,
+   "limb darkening at 450 nm": 0.6,
+   "its fall to 800 nm": 0.3
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "the dip of a uniform star"
+   ],
+   "chi_square_per_degree": 2.39741636551271,
+   "beyond": [
+    "where: the core, excess 1.01e+03",
+    "changes along: the core along wavelength, excess 172",
+    "where: the flanks, excess 29.3",
+    "critical value 3.34"
+   ],
+   "parameters": {
+    "half_duration": {
+     "value": 1.145576414138874,
+     "bar": 0.0005245621696898194,
+     "coverage": 0.9333333333333333,
+     "as": "half_duration",
+     "quotable": false,
+     "theory": null
+    },
+    "limb darkening at 450 nm": null,
+    "its fall to 800 nm": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the core",
+     "a structure of 1 widths at +0.18 widths from the centre",
+     "a periodic structure of 3.5 cycles over the span"
+    ],
+    "experiment": [
+     "more samples, a better data collection: the error of the known parameters times 0.47",
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.62"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 0",
+   "terms": [
+    "the dip of a star darker at its limb"
+   ],
+   "chi_square_per_degree": 0.9842066984382489,
+   "beyond": [],
+   "parameters": {
+    "half_duration": {
+     "value": 1.1997097251348718,
+     "bar": 0.0010840638330388119,
+     "coverage": 0.9333333333333333,
+     "as": "half_duration",
+     "quotable": true,
+     "theory": null
+    },
+    "limb darkening at 450 nm": {
+     "value": 0.5967136690706044,
+     "bar": 0.007226322482320694,
+     "coverage": 0.9666666666666667,
+     "as": "limb darkening at 450 nm",
+     "quotable": true,
+     "theory": null
+    },
+    "its fall to 800 nm": {
+     "value": 0.30914804725904116,
+     "bar": 0.009822997837642585,
+     "coverage": 0.9666666666666667,
+     "as": "its fall to 800 nm",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the flanks",
+     "a slow trend over the span of each curve",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more samples, a better data collection: the error of the known parameters times 0.53",
+     "more repeats, a better data collection: the error of the known parameters times 0.56"
+    ]
+   },
+   "words": "write the darkening of the limb of the star that the physics gives, its coefficient falling with the wavelength, as the model",
+   "done": null,
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 1",
+   "terms": [
+    "the dip of a uniform star",
+    "a power 2 of the abscissa under every curve"
+   ],
+   "chi_square_per_degree": 2.3415612999470232,
+   "beyond": [
+    "where: the core, excess 939",
+    "changes along: the core along wavelength, excess 148",
+    "where: the flanks, excess 75.7",
+    "critical value 3.25"
+   ],
+   "parameters": {
+    "half_duration": {
+     "value": 1.1430411139883874,
+     "bar": 0.0005513699985006977,
+     "coverage": 0.9333333333333333,
+     "as": "half_duration",
+     "quotable": false,
+     "theory": null
+    },
+    "limb darkening at 450 nm": null,
+    "its fall to 800 nm": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the core",
+     "a structure of 1 widths at +0.18 widths from the centre",
+     "a periodic structure of 3.5 cycles over the span"
+    ],
+    "experiment": [
+     "more samples, a better data collection: the error of the known parameters times 0.47",
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more repeats, a better data collection: the error of the known parameters times 0.62"
+    ]
+   },
+   "words": "a curvature of the baseline under every curve, the generic term of a round bottom",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: a star darker at its limb, by a coefficient u = 0.6 - 0.3 (wavelength - 450 nm) / 350 nm, 0.6 in the blue and 0.3 at 800 nm, under a planet of depth 0.010 and half duration 1.2 h, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "the dip of a uniform star"
+     ],
+     "chi_square_per_degree": 1.1366155174236081,
+     "beyond": [
+      "where: the core, excess 182",
+      "changes along: the core along wavelength, excess 23.3",
+      "where: the flanks, excess 5.58",
+      "critical value 3.54"
+     ],
+     "parameters": {
+      "half_duration": {
+       "value": 1.1480589711838092,
+       "bar": 0.0015701711996615965,
+       "coverage": 0.9666666666666667,
+       "as": "half_duration",
+       "quotable": false,
+       "theory": null
+      },
+      "limb darkening at 450 nm": null,
+      "its fall to 800 nm": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "a structure of 1 widths at +0.184 widths from the centre",
+       "a periodic structure of 3.5 cycles over the span, fixed to the abscissa"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.62",
+       "more samples, a better data collection: the error of the known parameters times 0.63"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "the dip of a star darker at its limb"
+     ],
+     "chi_square_per_degree": 0.9840269701773658,
+     "beyond": [],
+     "parameters": {
+      "half_duration": {
+       "value": 1.2007670911669142,
+       "bar": 0.003204944151066326,
+       "coverage": 1.0,
+       "as": "half_duration",
+       "quotable": true,
+       "theory": null
+      },
+      "limb darkening at 450 nm": {
+       "value": 0.591479706767507,
+       "bar": 0.021507534561627496,
+       "coverage": 1.0,
+       "as": "limb darkening at 450 nm",
+       "quotable": true,
+       "theory": null
+      },
+      "its fall to 800 nm": {
+       "value": 0.3238773464915239,
+       "bar": 0.02944648121477764,
+       "coverage": 0.9666666666666667,
+       "as": "its fall to 800 nm",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "a periodic structure of 124.5 cycles over the span",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.61",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.67"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "white",
+    "truth_in_words": "truth: a star darker at its limb, by a coefficient u = 0.6 - 0.3 (wavelength - 450 nm) / 350 nm, 0.6 in the blue and 0.3 at 800 nm, under a planet of depth 0.010 and half duration 1.2 h, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "the dip of a uniform star"
+     ],
+     "chi_square_per_degree": 1.4332667544152153,
+     "beyond": [
+      "where: the core, excess 1.26e+03",
+      "changes along: the core along wavelength, excess 127",
+      "where: the flanks, excess 11",
+      "critical value 3.47"
+     ],
+     "parameters": {
+      "half_duration": {
+       "value": 1.1443450704110187,
+       "bar": 0.0005251392270273337,
+       "coverage": 0.9666666666666667,
+       "as": "half_duration",
+       "quotable": false,
+       "theory": null
+      },
+      "limb darkening at 450 nm": null,
+      "its fall to 800 nm": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "a structure of 1 widths at +0.178 widths from the centre",
+       "a periodic structure of 3 cycles over the span, fixed to the abscissa"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.52",
+       "more samples, a better data collection: the error of the known parameters times 0.56"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "the dip of a star darker at its limb"
+     ],
+     "chi_square_per_degree": 0.0005427983398094291,
+     "beyond": [],
+     "parameters": {
+      "half_duration": {
+       "value": 1.1991878621956633,
+       "bar": 0.001092008784064162,
+       "coverage": 0.9333333333333333,
+       "as": "half_duration",
+       "quotable": false,
+       "theory": null
+      },
+      "limb darkening at 450 nm": {
+       "value": 0.5993235701628907,
+       "bar": 0.0072550792834493736,
+       "coverage": 0.9666666666666667,
+       "as": "limb darkening at 450 nm",
+       "quotable": false,
+       "theory": null
+      },
+      "its fall to 800 nm": {
+       "value": 0.3018153994398439,
+       "bar": 0.009826649127894835,
+       "coverage": 1.0,
+       "as": "its fall to 800 nm",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks",
+       "the shape that the residuals hold in the core, changing along wavelength",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.50",
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.65"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a star darker at its limb, by a coefficient u = 0.6 - 0.3 (wavelength - 450 nm) / 350 nm, 0.6 in the blue and 0.3 at 800 nm, under a planet of depth 0.010 and half duration 1.2 h, and the noise is correlated, 0.8 from one sample to the next, which its description does not say",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "the dip of a uniform star"
+     ],
+     "chi_square_per_degree": 2.3562788738863794,
+     "beyond": [
+      "where: the core, excess 1.34e+03",
+      "changes along: the core along wavelength, excess 150",
+      "what: a noise correlated from sample to sample, excess 48.4",
+      "critical value 3.41"
+     ],
+     "parameters": {
+      "half_duration": {
+       "value": 1.1477083165695268,
+       "bar": 0.0005234787906469113,
+       "coverage": 0.9333333333333333,
+       "as": "half_duration",
+       "quotable": false,
+       "theory": null
+      },
+      "limb darkening at 450 nm": null,
+      "its fall to 800 nm": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "a structure of 1 widths at +0.184 widths from the centre",
+       "a periodic structure of 3.5 cycles over the span, fixed to the abscissa"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.74",
+       "more samples, a better data collection: the error of the known parameters times 0.91"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "the dip of a star darker at its limb"
+     ],
+     "chi_square_per_degree": 0.9969111608073706,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 39.5",
+      "critical value 3.3"
+     ],
+     "parameters": {
+      "half_duration": {
+       "value": 1.1999619551634253,
+       "bar": 0.001066278942703701,
+       "coverage": 0.8666666666666667,
+       "as": "half_duration",
+       "quotable": false,
+       "theory": null
+      },
+      "limb darkening at 450 nm": {
+       "value": 0.5868913721192195,
+       "bar": 0.0071764032297918666,
+       "coverage": 0.9,
+       "as": "limb darkening at 450 nm",
+       "quotable": false,
+       "theory": null
+      },
+      "its fall to 800 nm": {
+       "value": 0.3198617586091903,
+       "bar": 0.009828905413518668,
+       "coverage": 0.9333333333333333,
+       "as": "its fall to 800 nm",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 22.5 cycles over the span",
+       "a periodic structure of 12.5 cycles over the span, fixed to the abscissa",
+       "a structure of 0.5 widths at -0.815 widths from the centre"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.61",
+       "more samples, a better data collection: the error of the known parameters times 0.70"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: a star darker at its limb, by a coefficient u = 0.6 - 0.3 (wavelength - 450 nm) / 350 nm, 0.6 in the blue and 0.3 at 800 nm, under a planet of depth 0.010 and half duration 1.2 h, and the noise is correlated, 0.8 from one sample to the next, which its description does not say, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "the dip of a uniform star"
+     ],
+     "chi_square_per_degree": 1.1327513448476914,
+     "beyond": [
+      "where: the core, excess 209",
+      "what: a noise correlated from sample to sample, excess 53.5",
+      "changes along: the core along wavelength, excess 15.3",
+      "critical value 3.52"
+     ],
+     "parameters": {
+      "half_duration": {
+       "value": 1.1545875643004044,
+       "bar": 0.0015600305447797712,
+       "coverage": 0.9666666666666667,
+       "as": "half_duration",
+       "quotable": false,
+       "theory": null
+      },
+      "limb darkening at 450 nm": null,
+      "its fall to 800 nm": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "a structure of 1 widths at -0.305 widths from the centre",
+       "a periodic structure of 3.5 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.61",
+       "more repeats, a better data collection: the error of the known parameters times 0.73"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "the dip of a star darker at its limb"
+     ],
+     "chi_square_per_degree": 0.9963914280079605,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 54",
+      "where: the asymmetry, excess 2.8",
+      "critical value 2.51"
+     ],
+     "parameters": {
+      "half_duration": {
+       "value": 1.2014418516010084,
+       "bar": 0.003046364078555278,
+       "coverage": 0.9666666666666667,
+       "as": "half_duration",
+       "quotable": false,
+       "theory": null
+      },
+      "limb darkening at 450 nm": {
+       "value": 0.5614699063914887,
+       "bar": 0.02106729999897095,
+       "coverage": 1.0,
+       "as": "limb darkening at 450 nm",
+       "quotable": false,
+       "theory": null
+      },
+      "its fall to 800 nm": {
+       "value": 0.35771349925892054,
+       "bar": 0.029508598488418084,
+       "coverage": 0.9666666666666667,
+       "as": "its fall to 800 nm",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 12.5 cycles over the span",
+       "a structure of 0.5 widths at -0.806 widths from the centre",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.60",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.65"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   }
+  ],
+  "minutes": 11.6
+ },
+ "fringes": {
+  "field": "piezo-scanned Michelson interferometer at five wavelengths",
+  "truth_in_words": "truth: the piezo moves the mirror 1.012 nm for each nm of the scan, and its displacement is bent by a square of the position, 1.012 (x + 0.003 x^2 / 2000 nm), 6 nm off a linear scan at both ends of the scan",
+  "truth": {
+   "piezo scale": 1.012,
+   "scan bend": 0.003
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one cosine fringe of period half the wavelength"
+   ],
+   "chi_square_per_degree": 2.4250197887371074,
+   "beyond": [
+    "what: a noise correlated from sample to sample, excess 32.7",
+    "where: the asymmetry, excess 13.6",
+    "what: glitches, excess 5.24",
+    "critical value 3.08"
+   ],
+   "parameters": {
+    "piezo scale": {
+     "value": 1.0120177032794568,
+     "bar": 2.9567169429884917e-05,
+     "coverage": 1.0,
+     "as": "piezo scale",
+     "quotable": false,
+     "theory": null
+    },
+    "scan bend": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a periodic structure of 16.5 cycles over the span on the left of the curves",
+     "a periodic structure of 16.5 cycles over the span",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "wavelength past its range, a better data collection: the error of the known parameters times 0.49",
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "a wider span, a better data collection: the error of the known parameters times 0.52"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 0",
+   "terms": [
+    "one cosine fringe of period half the wavelength, the scan bent"
+   ],
+   "chi_square_per_degree": 1.0076554900605736,
+   "beyond": [],
+   "parameters": {
+    "piezo scale": {
+     "value": 1.012019567045467,
+     "bar": 2.9597587559395606e-05,
+     "coverage": 0.9666666666666667,
+     "as": "piezo scale",
+     "quotable": true,
+     "theory": null
+    },
+    "scan bend": {
+     "value": 0.0030010451461207543,
+     "bar": 5.654831740830358e-05,
+     "coverage": 0.9,
+     "as": "scan bend",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the core",
+     "the shape that the residuals hold in the asymmetry",
+     "a periodic structure of 45.5 cycles over the span"
+    ],
+    "experiment": [
+     "a wider span, a better data collection: the error of the known parameters times 0.43",
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "wavelength past its range, a better data collection: the error of the known parameters times 0.55"
+    ]
+   },
+   "words": "read the first findings, a noise correlated from sample to sample with the asymmetry, as the smooth ripple that a fringe leaves where its phase drifts, and write the physics of the instrument that makes it drift, a piezo that does not move the mirror in proportion to the scan: its displacement bent by a square of the position, as the model",
+   "done": null,
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 0",
+   "terms": [
+    "one cosine fringe of period half the wavelength"
+   ],
+   "chi_square_per_degree": 2.4250197887371074,
+   "beyond": [
+    "what: a noise correlated from sample to sample, excess 32.7",
+    "where: the asymmetry, excess 13.6",
+    "what: glitches, excess 5.24",
+    "critical value 3.08"
+   ],
+   "parameters": {
+    "piezo scale": {
+     "value": 1.0120177032794568,
+     "bar": 2.9567169429884917e-05,
+     "coverage": 1.0,
+     "as": "piezo scale",
+     "quotable": false,
+     "theory": null
+    },
+    "scan bend": null
+   },
+   "refused": [
+    "piezo scale changes along wavelength"
+   ],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "a periodic structure of 16.5 cycles over the span on the left of the curves",
+     "a periodic structure of 16.5 cycles over the span",
+     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+    ],
+    "experiment": [
+     "wavelength past its range, a better data collection: the error of the known parameters times 0.49",
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "a wider span, a better data collection: the error of the known parameters times 0.52"
+    ]
+   },
+   "words": "let the calibration of the piezo change with the wavelength, an experimental condition that the report does not name",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: the piezo moves the mirror 1.012 nm for each nm of the scan, and its displacement is bent by a square of the position, 1.012 (x + 0.003 x^2 / 2000 nm), 6 nm off a linear scan at both ends of the scan, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one cosine fringe of period half the wavelength"
+     ],
+     "chi_square_per_degree": 1.1643741627984034,
+     "beyond": [
+      "where: the asymmetry, excess 5.94",
+      "what: a noise correlated from sample to sample, excess 5.43",
+      "critical value 4.34"
+     ],
+     "parameters": {
+      "piezo scale": {
+       "value": 1.012059568710889,
+       "bar": 8.877680593865558e-05,
+       "coverage": 0.9666666666666667,
+       "as": "piezo scale",
+       "quotable": false,
+       "theory": null
+      },
+      "scan bend": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 16.5 cycles over the span on the left of the curves",
+       "a periodic structure of 16.5 cycles over the span",
+       "the shape that the residuals hold in the asymmetry"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.77",
+       "more samples, a better data collection: the error of the known parameters times 0.86"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one cosine fringe of period half the wavelength, the scan bent"
+     ],
+     "chi_square_per_degree": 1.0076504851165413,
+     "beyond": [],
+     "parameters": {
+      "piezo scale": {
+       "value": 1.012059296935211,
+       "bar": 8.886793119493259e-05,
+       "coverage": 0.9666666666666667,
+       "as": "piezo scale",
+       "quotable": true,
+       "theory": null
+      },
+      "scan bend": {
+       "value": 0.0030028599276953174,
+       "bar": 0.00016978630915227507,
+       "coverage": 0.9333333333333333,
+       "as": "scan bend",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the asymmetry",
+       "a periodic structure of 45.5 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "a wider span, a better data collection: the error of the known parameters times 0.59",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.66"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "white",
+    "truth_in_words": "truth: the piezo moves the mirror 1.012 nm for each nm of the scan, and its displacement is bent by a square of the position, 1.012 (x + 0.003 x^2 / 2000 nm), 6 nm off a linear scan at both ends of the scan, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one cosine fringe of period half the wavelength"
+     ],
+     "chi_square_per_degree": 1.4191562720900206,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 37.1",
+      "where: the asymmetry, excess 5.45",
+      "critical value 3.14"
+     ],
+     "parameters": {
+      "piezo scale": {
+       "value": 1.0119970678255423,
+       "bar": 2.9554403510822834e-05,
+       "coverage": 0.9333333333333333,
+       "as": "piezo scale",
+       "quotable": false,
+       "theory": null
+      },
+      "scan bend": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 16.5 cycles over the span on the left of the curves",
+       "a periodic structure of 16.5 cycles over the span",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a wider span, a better data collection: the error of the known parameters times 0.43",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.50",
+       "a quieter setup, a better setup: the error of the known parameters times 0.50"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one cosine fringe of period half the wavelength, the scan bent"
+     ],
+     "chi_square_per_degree": 2.1053811556554245e-08,
+     "beyond": [],
+     "parameters": {
+      "piezo scale": {
+       "value": 1.0120000012713464,
+       "bar": 2.9584844535618152e-05,
+       "coverage": 0.9333333333333333,
+       "as": "piezo scale",
+       "quotable": false,
+       "theory": null
+      },
+      "scan bend": {
+       "value": 0.0030000043891917536,
+       "bar": 5.652433613068025e-05,
+       "coverage": 0.9666666666666667,
+       "as": "scan bend",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the flanks, changing along wavelength",
+       "the shape that the residuals hold in the flanks"
+      ],
+      "experiment": [
+       "a wider span, a better data collection: the error of the known parameters times 0.38",
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.52"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: the piezo moves the mirror 1.012 nm for each nm of the scan, and its displacement is bent by a square of the position, 1.012 (x + 0.003 x^2 / 2000 nm), 6 nm off a linear scan at both ends of the scan, and the noise is correlated, 0.8 from one sample to the next, which its description does not say",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one cosine fringe of period half the wavelength"
+     ],
+     "chi_square_per_degree": 2.3589439814404765,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 65.1",
+      "where: the asymmetry, excess 11.9",
+      "changes along: the asymmetry along wavelength, excess 9.27",
+      "critical value 4.56"
+     ],
+     "parameters": {
+      "piezo scale": {
+       "value": 1.0120002611987002,
+       "bar": 2.9541221105716642e-05,
+       "coverage": 0.9,
+       "as": "piezo scale",
+       "quotable": false,
+       "theory": null
+      },
+      "scan bend": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "a periodic structure of 16.5 cycles over the span on the left of the curves",
+       "the shape that the residuals hold in the asymmetry",
+       "a periodic structure of 14 cycles over the span"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "a wider span, a better data collection: the error of the known parameters times 0.78",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.87"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one cosine fringe of period half the wavelength, the scan bent"
+     ],
+     "chi_square_per_degree": 0.9442028351115294,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 21.1",
+      "where: the core, excess 6.12",
+      "critical value 3.76"
+     ],
+     "parameters": {
+      "piezo scale": {
+       "value": 1.0120034566776122,
+       "bar": 2.957183841292685e-05,
+       "coverage": 0.9,
+       "as": "piezo scale",
+       "quotable": false,
+       "theory": null
+      },
+      "scan bend": {
+       "value": 0.0029948195659748847,
+       "bar": 5.6499558240232586e-05,
+       "coverage": 1.0,
+       "as": "scan bend",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "a periodic structure of 10.5 cycles over the span",
+       "a structure of 0.25 widths at -0.378 widths from the centre"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "a wider span, a better data collection: the error of the known parameters times 0.51",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.58"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "correlated",
+    "truth_in_words": "truth: the piezo moves the mirror 1.012 nm for each nm of the scan, and its displacement is bent by a square of the position, 1.012 (x + 0.003 x^2 / 2000 nm), 6 nm off a linear scan at both ends of the scan, and the noise is correlated, 0.8 from one sample to the next, which its description does not say, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one cosine fringe of period half the wavelength"
+     ],
+     "chi_square_per_degree": 1.1000424839055332,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 26.1",
+      "where: the core, excess 4.52",
+      "critical value 3.33"
+     ],
+     "parameters": {
+      "piezo scale": {
+       "value": 1.0120084951224073,
+       "bar": 8.85380334476603e-05,
+       "coverage": 0.9666666666666667,
+       "as": "piezo scale",
+       "quotable": false,
+       "theory": null
+      },
+      "scan bend": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "a periodic structure of 14 cycles over the span",
+       "a periodic structure of 16.5 cycles over the span on the left of the curves"
+      ],
+      "experiment": [
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.39",
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "a wider span, a better data collection: the error of the known parameters times 0.53"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "one cosine fringe of period half the wavelength, the scan bent"
+     ],
+     "chi_square_per_degree": 0.9441987920639592,
+     "beyond": [
+      "what: a noise correlated from sample to sample, excess 21.5",
+      "where: the core, excess 4.19",
+      "critical value 3.34"
+     ],
+     "parameters": {
+      "piezo scale": {
+       "value": 1.0120123021669885,
+       "bar": 8.863094481440709e-05,
+       "coverage": 0.9666666666666667,
+       "as": "piezo scale",
+       "quotable": false,
+       "theory": null
+      },
+      "scan bend": {
+       "value": 0.002983735561175292,
+       "bar": 0.00016933739414428693,
+       "coverage": 1.0,
+       "as": "scan bend",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "a periodic structure of 10.5 cycles over the span",
+       "a structure of 0.25 widths at -0.378 widths from the centre"
+      ],
+      "experiment": [
+       "a wider span, a better data collection: the error of the known parameters times 0.43",
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "wavelength past its range, a better data collection: the error of the known parameters times 0.50"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   }
+  ],
+  "minutes": 5.3
+ },
+ "returns": {
+  "field": "daily stock index returns in five volatility periods",
+  "truth_in_words": "truth: the returns follow a Student t distribution whose tail index, its degrees of freedom, is 4: fat tails, with a standard deviation 0.9 of the quoted volatility of the period",
+  "truth": {
+   "volatility ratio": 0.9,
+   "tail index": 4.0
+  },
+  "first": {
+   "best": "model 0",
+   "terms": [
+    "one normal distribution of the returns"
+   ],
+   "chi_square_per_degree": 3.723406711135545,
+   "beyond": [
+    "where: the wings, excess 72.3",
+    "where: the core, excess 46.7",
+    "changes along: the wings along volatility, excess 45.2",
+    "critical value 3.94"
+   ],
+   "parameters": {
+    "volatility ratio": {
+     "value": 0.7407384434939696,
+     "bar": 0.003819631347588876,
+     "coverage": 1.0,
+     "as": "volatility ratio",
+     "quotable": false,
+     "theory": null
+    },
+    "tail index": null
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the wings",
+     "the shape that the residuals hold in the core",
+     "the shape that the residuals hold in the wings, changing along volatility"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more samples, a better data collection: the error of the known parameters times 0.60",
+     "volatility past its range, a better data collection: the error of the known parameters times 0.73"
+    ]
+   }
+  },
+  "do": {
+   "best": "model 0",
+   "terms": [
+    "a Student t distribution of the returns"
+   ],
+   "chi_square_per_degree": 0.8368856119979714,
+   "beyond": [],
+   "parameters": {
+    "volatility ratio": {
+     "value": 0.8984863388819678,
+     "bar": 0.011558965917507763,
+     "coverage": 0.8666666666666667,
+     "as": "volatility ratio",
+     "quotable": true,
+     "theory": null
+    },
+    "tail index": {
+     "value": 4.0339710594513205,
+     "bar": 0.14247689107659312,
+     "coverage": 0.9,
+     "as": "tail index",
+     "quotable": true,
+     "theory": null
+    }
+   },
+   "refused": [],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the flanks",
+     "the shape that the residuals hold in the asymmetry, changing along volatility",
+     "a periodic structure of 12.5 cycles over the span on the right of the curves"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more samples, a better data collection: the error of the known parameters times 0.55",
+     "more repeats, a better data collection: the error of the known parameters times 0.57"
+    ]
+   },
+   "words": "write the distribution that the market gives for returns, a Student t distribution whose tail index, its degrees of freedom, is shared by the periods and whose standard deviation stays a fraction of the quoted volatility, as the model",
+   "done": null,
+   "sets": 30
+  },
+  "dont": {
+   "best": "model 0",
+   "terms": [
+    "one normal distribution of the returns"
+   ],
+   "chi_square_per_degree": 3.723406711135545,
+   "beyond": [
+    "where: the wings, excess 72.3",
+    "where: the core, excess 46.7",
+    "changes along: the wings along volatility, excess 45.2",
+    "critical value 3.94"
+   ],
+   "parameters": {
+    "volatility ratio": {
+     "value": 0.7407384434939696,
+     "bar": 0.003819631347588876,
+     "coverage": 1.0,
+     "as": "volatility ratio",
+     "quotable": false,
+     "theory": null
+    },
+    "tail index": null
+   },
+   "refused": [
+    "volatility ratio changes along volatility"
+   ],
+   "by_a_hair": false,
+   "proposals": {
+    "model": [
+     "the shape that the residuals hold in the wings",
+     "the shape that the residuals hold in the core",
+     "the shape that the residuals hold in the wings, changing along volatility"
+    ],
+    "experiment": [
+     "a quieter setup, a better setup: the error of the known parameters times 0.50",
+     "more samples, a better data collection: the error of the known parameters times 0.60",
+     "volatility past its range, a better data collection: the error of the known parameters times 0.73"
+    ]
+   },
+   "words": "let the ratio of the standard deviation to the quoted volatility change along the volatility, the generic term where the distribution of the market gives the shape of every period",
+   "done": null,
+   "sets": 30
+  },
+  "variants": [
+   {
+    "level": 3.0,
+    "kind": "counts",
+    "truth_in_words": "truth: the returns follow a Student t distribution whose tail index, its degrees of freedom, is 4: fat tails, with a standard deviation 0.9 of the quoted volatility of the period, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one normal distribution of the returns"
+     ],
+     "chi_square_per_degree": 1.3766659129887262,
+     "beyond": [
+      "where: the wings, excess 9.67",
+      "changes along: the wings along volatility, excess 7.22",
+      "where: the core, excess 3.1",
+      "critical value 3.05"
+     ],
+     "parameters": {
+      "volatility ratio": {
+       "value": 0.7555973937996227,
+       "bar": 0.011707299269779604,
+       "coverage": 0.9333333333333333,
+       "as": "volatility ratio",
+       "quotable": false,
+       "theory": null
+      },
+      "tail index": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the wings, changing along volatility",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.49",
+       "more samples, a better data collection: the error of the known parameters times 0.58",
+       "more repeats, a better data collection: the error of the known parameters times 0.70"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "a Student t distribution of the returns"
+     ],
+     "chi_square_per_degree": 0.9792204729723795,
+     "beyond": [],
+     "parameters": {
+      "volatility ratio": {
+       "value": 0.9426205013806812,
+       "bar": 0.04210255823720465,
+       "coverage": 0.9666666666666667,
+       "as": "volatility ratio",
+       "quotable": true,
+       "theory": null
+      },
+      "tail index": {
+       "value": 3.6788023448865337,
+       "bar": 0.3657682352363838,
+       "coverage": 0.9666666666666667,
+       "as": "tail index",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the asymmetry",
+       "a periodic structure of 11 cycles over the span on the right of the curves",
+       "a slow trend over the span of each curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.49",
+       "more repeats, a better data collection: the error of the known parameters times 0.69",
+       "more samples, a better data collection: the error of the known parameters times 0.75"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 0.0,
+    "kind": "counts",
+    "truth_in_words": "truth: the returns follow a Student t distribution whose tail index, its degrees of freedom, is 4: fat tails, with a standard deviation 0.9 of the quoted volatility of the period, with no noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one normal distribution of the returns"
+     ],
+     "chi_square_per_degree": 2.824461244821751,
+     "beyond": [
+      "where: the wings, excess 47.3",
+      "changes along: the flanks along volatility, excess 40.5",
+      "changes along: the wings along volatility, excess 35.7",
+      "critical value 4.15"
+     ],
+     "parameters": {
+      "volatility ratio": {
+       "value": 0.7395716679884786,
+       "bar": 0.003865172564156936,
+       "coverage": 0.9,
+       "as": "volatility ratio",
+       "quotable": false,
+       "theory": null
+      },
+      "tail index": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the wings, changing along volatility",
+       "the shape that the residuals hold in the flanks, changing along volatility"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.78",
+       "more repeats, a better data collection: the error of the known parameters times 0.82"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "a Student t distribution of the returns"
+     ],
+     "chi_square_per_degree": 1.0733163745891173e-10,
+     "beyond": [],
+     "parameters": {
+      "volatility ratio": {
+       "value": 0.9000001565842749,
+       "bar": 0.011871891191744897,
+       "coverage": 0.9,
+       "as": "volatility ratio",
+       "quotable": false,
+       "theory": null
+      },
+      "tail index": {
+       "value": 3.9999965833192883,
+       "bar": 0.14214741967526515,
+       "coverage": 0.8,
+       "as": "tail index",
+       "quotable": false,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the flanks, changing along volatility",
+       "the shape that the residuals hold in the core, changing along volatility",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.82",
+       "more samples, a better data collection: the error of the known parameters times 0.88"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 1.0,
+    "kind": "white",
+    "truth_in_words": "truth: the returns follow a Student t distribution whose tail index, its degrees of freedom, is 4: fat tails, with a standard deviation 0.9 of the quoted volatility of the period, and the noise is normal, of the standard deviation that the description states for each bin, the root of the counts expected there, one at least",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one normal distribution of the returns"
+     ],
+     "chi_square_per_degree": 3.5636882152793325,
+     "beyond": [
+      "where: the wings, excess 57.8",
+      "changes along: the flanks along volatility, excess 45.8",
+      "changes along: the wings along volatility, excess 31.1",
+      "critical value 4.1"
+     ],
+     "parameters": {
+      "volatility ratio": {
+       "value": 0.7399744286094927,
+       "bar": 0.0038562934453735447,
+       "coverage": 0.9,
+       "as": "volatility ratio",
+       "quotable": false,
+       "theory": null
+      },
+      "tail index": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the wings, changing along volatility",
+       "the shape that the residuals hold in the flanks, changing along volatility"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.76",
+       "more repeats, a better data collection: the error of the known parameters times 0.87"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "a Student t distribution of the returns"
+     ],
+     "chi_square_per_degree": 0.9208398294883818,
+     "beyond": [],
+     "parameters": {
+      "volatility ratio": {
+       "value": 0.8840747883213801,
+       "bar": 0.01095740671269036,
+       "coverage": 1.0,
+       "as": "volatility ratio",
+       "quotable": true,
+       "theory": null
+      },
+      "tail index": {
+       "value": 4.191081487121763,
+       "bar": 0.1545373499182367,
+       "coverage": 0.9666666666666667,
+       "as": "tail index",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the wings, changing along volatility",
+       "the shape that the residuals hold in the asymmetry, changing along volatility"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more repeats, a better data collection: the error of the known parameters times 0.51",
+       "a wider span, a better data collection: the error of the known parameters times 0.83"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   },
+   {
+    "level": 3.0,
+    "kind": "white",
+    "truth_in_words": "truth: the returns follow a Student t distribution whose tail index, its degrees of freedom, is 4: fat tails, with a standard deviation 0.9 of the quoted volatility of the period, and the noise is normal, of the standard deviation that the description states for each bin, the root of the counts expected there, one at least, at 3 times its noise",
+    "first": {
+     "best": "model 0",
+     "terms": [
+      "one normal distribution of the returns"
+     ],
+     "chi_square_per_degree": 1.1730588862962652,
+     "beyond": [
+      "where: the core, excess 5.09",
+      "critical value 4.03"
+     ],
+     "parameters": {
+      "volatility ratio": {
+       "value": 0.7394403240614923,
+       "bar": 0.011493287812738718,
+       "coverage": 1.0,
+       "as": "volatility ratio",
+       "quotable": false,
+       "theory": null
+      },
+      "tail index": null
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the flanks, changing along volatility"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.50",
+       "more samples, a better data collection: the error of the known parameters times 0.63",
+       "more repeats, a better data collection: the error of the known parameters times 0.81"
+      ]
+     }
+    },
+    "do": {
+     "best": "model 0",
+     "terms": [
+      "a Student t distribution of the returns"
+     ],
+     "chi_square_per_degree": 0.9203986035685014,
+     "beyond": [],
+     "parameters": {
+      "volatility ratio": {
+       "value": 0.8551395626915939,
+       "bar": 0.028488070232357072,
+       "coverage": 0.9,
+       "as": "volatility ratio",
+       "quotable": true,
+       "theory": null
+      },
+      "tail index": {
+       "value": 4.6168007159959386,
+       "bar": 0.5531420880992345,
+       "coverage": 0.9333333333333333,
+       "as": "tail index",
+       "quotable": true,
+       "theory": null
+      }
+     },
+     "refused": [],
+     "by_a_hair": false,
+     "proposals": {
+      "model": [
+       "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the asymmetry, changing along volatility",
+       "the shape that the residuals hold in the flanks, changing along volatility"
+      ],
+      "experiment": [
+       "a quieter setup, a better setup: the error of the known parameters times 0.47",
+       "more repeats, a better data collection: the error of the known parameters times 0.57",
+       "more samples, a better data collection: the error of the known parameters times 0.58"
+      ]
+     },
+     "done": null,
+     "typed": "the model.py of the example",
+     "range": null
+    }
+   }
+  ],
+  "minutes": 2.6
+ }
+}

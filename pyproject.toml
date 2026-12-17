@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twinfit"
+dynamic = ["version"]
+description = "twinfit tests whether a fitted model misses an effect, and where, by reading the residuals of the fit against a digital twin of the measurement"
+readme = "twinfit/PAGE.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["twinfit/LICENSE"]          # the licence as an expression alone (PEP 639): setuptools 77 refuses a licence classifier beside it
+authors = [{name = "Michelangelo Dondi"}]
+# numpy 2.5 is the oldest version tested, and it requires Python 3.12, and scipy 1.16 is the oldest scipy that accepts it.
+# The code itself calls nothing newer than Python 3.11, numpy 1.17 and scipy 1.4.
+dependencies = ["numpy>=2.5", "scipy>=1.16"]
+keywords = ["curve fitting", "joint fit", "residual analysis", "model misspecification", "specification test", "parametric bootstrap", "digital twin", "precision spectroscopy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX",
+]
+
+[project.urls]
+Source = "https://github.com/MichelangeloDondi/twinfit"
+Documentation = "https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/TUTORIAL.md"
+Tutorial = "https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/TUTORIAL.md"
+Changelog = "https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+log = ["matplotlib"]          # the visual log of a run, `python -m twinfit log DIR`, and the picture of the residuals of a report: no floor is stated, since none was measured
+
+[project.scripts]
+twinfit = "twinfit.__main__:entry"
+
+[tool.setuptools]
+packages = ["twinfit", "twinfit.examples", "twinfit.examples.projects"]
+
+[tool.setuptools.package-data]
+twinfit = ["agent/*.md", "agent/*.py", "agent/*.toml", "agent/skill/*.md", "TUTORIAL.md", "PAGE.md", "README.md", "EXAMPLES.md", "RUBIDIUM.md", "CONTINUING.md", "LICENSE", "examples/gallery.json", "examples/rubidium/*.png", "examples/rubidium_twin/*.toml", "examples/rubidium_twin/*.json", "examples/rubidium_twin/model.txt", "examples/rubidium_twin/traces/*.csv", "examples/figures/*.png"]
+
+[tool.setuptools.dynamic]
+version = {attr = "twinfit.version.__version__"}

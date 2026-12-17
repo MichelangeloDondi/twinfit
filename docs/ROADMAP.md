@@ -1,0 +1,45 @@
+# Roadmap
+
+The current release is 0.2.8. The Monte Carlo studies use the code of 0.1.3, on which the rates of [`VALIDATION.md`](VALIDATION.md) were estimated. 0.2.0 added an optional reading of grouping covariates, and 0.2.8 changed the fit as the changelog describes, without running the studies again: an exception to rules 2 and 3 below, stated in the changelog. 0.2.8 is a corrective release, and its changes of the method carry a patch number by exception to rule 1. Commands are run from the root of the repository, with Python 3.12 or later.
+
+## Proposed releases and validation criteria
+
+| Version | Research objective | Validation |
+|---|---|---|
+| 0.2.8 | Withhold the standard deviation of a parameter that the data do not determine, and report nonconvergence where the search has not reached a minimum. | The 35 tests of `tests/test_fit.py`, run by the continuous integration on every push. |
+| 0.4.0 | Repeat the Monte Carlo studies on the released code. Calibrate the critical value for the number of simulated data sets. Give standard deviations that account for a declared noise correlation, keep that declaration in a problem that `noise.with_law` returns, and give an interval from the profile of χ² for a parameter at a bound. | Every table of [VALIDATION](VALIDATION.md) estimated at 0.4.0 by `python toy/count.py PROGRAM`, and read at that version by `tools/met.py`. The study that also reads my recorded traces, `toy/chosen.py`, is run on my machine. The rejection rate of the critical value on exact null cases, at 30 and at 100 simulated data sets. The coverage of the intervals under AR(1) noise of both signs. |
+| 0.5.0 | Improve nonlinear fits with weakly constrained parameter combinations: derivative steps scaled to the model, a search that solves the parameters of each curve again at every trial step, multiple starts and stable coordinates. Evaluate finite-sample calibration of residual tests. Compare physical explanations and rank additional measurements. | Benchmark multiple starts, parameter scales and bounds against known minima. Report missed minima and rejected valid fits separately. Measure false-positive rates over several bootstrap sample sizes and noise models. Test interval coverage under a specified family of omitted terms. Criteria are recorded before the simulations. |
+| 1.0 | Stabilize the API, file formats and documentation. | Independent applications and a methods publication. |
+
+Additional engineering goals include Windows support, faster joint fits and explicit models of correlated detector noise and photon counting. The [validation tables](VALIDATION.md) document the available evidence.
+
+## Open technical work
+
+**Control-dependent linewidth tests.** For a global parameter $p$, let $a_k$ be the whitened derivative of the mean with respect to $p$ on curve $k$, with the curve's local parameters projected out, and $r_k$ its whitened residuals. Then $w_k = a_k \cdot a_k$, and $e_k = a_k \cdot r_k / w_k$ is the change of $p$ that curve $k$ asks on its own. Along a numeric control parameter $s$, with $z_k = s_k - \bar{s}$:
+
+$$S_{p,s} = \frac{\left|\sum_k z_k w_k e_k\right|}{\sqrt{\sum_k z_k^2 w_k}}, \qquad C_p = \sum_k w_k \left(e_k - \bar{e}\right)^2, \qquad \bar{e} = \frac{\sum_k w_k e_k}{\sum_k w_k}.$$
+
+Under the linearized Gaussian null with independent curves and a fixed design, $S_{p,s}$ has a half-normal distribution because of the absolute value and $C_p$ a χ² variable with one degree of freedom fewer than the curves, and each is compared with its 95th percentile over the bootstrap. In the study of `toy/broad.py`, table `toy/broad.json`, $S$ along the temperature and $C$ of the width each detect the collisional term on 100 of 100 realizations, but on true models one of them or the report exceeds its critical value on 0.300 ± 0.032 of 200 realizations, above the bound of 0.12 of criterion C5c. The statistic is therefore not part of the report.
+
+**Search beside a compensation.** The step of the parameters of each curve is damped together with the step of the shared parameters, which breaks an exact compensation between them at every damping but the smallest. The trials are repeated with the parameters of each curve following the shared step in full, but only where no damped trial has lowered χ². In the example of the changelog, a width that a reference curve determines beside two more precise curves with a bounded extra width, 1 fit of 20 reports nonconvergence at a ratio of 1e4 between the precisions, 4 at 1e5 and 4 at 1e6, where 13 more report the width as not determined. 0.5.0 solves the parameters of each curve again after every trial step of the shared ones, and chooses every finite-difference step from the response of the model, where 0.2.8 does so only for a step whose two evaluations differ by rounding.
+
+**Critical value from few simulated data sets.** The critical value is an interpolated percentile of the largest statistic over the simulated data sets, each left out in turn. With independent Gaussian statistics, which leaves the fit out, it rejects 5.8% of exact null cases at a nominal 5% with 30 simulated data sets and one statistic, 6.9% with 16 statistics, and 5.2% and 5.7% with 100 simulated data sets (20,000 trials each). A rank of the observed maximum among the simulated ones rejects 3.1 to 5.0%. This excess is one contribution to the false-positive rates of [VALIDATION](VALIDATION.md). 0.4.0 replaces the percentile.
+
+**Bootstrap sample size.** The historical benchmark used 30 simulated data sets. At version 0.1.0, before the bootstrap drew its seed from the data, the false-positive rate on 250 true models was 0.188 ± 0.025 at 30 bootstrap realizations and 0.076 ± 0.017 at 100, with the same location rate on 50 realizations. Since 0.1.3 the rate at 30 is 0.080 ± 0.017. A different default makes the tables of the studies stale.
+
+## Known issues
+
+- `python -m twinfit terms` omits `exponential_width` from its table of terms, although the term exists. The repair, about an hour of work and a suitable first task for a new maintainer: add its entry to the docstring of `twinfit/mechanisms.py`, between `lorentzian_width` and `pedestal(stretch)`, add a test that every named term is in the table, move the version number by rule 1 below, run `python -m twinfit.tutorial --write` and `--check`, and stamp the version with `python -m twinfit.version --stamp`. The study of the worked examples then reports its table as made from other files and is run again on the same seeds, by rule 2.
+- The programs that built the CO2 and SPARC projects of [`ANALYSES.md`](ANALYSES.md) from the public data, ran their fits and wrote their pages are in my private repository, and read paths of my machine. Released here with a test run, they would make those tables reproducible from this repository.
+- The criteria C6 and C7 are rates on synthetic data, but the study that estimates them, `toy/chosen.py`, also runs on my recorded traces, which are not public. At a new version it cannot be run again outside my machine, and `tools/met.py` then reports C6 and C7 as not met. A version that reads them from the last estimate made with the traces, or estimates them on the synthetic project of `python -m twinfit example rubidium DIR`, removes this limit.
+
+## Release validation
+
+1. Every change under `twinfit/` is a new version number: `twinfit/version.py` stores a digest of every `.py`, `.md`, `.json`, `.toml`, `.txt` and `.csv` file of the package but itself, and `twinfit.version.check()` does not accept a package whose digest differs. A repair of pages or a small change of code is a new patch version, as 0.2.2 to 0.2.5 were, and a change of the method a new minor version.
+2. A Monte Carlo study is run again after a change of the code it uses, by `python toy/count.py PROGRAM`. `toy/gallery_count.py` hashes the bytes of the package, so any change makes its table stale, except that a digest reads a file that `toy/carried.json` declares as its code of the release the counts ran on, while the file holds exactly the bytes declared. The other studies ignore comments and docstrings. Their checks compare syntax trees, which differ between Python versions, so they pass on Python 3.14 only.
+3. A version closes when every table is estimated again, or carried to it by `toy/carried.json` with a sample made again, `release` in `toy/thresholds.toml` names it, and `python docs/validation.py` has written [`VALIDATION.md`](VALIDATION.md): `tools/met.py` reads a table made at another version as meeting no validation criterion.
+
+## Out of scope
+
+- My measurement on the two-photon line of rubidium from 5S to 6S, whose traces are private, and the quantities it determines: the self-broadening coefficient, the differential polarizability of the two levels, the beam waist and the efficiency of the retroreflection.
+- A claim that twinfit outperforms standard practice. The size-matched comparison with seven standard residual tests, [`analyses/checks`](analyses/checks/README.md), met two of its four criteria, partly met a third, and licenses no such claim.
