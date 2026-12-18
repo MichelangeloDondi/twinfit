@@ -12,7 +12,7 @@ Twinfit fits several measurements jointly, simulates the experiment under the fi
 
 **Fig. 1. Joint fit of eight recorded spectra.** *The 5S → 6S two-photon line of ⁸⁵Rb (F = 3), recorded at four cell temperatures (at 225 mW) and five probe powers (at 130 °C), with the joint fit of one model (colored lines). Lower panels: the residuals averaged over each MHz, in units of their standard error. The gray band marks ±1.96.*
 
-The model has five contributions to the line shape: the natural linewidth, self-broadening by collisions between rubidium atoms, pressure broadening by a gas that permeated the cell, the frequency noise of the laser and transit-time broadening. The reduced χ² is 1.07 and most residuals lie inside the band, so the fit looks acceptable.
+The model has five contributions to the line shape: the natural linewidth, self-broadening by collisions between rubidium atoms, pressure broadening by a gas that permeated the cell, the frequency noise of the laser and transit-time broadening. The reduced χ² is 1.07, close to one.
 
 Twinfit compares its residuals with those of data simulated under the fitted model. It finds a change of the wings with probe power, with a statistic of 6.51 against a critical value of 2.92 at the 5% level. The five contributions do not describe how the line changes with power. The light shift of the probe, power broadening and saturation are candidate terms, and each can be tested as a term added to the model. The [rubidium page](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/RUBIDIUM.md) shows the full report.
 
@@ -84,10 +84,9 @@ The simulated values are 0.6 and 0.4. The design that separates two contribution
 
 On simulated spectra, where the truth is known, Twinfit
 
-- retained all four contributions to a rubidium line in **389 of 400** sequential model selections, and rejected a broad pedestal absent from the data in all 400,
-- detected an omitted pressure broadening in **62%** of trials, against 29% for the best of seven standard residual tests at the same false-positive rate, the clearest gain among the seven effects compared,
-- ranked the location of the discrepancy first, or tied for first, in **76%** of 1,600 vapor-cell datasets at full effect size, against 25 to 50% by chance,
-- identified the probe power as the relevant control in **40 of 40** noise realizations of clock spectra with a light shift.
+- retained all four contributions to a rubidium line, from candidates that I supplied, in **389 of 400** sequential model selections, and rejected a broad pedestal absent from the data in all 400,
+- detected an omitted pressure broadening in **62%** of trials, against 29% for the best of seven standard residual tests at the same false-positive rate, the one effect of seven for which a gain was established, and
+- ranked the location of the discrepancy first, or tied for first, in **76%** of 1,600 vapor-cell datasets at full effect size, against 25 to 50% by chance.
 
 I also applied it to public [CO₂ spectra and galaxy rotation curves](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/ANALYSES.md). The [validation page](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/VALIDATION.md) gives every criterion with its result, and [scope and limits](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/LIMITS.md) the conditions under which these numbers hold.
 
@@ -99,6 +98,12 @@ A longer-term goal is to rank candidate measurements by how well they separate c
 
 ```bash
 python -m pip install twinfit==0.2.8
+```
+
+or, from the release tag:
+
+```bash
+python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.8
 ```
 
 Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or later.
