@@ -4,7 +4,7 @@
 
 I proposed, built and ran a [Doppler-free two-photon experiment on rubidium](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis) at 993 nm at OIST, and wrote Twinfit to investigate a problem in its [spectra](#the-recorded-spectra). The residuals in the wings changed with probe power. A power-dependent broadening mechanism and a change in laser noise could produce similar signatures.
 
-Twinfit fits several measurements jointly, simulates the experiment under the fitted model and refits each simulation. It compares the signed residuals across the line and across experimental conditions. Given a candidate physical correction, it automates the fit, model comparison and residual tests. The method is driven by the data and by the physics, with the statistics as the bridge between them: the residuals show where, and along which experimental condition, the model fails, and the researcher names the physical term to test.
+Twinfit fits several measurements jointly, simulates the experiment under the fitted model and refits each simulation. It compares the signed residuals across the line and across experimental conditions. Given a candidate physical correction, it automates the fit, model comparison and residual tests. The method is driven by the data and by the physics, with the statistics as the bridge between them. The residuals show where the model fails and along which experimental condition, and the researcher names the physical term to test.
 
 ## The recorded spectra
 
@@ -12,9 +12,9 @@ Twinfit fits several measurements jointly, simulates the experiment under the fi
 
 **Fig. 1. Joint fit of eight recorded spectra.** *The 5S → 6S two-photon line of ⁸⁵Rb (F = 3), recorded at four cell temperatures (at 225 mW) and five probe powers (at 130 °C), with the joint fit of one model (colored lines). Lower panels: the residuals averaged over each MHz, in units of their standard error. The gray band marks ±1.96.*
 
-The model has five contributions to the line shape: the natural linewidth, self-broadening by collisions between rubidium atoms, pressure broadening by a gas that permeated the cell, the frequency noise of the laser and transit-time broadening. The reduced χ² is 1.07, close to one.
+The model has five contributions to the line shape. They are the natural linewidth, self-broadening by collisions between rubidium atoms, pressure broadening by a gas that permeated the cell, the frequency noise of the laser and transit-time broadening. The reduced χ² is 1.07, close to one.
 
-Twinfit compares its residuals with those of data simulated under the fitted model. It finds a change of the wings with probe power, with a statistic of 6.51 against a critical value of 2.92 at the 5% level. The five contributions do not describe how the line changes with power. The light shift of the probe, power broadening and saturation are candidate terms, and each can be tested as a term added to the model. The [rubidium page](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/RUBIDIUM.md) shows the full report.
+Twinfit compares its residuals with those of data simulated under the fitted model. It finds a change of the wings with probe power, with a statistic of 6.51 against a critical value of 2.92, the 95th percentile of the largest statistic over the simulated data sets. The five contributions do not describe how the line changes with power. The light shift of the probe, power broadening and saturation are candidate terms, and each can be tested as a term added to the model. The [rubidium page](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/RUBIDIUM.md) shows the full report.
 
 ## Parameter bias from an unresolved satellite
 
@@ -35,7 +35,7 @@ A fit can absorb a missing effect into its parameters and still pass the χ² te
 
 **Fig. 3. Frequency-resolved residuals and bootstrap threshold.** *The Lorentzian fit to one noisy realization gives a reduced χ² of 1.06 (left). The right panel compares standardized residuals in 16 bins with 200 simulations under the fitted model (blue band, 95%). One linewidth from the center, the residual reaches 4.4 standard errors. The familywise threshold for the 16 bins is 2.7 (dashed) for known noise.*
 
-The residual diagnostics include generalized moments about the fitted center, paired frequency windows, level crossings on the two flanks, robust loss functions, and Fourier and wavelet scans. By default, Twinfit retains a proposed term when the fit converges inside its bounds, the Bayesian information criterion falls by more than two, and fits of data simulated from the extended model return its shared parameters.
+The residual diagnostics include generalized moments about the fitted center, paired frequency windows, level crossings on the two flanks, robust loss functions, and Fourier and wavelet scans. By default, Twinfit retains a proposed term when three conditions hold. Its fit converges inside its bounds, the Bayesian information criterion falls by more than two, and fits of data simulated from the extended model return its shared parameters.
 
 ## Which parameters the data determine
 
@@ -80,30 +80,32 @@ densities (0.5, 1.0, 2.0)
 
 The simulated values are 0.6 and 0.4. The design that separates two contributions is a control along which they change differently, here the density.
 
+Learning a Hamiltonian from a few local probes poses the same question: which parameters the chosen measurements determine, and which change of the design separates the others. A numerical [design study](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/analyses/probe-line/README.md) in this repository, separate from the package, asks it of a probe atom beside an ensemble that holds one excitation. The excitation shifts the probe's line by a van der Waals interaction C/r⁶, at a distance that varies from shot to shot. In that model, five distances of one cloud do not separate the size of the cloud from the jitter of its distance. With the same total number of shots, one cloud and one point-like partner determine C, the size and the jitter.
+
 ## Results on simulated data
 
 On simulated spectra, where the truth is known, Twinfit
 
-- retained all four contributions to a rubidium line, from candidates that I supplied, in **389 of 400** sequential model selections, and rejected a broad pedestal absent from the data in all 400,
-- detected an omitted pressure broadening in **62%** of trials, against 29% for the best of seven standard residual tests at the same false-positive rate, the one effect of seven for which a gain was established, and
+- retained all four contributions to a rubidium line, each given to it as a candidate term, in **389 of 400** sequential model selections, and rejected a broad pedestal absent from the data in all 400,
+- detected an omitted pressure broadening in **62%** of trials, against 29% for the best of seven standard residual tests at the same false-positive rate, with no difference established on six other effects, and
 - ranked the location of the discrepancy first, or tied for first, in **76%** of 1,600 vapor-cell datasets at full effect size, against 25 to 50% by chance.
 
 I also applied it to public [CO₂ spectra and galaxy rotation curves](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/ANALYSES.md). The [validation page](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/VALIDATION.md) gives every criterion with its result, and [scope and limits](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/LIMITS.md) the conditions under which these numbers hold.
 
 ## Outlook
 
-A longer-term goal is to rank candidate measurements by how well they separate competing predictions. In spectroscopy, the design variables include temperature, optical power and scan range.
+A longer-term goal is for Twinfit to rank candidate measurements by how well they determine the parameters and separate competing predictions, as the design study above does for two plans. In spectroscopy, the design variables include temperature, optical power and scan range.
 
 ## Installation
 
 ```bash
-python -m pip install twinfit==0.2.9
+python -m pip install twinfit==0.2.10
 ```
 
 or, from the release tag:
 
 ```bash
-python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.9
+python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.10
 ```
 
 Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or later.
@@ -123,11 +125,11 @@ Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or late
 ## Related work
 
 - [Rubidium 5S → 6S two-photon spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I designed, built and ran this experiment during a six-month visit to the unit of Professor Síle Nic Chormaic at OIST in 2025. Its analysis fits all the spectra jointly and plans with simulations how new measurements can improve and extend the results.
-- [EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling): in Bologna I designed and built a 1064 nm optical conveyor belt that transports the atoms into the fiber. For the atoms inside it I designed EIT cooling, modeled how the guided intensity profile affects it and proposed a Raman sideband measurement to test the prediction.
+- [EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling): in Bologna I designed and built a 1064 nm optical conveyor belt to transport ⁸⁷Rb atoms into a hollow-core fiber. I designed EIT cooling for atoms inside the fiber, modeled how the guided intensity profile affects it and proposed a Raman sideband measurement to test the prediction.
 
 ## Citation
 
-M. Dondi, *Twinfit*, version 0.2.9 (2026), https://github.com/MichelangeloDondi/twinfit. MIT license.
+M. Dondi, *Twinfit*, version 0.2.10 (2026), https://github.com/MichelangeloDondi/twinfit. MIT license.
 
 [`CITATION.cff`](https://github.com/MichelangeloDondi/twinfit/blob/main/CITATION.cff) gives the same reference, and [`CHANGELOG.md`](https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md) lists the contents of each version.
 

@@ -9,7 +9,7 @@ description = "twinfit tests whether a fitted model misses an effect, and where,
 readme = "twinfit/PAGE.md"
 requires-python = ">=3.12"
 license = "MIT"
-license-files = ["twinfit/LICENSE"]          # the licence as an expression alone (PEP 639): setuptools 77 refuses a licence classifier beside it
+license-files = ["twinfit/LICENSE"]          # the license as an expression alone (PEP 639): setuptools 77 refuses a license classifier beside it
 authors = [{name = "Michelangelo Dondi"}]
 # numpy 2.5 is the oldest version tested, and it requires Python 3.12, and scipy 1.16 is the oldest scipy that accepts it.
 # The code itself calls nothing newer than Python 3.11, numpy 1.17 and scipy 1.4.

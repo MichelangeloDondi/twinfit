@@ -1,5 +1,5 @@
 # Details 1 to 3 from the physics alone
-written by an AI agent that was given the experiment and the three details, and did not read the code of the model.
+An independent derivation, made to check the code of the model: an AI agent was given the experiment and the three details, did not read the code of the model, and derived the numbers below from the physics alone.
 
 ## 1. The natural width
 

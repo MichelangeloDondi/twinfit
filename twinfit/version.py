@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.9"
+__version__ = "0.2.10"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -269,6 +269,12 @@ VERSIONS = {
         "the first page, twinfit/PAGE.md, shorter: eight recorded curves and what the report finds in them, the method, one example of two widths, and three results on simulated data. The conditions under which the results hold stand on docs/LIMITS.md of the repository, and the numerical checks of the fit on its docs/NUMERICS.md",
         "the tutorial, the protocol of the agent and its skill name step 7 in plainer words, to ask a subagent to challenge the refinement: the step is the same",
         "the number 0.2.9, which the two tutorials print in their section 2",
+    )},
+    "0.2.10": {"digest": "05d869d649595f8eeb290172e25ed377be8a8a1263397f505d3e392daf2dac46", "changes": (
+        "the code of 0.2.8: no .py file of the package changes but this one",
+        "the first page, twinfit/PAGE.md: the critical value of the report on the recorded curves given as the 95th percentile of the largest statistic over the simulated data sets, the question of which parameters a design determines related to the learning of a Hamiltonian from a few local probes, with a design study of the repository, and shorter sentences",
+        "CONTINUING.md no longer points to the pages of the bus test, which left the repository",
+        "the number 0.2.10, which the two tutorials print in their section 2",
     )},
 }
 

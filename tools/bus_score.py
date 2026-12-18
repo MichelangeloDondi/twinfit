@@ -1,4 +1,4 @@
-"""The marks of a report of the bus test, docs/BUS_TEST.md, read so that none is typed: the mark out of 10 of each
+"""The marks of a report of the bus test, whose pages the tag v0.2.9 holds, read so that none is typed: the mark out of 10 of each
 of the six steps, their total out of 60, the stumbles by rating, and whether the run passes by the rule of 60 of 60, no stumble that blocks or misleads, and a verdict that says yes. Two runs in a row must pass,
 and two runs in a row whose stumbles do not fall end the row with what stands.
 

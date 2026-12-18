@@ -2,6 +2,18 @@
 
 Each version records a digest of the package in `twinfit/version.py`, which `twinfit.version.check()` verifies, with the full list of its changes. The rates of [`docs/VALIDATION.md`](docs/VALIDATION.md) were estimated on the code of 0.1.3, and those of the comparison with the standard tests on the code of 0.2.0. 0.2.8 changed the fit, which the Monte Carlo studies use, in the cases that its entry describes, and the studies were not run again on it.
 
+## 0.2.10
+
+0.2.10 has the code of 0.2.8. It changes pages.
+
+- The first page gives the critical value of the report on the recorded spectra as the 95th percentile of the largest statistic over the simulated data sets, which is how it is computed.
+- It relates the question of which parameters a design determines to the learning of a Hamiltonian from a few local probes, with the design study of [`docs/analyses/probe-line`](docs/analyses/probe-line/README.md), whose page now names the van der Waals interaction and states that the stored excitation does not decay during the probe.
+- Its long sentences are split, and its line on the hollow-core fiber says that the conveyor belt was built to transport the atoms into the fiber.
+- The pages of the bus test, whose runs were made on 0.1.0 and 0.1.1rc1, are no longer in the repository. The tag v0.2.9 holds them.
+- The second line of `toy/DERIVATION.md` says that the page is an independent derivation, made to check the code of the model.
+- A comment of `pyproject.toml` spells license as the pages do.
+- The tables of the Monte Carlo studies are those of 0.2.8, and the number of the release that they carry is 0.2.10.
+
 ## 0.2.9
 
 0.2.9 has the code of 0.2.8. It changes pages, and one line of a test that reads the first page.
