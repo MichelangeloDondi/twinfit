@@ -220,7 +220,7 @@ def test_a_fit_says_that_its_standard_deviations_assume_independent_samples():
 
 def test_the_example_of_the_readme_on_which_parameters_the_data_determine():
     page = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
-    section = page[page.index("## Which parameters the data determine"):page.index("## Automated model refinement\n")]
+    section = page[page.index("## Which parameters the data determine"):]          # the first example after the heading, wherever the section stands on the page
     code, shown = re.search(r"```python\n(.*?)```\n\n```\n(.*?)```", section, flags=re.DOTALL).groups()
     ran = subprocess.run([sys.executable, "-W", "ignore", "-c", code], capture_output=True, text=True, check=False)
     assert ran.returncode == 0, ran.stderr[-600:]
