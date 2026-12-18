@@ -1,6 +1,6 @@
 # Roadmap
 
-The current release is 0.2.8. The Monte Carlo studies use the code of 0.1.3, on which the rates of [`VALIDATION.md`](VALIDATION.md) were estimated. 0.2.0 added an optional reading of grouping covariates, and 0.2.8 changed the fit as the changelog describes, without running the studies again: an exception to rules 2 and 3 below, stated in the changelog. 0.2.8 is a corrective release, and its changes of the method carry a patch number by exception to rule 1. Commands are run from the root of the repository, with Python 3.12 or later.
+The current release is 0.2.9, which has the code of 0.2.8 and shorter pages. The Monte Carlo studies use the code of 0.1.3, on which the rates of [`VALIDATION.md`](VALIDATION.md) were estimated. 0.2.0 added an optional reading of grouping covariates, and 0.2.8 changed the fit as the changelog describes, without running the studies again: an exception to rules 2 and 3 below, stated in the changelog. 0.2.8 is a corrective release, and its changes of the method carry a patch number by exception to rule 1. Commands are run from the root of the repository, with Python 3.12 or later.
 
 ## Proposed releases and validation criteria
 

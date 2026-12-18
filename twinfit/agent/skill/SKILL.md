@@ -24,7 +24,7 @@ it does.{{FROM_A_COPY}}
    `loop/best.md`: the best model and five parts of the uncertainty of each parameter.
 5. Each iteration follows the ten steps of `AGENT.md`: read the structure of the residuals, search the literature,
    estimate the size of each effect, choose the three most promising, let the scientist choose, refine the model, ask a
-   subagent to red team it, run the joint fits again, report the improvement, and present three ways to improve the design of the experiment. Begin with the small model that the
+   subagent to challenge it, run the joint fits again, report the improvement, and present three ways to improve the design of the experiment. Begin with the small model that the
    researcher understands in every part.
 
 What the package cannot do is section 0 of `AGENT.md`. Tell the researcher before the first run. When they are not

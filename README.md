@@ -97,13 +97,13 @@ A longer-term goal is to rank candidate measurements by how well they separate c
 ## Installation
 
 ```bash
-python -m pip install twinfit==0.2.8
+python -m pip install twinfit==0.2.9
 ```
 
 or, from the release tag:
 
 ```bash
-python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.8
+python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.9
 ```
 
 Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or later.
@@ -127,7 +127,7 @@ Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or late
 
 ## Citation
 
-M. Dondi, *Twinfit*, version 0.2.8 (2026), https://github.com/MichelangeloDondi/twinfit. MIT license.
+M. Dondi, *Twinfit*, version 0.2.9 (2026), https://github.com/MichelangeloDondi/twinfit. MIT license.
 
 [`CITATION.cff`](https://github.com/MichelangeloDondi/twinfit/blob/main/CITATION.cff) gives the same reference, and [`CHANGELOG.md`](https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md) lists the contents of each version.
 

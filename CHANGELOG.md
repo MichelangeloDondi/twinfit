@@ -2,6 +2,16 @@
 
 Each version records a digest of the package in `twinfit/version.py`, which `twinfit.version.check()` verifies, with the full list of its changes. The rates of [`docs/VALIDATION.md`](docs/VALIDATION.md) were estimated on the code of 0.1.3, and those of the comparison with the standard tests on the code of 0.2.0. 0.2.8 changed the fit, which the Monte Carlo studies use, in the cases that its entry describes, and the studies were not run again on it.
 
+## 0.2.9
+
+0.2.9 has the code of 0.2.8. It changes pages, and one line of a test that reads the first page.
+
+- The first page is shorter. It opens on eight recorded spectra and on what the report finds in them, then gives the method, one example and three results on simulated data. The page that PyPI shows follows it.
+- The conditions under which those results hold, what is not validated and the known weak points of the fit are on [`docs/LIMITS.md`](docs/LIMITS.md), and the numerical checks of the fit are in full on [`docs/NUMERICS.md`](docs/NUMERICS.md). Both stood on the first page of 0.2.8.
+- Step 7 of the protocol of the agent asks a subagent to challenge the refinement. The step is the same, in plainer words.
+- In `tests/test_fit.py`, the test of the example of the first page finds it wherever its section stands, and one step of the continuous integration has a new name. No test of the fit changed.
+- The tables of the Monte Carlo studies are those of 0.2.8, and the number of the release that they carry is 0.2.9.
+
 ## 0.2.8
 
 0.2.8 changes the fit. It gives no standard deviation to a parameter that the data do not determine, and it does not report convergence where the search has not reached a minimum. The first fault is in each version from 0.0.7 to 0.2.7, among them the 0.0.7, 0.1.1 and 0.2.1 that PyPI holds. PyPI also holds 0.1.0, which was not run. Use 0.2.8 in the place of each. Several of the cases below were found with test problems built to be ill-conditioned.

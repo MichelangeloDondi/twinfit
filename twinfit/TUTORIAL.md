@@ -151,7 +151,7 @@ python -c "import twinfit; print(twinfit.__version__)"
 ```
 
 ```
-0.2.8
+0.2.9
 ```
 
 ## 3. A worked project
@@ -1769,7 +1769,7 @@ The protocol of an agent's turn is `agent/AGENT.md`, which `python -m twinfit gu
 4. Choose the three most promising effects.
 5. The scientist chooses.
 6. Refine the model.
-7. Ask a subagent to red team the refinement.
+7. Ask a subagent to challenge the refinement.
 8. Run the joint fits with the new model.
 9. Report the improvement to the scientist.
 10. Present three ways to improve the design of the experiment.

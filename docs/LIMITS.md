@@ -16,7 +16,7 @@ I have not identified the cause of the power dependence. The light shift of the 
 
 All the rates were measured on simulated data, where the truth is known.
 
-**Versions.** The Monte Carlo studies were run with version 0.1.3, and the comparison with standard residual tests with version 0.2.0. Version 0.2.8 changed the fitting routine, and I have not repeated the studies on it. As a spot check I recomputed 33 rows of one study and 800 fits of another on the code of 16 December 2026, before the last changes to the fit. The 33 rows and 701 of the fits were identical. The other 99 fits, in which a parameter sits at a bound during the search, changed by at most 2.8e-5 in relative terms, and no outcome changed.
+**Versions.** The Monte Carlo studies were run with version 0.1.3, and the comparison with standard residual tests with version 0.2.0. Version 0.2.8 changed the fitting routine, and I have not repeated the studies since. Version 0.2.9 has the same code. As a spot check I recomputed 33 rows of one study and 800 fits of another on the code of 16 December 2026, before the last changes to the fit. The 33 rows and 701 of the fits were identical. The other 99 fits, in which a parameter sits at a bound during the search, changed by at most 2.8e-5 in relative terms, and no outcome changed.
 
 **False positives.** At a nominal 5%, Twinfit flagged a correct model in 5 to 9% of cases across seven null simulations, and in 7 to 10% (8% pooled) for five correctly specified vapor-cell models. Rabi flopping (9%) and correlated noise (8%) were above the nominal rate, and only the Rabi result remained significant after a Bonferroni correction. The test is somewhat liberal. The Ramsey and Rabi simulations drew binomial counts, which the installed package does not do.
 
@@ -46,11 +46,11 @@ The standard deviations are first-order estimates for independent samples. A noi
 
 When a parameter sits at a bound, the standard deviations of the other parameters are conditional on it. `Fit.sd_released` gives them again with the bound released.
 
-A parameter that the data do not determine gets no standard deviation. Versions 0.0.7 to 0.2.7, among them the 0.0.7, 0.1.1 and 0.2.1 on PyPI, returned one where the parameters of each curve compensate a shared parameter. Please use 0.2.8.
+A parameter that the data do not determine gets no standard deviation. Versions 0.0.7 to 0.2.7, among them the 0.0.7, 0.1.1 and 0.2.1 on PyPI, returned one where the parameters of each curve compensate a shared parameter. Please use 0.2.9.
 
-The refinement procedure locks its files with `fcntl`, so Windows is not supported. If PyPI does not hold 0.2.8 yet, the tag installs the same code: `python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.8`.
+The refinement procedure locks its files with `fcntl`, so Windows is not supported. If PyPI does not hold 0.2.9 yet, the tag installs the same code: `python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.9`.
 
-The [manual](../twinfit/README.md#what-it-cannot-do) lists further limits of the method, and the [page of the package on PyPI](../twinfit/PAGE.md) gives the numerical checks of the fit in full.
+The [manual](../twinfit/README.md#what-it-cannot-do) lists further limits of the method, and the [numerical notes](NUMERICS.md) give the checks of the fit in full.
 
 ## Roadmap
 

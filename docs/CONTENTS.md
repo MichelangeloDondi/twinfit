@@ -13,6 +13,7 @@
 | [`docs/analyses/`](analyses/) | one folder per analysis, with its page, data, programs and figures |
 | [`docs/figures/`](figures/) | the figures of the first page, and the program of the two drawn from synthetic data. The figure of the recorded spectra is drawn from my traces, which are not in the repository |
 | [`docs/LIMITS.md`](LIMITS.md) | the scope and the limits: the conditions under which the results of the first page hold, what is not yet validated, the known weak points of the fit and the roadmap |
+| [`docs/NUMERICS.md`](NUMERICS.md) | the numerical checks of the fit in full: undetermined parameters, the retention of a term, convergence and uncertainties, with what was measured on which version |
 | [`docs/ROADMAP.md`](ROADMAP.md) | the next versions, known issues and the rules for a new version |
 | [`docs/DECISIONS.md`](DECISIONS.md) | the design decisions and the thresholds set after results were seen |
 | [`docs/BUS_TEST.md`](BUS_TEST.md) | the test of whether a newcomer can continue the work from PyPI and this repository alone, and its results |

@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.8"
+__version__ = "0.2.9"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -263,6 +263,12 @@ VERSIONS = {
         "the first page, twinfit/PAGE.md, in the text of the repository's README, which opens on the experiment that the package came from, with one example of two widths that the records tell apart at three densities and not at one, an install line that names the version, what the standard deviations assume, the rule that keeps a term as the loop applies it, that the studies were not run again on the changes of the fit, a citation that names the repository, and four badges at its head, the tests, the release, the versions of Python and the license. Five of its lines leave out the names that the README gives to the contributions of that experiment",
         "tests/test_fit.py of the public repository: the cases of the standard deviations and of the degrees of freedom above, run by the continuous integration on every push",
         "the number 0.2.8, which the two tutorials print in their section 2",
+    )},
+    "0.2.9": {"digest": "4a1a42e6de2c79702fc090c85ba2ed0e236bbdbfd288ca811abdef9b77db61de", "changes": (
+        "the code of 0.2.8: no .py file of the package changes but this one",
+        "the first page, twinfit/PAGE.md, shorter: eight recorded curves and what the report finds in them, the method, one example of two widths, and three results on simulated data. The conditions under which the results hold stand on docs/LIMITS.md of the repository, and the numerical checks of the fit on its docs/NUMERICS.md",
+        "the tutorial, the protocol of the agent and its skill name step 7 in plainer words, to ask a subagent to challenge the refinement: the step is the same",
+        "the number 0.2.9, which the two tutorials print in their section 2",
     )},
 }
 
