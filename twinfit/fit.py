@@ -76,6 +76,8 @@ CLIMB = 6                # how many times the step of such a difference grows by
 ULPS = 8.0               # the rounding of a derivative, in machine epsilons of the size of the model over its step: two derivatives that differ by more are not the same within rounding
 PART = 0.1               # with each direction cut at the rounding of its own columns, a parameter with more than this share of a direction that the records do not fix is named with it at once, and one with less is named only where a move along the direction takes it farther than half its bar (`_bars_along`). Beside a weak direction of two heights, the rounding gave them a share of 1.0e-6 to 2.8e-3 in the alias of two slopes, and named them with it
 SHARE = 1e-3             # a direction that the records do not fix takes a shared parameter with it, and its bar is read again (`_interchangeable`), where it holds more than this share of it: the rounding alone gives it 1e-7 to 1e-6
+AIM = 1e-6               # a parameter with at least this share of a direction that the records do not fix, in the columns scaled to unit length, is moved along it by one of its own bars (`_bars_along`): under it, the share is the rounding of the singular vectors
+FOLLOW = 1e-6            # a move of a parameter along such a direction that reaches this share of its bar is read as a move and not as rounding, and carried to one bar along the power of the amplitude that its two farthest moves give (`_bars_along`)
 SCREEN = 1e-4            # a shared column is read against the own columns and the parameters at a bound (`_interchangeable`) only where they leave less than this share of it
 
 
@@ -518,7 +520,16 @@ def _bars_along(problem, parts: list, shared: np.ndarray, own: np.ndarray, chi2:
     Each direction left out, `_not_fixed` with each direction cut at the rounding of its own columns, is scaled as
     `_check_end` scales it, by the size of each parameter, and moved by every amplitude of `LADDER` both ways that stays
     inside the bounds, and to the first bound that it meets, where a bounded range of equally good values can still be
-    wider than the bar. The directions that the columns fix and the own parameters of each record are then solved again
+    wider than the bar. Since 0.2.12 it is also moved by amplitudes read in the bars and not in the values, which a
+    change of origin moves: by one bar of each parameter that it moves at first order, with a share of it above `AIM`
+    in the columns scaled to unit length, and, for a parameter that it moves only through the curvature of the model,
+    by the amplitude that carries the two farthest moves of that parameter, read as a power of the amplitude, to one
+    bar. In y = (a + b) x + c + 0.01 b with a and b near zero the largest move of `LADDER` took b by 4096 times 1e-6
+    and c by 1e-8 of its bar, and c kept the bar of c + 0.01 b, while with a and b near one it had none. In
+    y = (a + b) x + c + k b^2 at b = 0 the direction does not move c at first order, and the curves are unchanged by
+    (a + b - s, s, c + k (b^2 - s^2)). These moves reach as far as `REACH` times the size of the parameters, so a model that
+    allocates by the value of a parameter can feel them: a move that the model refuses, or where it gives no number, says
+    nothing of the bars. The directions that the columns fix and the own parameters of each record are then solved again
     twice at first order from the columns of the end, and chi square evaluated. Where it stands within 1/4 of its minimum,
     a parameter that the move took farther than half its bar has no bar: on a curve of chi square that is a parabola, a
     move that raises it by 1/4 takes no parameter farther than that. The partners of such a parameter are the others
@@ -557,30 +568,63 @@ def _bars_along(problem, parts: list, shared: np.ndarray, own: np.ndarray, chi2:
         return s_t, o_t
 
     found = {}
+    norms = np.linalg.norm(S[:, free], axis=0)
+
+    def tried(t: float, step: np.ndarray):
+        """The moves of the parameters after a move of `t` along `step` with the rest solved again, where chi square
+        stays within 1/4 of its minimum, each parameter taken farther than half its bar noted in `found`. None where
+        chi square rose more, or the model gave no number or refused."""
+        s_t = np.clip(shared + t * step, lo, hi)
+        with np.errstate(all="ignore"):
+            try:
+                s_c, o_c = settled(s_t)
+                value = cost(problem, s_c, o_c)
+            except Exception:  # noqa: BLE001  a model that refuses so far from the end says nothing of its bars
+                return None
+        if not (np.isfinite(value) and value - chi2 <= 0.25):
+            return None
+        moved = s_c - shared
+        far = np.where(np.isfinite(bars), np.abs(moved) > 0.5 * bars, np.abs(moved) > 1e-6 * t * size)          # with a bar, farther than half of it, and without one, moved at all
+        for j in np.where(barred & far)[0]:
+            found.setdefault(int(j), tuple((int(i), float(np.sign(moved[i] * moved[j]) or 1.0)) for i in np.where(far & free)[0] if i != j))
+        return moved
+
     for part in left:
         d = np.zeros(p)
         d[free] = part
+        unit = np.zeros(p)
+        unit[free] = np.abs(part) * norms
+        unit = unit / (np.linalg.norm(unit) or 1.0)          # the share of each parameter in the direction, in the columns scaled to unit length
         d = d / np.max(np.abs(d) / size)
         takes_part = np.abs(d) / size > 1e-6
         for sign in (1.0, -1.0):
             step = sign * d
             with np.errstate(all="ignore"):
                 room = np.where(step > 0, (hi - shared) / step, np.where(step < 0, (lo - shared) / step, np.inf))
+                aim = np.where(barred & (unit > AIM) & (bars > 0.0) & (step != 0.0), bars / np.abs(step), np.inf)          # one bar of each parameter that the direction moves at first order, whatever the origin of the values
             room = float(np.min(room[takes_part], initial=np.inf))
-            for t in [*LADDER[LADDER < room], *([room] if 0.0 < room < np.inf else [])]:          # and to the first bound that the move meets
-                s_t = np.clip(shared + t * step, lo, hi)
-                with np.errstate(all="ignore"):
-                    try:
-                        s_c, o_c = settled(s_t)
-                        value = cost(problem, s_c, o_c)
-                    except Exception:  # noqa: BLE001, S112  a model that refuses so far from the end says nothing of its bars
-                        continue
-                if not (np.isfinite(value) and value - chi2 <= 0.25):
-                    continue
-                moved = s_c - shared
-                far = np.where(np.isfinite(bars), np.abs(moved) > 0.5 * bars, np.abs(moved) > 1e-6 * t * size)          # with a bar, farther than half of it, and without one, moved at all
-                for j in np.where(barred & far)[0]:
-                    found.setdefault(int(j), tuple((int(i), float(np.sign(moved[i] * moved[j]) or 1.0)) for i in np.where(far & free)[0] if i != j))
+            reach = min(room, REACH)
+            seen = []
+            for t in sorted({*LADDER[LADDER < room].tolist(), *([room] if 0.0 < room < np.inf else []), *aim[aim < reach].tolist()}):          # and to the first bound that the move meets
+                moved = tried(t, step)
+                if moved is not None:
+                    seen.append((t, moved))
+            for j in np.where(barred & (bars > 0.0))[0]:          # a parameter that the direction moves through the curvature of the model alone: its two farthest moves carried to one bar
+                read = [(t, abs(m[j])) for t, m in seen if abs(m[j]) > FOLLOW * bars[j]]
+                for _ in range(2):
+                    if int(j) in found or len(read) < 2:
+                        break
+                    (t1, m1), (t2, m2) = read[-2], read[-1]
+                    if not (t2 > t1 and m2 > m1):
+                        break
+                    power = float(np.clip(np.log(m2 / m1) / np.log(t2 / t1), 0.5, 4.0))
+                    t = min(t2 * (bars[j] / m2) ** (1.0 / power), reach)
+                    if not t > t2:
+                        break
+                    moved = tried(t, step)
+                    if moved is None:
+                        break
+                    read.append((t, abs(moved[j])))
     return found
 
 

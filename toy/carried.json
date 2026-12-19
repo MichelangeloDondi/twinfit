@@ -2568,8 +2568,8 @@
    ]
   },
   "twinfit/fit.py": {
-   "why": "A fit with bounds on the parameters of each curve is held at a bound by the slope of the chi square, where the sign of the whole unconstrained step could stop it at a point that is not the best one. Shared parameters along a direction that the records do not fix, at the precision of the machine, get no standard deviation, the others theirs from the fit with that direction left out, and `Fit.aliased` names each such pair. The test of an end reads the inverse of the curvature on the directions that the records fix, where the inverse of a singular matrix could come back with no error and no meaning and a fit of two shared parameters fixed only by their sum said that it had ended at its start. Both tests of an end read the whitened derivatives where the normal matrix is singular to the machine's precision, the second always, with a cut set by the rounding of the central differences, measured by doubling their step, so that a near alias that the records fix is not left out. Before it says that it has ended, it moves the parameters along each direction that the rank of those derivatives left out and evaluates chi square, and goes on from a lower point where it finds one. At every end it also takes the derivatives again with a doubled step, and says that it has not ended where a whitened column moves by more than a tenth of its length. The search without bounds that follows a search with bounds that did not end is the fit when it ends inside the bounds at a chi square no higher than the first by the share ARITHMETIC, where it had to be strictly lower. The step of a derivative stays inside the bounds of its parameter, its size read from the bounds where they are narrower than the largest parameter, and a fit refused at its start names its cause. A shared parameter that the own parameters of the records replace, or that moves with a parameter standing at a bound, has no bar, the degrees of freedom of such a fit are counted by the rank of the fitted columns, and the second search of a fit with bounds keeps them as walls and never calls the model outside them. The search holds for a step a shared parameter whose column the own parameters replace to the rounding of the derivatives, and `Fit.sd_released` gives each bar again with the parameters at a bound free. The step of a derivative whose two samples differ by rounding grows by factors of 100 while they do, kept only where its derivative agrees with that of the step before, and where no damped trial lowers chi square the trials are made once more with the own parameters following the shared step in full. Each direction of the columns is cut at the rounding of the columns that take part in it, so that the noisiest column does not cut a weak direction of parameters it has no part in. A bar whose parameter holds a share of a direction left out is read again from the other columns and withheld where the two readings differ (`Fit.unresolved`). `Fit.sd_released` is infinite for a shared parameter that the records do not fix once every parameter at a bound is free. The shared parameters that a trade does not need are not named as partners. The bar of a shared parameter that takes part in a direction that the records do not fix is read by moving along it, and withheld where chi square stays within 1/4 of its minimum while the parameter moves farther than half its bar. Two shared columns that add are read from the columns where the normal matrix does not show it.",
-   "now": "240edf93814584e23c0a3a3398e0067c2534f12b10cf667dd090b372cd37c50b",
+   "why": "A fit with bounds on the parameters of each curve is held at a bound by the slope of the chi square, where the sign of the whole unconstrained step could stop it at a point that is not the best one. Shared parameters along a direction that the records do not fix, at the precision of the machine, get no standard deviation, the others theirs from the fit with that direction left out, and `Fit.aliased` names each such pair. The test of an end reads the inverse of the curvature on the directions that the records fix, where the inverse of a singular matrix could come back with no error and no meaning and a fit of two shared parameters fixed only by their sum said that it had ended at its start. Both tests of an end read the whitened derivatives where the normal matrix is singular to the machine's precision, the second always, with a cut set by the rounding of the central differences, measured by doubling their step, so that a near alias that the records fix is not left out. Before it says that it has ended, it moves the parameters along each direction that the rank of those derivatives left out and evaluates chi square, and goes on from a lower point where it finds one. At every end it also takes the derivatives again with a doubled step, and says that it has not ended where a whitened column moves by more than a tenth of its length. The search without bounds that follows a search with bounds that did not end is the fit when it ends inside the bounds at a chi square no higher than the first by the share ARITHMETIC, where it had to be strictly lower. The step of a derivative stays inside the bounds of its parameter, its size read from the bounds where they are narrower than the largest parameter, and a fit refused at its start names its cause. A shared parameter that the own parameters of the records replace, or that moves with a parameter standing at a bound, has no bar, the degrees of freedom of such a fit are counted by the rank of the fitted columns, and the second search of a fit with bounds keeps them as walls and never calls the model outside them. The search holds for a step a shared parameter whose column the own parameters replace to the rounding of the derivatives, and `Fit.sd_released` gives each bar again with the parameters at a bound free. The step of a derivative whose two samples differ by rounding grows by factors of 100 while they do, kept only where its derivative agrees with that of the step before, and where no damped trial lowers chi square the trials are made once more with the own parameters following the shared step in full. Each direction of the columns is cut at the rounding of the columns that take part in it, so that the noisiest column does not cut a weak direction of parameters it has no part in. A bar whose parameter holds a share of a direction left out is read again from the other columns and withheld where the two readings differ (`Fit.unresolved`). `Fit.sd_released` is infinite for a shared parameter that the records do not fix once every parameter at a bound is free. The shared parameters that a trade does not need are not named as partners. The bar of a shared parameter that takes part in a direction that the records do not fix is read by moving along it, and withheld where chi square stays within 1/4 of its minimum while the parameter moves farther than half its bar. Two shared columns that add are read from the columns where the normal matrix does not show it. Since 0.2.12 a direction that the records do not fix is also moved by one bar of each parameter that it moves at first order, and by the amplitude that carries the farthest moves of a parameter that it moves through the curvature of the model to one bar, so that the verdict on a bar does not depend on the origin of the values: it runs only where such a direction is left out, and no count was made again on it.",
+   "now": "88514ee2785f3fb69b58c8bb9afead00e2a4ea7d2c6a4fcb9d674a641aefd313",
    "then": "f40a1586f61017bf24933743c7780065832cb8a1c98e40d6e445d10576f0a679",
    "changes": [
     {
@@ -2612,14 +2612,14 @@
     {
      "lines": [
       70,
-      79
+      81
      ],
      "were": []
     },
     {
      "lines": [
-      93,
-      94
+      95,
+      96
      ],
      "were": [
       "    finished_without_bounds: bool = False   # the search with bounds stopped, and this is the end of the search with none, inside the bounds\n"
@@ -2627,29 +2627,29 @@
     },
     {
      "lines": [
-      95,
-      104
+      97,
+      106
      ],
      "were": []
     },
     {
      "lines": [
-      107,
-      111
+      109,
+      113
      ],
      "were": []
     },
     {
      "lines": [
-      113,
-      128
+      115,
+      130
      ],
      "were": []
     },
     {
      "lines": [
-      129,
-      245
+      131,
+      247
      ],
      "were": [
       "def derivatives(problem, k: int, shared: np.ndarray, own: np.ndarray) -> tuple:\n",
@@ -2658,15 +2658,15 @@
     },
     {
      "lines": [
-      247,
-      249
+      249,
+      251
      ],
      "were": []
     },
     {
      "lines": [
-      251,
-      261
+      253,
+      263
      ],
      "were": [
       "        h = STEP * max(abs(vec[j]), 1e-3 * (np.max(np.abs(vec)) or 1.0), 1e-9)\n",
@@ -2680,8 +2680,8 @@
     },
     {
      "lines": [
-      289,
-      293
+      291,
+      295
      ],
      "were": [
       "    the problem. With `release`, one that its record asks to move back inside is free again: the search uses that.\"\"\"\n"
@@ -2689,8 +2689,8 @@
     },
     {
      "lines": [
-      302,
-      304
+      304,
+      306
      ],
      "were": [
       "                    step = np.linalg.lstsq(B, r, rcond=None)[0]\n",
@@ -2699,8 +2699,8 @@
     },
     {
      "lines": [
-      311,
-      314
+      313,
+      316
      ],
      "were": [
       "def _asked_of(B: np.ndarray, r: np.ndarray) -> float:\n",
@@ -2709,22 +2709,22 @@
     },
     {
      "lines": [
-      315,
-      320
+      317,
+      322
      ],
      "were": []
     },
     {
      "lines": [
-      333,
-      335
+      335,
+      337
      ],
      "were": []
     },
     {
      "lines": [
-      337,
-      390
+      339,
+      392
      ],
      "were": [
       "def _fall_of(B: np.ndarray, r: np.ndarray) -> float:\n",
@@ -2734,8 +2734,8 @@
     },
     {
      "lines": [
-      391,
-      403
+      393,
+      405
      ],
      "were": [
       "    g = B.T @ r\n",
@@ -2744,8 +2744,8 @@
     },
     {
      "lines": [
-      407,
-      415
+      409,
+      417
      ],
      "were": [
       "    of the shared parameters g' H^-1 g, and of each record's own parameters that of its own step. Where it is a share of\n",
@@ -2754,8 +2754,8 @@
     },
     {
      "lines": [
-      416,
-      618
+      418,
+      662
      ],
      "were": [
       "    p = shared.size\n",
@@ -2767,8 +2767,8 @@
     },
     {
      "lines": [
-      619,
-      744
+      663,
+      788
      ],
      "were": [
       "    fall = float(g @ np.linalg.lstsq(H, g, rcond=RANK)[0]) if p else 0.0\n",
@@ -2779,29 +2779,29 @@
     },
     {
      "lines": [
-      756,
-      827
+      800,
+      871
      ],
      "were": []
     },
     {
      "lines": [
-      828,
-      834
+      872,
+      878
      ],
      "were": []
     },
     {
      "lines": [
-      845,
-      1153
+      889,
+      1197
      ],
      "were": []
     },
     {
      "lines": [
-      1155,
-      1160
+      1199,
+      1204
      ],
      "were": [
       "    every parameter, shared or own, is under `tol` of its own standard deviation.\"\"\"\n"
@@ -2809,8 +2809,8 @@
     },
     {
      "lines": [
-      1163,
-      1165
+      1207,
+      1209
      ],
      "were": [
       "    bounded = problem.bounded\n"
@@ -2818,8 +2818,8 @@
     },
     {
      "lines": [
-      1166,
-      1168
+      1210,
+      1212
      ],
      "were": [
       "    box = [problem.own_bounds(k) for k in range(n_rec)] if bounded else None\n",
@@ -2828,8 +2828,8 @@
     },
     {
      "lines": [
-      1175,
-      1257
+      1219,
+      1301
      ],
      "were": [
       "    for it in range(1, max_iter + 1):\n",
@@ -2871,8 +2871,8 @@
     },
     {
      "lines": [
-      1258,
-      1263
+      1302,
+      1307
      ],
      "were": [
       "        moved = False\n",
@@ -2908,8 +2908,8 @@
     },
     {
      "lines": [
-      1264,
-      1270
+      1308,
+      1314
      ],
      "were": [
       "    by_the_arithmetic = False\n",
@@ -2920,15 +2920,15 @@
     },
     {
      "lines": [
-      1282,
-      1303
+      1326,
+      1347
      ],
      "were": []
     },
     {
      "lines": [
-      1309,
-      1344
+      1353,
+      1388
      ],
      "were": [
       "    out = Fit(shared, own, cov, chi2, int(problem.samples - p - free + int(fixed.sum())), bool(converged), it, held, int(own.size - held - free), at_bound, ended_by_the_arithmetic=by_the_arithmetic)\n"
@@ -2936,8 +2936,8 @@
     },
     {
      "lines": [
-      1346,
-      1350
+      1390,
+      1394
      ],
      "were": [
       "        # A search with bounds that did not end is tried once with no bounds, from the same start. If that search ends at a\n",
@@ -2946,8 +2946,8 @@
     },
     {
      "lines": [
-      1354,
-      1365
+      1398,
+      1409
      ],
      "were": [
       "        # The second search calls the model outside the bounds, where a model may refuse: any refusal of the model or of\n",
@@ -2957,8 +2957,8 @@
     },
     {
      "lines": [
-      1366,
-      1368
+      1410,
+      1412
      ],
      "were": [
       "        loose = Problem(problem.records, problem.model, problem.shared, problem.own, problem.start_shared, problem._start_own, problem.centre, problem.name)\n"
@@ -2966,8 +2966,8 @@
     },
     {
      "lines": [
-      1373,
-      1374
+      1417,
+      1418
      ],
      "were": [
       "        if other.converged and inside and other.chi2 < chi2:\n"

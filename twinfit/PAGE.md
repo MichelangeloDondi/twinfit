@@ -4,9 +4,9 @@
 
 **Twinfit finds where a fitted physical model falls short, and tests the physical terms proposed to fix it.**
 
-In precision measurements, an effect that the model lacks ends up in the systematic uncertainty, or biases the fitted parameters while the fit still passes the χ² test. Twinfit fits all the measurements of an experiment jointly, simulates the experiment under the fitted model and compares the residuals with those of the simulations. From the data alone, it reports where the model fails, with which shape and along which experimental control. This constrains the mathematical form of the missing term.
+In precision measurements, an effect that the model lacks ends up in the systematic uncertainty, or biases the fitted parameters while the fit still passes the χ² test. Twinfit fits all the measurements of an experiment jointly, simulates the experiment under the fitted model and compares the residuals with those of the simulations. Read against the simulations, the residuals show where the model fails, with which shape and along which experimental control. This constrains the mathematical form of the missing term.
 
-The researcher, or an AI agent, then proposes physical terms of that form, and Twinfit tests each one on the data and on simulations. The search is driven by the data and the choice by the physics, with the statistics as the bridge. The aim is to move effects out of the systematic uncertainty and into the model, where they are measured.
+The researcher, or an AI agent, then proposes physical terms of that form, and Twinfit tests each one on the data and on simulations. The search is driven by the data and the choice by the physics. The aim is to move effects out of the systematic uncertainty and into the model, where their size is fitted with an uncertainty.
 
 ## The recorded spectra
 
@@ -82,7 +82,7 @@ densities (0.5, 1.0, 2.0)
 
 The simulated values are 0.6 and 0.4. The design that separates two contributions is a control along which they change differently, here the density.
 
-Where the design cannot tell two contributions apart, one of them must be assumed and its uncertainty carried as a systematic. A design that separates them measures both.
+Where the design cannot tell two contributions apart, the data fix only their combination, and one of them must come from an independent calibration, with its uncertainty carried as a systematic.
 
 ## Results on simulated data
 
@@ -101,13 +101,13 @@ A longer-term goal is for Twinfit to rank candidate measurements by how well the
 ## Installation
 
 ```bash
-python -m pip install twinfit==0.2.11
+python -m pip install twinfit==0.2.12
 ```
 
 or, from the release tag:
 
 ```bash
-python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.11
+python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.12
 ```
 
 Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or later.
@@ -126,7 +126,7 @@ Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or late
 
 ## Citation
 
-M. Dondi, *Twinfit*, version 0.2.11 (2026), https://github.com/MichelangeloDondi/twinfit. MIT license.
+M. Dondi, *Twinfit*, version 0.2.12 (2026), https://github.com/MichelangeloDondi/twinfit. MIT license.
 
 [`CITATION.cff`](https://github.com/MichelangeloDondi/twinfit/blob/main/CITATION.cff) gives the same reference, and [`CHANGELOG.md`](https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md) lists the contents of each version.
 

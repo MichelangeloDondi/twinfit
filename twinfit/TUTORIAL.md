@@ -151,7 +151,7 @@ python -c "import twinfit; print(twinfit.__version__)"
 ```
 
 ```
-0.2.11
+0.2.12
 ```
 
 ## 3. A worked project

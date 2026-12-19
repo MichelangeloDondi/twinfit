@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.11"
+__version__ = "0.2.12"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -283,6 +283,11 @@ VERSIONS = {
         "CONTINUING.md points again to the pages of the bus test",
         "the tutorial's section on agents says that it needs a coding agent, and the table of plane.py and the figure of log.py no longer call an uncertainty honest",
         "the number 0.2.11, which the two tutorials print in their section 2",
+    )},
+    "0.2.12": {"digest": "b43f60f600a4340ca9cb6c73ef0a9af23a2c8f0c432e257e93c9ac0db3af3830", "changes": (
+        "the fit: a shared parameter that a direction which the data do not fix moves, at first order or through the curvature of the model, has no standard deviation whatever the origin of the values, by moves along the direction measured in standard deviations (`fit._bars_along`)",
+        "the first page, twinfit/PAGE.md: three expressions said more plainly",
+        "the number 0.2.12, which the two tutorials print in their section 2",
     )},
 }
 

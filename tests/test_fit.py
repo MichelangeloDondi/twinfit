@@ -1,5 +1,5 @@
 """Tests of the fit on problems in which the data do not determine a parameter, or determine it weakly, and of the
-search beside such a parameter. Five of them are controls, in which the data determine the parameter and its standard
+search beside such a parameter. Six of them are controls, in which the data determine the parameter and its standard
 deviation must stay. They need the package
 and pytest only:
 
@@ -349,6 +349,51 @@ def test_an_offset_beside_two_slopes_that_add_keeps_its_standard_deviation_where
     for out in ended_from_four_starts(problem, starts):
         assert np.isfinite(out.sd[2]) and abs(out.sd[2] / (1e-9 / np.sqrt(65)) - 1.0) < 0.01, out.sd
         assert out.dof == 65 - 2
+
+
+def line_near_zero(seed):
+    """65 points from -1 to 1 of the line 0.001 with a noise of 0.001, and its least squares slope and offset."""
+    x = np.linspace(-1.0, 1.0, 65)
+    y = 0.001 + 0.001 * np.random.default_rng(seed).standard_normal(x.size)
+    slope, offset = np.linalg.lstsq(np.c_[x, np.ones_like(x)], y, rcond=None)[0]
+    return x, y, slope, offset
+
+
+@pytest.mark.parametrize("origin", [0.0, 1.0])
+def test_an_offset_that_moves_with_two_slopes_that_add_has_no_standard_deviation_whatever_their_origin(origin):
+    """y = ((a - o) + (b - o)) x + c + 0.01 (b - o), fitted with a and b near o: (a + t, b - t, c + 0.01 t) leaves the curve
+    unchanged, so the data fix a + b and c + 0.01 b and not c. Versions 0.2.8 to 0.2.11 moved along that direction in the
+    size of the values, so at o = 0, where b is near zero, the largest move took c by 1e-8 of its standard deviation and
+    c kept that of c + 0.01 b, sigma / sqrt(65), while at o = 1 it had none."""
+    for seed in range(4):
+        x, y, slope, offset = line_near_zero(seed)
+
+        def model(x, shared, own, design):
+            return ((shared[0] - origin) + (shared[1] - origin)) * x + shared[2] + 0.01 * (shared[1] - origin)
+        problem = Problem([Record(x, y, np.full(x.size, 0.001), {}, "curve")], model, ("a", "b", "c"), (), [slope + origin, origin, offset], lambda rec: [])
+        out = fit(problem)
+        assert out.converged and out.dof == 65 - 2
+        assert not np.isfinite(out.sd[2]) and out.no_bar(2, problem.shared) == "not told apart from a, b", out.sd
+
+
+@pytest.mark.parametrize("k", [0.1, 0.01, 0.0])
+def test_an_offset_that_a_curvature_moves_with_two_slopes_that_add_has_no_standard_deviation(k):
+    """y = (a + b) x + c + k b^2, fitted at b = 0: the direction (1, -1, 0) that the data do not fix does not move c at
+    first order, but the curve is unchanged by (a + b - s, s, c + k (b^2 - s^2)) for every s, so the data do not fix c.
+    Versions 0.2.8 to 0.2.11 gave c the standard deviation of c + k b^2. The control: at k = 0 the data fix c, and its
+    standard deviation is sigma / sqrt(65)."""
+    for seed in range(4):
+        x, y, slope, offset = line_near_zero(seed)
+
+        def model(x, shared, own, design):
+            return (shared[0] + shared[1]) * x + shared[2] + k * shared[1] ** 2
+        problem = Problem([Record(x, y, np.full(x.size, 0.001), {}, "curve")], model, ("a", "b", "c"), (), [slope, 0.0, offset], lambda rec: [])
+        out = fit(problem)
+        assert out.converged and out.dof == 65 - 2
+        if k:
+            assert not np.isfinite(out.sd[2]) and out.no_bar(2, problem.shared) == "not told apart from a, b", out.sd
+        else:
+            assert abs(out.sd[2] / (0.001 / np.sqrt(65)) - 1.0) < 1e-5, out.sd
 
 
 def three_slopes_and_offsets(eps, bounded):

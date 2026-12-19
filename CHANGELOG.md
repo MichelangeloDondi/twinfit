@@ -2,6 +2,15 @@
 
 Each version records a digest of the package in `twinfit/version.py`, which `twinfit.version.check()` verifies, with the full list of its changes. The rates of [`docs/VALIDATION.md`](docs/VALIDATION.md) were estimated on the code of 0.1.3, and those of the comparison with the standard tests on the code of 0.2.0. 0.2.8 changed the fit, which the Monte Carlo studies use, in the cases that its entry describes, and the studies were not run again on it.
 
+## 0.2.12
+
+0.2.12 changes the fit where the data leave a direction of the parameters unfixed.
+
+- A shared parameter that such a direction moves, at first order or through the curvature of the model, gets no standard deviation, whatever the origin of the parameter values. In y = (a + b) x + c + 0.01 b with a and b near zero, and in y = (a + b) x + c + k b² at b = 0, versions 0.2.8 to 0.2.11 gave c the standard deviation of the combination that the data fix. [`docs/NUMERICS.md`](docs/NUMERICS.md) describes the repair, and two tests of `tests/test_fit.py` check both cases and their controls.
+- The first page says more plainly what the inference rests on.
+- [`docs/LIMITS.md`](docs/LIMITS.md) gives the share of false positives that the number of simulated data sets alone produces, computed by [`docs/threshold_size.py`](docs/threshold_size.py).
+- The tables of the Monte Carlo studies are those of 0.2.8, and the number of the release that they carry is 0.2.12.
+
 ## 0.2.11
 
 0.2.11 has the fit of 0.2.8. It changes pages and a few printed words.
