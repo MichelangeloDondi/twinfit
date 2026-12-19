@@ -9,7 +9,7 @@ Each version records a digest of the package in `twinfit/version.py`, which `twi
 - The first page opens on what Twinfit is for: where a fitted model falls short, read from the data, and tests of the physical terms proposed to fix it. The page that PyPI shows follows it.
 - PyPI, the citation file and the manual describe the package in the same words.
 - The pages of the bus test are back in [`docs/BUS_TEST.md`](docs/BUS_TEST.md) and [`docs/BUS_TEST_BRIEF.md`](docs/BUS_TEST_BRIEF.md).
-- The tutorial no longer says that its section on agents needs Claude Code, and a printed table and a figure no longer call an uncertainty honest.
+- The tutorial's section on agents says that it needs a coding agent, and a printed table and a figure no longer call an uncertainty honest.
 - The tables of the Monte Carlo studies are those of 0.2.8, and the number of the release that they carry is 0.2.11.
 
 ## 0.2.10

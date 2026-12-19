@@ -281,7 +281,7 @@ VERSIONS = {
         "the first page, twinfit/PAGE.md: it opens on where a fitted model falls short, read from the data, and on the tests of the physical terms proposed to fix it, and it is shorter",
         "the manual's first sentence describes the package as the first page does",
         "CONTINUING.md points again to the pages of the bus test",
-        "the tutorial no longer says that its section on agents needs Claude Code, and the table of plane.py and the figure of log.py no longer call an uncertainty honest",
+        "the tutorial's section on agents says that it needs a coding agent, and the table of plane.py and the figure of log.py no longer call an uncertainty honest",
         "the number 0.2.11, which the two tutorials print in their section 2",
     )},
 }
