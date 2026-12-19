@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-__version__ = "0.2.10"
+__version__ = "0.2.11"
 
 VERSIONS = {
     "0.0.2.dev0": {"digest": "fd5bae3ecf4e99de29c84a71083d6f0dd1463b96536e93887f74abc4af644c27", "changes": ("the package as it was first taken from its development repository",)},
@@ -275,6 +275,14 @@ VERSIONS = {
         "the first page, twinfit/PAGE.md: the critical value of the report on the recorded curves given as the 95th percentile of the largest statistic over the simulated data sets, the question of which parameters a design determines related to the learning of a Hamiltonian from a few local probes, with a design study of the repository, and shorter sentences",
         "CONTINUING.md no longer points to the pages of the bus test, which left the repository",
         "the number 0.2.10, which the two tutorials print in their section 2",
+    )},
+    "0.2.11": {"digest": "b9fe9ab6d0eea253750facdf772105cef0ad99fc6cce4f7af93d988569390f07", "changes": (
+        "the fit of 0.2.8: of the package's .py files, only tutorial.py, plane.py and log.py change, in words that they write or print",
+        "the first page, twinfit/PAGE.md: it opens on where a fitted model falls short, read from the data, and on the tests of the physical terms proposed to fix it, and it is shorter",
+        "the manual's first sentence describes the package as the first page does",
+        "CONTINUING.md points again to the pages of the bus test",
+        "the tutorial no longer says that its section on agents needs Claude Code, and the table of plane.py and the figure of log.py no longer call an uncertainty honest",
+        "the number 0.2.11, which the two tutorials print in their section 2",
     )},
 }
 

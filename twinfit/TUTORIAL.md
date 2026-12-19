@@ -151,7 +151,7 @@ python -c "import twinfit; print(twinfit.__version__)"
 ```
 
 ```
-0.2.10
+0.2.11
 ```
 
 ## 3. A worked project
@@ -1761,7 +1761,7 @@ No period lowers the information criterion: these curves hold no fringe of this 
 
 ## 12. With an agent
 
-The protocol of an agent's turn is `agent/AGENT.md`, which `python -m twinfit guide` prints. It needs Claude Code, or an agent that reads files and runs commands: nothing in this section runs without one. `init` also wrote `CLAUDE.md` and a skill for Claude Code. Open a fresh Claude Code chat in the project folder and ask it, for example: "Run the refinement procedure, read the report, and propose the next term." Who chooses at step 5 is your choice in `DIR/agent.toml`: `chooses = "agent"` lets it choose at each iteration and say why, `chooses = "researcher"` has it ask you at each iteration, and with no such file it asks. It reads `CLAUDE.md` first. At each iteration it follows ten steps, which `python -m twinfit guide` prints whole with the rest of its protocol, its section 0 and its part What you give back among them. By their names:
+The protocol of an agent's turn is `agent/AGENT.md`, which `python -m twinfit guide` prints. It needs a coding agent that reads files and runs commands: nothing in this section runs without one. `init` also wrote `CLAUDE.md` and a skill for Claude Code. Open a fresh Claude Code chat in the project folder and ask it, for example: "Run the refinement procedure, read the report, and propose the next term." Who chooses at step 5 is your choice in `DIR/agent.toml`: `chooses = "agent"` lets it choose at each iteration and say why, `chooses = "researcher"` has it ask you at each iteration, and with no such file it asks. It reads `CLAUDE.md` first. At each iteration it follows ten steps, which `python -m twinfit guide` prints whole with the rest of its protocol, its section 0 and its part What you give back among them. By their names:
 
 1. Read the structure of the residuals.
 2. Search the literature.

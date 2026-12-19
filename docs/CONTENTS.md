@@ -16,6 +16,7 @@
 | [`docs/NUMERICS.md`](NUMERICS.md) | the numerical checks of the fit in full: undetermined parameters, the retention of a term, convergence and uncertainties, with what was measured on which version |
 | [`docs/ROADMAP.md`](ROADMAP.md) | the next versions, known issues and the rules for a new version |
 | [`docs/DECISIONS.md`](DECISIONS.md) | the design decisions and the thresholds set after results were seen |
+| [`docs/BUS_TEST.md`](BUS_TEST.md) | the test of whether a newcomer can continue the work from PyPI and this repository alone, and its results |
 
 My recorded traces are not in the repository. The package does not need them, and the test bench simulates its traces from the five-term model.
 

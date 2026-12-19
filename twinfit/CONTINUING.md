@@ -76,7 +76,7 @@ Each check compares the digest of a study's code with that of its table and sums
 ## Three lines of work
 
 - Use: the manual, `TUTORIAL.md`, and, for an AI agent, `agent/AGENT.md`.
-- Test: `toy/README.md` states how each Monte Carlo study is run, by `python toy/count.py PROGRAM`, what it costs, and how one realization is made again.
+- Test: `toy/README.md` states how each Monte Carlo study is run, by `python toy/count.py PROGRAM`, what it costs, and how one realization is made again. `docs/BUS_TEST.md` tests this page itself: whether a newcomer continues the work from PyPI and the repository alone.
 - Development: `docs/ROADMAP.md` gives the next versions, the known issues, the first of which is a repair of about an hour, and the rules for a new version. `docs/DECISIONS.md` gives the design decisions and the open question.
 
 ## Rules of the work

@@ -2,40 +2,42 @@
 
 [![tests](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml/badge.svg)](https://github.com/MichelangeloDondi/twinfit/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/MichelangeloDondi/twinfit)](https://github.com/MichelangeloDondi/twinfit/releases) [![python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-3776AB?logo=python&logoColor=white)](https://pypi.org/project/twinfit/) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/MichelangeloDondi/twinfit/blob/main/LICENSE)
 
-I proposed, built and ran a [Doppler-free two-photon experiment on rubidium](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis) at 993 nm at OIST, and wrote Twinfit to investigate a problem in its [spectra](#the-recorded-spectra). The residuals in the wings changed with probe power. A power-dependent broadening mechanism and a change in laser noise could produce similar signatures.
+**Twinfit finds where a fitted physical model falls short, and tests the physical terms proposed to fix it.**
 
-Twinfit fits several measurements jointly, simulates the experiment under the fitted model and refits each simulation. It compares the signed residuals across the line and across experimental conditions. Given a candidate physical correction, it automates the fit, model comparison and residual tests. The method is driven by the data and by the physics, with the statistics as the bridge between them. The residuals show where the model fails and along which experimental condition, and the researcher names the physical term to test.
+In precision spectroscopy and metrology, an effect that the model lacks ends up in the systematic uncertainty, or biases the fitted parameters while the fit still passes the χ² test. Twinfit fits all the measurements of an experiment jointly, simulates the experiment under the fitted model and compares the residuals with those of the simulations. From the data alone, it reports where the model fails, with which shape and along which experimental control. This constrains the mathematical form of the missing term.
+
+The researcher, or an AI agent, then proposes physical terms of that form, and Twinfit tests each one on the data and on simulations. The search is driven by the data and the choice by the physics, with the statistics as the bridge. The aim is to move effects out of the systematic uncertainty and into the model, where they are measured.
 
 ## The recorded spectra
+
+I proposed, built and ran a [Doppler-free two-photon experiment on rubidium](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis) at 993 nm at OIST, and wrote Twinfit for a problem in its [spectra](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/RUBIDIUM.md): a power-dependent broadening and a change in laser noise could leave similar signatures in the wings of the line.
 
 ![Eight recorded spectra of the two-photon line of rubidium, fitted jointly, with their residuals](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/recorded.png)
 
 **Fig. 1. Joint fit of eight recorded spectra.** *The 5S → 6S two-photon line of ⁸⁵Rb (F = 3), recorded at four cell temperatures (at 225 mW) and five probe powers (at 130 °C), with the joint fit of one model (colored lines). Lower panels: the residuals averaged over each MHz, in units of their standard error. The gray band marks ±1.96.*
 
-The model has five contributions to the line shape. They are the natural linewidth, self-broadening by collisions between rubidium atoms, pressure broadening by a gas that permeated the cell, the frequency noise of the laser and transit-time broadening. The reduced χ² is 1.07, close to one.
+The model has five contributions to the line shape: the natural linewidth, self-broadening by collisions between rubidium atoms, pressure broadening by a gas that permeated the cell, the frequency noise of the laser and transit-time broadening. Its reduced χ² is 1.07. Against the simulations, Twinfit finds that the wings change with probe power, with a statistic of 6.51 against a critical value of 2.92, the 95th percentile of the largest statistic over the simulated data sets. The light shift of the probe, power broadening and saturation are the candidate terms to test next.
 
-Twinfit compares its residuals with those of data simulated under the fitted model. It finds a change of the wings with probe power, with a statistic of 6.51 against a critical value of 2.92, the 95th percentile of the largest statistic over the simulated data sets. The five contributions do not describe how the line changes with power. The light shift of the probe, power broadening and saturation are candidate terms, and each can be tested as a term added to the model. The [rubidium page](https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/RUBIDIUM.md) shows the full report.
+## A good χ² can hide a bias
 
-## Parameter bias from an unresolved satellite
-
-A fit can absorb a missing effect into its parameters and still pass the χ² test. A simulated satellite with 3.5% of the main peak height shifts the fitted center by four standard errors. The reduced χ² of the fit is 1.06. The residuals reveal where the single-line model fails.
+A simulated satellite with 3.5% of the height of the main peak shifts the fitted center of a single Lorentzian by four standard errors, at a reduced χ² of 1.06. The residuals, read against simulations, show where the model fails.
 
 ![The part of a missing effect that a fit absorbs, the part left in the residuals, and the bias](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/absorbed.png)
 
-**Fig. 2. Parameter bias and residuals from an unresolved satellite.** *The Lorentzian fit absorbs 72% of the satellite’s squared signal (blue). The remaining discrepancy (orange) lies within the noise of a single sample (gray). The right panel shows the resulting bias in the fitted center and width.*
-
-## The method
-
-1. **Fit the experiment.** Fit a shared physical model to curves recorded at several powers, temperatures or pressures. Allow individual curves to have their own nuisance parameters.
-2. **Simulate and refit.** Generate synthetic measurements from the fitted model and the specified noise process. Refit each synthetic dataset to determine which residual patterns the fitting procedure itself can produce. This is a parametric bootstrap.
-3. **Locate the discrepancy.** Compare the observed residuals with the simulations. Examine their sign, position and dependence on the experimental controls.
-4. **Test a physical hypothesis.** Supply a candidate term, such as a power-dependent light shift. Twinfit refits the extended model, compares it with the previous model and checks on new simulations that the fit of the extended model returns its shared parameters.
+**Fig. 2. Bias from an unresolved satellite.** *The Lorentzian fit absorbs 72% of the satellite’s squared signal (blue). What remains (orange) lies within the noise of a single sample (gray). Right: the bias of the fitted center and width.*
 
 ![A fit with a good chi square, and its residuals against the twin](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/twin.png)
 
-**Fig. 3. Frequency-resolved residuals and bootstrap threshold.** *The Lorentzian fit to one noisy realization gives a reduced χ² of 1.06 (left). The right panel compares standardized residuals in 16 bins with 200 simulations under the fitted model (blue band, 95%). One linewidth from the center, the residual reaches 4.4 standard errors. The familywise threshold for the 16 bins is 2.7 (dashed) for known noise.*
+**Fig. 3. Residuals against simulations.** *Left: the Lorentzian fit to one noisy realization, reduced χ² 1.06. Right: the standardized residuals in 16 bins against 200 simulations of the fitted model (blue band, 95%). One linewidth from the center the residual reaches 4.4 standard errors, above the familywise threshold of 2.7 for known noise (dashed).*
 
-The residual diagnostics include generalized moments about the fitted center, paired frequency windows, level crossings on the two flanks, robust loss functions, and Fourier and wavelet scans. By default, Twinfit retains a proposed term when three conditions hold. Its fit converges inside its bounds, the Bayesian information criterion falls by more than two, and fits of data simulated from the extended model return its shared parameters.
+## The method
+
+1. **Fit jointly.** One physical model is fitted to curves recorded at several powers, temperatures or pressures, each curve with its own nuisance parameters.
+2. **Simulate and refit.** Synthetic data are drawn from the fitted model and the specified noise process and fitted again. This parametric bootstrap shows which residual patterns the fit itself produces.
+3. **Locate the discrepancy.** The residuals are compared with the simulated ones by their sign, their position on the line and their change along each experimental control.
+4. **Test a physical term.** The extended model is kept when its fit converges inside its bounds, the Bayesian information criterion falls by more than two, and fits of data simulated from it return its shared parameters.
+
+The diagnostics include generalized moments of the residuals about the fitted center, paired frequency windows, level crossings on the two flanks, robust loss functions, and Fourier and wavelet scans.
 
 ## Which parameters the data determine
 
@@ -80,7 +82,7 @@ densities (0.5, 1.0, 2.0)
 
 The simulated values are 0.6 and 0.4. The design that separates two contributions is a control along which they change differently, here the density.
 
-Learning a Hamiltonian from a few local probes poses the same question: which parameters the chosen measurements determine, and which change of the design separates the others. A numerical [design study](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/analyses/probe-line/README.md) in this repository, separate from the package, asks it of a probe atom beside an ensemble that holds one excitation. The excitation shifts the probe's line by a van der Waals interaction C/r⁶, at a distance that varies from shot to shot. In that model, five distances of one cloud do not separate the size of the cloud from the jitter of its distance. With the same total number of shots, one cloud and one point-like partner determine C, the size and the jitter.
+Where the design cannot tell two contributions apart, one of them must be assumed and its uncertainty carried as a systematic. A design that separates them measures both.
 
 ## Results on simulated data
 
@@ -94,18 +96,18 @@ I also applied it to public [CO₂ spectra and galaxy rotation curves](https://g
 
 ## Outlook
 
-A longer-term goal is for Twinfit to rank candidate measurements by how well they determine the parameters and separate competing predictions, as the design study above does for two plans. In spectroscopy, the design variables include temperature, optical power and scan range.
+A longer-term goal is for Twinfit to rank candidate measurements by how well they determine the parameters and separate competing predictions. In spectroscopy, the design variables include temperature, optical power and scan range.
 
 ## Installation
 
 ```bash
-python -m pip install twinfit==0.2.10
+python -m pip install twinfit==0.2.11
 ```
 
 or, from the release tag:
 
 ```bash
-python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.10
+python -m pip install git+https://github.com/MichelangeloDondi/twinfit@v0.2.11
 ```
 
 Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or later.
@@ -124,18 +126,18 @@ Linux and macOS, Python 3.12 or later, numpy 2.5 or later and scipy 1.16 or late
 
 ## Related work
 
-- [Rubidium 5S → 6S two-photon spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I designed, built and ran this experiment during a six-month visit to the unit of Professor Síle Nic Chormaic at OIST in 2025. Its analysis fits all the spectra jointly and plans with simulations how new measurements can improve and extend the results.
+- [Rubidium 5S → 6S two-photon spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I proposed, built and ran this experiment during a six-month visit to the unit of Professor Síle Nic Chormaic at OIST in 2025. Its analysis fits all the spectra jointly and plans with simulations how new measurements can improve and extend the results.
 - [EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling): in Bologna I designed and built a 1064 nm optical conveyor belt to transport ⁸⁷Rb atoms into a hollow-core fiber. I designed EIT cooling for atoms inside the fiber, modeled how the guided intensity profile affects it and proposed a Raman sideband measurement to test the prediction.
 
 ## Citation
 
-M. Dondi, *Twinfit*, version 0.2.10 (2026), https://github.com/MichelangeloDondi/twinfit. MIT license.
+M. Dondi, *Twinfit*, version 0.2.11 (2026), https://github.com/MichelangeloDondi/twinfit. MIT license.
 
 [`CITATION.cff`](https://github.com/MichelangeloDondi/twinfit/blob/main/CITATION.cff) gives the same reference, and [`CHANGELOG.md`](https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md) lists the contents of each version.
 
 ## Author
 
-**Michelangelo Dondi.** Control and spectroscopy of atomic clouds through light-shift distributions. PhD candidate in AMO physics at the University of Bologna (project [CRYST³](https://www.cryst3.com/)). Incoming research fellow at the University of Florence (project [TICTOCGRAV](https://cordis.europa.eu/project/id/772126)).
+**Michelangelo Dondi.** Cooling, control and spectroscopy of atomic clouds through light-shift distributions. PhD candidate in AMO physics at the University of Bologna (project [CRYST³](https://www.cryst3.com/)). Incoming research fellow at the University of Florence (project [TICTOCGRAV](https://cordis.europa.eu/project/id/772126)).
 
 michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881) · [Teaching materials](https://github.com/MichelangeloDondi/Geometria_dal_piano_allo_spazio) · [Research profile](https://github.com/MichelangeloDondi)
 

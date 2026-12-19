@@ -579,7 +579,7 @@ def slide_twin(run: dict, k: int):
         ax.invert_yaxis()
     fig.text(0.04, 0.195, "\n".join(textwrap.wrap("Bias over spread: the mean fit of the sets less the value that drew them, in their scatter. "
                                                   "Spread over bar: their scatter over the bar of one fit. Share held: the sets whose interval holds that value. "
-                                                  "Admitted: the fit returns what drew the sets, so its bar is honest if the model is right, which this does not test.", 116)),          # three lines above the phases: four of 104 characters reached them at 15 points
+                                                  "Admitted: the fit returns what drew the sets, so its bar holds if the model is right, which this does not test.", 116)),          # three lines above the phases: four of 104 characters reached them at 15 points
              fontsize=SMALL, color=GREY, va="top", linespacing=1.3)          # the three measures were named and not said
     return fig
 

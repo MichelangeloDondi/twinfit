@@ -2975,6 +2975,22 @@
     }
    ]
   },
+  "twinfit/log.py": {
+   "why": "Since 0.2.11 the text of a figure says that the bar holds if the model is right, where it said that the bar is honest. No number changed.",
+   "now": "b8fe2ca6c91726110f96641f5c247d3fdd28d5c290799862a21d13fb58bc6254",
+   "then": "2eb9eccc018e35871fc5fad0be06d39058635a183a2c82987e94bccb88b52b47",
+   "changes": [
+    {
+     "lines": [
+      581,
+      582
+     ],
+     "were": [
+      "                                                  \"Admitted: the fit returns what drew the sets, so its bar is honest if the model is right, which this does not test.\", 116)),          # three lines above the phases: four of 104 characters reached them at 15 points\n"
+     ]
+    }
+   ]
+  },
   "twinfit/loop.py": {
    "why": "The pages of the loop give the reason of a missing bar. A refused term whose twin read too few sets is named as not fitted in the place of the term kept before it.",
    "now": "9a3337f4b8edb407d56fb81b53301b9c4238b0e3a70815e287ac13a4c2578bb9",
@@ -3058,8 +3074,8 @@
    ]
   },
   "twinfit/plane.py": {
-   "why": "The step of a derivative of the mean and of the law of the noise stays inside the bounds of its parameter, as in `fit.derivatives`. Under a law of the variance it gives `_slope` a size of zero and so keeps its plain step, since a mean above the logarithm of a variance has no one size.",
-   "now": "5efd52657d14d4ae5d8e96b4a2967ef98c9d5fe483e61b843cdf83af32eb9b5d",
+   "why": "The step of a derivative of the mean and of the law of the noise stays inside the bounds of its parameter, as in `fit.derivatives`. Under a law of the variance it gives `_slope` a size of zero and so keeps its plain step, since a mean above the logarithm of a variance has no one size. Since 0.2.11 the table that it prints says scatter where it said honest, and the key of the cell is the same.",
+   "now": "69e886b6661397c36580ff21bfbd00a5c1f44f26b63c8be597a388199dc5ab5a",
    "then": "5173b7954f57c2c6c166d1d036113827f28cc1ecf5dab7717248ffa664785844",
    "changes": [
     {
@@ -3090,6 +3106,24 @@
       "        down[j] -= h\n",
       "        (hi, vh), (lo, vl) = (at(up, own), at(down, own)) if is_shared else (at(shared, up), at(shared, down))\n",
       "        return (hi - lo) / (2.0 * h) / sd0, (np.log(vh) - np.log(vl)) / (4.0 * h)          # the logarithm of a standard deviation is half that of its variance\n"
+     ]
+    },
+    {
+     "lines": [
+      570,
+      571
+     ],
+     "were": [
+      "                text += f\"   honest {c['honest']:.3g}   bias {c['bias']:+.2g}   printed intervals hold the value on {c['printed_intervals_that_hold_the_value_put_in']:.2f}\"\n"
+     ]
+    },
+    {
+     "lines": [
+      574,
+      575
+     ],
+     "were": [
+      "            out.append(text + (\"   <- the smallest honest uncertainty\" if row[\"smallest_honest_uncertainty\"] == kind else \"\"))\n"
      ]
     }
    ]
@@ -3178,8 +3212,8 @@
    ]
   },
   "twinfit/tutorial.py": {
-   "why": "The sentence of the tutorial on the scan of a second component reads its rows as they are: the fits that do not end, and those that end with a bar above the size of the term. The fit at the nearest distance now ends. The tutorial writes a page and enters no count. A bar that is not a number is not read as a bar above the size. The prose that it writes, the captions of its slides and the rules of the page for agents are in the terms of the literature, with the list of the terms that the page defines before their use: no command of the tutorial and no number changed. The regular expression by which it reads the rate of false positives from the manual follows the sentence of the manual: the three numbers that it reads are the same.",
-   "now": "de74beb81460850fe5e28783ef4cbe727ac08707ebcbd516111a3f623b6e8e76",
+   "why": "The sentence of the tutorial on the scan of a second component reads its rows as they are: the fits that do not end, and those that end with a bar above the size of the term. The fit at the nearest distance now ends. The tutorial writes a page and enters no count. A bar that is not a number is not read as a bar above the size. The prose that it writes, the captions of its slides and the rules of the page for agents are in the terms of the literature, with the list of the terms that the page defines before their use: no command of the tutorial and no number changed. The regular expression by which it reads the rate of false positives from the manual follows the sentence of the manual: the three numbers that it reads are the same. Since 0.2.11 its section on agents no longer says that it needs Claude Code.",
+   "now": "3e84df468c4ee2a4af83537e744603a2b5d503b31fe622826cd4ea74ec08842e",
    "then": "e7a2b720a149aca865f28c8b816526a5499e55e3ed00c6c1479872ff532363de",
    "changes": [
     {

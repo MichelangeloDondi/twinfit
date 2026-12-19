@@ -568,10 +568,10 @@ def lines(table: dict) -> str:
             c = row[kind]
             text = f"   {names[kind]:13s} {c['estimate']:.6g}   printed {c['printed']:.3g}"
             if "honest" in c:
-                text += f"   honest {c['honest']:.3g}   bias {c['bias']:+.2g}   printed intervals hold the value on {c['printed_intervals_that_hold_the_value_put_in']:.2f}"
+                text += f"   scatter {c['honest']:.3g}   bias {c['bias']:+.2g}   printed intervals hold the value on {c['printed_intervals_that_hold_the_value_put_in']:.2f}"
             if "spread_over_the_weighted_fit" in c:
                 text += f"   spread over the weighted fit {c['spread_over_the_weighted_fit']:.2f} +- {c['its_standard_error']:.2f}"
             text += f"   searches ended on {c['ended_on']:.2f}"
-            out.append(text + ("   <- the smallest honest uncertainty" if row["smallest_honest_uncertainty"] == kind else ""))
+            out.append(text + ("   <- the smallest uncertainty that the scatter bears out" if row["smallest_honest_uncertainty"] == kind else ""))
     return "\n".join(out)
 

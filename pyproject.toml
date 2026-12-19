@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "twinfit"
 dynamic = ["version"]
-description = "twinfit tests whether a fitted model misses an effect, and where, by reading the residuals of the fit against a digital twin of the measurement"
+description = "Finds where a fitted physical model falls short, from the residuals of a joint fit, and tests the physical terms proposed to fix it"
 readme = "twinfit/PAGE.md"
 requires-python = ">=3.12"
 license = "MIT"
