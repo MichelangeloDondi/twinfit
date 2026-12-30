@@ -1,40 +1,98 @@
 # Numerical notes
 
-These notes give the numerical checks of the fit in full: what the fit checks, what I measured, and on which code. They stood on the first page of 0.2.8, and [scope and limits](LIMITS.md) summarizes them.
+This page gives the numerical checks of the fit. [Scope and limits](LIMITS.md#fit) summarizes them.
 
 ## Which parameters the data determine
 
-The [first page](https://github.com/MichelangeloDondi/twinfit#which-parameters-the-data-determine) shows a width that is the sum of a constant part and a part that grows with the density: at one density the fit reports that the two parts cannot be distinguished, and at three it returns both.
+Fig. 5 of the [first page](https://github.com/MichelangeloDondi/twinfit#parameters-that-the-data-determine) shows a width that is the sum of a constant part and a part proportional to the density. This program fits the curves of the figure:
 
-The same check covers a parameter fitted separately for each curve, and a parameter at a bound. If each line also had a nonnegative extra width of its own, the common width would no longer be determined: lowering it and raising every extra width by the same amount gives the same curves. On three such simulated lines, the fit reports that the common width cannot be distinguished from the extra width of each curve, and counts as fitted parameters only the combinations that the curves determine, so that χ² has the right number of degrees of freedom. It gives the interval over which χ² was evaluated and found unchanged, from 0.1, the lower bound given to the common width, to 0.9971 for that noise seed: a set of evaluated values, not a confidence interval. The value returned for such a parameter is the point at which the search stopped, which can be its starting value, and is not an estimate. On 200 noise seeds of that example the fit converges each time and reports each time that the width is not determined, and so in each of 14 units of the abscissa from 1e-9 to 1e15, on 20 seeds each. Each version from 0.0.7 to 0.2.7 returned the common width as 0.9971 ± 0.0033.
+```python
+import numpy as np
+from twinfit import fit
+from twinfit.problem import Problem, Record
 
-A parameter can also be moved by a direction that the data do not fix while having almost no share in it. In y = (a + b) x + c + 0.01 b the curve is unchanged by (a + t, b - t, c + 0.01 t), so the data fix a + b and c + 0.01 b, and not c. In y = (a + b) x + c + k b² fitted at b = 0 the same direction does not move c at first order, but the curve is unchanged by (a + b - s, s, c + k (b² - s²)) for every s. Versions 0.2.8 to 0.2.11 tested such a parameter by moves along the direction measured in the size of the parameter values, so the verdict depended on their origin: with a and b near zero they gave c the standard deviation of the combination, σ/√65 for 65 samples of noise σ, and with a and b near one they gave none. Since 0.2.12 the moves are also measured in the standard deviations, one standard deviation of each parameter that the direction moves at first order, and for a parameter that it moves through the curvature of the model, the move read from the two farthest moves and carried to one standard deviation. In the first example c then has no standard deviation at either origin, in the second it has none at k = 0.1 and 0.01, and at k = 0 it keeps σ/√65. `tests/test_fit.py` checks both on four noise seeds. The search is finite: a dependence that appears only beyond the moves that it makes is not found, and a standard deviation that it leaves is not a proof that the data fix the parameter.
 
-## Retention of a proposed term
+def model(x, shared, own, design):
+    width = shared[0] + shared[1] * design["density"]
+    return own[0] / (1.0 + (x / width) ** 2) + own[1]
 
-By default, Twinfit retains a proposed term on three conditions. The fit converges inside its bounds. The Bayesian information criterion falls by more than two, or the term's file says `keep = True`. Fits of data simulated from the extended model return its shared parameters with a bias, a standard deviation of the estimates and a coverage inside stated bands, each widened to three standard errors of its statistic: with the default 30 simulated data sets, a bias under 0.55 of that standard deviation, that standard deviation between 0.61 and 1.39 times the standard error, and a coverage of at least 0.83. The searches must converge on 98% of the simulated data sets, with no parameter at a bound on more than 5% of them. The residuals of the extended model are then reported again and can still show structure. Different mechanisms can satisfy these conditions. Distinguishing them may require a new measurement.
 
-## Earlier versions
+def measured(densities):
+    rng, x = np.random.default_rng(2), np.linspace(-10.0, 10.0, 201)
+    return [
+        Record(
+            x,
+            model(x, [0.6, 0.4], [1.0, 0.0], {"density": d}) + 0.01 * rng.standard_normal(x.size),
+            np.full(x.size, 0.01),
+            {"density": d},
+            f"density {d:g}",
+        )
+        for d in densities
+    ]
 
-Each version from 0.0.7 to 0.2.7, among them the 0.0.7, 0.1.1 and 0.2.1 that PyPI holds, returns a standard deviation for a shared parameter that the parameters fitted separately for each curve compensate, which the data do not determine, as [described above](#which-parameters-the-data-determine). Versions 0.2.8 to 0.2.11 return one in the two cases described there.
 
-## Validation and versions
+for densities in ((1.0, 1.0, 1.0), (0.5, 1.0, 2.0)):
+    problem = Problem(
+        measured(densities),
+        model,
+        ("width at zero density", "width per unit density"),
+        ("height", "level"),
+        [0.5, 0.5],
+        lambda rec: [1.0, 0.0],
+        bounds_shared=([0.0, 0.0], [5.0, 5.0]),
+    )
+    out = fit(problem)
+    print("densities", densities)
+    for j, name in enumerate(problem.shared):
+        why = out.no_bar(j, problem.shared)
+        print(
+            f"  {name}: {out.shared[j]:.3f} ± {out.sd[j]:.3f}"
+            if why is None
+            else f"  {name}: {why}"
+        )
+```
 
-The Monte Carlo validation used v0.1.3, and the comparison with standard residual tests used v0.2.0. Version 0.2.8 changed the fit, as the [changelog](https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md) describes, and the studies were not repeated on it. A sample of their tables was computed again on its code of 16 December 2026, before the last changes of its fit, 33 rows of one study and 800 fits of another: the 33 rows and 701 fits were identical, and the other 99 fits, in which a parameter stands at a bound during the search, changed by at most 2.8e-5 in relative terms with every outcome unchanged. None of the rates quoted on this page was computed again on 0.2.8, whose code 0.2.9 keeps. Release 0.4.0 will repeat the studies on its code.
+```
+densities (1.0, 1.0, 1.0)
+  width at zero density: not told apart from width per unit density
+  width per unit density: not told apart from width at zero density
+densities (0.5, 1.0, 2.0)
+  width at zero density: 0.599 ± 0.007
+  width per unit density: 0.402 ± 0.006
+```
 
-The validation table of the first page of 0.2.8:
+The simulated values are 0.6 and 0.4. At one density the fit reports that the two parts cannot be distinguished, and at three densities it returns both.
 
-| On simulated data | Result, measured with v0.1.3 and v0.2.0 |
-|---|---|
-| False positives at a nominal 5% | 5 to 9% across seven null simulations. Rabi flopping (9%) and correlated noise (8%) exceeded the nominal rate in individual tests. Only the Rabi result remained significant after Bonferroni correction. The Ramsey and Rabi simulations drew binomial counts, which the installed package does not. Five correctly specified vapor-cell models gave 7 to 10% (8% pooled). |
-| Location of discrepancy ranked first or tied | 76% across 1,600 simulated vapor-cell datasets at full effect size (target 60%, chance 25 to 50%). The reference location comes from noiseless curves. Performance fell to 8% at half strength, counting nondetections as misses. At half strength, 26% yielded a detection. The full-strength result for collisional broadening was 45%. |
-| Correct experimental control ranked first | 55% across 800 simulated vapor-cell datasets (target 60%). The rate was 21% across seven other effects that increased noiseless χ² by 16 to 51. |
-| Detection gain over the best of seven standard tests | +33 percentage points for pressure-dependent broadening (95% interval +18 to +43). The intervals reached zero for the other six effects. |
+The same check covers a parameter that the own parameters of each curve can compensate. If every line had a nonnegative extra width of its own, a decrease of the common width and an equal increase of all extra widths would give the same curves. The common width then has no standard error. The degrees of freedom count only the combinations that the data determine, and `Fit.unchanged_between` gives the interval of the parameter over which χ² was found unchanged. The value returned for such a parameter is the point at which the search stopped, which can be its starting value.
+
+On 200 noise seeds of this example the fit converges each time and reports each time that the width is not determined. All versions from 0.0.7 to 0.2.7 returned 0.9971 ± 0.0033 for it.
+
+## Dependence through the curvature
+
+A direction that the data leave free can move another parameter. In y = (a + b) x + c + 0.01 b the curve is unchanged by (a + t, b − t, c + 0.01 t), so the data determine a + b and c + 0.01 b, and c itself is not determined. In y = (a + b) x + c + k b² at b = 0 the same direction moves c only at second order.
+
+The fit therefore moves the parameters along each free direction, by up to 4096 times their size or to a bound, and fits the others again. A parameter that moves farther than half of its standard error while χ² increases by at most 1/4 gets no standard error. In both examples c has none for k = 0.01 and 0.1, and for k = 0 it has σ/√65 for 65 samples with noise σ. `tests/test_fit.py` checks this on four noise seeds. The moves are finite in number, so a dependence that appears only beyond them is not found.
 
 ## Convergence
 
-The fit checks each reported minimum along the parameter combinations that its derivatives leave undetermined, reports nonconvergence when its finite-difference derivatives are unreliable, and takes every derivative step inside the parameter bounds, in `fit` and in `plane_fit` under a law of the variance. A fit with bounds does not evaluate the model outside them. A finite-difference step whose two evaluations differ by rounding alone is enlarged by factors of 100, at most six times and inside the bounds, and the larger step is used only where its derivative agrees with that of the step before. `plane_fit` under a law of the variance does not enlarge its step. Each of the 108 fits of the changelog with an exact compensation between a shared parameter and the parameters of each curve converges. Where the compensation is only approximate, 198 of 240 and 143 of 200 problems converge. In a related example, a width that one curve determines beside two curves 1e5 times more precise, 4 fits of 20 still report nonconvergence. Convergence does not guarantee the best point. A fit finds a local minimum, and from a poor starting point it can converge where the model does not fit: read χ² against its degrees of freedom. On deliberately ill-conditioned problems some fits still report convergence away from the best point, and some are rejected at the start, each with its cause. The [changelog](https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md) gives the counts. Compare the objective across starting points and inspect the identifiable parameter combinations before interpreting individual estimates.
+The fit checks each minimum along the combinations of parameters that its derivatives leave free, and it reports nonconvergence if its finite-difference derivatives are unreliable. No step leaves the bounds of the parameters. A step whose two evaluations differ only by rounding is enlarged by factors of 100, at most six times, and is accepted if its derivative agrees with that of the previous step.
+
+Where the own parameters of each curve compensate a shared parameter exactly, all 108 test problems converge. Where they do so approximately, 198 of 240 and 143 of 200 problems converge.
+
+Convergence does not guarantee the best minimum. A fit from a poor starting point can end where the model does not describe the data, so χ² has to be compared with its degrees of freedom and the objective across several starting points.
 
 ## Uncertainties
 
-The standard deviations are first-order estimates for independent samples. A noise correlation declared for a curve enters the simulations and not the fit: the standard deviations are then too small for a parameter whose effect varies slowly from one sample to the next, by a factor of 4.1 for the mean of 100 samples with an AR(1) coefficient of 0.9, and `Fit.correlated` flags it. A problem returned by `noise.with_law` or `noise.settle` carries no declared correlation, whatever its curves declared: declare it again on the curves of that problem. When a parameter stands at a bound, the standard deviations of the other parameters are conditional on it, and `Fit.sd_released` gives them once more with the bound free. For a width that a reference curve determines, beside two curves 1000 times more precise, a fit that converges with an extra width at the bound of zero gives 3.3e-6 in `Fit.sd` and 0.0033 in `Fit.sd_released`. `Fit.sd_released` is infinite where a parameter is not determined once the parameters at a bound are free. Each combination of the parameters is compared with the rounding error of the derivatives of the parameters that enter it, so that an imprecise derivative does not discard a weakly determined combination of other parameters: for two Lorentzian heights whose widths differ by 1e-6 to 3e-5, beside a slope that a slope of each curve compensates, 148 of the 151 fits that converge give a height the standard deviation of the linear least-squares problem, to 1%, and 3 give none. A parameter has no standard deviation where a change of the parameters that raises χ² by at most 1/4, of up to 4096 times their size or to a bound, moves it farther than half of that standard deviation, however small its share of the change. In y = (a + b) x + εb + c the data determine a + b and c + εb, and c only where ε = 0. For ε from 1e-10 to 1e-7 the standard deviation of c + εb can be up to 4.0e4 times smaller than a change of c that leaves the curve unchanged, and the fit gives c none, in 128 fits of 128. Where such a change moves c less, at ε = 1e-10 and a noise of 1e-5, c keeps its standard deviation. The coverage on simulated data sets, which `twin.admission` measures, tests these assumptions.
+The standard errors are first-order estimates. They contain a correlation of the noise if the curve declares it, and `Fit.correlated` then marks the fit. Without this declaration they are too small for a parameter whose effect varies slowly from sample to sample. For the mean of 100 samples with an autoregressive coefficient of 0.9 the factor is 4.1.
+
+A strong correlation also lowers the mean of χ², since the fit follows a larger part of such a noise. For one line of 401 samples with a coefficient of 0.9 the reduced χ² of a complete model is 0.89 on average, with a standard deviation of 0.19. The reports compare it with 1.
+
+If a parameter is at a bound, the standard errors of the others are conditional on it. `Fit.sd_released` gives them with the bound released, and is infinite for a parameter that is then not determined.
+
+Each combination of parameters is compared with the rounding error of its derivatives, so that an imprecise derivative does not remove a combination that the data determine weakly. For two Lorentzian heights whose widths differ by 1e-6 to 3e-5, 148 of the 151 fits that converge give the standard error of the linear problem to 1%, and three give none.
+
+The coverage of the standard errors on simulated data sets, which every report contains, tests these assumptions.
+
+## Versions of the fit
+
+Version 0.2.8 introduced these checks, and 0.2.12 made the check along free directions independent of the origin of the parameter values. The studies of the [validation](VALIDATION.md) were made with version 0.1.3 and the comparison with standard tests with 0.2.0. A sample of 33 realizations and 800 fits was calculated again with the code of 0.2.8. All realizations and 701 fits were identical. In the other 99 fits a parameter is at a bound during the search, and they changed by at most 2.8e-5 in relative terms, with no change of an outcome. The study of the location was repeated with version 1.0.0.

@@ -5,14 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "twinfit"
 dynamic = ["version"]
-description = "Finds where a fitted physical model falls short, from the residuals of a joint fit, and tests the physical terms proposed to fix it"
+description = "Shows where a fitted physical model falls short and at which settings of the experiment, and tests the physical terms proposed to repair it"
 readme = "twinfit/PAGE.md"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["twinfit/LICENSE"]          # the license as an expression alone (PEP 639): setuptools 77 refuses a license classifier beside it
 authors = [{name = "Michelangelo Dondi"}]
 # numpy 2.5 is the oldest version tested, and it requires Python 3.12, and scipy 1.16 is the oldest scipy that accepts it.
-# The code itself calls nothing newer than Python 3.11, numpy 1.17 and scipy 1.4.
+# The newest function of numpy that the code calls is numpy.trapezoid, of numpy 2.0.
 dependencies = ["numpy>=2.5", "scipy>=1.16"]
 keywords = ["curve fitting", "joint fit", "residual analysis", "model misspecification", "specification test", "parametric bootstrap", "digital twin", "precision spectroscopy"]
 classifiers = [
@@ -34,6 +34,7 @@ Source = "https://github.com/MichelangeloDondi/twinfit"
 Documentation = "https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/TUTORIAL.md"
 Tutorial = "https://github.com/MichelangeloDondi/twinfit/blob/main/twinfit/TUTORIAL.md"
 Changelog = "https://github.com/MichelangeloDondi/twinfit/blob/main/CHANGELOG.md"
+Issues = "https://github.com/MichelangeloDondi/twinfit/issues"
 
 [project.optional-dependencies]
 log = ["matplotlib"]          # the visual log of a run, `python -m twinfit log DIR`, and the picture of the residuals of a report: no floor is stated, since none was measured
@@ -49,3 +50,12 @@ twinfit = ["agent/*.md", "agent/*.py", "agent/*.toml", "agent/skill/*.md", "TUTO
 
 [tool.setuptools.dynamic]
 version = {attr = "twinfit.version.__version__"}
+
+[tool.ruff]
+line-length = 100
+# the programs of the studies stay as they were when the studies ran
+extend-exclude = ["validation", "examples/galaxies/project"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E731"]

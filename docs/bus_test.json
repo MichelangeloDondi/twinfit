@@ -1,0 +1,95 @@
+{
+ "versions": "runs 1 to 7 on 0.1.0, run 8 on 0.1.1rc1, runs 9 and 10 on candidates of 1.0.0",
+ "runs": [
+  {
+   "run": 1,
+   "mark": null,
+   "blocks": 2,
+   "misleads": 1,
+   "slows": 2,
+   "polish": 9,
+   "minutes": 16
+  },
+  {
+   "run": 2,
+   "mark": 52,
+   "blocks": 0,
+   "misleads": 2,
+   "slows": 3,
+   "polish": 11,
+   "minutes": 29
+  },
+  {
+   "run": 3,
+   "mark": 47,
+   "blocks": 1,
+   "misleads": 3,
+   "slows": 3,
+   "polish": 10,
+   "minutes": 40
+  },
+  {
+   "run": 4,
+   "mark": 53,
+   "blocks": 0,
+   "misleads": 0,
+   "slows": 7,
+   "polish": 9,
+   "minutes": 29
+  },
+  {
+   "run": 5,
+   "mark": 47,
+   "blocks": 0,
+   "misleads": 1,
+   "slows": 5,
+   "polish": 8,
+   "minutes": 34
+  },
+  {
+   "run": 6,
+   "mark": 46,
+   "blocks": 0,
+   "misleads": 3,
+   "slows": 8,
+   "polish": 8,
+   "minutes": 37
+  },
+  {
+   "run": 7,
+   "mark": 46,
+   "blocks": 1,
+   "misleads": 2,
+   "slows": 7,
+   "polish": 6,
+   "minutes": 62
+  },
+  {
+   "run": 8,
+   "mark": 43,
+   "blocks": 1,
+   "misleads": 6,
+   "slows": 4,
+   "polish": 7,
+   "minutes": 27
+  },
+  {
+   "run": 9,
+   "mark": 47,
+   "blocks": 1,
+   "misleads": 1,
+   "slows": 9,
+   "polish": 6,
+   "minutes": 38
+  },
+  {
+   "run": 10,
+   "mark": 51,
+   "blocks": 0,
+   "misleads": 4,
+   "slows": 7,
+   "polish": 6,
+   "minutes": 49
+  }
+ ]
+}

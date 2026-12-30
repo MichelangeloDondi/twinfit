@@ -233,7 +233,7 @@
       "where: the flanks, excess 94.7",
       "where: the wings, excess 64.8",
       "where: the core, excess 17.6",
-      "critical value 4.68"
+      "critical value 4.3"
      ],
      "parameters": {
       "width": {
@@ -322,8 +322,8 @@
      "beyond": [
       "where: the flanks, excess 90.7",
       "where: the wings, excess 65.3",
-      "what: a noise correlated from sample to sample, excess 20.3",
-      "critical value 2.93"
+      "what: a noise correlated from sample to sample, excess 15.9",
+      "critical value 3.05"
      ],
      "parameters": {
       "width": {
@@ -359,10 +359,10 @@
      ],
      "chi_square_per_degree": 0.9480545898369144,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 20.3",
-      "changes along: the core along pressure, excess 10.2",
-      "changes along: the flanks along pressure, excess 9.41",
-      "critical value 2.98"
+      "what: a noise correlated from sample to sample, excess 17.2",
+      "changes along: the flanks along pressure, excess 7.79",
+      "changes along: the core along pressure, excess 7.2",
+      "critical value 3.28"
      ],
      "parameters": {
       "width": {
@@ -415,10 +415,10 @@
      ],
      "chi_square_per_degree": 0.9718511596849945,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 35.8",
       "where: the flanks, excess 18.6",
+      "what: a noise correlated from sample to sample, excess 15.1",
       "where: the wings, excess 13.7",
-      "critical value 2.89"
+      "critical value 2.91"
      ],
      "parameters": {
       "width": {
@@ -441,8 +441,8 @@
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
-       "more repeats, a better data collection: the error of the known parameters times 0.79",
-       "pressure past its range, a better data collection: the error of the known parameters times 0.84"
+       "more repeats, a better data collection: the error of the known parameters times 0.71",
+       "pressure past its range, a better data collection: the error of the known parameters times 0.79"
       ]
      }
     },
@@ -454,9 +454,9 @@
      ],
      "chi_square_per_degree": 0.9478125089533307,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 38.3",
+      "what: a noise correlated from sample to sample, excess 16.9",
       "where: the asymmetry, excess 12.1",
-      "changes along: the flanks along pressure, excess 8.37",
+      "changes along: the core along pressure, excess 7.54",
       "critical value 2.83"
      ],
      "parameters": {
@@ -487,8 +487,8 @@
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
-       "more repeats, a better data collection: the error of the known parameters times 0.79",
-       "pressure past its range, a better data collection: the error of the known parameters times 0.84"
+       "more repeats, a better data collection: the error of the known parameters times 0.71",
+       "pressure past its range, a better data collection: the error of the known parameters times 0.79"
       ]
      },
      "done": "`python -m twinfit scan DIR \"pedestal(x)\" 3 4 6 8 12` puts its top at 12, and a finer scan about it, at 0 4 8 12 16 20 24, at 24, and a finer scan about it, at 12 16 20 24 28 32 36, at 36, and a finer scan about it, at 24 28 32 36 40 44 48, at 48, and a finer scan about it, at 36 40 44 48 52 56 60, at 56: the term file holds `term = mechanisms.pedestal(56)`",
@@ -500,7 +500,7 @@
     }
    }
   ],
-  "minutes": 13.2
+  "minutes": 6.3
  },
  "satellite": {
   "field": "gas cell absorption lines with weak satellites",
@@ -519,7 +519,7 @@
     "where: the asymmetry, excess 1.35e+04",
     "where: the wings, excess 7.62e+03",
     "where: the flanks, excess 5.6e+03",
-    "critical value 3.46"
+    "critical value 3.43"
    ],
    "parameters": {
     "width": {
@@ -738,7 +738,7 @@
       "where: the asymmetry, excess 1.41e+04",
       "where: the wings, excess 7.76e+03",
       "where: the flanks, excess 7.71e+03",
-      "critical value 3.49"
+      "critical value 3.2"
      ],
      "parameters": {
       "width": {
@@ -864,9 +864,9 @@
      ],
      "chi_square_per_degree": 0.9388894437502948,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 27.5",
-      "changes along: the core along pressure, excess 8.35",
-      "changes along: the asymmetry along pressure, excess 7.43",
+      "what: a noise correlated from sample to sample, excess 18.1",
+      "where: the flanks, excess 7.33",
+      "changes along: the core along pressure, excess 7.31",
       "critical value 4.79"
      ],
      "parameters": {
@@ -959,9 +959,9 @@
      ],
      "chi_square_per_degree": 0.9388427975718596,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 20.3",
-      "changes along: the asymmetry along pressure, excess 6.52",
-      "changes along: the flanks along pressure, excess 5.85",
+      "what: a noise correlated from sample to sample, excess 16.8",
+      "changes along: the asymmetry along pressure, excess 6.01",
+      "changes along: the core along pressure, excess 4.37",
       "critical value 4.3"
      ],
      "parameters": {
@@ -1005,7 +1005,7 @@
     }
    }
   ],
-  "minutes": 16.9
+  "minutes": 11.3
  },
  "saturation": {
   "field": "laser-driven resonance fluorescence at five powers",
@@ -1021,10 +1021,10 @@
    ],
    "chi_square_per_degree": 12.573190730861597,
    "beyond": [
-    "changes along: the core along power, excess 1.29e+04",
-    "changes along: the flanks along power, excess 8.45e+03",
+    "changes along: the core along power, excess 2.64e+04",
+    "changes along: the flanks along power, excess 1.07e+04",
     "where: the core, excess 4.24e+03",
-    "critical value 2.58"
+    "critical value 2.57"
    ],
    "parameters": {
     "width at no power": null,
@@ -1052,7 +1052,7 @@
    ],
    "chi_square_per_degree": 1.150334690642585,
    "beyond": [
-    "what: glitches, excess 94.7",
+    "what: glitches, excess 94.5",
     "critical value 3.06"
    ],
    "parameters": {
@@ -1077,9 +1077,9 @@
    "by_a_hair": false,
    "proposals": {
     "model": [
-     "the shape that the residuals hold in the wings",
      "the shape that the residuals hold in the flanks",
-     "the shape that the residuals hold in the core, changing along power"
+     "the shape that the residuals hold in the core, changing along power",
+     "the shape that the residuals hold in the flanks, changing along power"
     ],
     "experiment": [
      "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -1099,8 +1099,8 @@
    ],
    "chi_square_per_degree": 1.2170839749490123,
    "beyond": [
-    "what: glitches, excess 94.6",
-    "changes along: the core along power, excess 25.4",
+    "what: glitches, excess 94.5",
+    "changes along: the flanks along power, excess 9.15",
     "where: the flanks, excess 8.96",
     "critical value 3.56"
    ],
@@ -1138,10 +1138,10 @@
      ],
      "chi_square_per_degree": 2.3084432101808208,
      "beyond": [
-      "changes along: the core along power, excess 1.78e+03",
-      "changes along: the flanks along power, excess 1.01e+03",
+      "changes along: the core along power, excess 2.74e+03",
+      "changes along: the flanks along power, excess 1.62e+03",
       "where: the core, excess 552",
-      "critical value 3.28"
+      "critical value 3.37"
      ],
      "parameters": {
       "width at no power": null,
@@ -1169,8 +1169,8 @@
      ],
      "chi_square_per_degree": 1.008477834779784,
      "beyond": [
-      "what: glitches, excess 9.39",
-      "critical value 4.23"
+      "what: glitches, excess 9.15",
+      "critical value 3.89"
      ],
      "parameters": {
       "width at no power": {
@@ -1194,9 +1194,9 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the wings",
        "the shape that the residuals hold in the asymmetry",
-       "the shape that the residuals hold in the flanks"
+       "the shape that the residuals hold in the flanks",
+       "the shape that the residuals hold in the core, changing along power"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -1220,10 +1220,10 @@
      ],
      "chi_square_per_degree": 11.44475868282106,
      "beyond": [
-      "changes along: the core along power, excess 1.13e+04",
-      "changes along: the flanks along power, excess 7.8e+03",
+      "changes along: the core along power, excess 1.49e+04",
+      "changes along: the flanks along power, excess 1.07e+04",
       "where: the core, excess 5.36e+03",
-      "critical value 3.85"
+      "critical value 2.99"
      ],
      "parameters": {
       "width at no power": null,
@@ -1251,7 +1251,7 @@
      ],
      "chi_square_per_degree": 0.15990843302165844,
      "beyond": [
-      "what: glitches, excess 45.5",
+      "what: glitches, excess 60",
       "critical value 3.38"
      ],
      "parameters": {
@@ -1277,7 +1277,7 @@
      "proposals": {
       "model": [
        "the shape that the residuals hold in the wings",
-       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the flanks, changing along power",
        "a part in quadrature with the line, the Hilbert transform of the fitted curve"
       ],
       "experiment": [
@@ -1302,8 +1302,8 @@
      ],
      "chi_square_per_degree": 12.877602009393698,
      "beyond": [
-      "changes along: the core along power, excess 1.3e+04",
-      "changes along: the flanks along power, excess 9.16e+03",
+      "changes along: the flanks along power, excess 1.34e+04",
+      "changes along: the core along power, excess 1.27e+04",
       "where: the flanks, excess 3.17e+03",
       "critical value 3.52"
      ],
@@ -1333,10 +1333,10 @@
      ],
      "chi_square_per_degree": 1.1557637806368932,
      "beyond": [
-      "what: glitches, excess 73",
-      "what: a noise correlated from sample to sample, excess 35.3",
-      "where: the asymmetry, excess 10.2",
-      "critical value 4.26"
+      "what: glitches, excess 43",
+      "what: a noise correlated from sample to sample, excess 22.9",
+      "changes along: the flanks along power, excess 12.8",
+      "critical value 4.22"
      ],
      "parameters": {
       "width at no power": {
@@ -1360,9 +1360,9 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the asymmetry",
        "a periodic structure of 10.5 cycles over the span",
-       "a slow trend over the span of each curve"
+       "a slow trend over the span of each curve",
+       "the shape that the residuals hold in the flanks, changing along power"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -1386,10 +1386,10 @@
      ],
      "chi_square_per_degree": 2.4076348532946446,
      "beyond": [
-      "changes along: the core along power, excess 2.17e+03",
+      "changes along: the core along power, excess 3.86e+03",
       "changes along: the flanks along power, excess 1.5e+03",
       "where: the core, excess 755",
-      "critical value 3.21"
+      "critical value 2.9"
      ],
      "parameters": {
       "width at no power": null,
@@ -1417,10 +1417,10 @@
      ],
      "chi_square_per_degree": 1.0062186197995704,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 48.4",
+      "what: a noise correlated from sample to sample, excess 22.8",
       "where: the asymmetry, excess 9.54",
-      "what: glitches, excess 8.21",
-      "critical value 3.49"
+      "changes along: the flanks along power, excess 7.34",
+      "critical value 3.64"
      ],
      "parameters": {
       "width at no power": {
@@ -1460,7 +1460,7 @@
     }
    }
   ],
-  "minutes": 20.5
+  "minutes": 8.8
  },
  "filter": {
   "field": "absorption dips behind a detector's low-pass filter",
@@ -1475,10 +1475,10 @@
    ],
    "chi_square_per_degree": 1.0284791531682926,
    "beyond": [
-    "what: a noise correlated from sample to sample, excess 42.1",
+    "what: a noise correlated from sample to sample, excess 45.3",
     "where: the flanks, excess 12.8",
     "where: the wings, excess 12.2",
-    "critical value 3.2"
+    "critical value 3.19"
    ],
    "parameters": {
     "width": {
@@ -1527,7 +1527,7 @@
    "proposals": {
     "model": [
      "a periodic structure of 22.5 cycles over the span",
-     "the shape that the residuals hold in the asymmetry, changing along temperature",
+     "the shape that the residuals hold in the wings, changing along temperature",
      "the shape that the residuals hold in the core, changing along temperature"
     ],
     "experiment": [
@@ -1547,10 +1547,10 @@
    ],
    "chi_square_per_degree": 1.0284791531682926,
    "beyond": [
-    "what: a noise correlated from sample to sample, excess 42.1",
+    "what: a noise correlated from sample to sample, excess 45.3",
     "where: the flanks, excess 12.8",
     "where: the wings, excess 12.2",
-    "critical value 3.2"
+    "critical value 3.19"
    ],
    "parameters": {
     "width": {
@@ -1594,7 +1594,7 @@
      ],
      "chi_square_per_degree": 1.0284786016394296,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 55.4",
+      "what: a noise correlated from sample to sample, excess 60.1",
       "where: the flanks, excess 15.5",
       "where: the wings, excess 11.4",
       "critical value 2.8"
@@ -1686,8 +1686,8 @@
      "proposals": {
       "model": [
        "the shape that the residuals hold in the wings",
-       "the shape that the residuals hold in the core",
-       "the shape that the residuals hold in the wings, changing along temperature"
+       "the shape that the residuals hold in the wings, changing along temperature",
+       "the shape that the residuals hold in the core"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -1717,9 +1717,9 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the flanks",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
        "the shape that the residuals hold in the wings, changing along temperature",
-       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+       "the shape that the residuals hold in the flanks"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -1877,7 +1877,7 @@
     }
    }
   ],
-  "minutes": 10.3
+  "minutes": 4.0
  },
  "fano": {
   "field": "photoionization across an autoionizing resonance at four pressures",
@@ -1894,9 +1894,9 @@
    "chi_square_per_degree": 475.3753212667952,
    "beyond": [
     "where: the asymmetry, excess 4.4e+05",
-    "changes along: the asymmetry along pressure, excess 5.92e+04",
     "where: the core, excess 1.78e+04",
-    "critical value 3.87"
+    "where: the flanks, excess 1.03e+04",
+    "critical value 3.88"
    ],
    "parameters": {
     "half_width": {
@@ -1975,9 +1975,9 @@
    "chi_square_per_degree": 475.3753212667952,
    "beyond": [
     "where: the asymmetry, excess 4.4e+05",
-    "changes along: the asymmetry along pressure, excess 5.92e+04",
     "where: the core, excess 1.78e+04",
-    "critical value 3.87"
+    "where: the flanks, excess 1.03e+04",
+    "critical value 3.88"
    ],
    "parameters": {
     "half_width": {
@@ -2023,9 +2023,9 @@
      "chi_square_per_degree": 53.82065511736801,
      "beyond": [
       "where: the asymmetry, excess 7.84e+04",
-      "changes along: the asymmetry along pressure, excess 5.07e+03",
       "where: the core, excess 1.7e+03",
-      "critical value 3.3"
+      "where: the wings, excess 830",
+      "critical value 3.36"
      ],
      "parameters": {
       "half_width": {
@@ -2109,8 +2109,8 @@
      "chi_square_per_degree": 473.8692020781181,
      "beyond": [
       "where: the asymmetry, excess 4.7e+05",
-      "changes along: the asymmetry along pressure, excess 2.72e+04",
       "where: the core, excess 1.84e+04",
+      "where: the flanks, excess 1.48e+04",
       "critical value 3.12"
      ],
      "parameters": {
@@ -2168,9 +2168,9 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the core",
        "a part in quadrature with the line, the Hilbert transform of the fitted curve",
-       "the shape that the residuals hold in the core, changing along pressure"
+       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the flanks"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -2195,9 +2195,9 @@
      "chi_square_per_degree": 476.42269459797166,
      "beyond": [
       "where: the asymmetry, excess 5.95e+05",
-      "changes along: the asymmetry along pressure, excess 4.32e+04",
       "where: the core, excess 1.96e+04",
-      "critical value 3.9"
+      "where: the flanks, excess 7.7e+03",
+      "critical value 3.81"
      ],
      "parameters": {
       "half_width": {
@@ -2232,10 +2232,10 @@
      ],
      "chi_square_per_degree": 1.000138298070619,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 93.1",
+      "what: a noise correlated from sample to sample, excess 65.3",
       "where: the asymmetry, excess 10.7",
-      "changes along: the asymmetry along pressure, excess 6.73",
-      "critical value 4.85"
+      "changes along: the asymmetry along pressure, excess 8.67",
+      "critical value 4.37"
      ],
      "parameters": {
       "half_width": {
@@ -2286,9 +2286,9 @@
      "chi_square_per_degree": 54.16598904763496,
      "beyond": [
       "where: the asymmetry, excess 5.42e+04",
-      "changes along: the asymmetry along pressure, excess 4.55e+03",
       "where: the core, excess 1.58e+03",
-      "critical value 3.3"
+      "where: the wings, excess 1.01e+03",
+      "critical value 3.29"
      ],
      "parameters": {
       "half_width": {
@@ -2323,10 +2323,10 @@
      ],
      "chi_square_per_degree": 1.000169093118962,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 55",
+      "what: a noise correlated from sample to sample, excess 52",
       "where: the asymmetry, excess 10.7",
-      "changes along: the flanks along pressure, excess 7.7",
-      "critical value 3.61"
+      "changes along: the asymmetry along pressure, excess 8.88",
+      "critical value 3.63"
      ],
      "parameters": {
       "half_width": {
@@ -2366,7 +2366,7 @@
     }
    }
   ],
-  "minutes": 20.3
+  "minutes": 12.7
  },
  "counts": {
   "field": "emission-line photon counts at four pump powers",
@@ -2381,9 +2381,9 @@
    ],
    "chi_square_per_degree": 4.508931441941741,
    "beyond": [
-    "what: a noise that grows with the signal, excess 298",
-    "what: glitches, excess 75.1",
-    "changes along: the core along power, excess 21.7",
+    "what: a noise that grows with the signal, excess 236",
+    "what: glitches, excess 67.9",
+    "changes along: the core along power, excess 12.6",
     "critical value 4.24"
    ],
    "parameters": {
@@ -2434,7 +2434,7 @@
     "model": [
      "a periodic structure of 246.5 cycles over the span, fixed to the abscissa",
      "a structure of 0.25 widths at -4.73 widths from the centre",
-     "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+     "the shape that the residuals hold in the wings, changing along power"
     ],
     "experiment": [
      "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -2453,9 +2453,9 @@
    ],
    "chi_square_per_degree": 4.508931441941741,
    "beyond": [
-    "what: a noise that grows with the signal, excess 298",
-    "what: glitches, excess 75.1",
-    "changes along: the core along power, excess 21.7",
+    "what: a noise that grows with the signal, excess 236",
+    "what: glitches, excess 67.9",
+    "changes along: the core along power, excess 12.6",
     "critical value 4.24"
    ],
    "parameters": {
@@ -2500,9 +2500,8 @@
      ],
      "chi_square_per_degree": 4.628790991191459,
      "beyond": [
-      "what: glitches, excess 179",
-      "what: a noise that grows with the signal, excess 173",
-      "changes along: the core along power, excess 8.1",
+      "what: a noise that grows with the signal, excess 226",
+      "what: glitches, excess 119",
       "critical value 3.23"
      ],
      "parameters": {
@@ -2537,10 +2536,10 @@
      ],
      "chi_square_per_degree": 8.852823915289727,
      "beyond": [
-      "what: glitches, excess 42.6",
+      "what: glitches, excess 31.4",
       "where: the asymmetry, excess 13.2",
-      "changes along: the core along power, excess 10",
-      "critical value 3.73"
+      "what: a noise correlated from sample to sample, excess 9.31",
+      "critical value 3.45"
      ],
      "parameters": {
       "half_width": {
@@ -2597,8 +2596,8 @@
      "proposals": {
       "model": [
        "the shape that the residuals hold in the core, changing along power",
-       "the shape that the residuals hold in the flanks, changing along power",
-       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+       "a periodic structure of 285 cycles over the span on the left of the curves"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -2628,9 +2627,9 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the flanks",
        "the shape that the residuals hold in the wings",
-       "the shape that the residuals hold in the wings, changing along power"
+       "the shape that the residuals hold in the wings, changing along power",
+       "the shape that the residuals hold in the flanks"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -2670,7 +2669,7 @@
       "model": [
        "the shape that the residuals hold in the wings",
        "the shape that the residuals hold in the asymmetry",
-       "the shape that the residuals hold in the core, changing along power"
+       "the shape that the residuals hold in the asymmetry, changing along power"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -2686,8 +2685,8 @@
      ],
      "chi_square_per_degree": 0.4580814834206743,
      "beyond": [
-      "what: a noise that grows with the signal, excess 9.7",
-      "critical value 3.42"
+      "what: a noise that grows with the signal, excess 9.44",
+      "critical value 3.3"
      ],
      "parameters": {
       "half_width": {
@@ -2744,8 +2743,8 @@
      "proposals": {
       "model": [
        "the shape that the residuals hold in the asymmetry",
-       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
-       "the shape that the residuals hold in the core, changing along power"
+       "the shape that the residuals hold in the flanks",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -2761,9 +2760,9 @@
      ],
      "chi_square_per_degree": 4.127429838867608,
      "beyond": [
-      "what: a noise that grows with the signal, excess 73.6",
-      "what: glitches, excess 21",
-      "where: the wings, excess 5.32",
+      "what: a noise that grows with the signal, excess 53.6",
+      "what: glitches, excess 16.2",
+      "changes along: the asymmetry along power, excess 5.68",
       "critical value 3.81"
      ],
      "parameters": {
@@ -2796,7 +2795,7 @@
     }
    }
   ],
-  "minutes": 10.0
+  "minutes": 4.8
  },
  "clock": {
   "field": "atomic clock resonance at five probe powers",
@@ -2809,14 +2808,14 @@
   "first": {
    "best": "model 0",
    "terms": [
-    "one Lorentzian line of one width and one centre"
+    "one Lorentzian line of one width and one center"
    ],
    "chi_square_per_degree": 31.812288375542714,
    "beyond": [
-    "changes along: the core along power, excess 2.85e+04",
+    "changes along: the core along power, excess 2.87e+04",
     "changes along: the asymmetry along power, excess 2.41e+04",
     "changes along: the flanks along power, excess 2.66e+03",
-    "critical value 2.9"
+    "critical value 2.65"
    ],
    "parameters": {
     "width": {
@@ -2848,7 +2847,7 @@
   "do": {
    "best": "model 0",
    "terms": [
-    "one Lorentzian line whose centre moves with the power"
+    "one Lorentzian line whose center moves with the power"
    ],
    "chi_square_per_degree": 0.9720618653678373,
    "beyond": [],
@@ -2899,7 +2898,7 @@
   "dont": {
    "best": "model 0",
    "terms": [
-    "one Lorentzian line of one width, its centre its own in each curve"
+    "one Lorentzian line of one width, its center its own in each curve"
    ],
    "chi_square_per_degree": 0.97206622673931,
    "beyond": [],
@@ -2941,13 +2940,13 @@
     "first": {
      "best": "model 0",
      "terms": [
-      "one Lorentzian line of one width and one centre"
+      "one Lorentzian line of one width and one center"
      ],
      "chi_square_per_degree": 4.423716235560442,
      "beyond": [
       "changes along: the core along power, excess 3.17e+03",
       "changes along: the asymmetry along power, excess 2.33e+03",
-      "changes along: the flanks along power, excess 352",
+      "changes along: the flanks along power, excess 351",
       "critical value 4.21"
      ],
      "parameters": {
@@ -2980,7 +2979,7 @@
     "do": {
      "best": "model 0",
      "terms": [
-      "one Lorentzian line whose centre moves with the power"
+      "one Lorentzian line whose center moves with the power"
      ],
      "chi_square_per_degree": 0.9720643457588753,
      "beyond": [],
@@ -3036,14 +3035,14 @@
     "first": {
      "best": "model 0",
      "terms": [
-      "one Lorentzian line of one width and one centre"
+      "one Lorentzian line of one width and one center"
      ],
      "chi_square_per_degree": 30.72818401232766,
      "beyond": [
-      "changes along: the asymmetry along power, excess 3.38e+04",
+      "changes along: the asymmetry along power, excess 3.37e+04",
       "changes along: the core along power, excess 1.46e+04",
       "changes along: the flanks along power, excess 3.17e+03",
-      "critical value 3.7"
+      "critical value 3.69"
      ],
      "parameters": {
       "width": {
@@ -3075,7 +3074,7 @@
     "do": {
      "best": "model 0",
      "terms": [
-      "one Lorentzian line whose centre moves with the power"
+      "one Lorentzian line whose center moves with the power"
      ],
      "chi_square_per_degree": 8.962080127015836e-09,
      "beyond": [],
@@ -3109,8 +3108,8 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the flanks",
        "the shape that the residuals hold in the wings",
+       "the shape that the residuals hold in the flanks",
        "a part in quadrature with the line, the Hilbert transform of the fitted curve"
       ],
       "experiment": [
@@ -3131,14 +3130,14 @@
     "first": {
      "best": "model 0",
      "terms": [
-      "one Lorentzian line of one width and one centre"
+      "one Lorentzian line of one width and one center"
      ],
      "chi_square_per_degree": 31.962916473641904,
      "beyond": [
       "changes along: the asymmetry along power, excess 1.87e+04",
       "changes along: the core along power, excess 1.62e+04",
-      "changes along: the flanks along power, excess 3.24e+03",
-      "critical value 3.34"
+      "changes along: the flanks along power, excess 3.23e+03",
+      "critical value 3.35"
      ],
      "parameters": {
       "width": {
@@ -3170,12 +3169,12 @@
     "do": {
      "best": "model 0",
      "terms": [
-      "one Lorentzian line whose centre moves with the power"
+      "one Lorentzian line whose center moves with the power"
      ],
      "chi_square_per_degree": 0.9301426263873698,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 39.2",
-      "changes along: the core along power, excess 16",
+      "what: a noise correlated from sample to sample, excess 27.9",
+      "changes along: the core along power, excess 15.9",
       "where: the asymmetry, excess 11.8",
       "critical value 3.22"
      ],
@@ -3231,14 +3230,14 @@
     "first": {
      "best": "model 0",
      "terms": [
-      "one Lorentzian line of one width and one centre"
+      "one Lorentzian line of one width and one center"
      ],
      "chi_square_per_degree": 4.447317529777848,
      "beyond": [
-      "changes along: the core along power, excess 2.43e+03",
-      "changes along: the asymmetry along power, excess 1.82e+03",
+      "changes along: the core along power, excess 2.42e+03",
+      "changes along: the asymmetry along power, excess 1.81e+03",
       "changes along: the flanks along power, excess 254",
-      "critical value 2.76"
+      "critical value 2.77"
      ],
      "parameters": {
       "width": {
@@ -3270,14 +3269,14 @@
     "do": {
      "best": "model 0",
      "terms": [
-      "one Lorentzian line whose centre moves with the power"
+      "one Lorentzian line whose center moves with the power"
      ],
      "chi_square_per_degree": 0.9301361171631445,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 50.5",
-      "changes along: the core along power, excess 17.3",
+      "what: a noise correlated from sample to sample, excess 40.5",
+      "changes along: the core along power, excess 17.1",
       "where: the asymmetry, excess 8.51",
-      "critical value 2.6"
+      "critical value 2.73"
      ],
      "parameters": {
       "width": {
@@ -3325,7 +3324,7 @@
     }
    }
   ],
-  "minutes": 11.6
+  "minutes": 4.8
  },
  "gel": {
   "field": "gel electrophoresis band at four voltages",
@@ -3344,7 +3343,7 @@
     "where: the asymmetry, excess 1.69e+03",
     "where: the flanks, excess 1.11e+03",
     "where: the wings, excess 634",
-    "critical value 3.97"
+    "critical value 3.7"
    ],
    "parameters": {
     "width": {
@@ -3425,8 +3424,7 @@
    "chi_square_per_degree": 5.3711550764311,
    "beyond": [
     "where: the asymmetry, excess 1.97e+03",
-    "what: a noise that grows with the signal, excess 79.4",
-    "changes along: the asymmetry along voltage, excess 51.9",
+    "where: the core, excess 8.77",
     "critical value 4.09"
    ],
    "parameters": {
@@ -3473,7 +3471,7 @@
       "where: the asymmetry, excess 259",
       "where: the flanks, excess 174",
       "where: the wings, excess 101",
-      "critical value 3.61"
+      "critical value 3.87"
      ],
      "parameters": {
       "width": {
@@ -3653,7 +3651,7 @@
       "where: the asymmetry, excess 1.77e+03",
       "where: the flanks, excess 1.55e+03",
       "where: the wings, excess 783",
-      "critical value 2.72"
+      "critical value 3.1"
      ],
      "parameters": {
       "width": {
@@ -3689,10 +3687,10 @@
      ],
      "chi_square_per_degree": 0.9861556366242045,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 39.9",
-      "changes along: the asymmetry along voltage, excess 6.91",
-      "changes along: the flanks along voltage, excess 5.89",
-      "critical value 2.82"
+      "what: a noise correlated from sample to sample, excess 32.7",
+      "changes along: the core along voltage, excess 6.37",
+      "changes along: the asymmetry along voltage, excess 5.79",
+      "critical value 2.85"
      ],
      "parameters": {
       "width": {
@@ -3748,7 +3746,7 @@
       "where: the flanks, excess 367",
       "where: the asymmetry, excess 253",
       "where: the wings, excess 65.9",
-      "critical value 4.22"
+      "critical value 4.62"
      ],
      "parameters": {
       "width": {
@@ -3784,10 +3782,10 @@
      ],
      "chi_square_per_degree": 0.985917180797455,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 37.3",
-      "changes along: the core along voltage, excess 9.5",
+      "what: a noise correlated from sample to sample, excess 26.8",
+      "changes along: the core along voltage, excess 9.38",
       "where: the core, excess 5.11",
-      "critical value 3.82"
+      "critical value 4.41"
      ],
      "parameters": {
       "width": {
@@ -3830,7 +3828,7 @@
     }
    }
   ],
-  "minutes": 16.0
+  "minutes": 6.9
  },
  "transit": {
   "field": "transit of an exoplanet in four filters",
@@ -3848,9 +3846,9 @@
    "chi_square_per_degree": 2.39741636551271,
    "beyond": [
     "where: the core, excess 1.01e+03",
-    "changes along: the core along wavelength, excess 172",
+    "changes along: the core along wavelength, excess 146",
     "where: the flanks, excess 29.3",
-    "critical value 3.34"
+    "critical value 3.41"
    ],
    "parameters": {
     "half_duration": {
@@ -3934,12 +3932,12 @@
    "best": "model 1",
    "terms": [
     "the dip of a uniform star",
-    "a power 2 of the abscissa under every curve"
+    "a curvature of the background"
    ],
    "chi_square_per_degree": 2.3415612999470232,
    "beyond": [
     "where: the core, excess 939",
-    "changes along: the core along wavelength, excess 148",
+    "changes along: the core along wavelength, excess 125",
     "where: the flanks, excess 75.7",
     "critical value 3.25"
    ],
@@ -3986,9 +3984,9 @@
      "chi_square_per_degree": 1.1366155174236081,
      "beyond": [
       "where: the core, excess 182",
-      "changes along: the core along wavelength, excess 23.3",
+      "changes along: the core along wavelength, excess 19.9",
       "where: the flanks, excess 5.58",
-      "critical value 3.54"
+      "critical value 3.57"
      ],
      "parameters": {
       "half_duration": {
@@ -4081,9 +4079,9 @@
      "chi_square_per_degree": 1.4332667544152153,
      "beyond": [
       "where: the core, excess 1.26e+03",
-      "changes along: the core along wavelength, excess 127",
+      "changes along: the core along wavelength, excess 114",
       "where: the flanks, excess 11",
-      "critical value 3.47"
+      "critical value 3.49"
      ],
      "parameters": {
       "half_duration": {
@@ -4176,8 +4174,8 @@
      "chi_square_per_degree": 2.3562788738863794,
      "beyond": [
       "where: the core, excess 1.34e+03",
-      "changes along: the core along wavelength, excess 150",
-      "what: a noise correlated from sample to sample, excess 48.4",
+      "changes along: the core along wavelength, excess 142",
+      "where: the flanks, excess 23.2",
       "critical value 3.41"
      ],
      "parameters": {
@@ -4214,8 +4212,8 @@
      ],
      "chi_square_per_degree": 0.9969111608073706,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 39.5",
-      "critical value 3.3"
+      "what: a noise correlated from sample to sample, excess 53.4",
+      "critical value 3.29"
      ],
      "parameters": {
       "half_duration": {
@@ -4274,8 +4272,8 @@
      "chi_square_per_degree": 1.1327513448476914,
      "beyond": [
       "where: the core, excess 209",
-      "what: a noise correlated from sample to sample, excess 53.5",
-      "changes along: the core along wavelength, excess 15.3",
+      "what: a noise correlated from sample to sample, excess 64.3",
+      "changes along: the core along wavelength, excess 12.9",
       "critical value 3.52"
      ],
      "parameters": {
@@ -4312,9 +4310,9 @@
      ],
      "chi_square_per_degree": 0.9963914280079605,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 54",
+      "what: a noise correlated from sample to sample, excess 71.8",
       "where: the asymmetry, excess 2.8",
-      "critical value 2.51"
+      "critical value 2.6"
      ],
      "parameters": {
       "half_duration": {
@@ -4362,7 +4360,7 @@
     }
    }
   ],
-  "minutes": 11.6
+  "minutes": 7.2
  },
  "fringes": {
   "field": "piezo-scanned Michelson interferometer at five wavelengths",
@@ -4378,10 +4376,10 @@
    ],
    "chi_square_per_degree": 2.4250197887371074,
    "beyond": [
-    "what: a noise correlated from sample to sample, excess 32.7",
+    "what: a noise correlated from sample to sample, excess 33",
     "where: the asymmetry, excess 13.6",
-    "what: glitches, excess 5.24",
-    "critical value 3.08"
+    "what: glitches, excess 5.06",
+    "critical value 2.95"
    ],
    "parameters": {
     "piezo scale": {
@@ -4459,10 +4457,10 @@
    ],
    "chi_square_per_degree": 2.4250197887371074,
    "beyond": [
-    "what: a noise correlated from sample to sample, excess 32.7",
+    "what: a noise correlated from sample to sample, excess 33",
     "where: the asymmetry, excess 13.6",
-    "what: glitches, excess 5.24",
-    "critical value 3.08"
+    "what: glitches, excess 5.06",
+    "critical value 2.95"
    ],
    "parameters": {
     "piezo scale": {
@@ -4508,7 +4506,6 @@
      "chi_square_per_degree": 1.1643741627984034,
      "beyond": [
       "where: the asymmetry, excess 5.94",
-      "what: a noise correlated from sample to sample, excess 5.43",
       "critical value 4.34"
      ],
      "parameters": {
@@ -4592,9 +4589,9 @@
      ],
      "chi_square_per_degree": 1.4191562720900206,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 37.1",
+      "what: a noise correlated from sample to sample, excess 44.5",
       "where: the asymmetry, excess 5.45",
-      "critical value 3.14"
+      "critical value 3.11"
      ],
      "parameters": {
       "piezo scale": {
@@ -4651,9 +4648,9 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the core",
+       "the shape that the residuals hold in the flanks",
        "the shape that the residuals hold in the flanks, changing along wavelength",
-       "the shape that the residuals hold in the flanks"
+       "the shape that the residuals hold in the core, changing along wavelength"
       ],
       "experiment": [
        "a wider span, a better data collection: the error of the known parameters times 0.38",
@@ -4677,10 +4674,10 @@
      ],
      "chi_square_per_degree": 2.3589439814404765,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 65.1",
+      "what: a noise correlated from sample to sample, excess 55.9",
       "where: the asymmetry, excess 11.9",
-      "changes along: the asymmetry along wavelength, excess 9.27",
-      "critical value 4.56"
+      "changes along: the asymmetry along wavelength, excess 9.5",
+      "critical value 4.33"
      ],
      "parameters": {
       "piezo scale": {
@@ -4715,9 +4712,10 @@
      ],
      "chi_square_per_degree": 0.9442028351115294,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 21.1",
+      "what: a noise correlated from sample to sample, excess 17.6",
       "where: the core, excess 6.12",
-      "critical value 3.76"
+      "changes along: the asymmetry along wavelength, excess 3.6",
+      "critical value 3.48"
      ],
      "parameters": {
       "piezo scale": {
@@ -4767,7 +4765,7 @@
      ],
      "chi_square_per_degree": 1.1000424839055332,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 26.1",
+      "what: a noise correlated from sample to sample, excess 32",
       "where: the core, excess 4.52",
       "critical value 3.33"
      ],
@@ -4804,7 +4802,7 @@
      ],
      "chi_square_per_degree": 0.9441987920639592,
      "beyond": [
-      "what: a noise correlated from sample to sample, excess 21.5",
+      "what: a noise correlated from sample to sample, excess 24.5",
       "where: the core, excess 4.19",
       "critical value 3.34"
      ],
@@ -4846,7 +4844,7 @@
     }
    }
   ],
-  "minutes": 5.3
+  "minutes": 5.4
  },
  "returns": {
   "field": "daily stock index returns in five volatility periods",
@@ -4864,7 +4862,7 @@
    "beyond": [
     "where: the wings, excess 72.3",
     "where: the core, excess 46.7",
-    "changes along: the wings along volatility, excess 45.2",
+    "changes along: the wings along volatility, excess 38.5",
     "critical value 3.94"
    ],
    "parameters": {
@@ -4923,8 +4921,8 @@
    "proposals": {
     "model": [
      "the shape that the residuals hold in the flanks",
-     "the shape that the residuals hold in the asymmetry, changing along volatility",
-     "a periodic structure of 12.5 cycles over the span on the right of the curves"
+     "a periodic structure of 12.5 cycles over the span on the right of the curves",
+     "the shape that the residuals hold in the flanks, changing along volatility"
     ],
     "experiment": [
      "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -4945,7 +4943,7 @@
    "beyond": [
     "where: the wings, excess 72.3",
     "where: the core, excess 46.7",
-    "changes along: the wings along volatility, excess 45.2",
+    "changes along: the wings along volatility, excess 38.5",
     "critical value 3.94"
    ],
    "parameters": {
@@ -4992,7 +4990,7 @@
      "chi_square_per_degree": 1.3766659129887262,
      "beyond": [
       "where: the wings, excess 9.67",
-      "changes along: the wings along volatility, excess 7.22",
+      "changes along: the wings along volatility, excess 3.47",
       "where: the core, excess 3.1",
       "critical value 3.05"
      ],
@@ -5051,7 +5049,7 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the asymmetry",
+       "the shape that the residuals hold in the asymmetry, changing along volatility",
        "a periodic structure of 11 cycles over the span on the right of the curves",
        "a slow trend over the span of each curve"
       ],
@@ -5077,10 +5075,10 @@
      ],
      "chi_square_per_degree": 2.824461244821751,
      "beyond": [
+      "changes along: the wings along volatility, excess 56.5",
       "where: the wings, excess 47.3",
-      "changes along: the flanks along volatility, excess 40.5",
-      "changes along: the wings along volatility, excess 35.7",
-      "critical value 4.15"
+      "changes along: the flanks along volatility, excess 38.1",
+      "critical value 3.91"
      ],
      "parameters": {
       "volatility ratio": {
@@ -5137,9 +5135,9 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
-       "the shape that the residuals hold in the flanks, changing along volatility",
+       "a part in quadrature with the line, the Hilbert transform of the fitted curve",
        "the shape that the residuals hold in the core, changing along volatility",
-       "a part in quadrature with the line, the Hilbert transform of the fitted curve"
+       "the shape that the residuals hold in the wings, changing along volatility"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -5164,9 +5162,9 @@
      "chi_square_per_degree": 3.5636882152793325,
      "beyond": [
       "where: the wings, excess 57.8",
-      "changes along: the flanks along volatility, excess 45.8",
-      "changes along: the wings along volatility, excess 31.1",
-      "critical value 4.1"
+      "changes along: the flanks along volatility, excess 27.3",
+      "changes along: the wings along volatility, excess 26.6",
+      "critical value 4.38"
      ],
      "parameters": {
       "volatility ratio": {
@@ -5184,8 +5182,8 @@
      "proposals": {
       "model": [
        "the shape that the residuals hold in the wings",
-       "the shape that the residuals hold in the wings, changing along volatility",
-       "the shape that the residuals hold in the flanks, changing along volatility"
+       "the shape that the residuals hold in the flanks, changing along volatility",
+       "a slow trend over the span of each curve"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -5223,8 +5221,8 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
+       "the shape that the residuals hold in the asymmetry",
        "the shape that the residuals hold in the wings",
-       "the shape that the residuals hold in the wings, changing along volatility",
        "the shape that the residuals hold in the asymmetry, changing along volatility"
       ],
       "experiment": [
@@ -5249,8 +5247,9 @@
      ],
      "chi_square_per_degree": 1.1730588862962652,
      "beyond": [
+      "changes along: the wings along volatility, excess 5.59",
       "where: the core, excess 5.09",
-      "critical value 4.03"
+      "critical value 3.35"
      ],
      "parameters": {
       "volatility ratio": {
@@ -5267,9 +5266,9 @@
      "by_a_hair": false,
      "proposals": {
       "model": [
+       "the shape that the residuals hold in the wings, changing along volatility",
        "the shape that the residuals hold in the core",
-       "the shape that the residuals hold in the wings",
-       "the shape that the residuals hold in the flanks, changing along volatility"
+       "the shape that the residuals hold in the wings"
       ],
       "experiment": [
        "a quieter setup, a better setup: the error of the known parameters times 0.50",
@@ -5308,7 +5307,7 @@
      "proposals": {
       "model": [
        "the shape that the residuals hold in the wings",
-       "the shape that the residuals hold in the asymmetry, changing along volatility",
+       "the shape that the residuals hold in the wings, changing along volatility",
        "the shape that the residuals hold in the flanks, changing along volatility"
       ],
       "experiment": [
@@ -5323,6 +5322,6 @@
     }
    }
   ],
-  "minutes": 2.6
+  "minutes": 3.1
  }
 }

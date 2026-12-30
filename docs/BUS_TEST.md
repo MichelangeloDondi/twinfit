@@ -1,41 +1,30 @@
-# The bus test
+# Bus test
 
-The bus test asks whether another researcher can continue this work from what PyPI distributes and this repository alone, without contacting me. Its eight runs were made on versions 0.1.0 and 0.1.1rc1, and none on a 0.2 version.
+The bus test asks whether a person can continue Twinfit without its author, with only the package from PyPI and this repository. The page on [maintenance](../twinfit/CONTINUING.md) is written for this person.
 
-## Protocol
+## Procedure
 
-The researcher, a person or an AI agent, writes a report in six steps. Each step states what was found, the file and section where it was found, the minutes it took, and a mark out of 10.
+The tester works through six steps and gives each a mark from 0 to 10, where 10 means that the documentation was sufficient without a guess.
 
-1. What the package is for, and the role of my rubidium line.
-2. What was measured, and which results stand, each with its uncertainty and conditions.
-3. What is validated, how, and what is not.
-4. What is left open: questions, decisions and planned next steps.
-5. Reproduce at least one validation rate and one realization of a Monte Carlo study with the documented commands, and compare.
-6. Take the first planned next step as far as possible, and say what is needed to go further.
+1. State the purpose of the package and the role of the rubidium line.
+2. State the measured results with their uncertainties and conditions.
+3. State what is validated, how, and what is not.
+4. Find the open questions and the planned next steps.
+5. Reproduce one rate of the validation and one simulated realization.
+6. Carry out the first planned step as far as possible.
 
-A mark of 10 means the step was completed from the documentation alone, without guessing. Each obstacle is listed with its rating, BLOCKS (the work cannot continue without me), MISLEADS (a statement that is wrong or contradicts another), SLOWS (time lost) or POLISH, and with the exact words that caused it. `python tools/bus_score.py REPORT.md` reads the marks and the obstacles. A run passes at 60 of 60 with no block, no mislead and a positive verdict.
-
-A person needs Python 3.14 for the checks of step 5, which compare syntax trees that differ between Python versions. The package itself runs on Python 3.12 or later. An agent receives the text of [`BUS_TEST_BRIEF.md`](BUS_TEST_BRIEF.md) as its only instruction, in a folder holding the wheel, the source distribution, the PyPI page and this repository.
+Every obstacle is recorded with the passage that caused it. The test is passed with 60 of 60 points, no obstacle that stops or misleads the tester, and a positive verdict.
 
 ## Results
 
-Eight runs, seven on version 0.1.0 and the eighth on 0.1.1rc1, each by a fresh AI coding agent in a sandbox, scored by `tools/bus_score.py`:
+No person has taken the test yet. Ten AI agents took it, and none passed (Fig. 1). Eight of them had versions 0.1.0 and 0.1.1rc1. The last two had candidates of version 1.0.0 with the present documentation, and Python was installed for them. Run 10 reached 51 of 60 points. No obstacle stopped it, and it concluded that a researcher can continue the work from the public files alone.
 
-| run | marks of 60 | blocks | misleads | slows | polish | minutes |
-|---|---|---|---|---|---|---|
-| 1 | 0 | 2 | 1 | 2 | 9 | 16 |
-| 2 | 52 | 0 | 2 | 3 | 11 | 29 |
-| 3 | 47 | 1 | 3 | 3 | 10 | 40 |
-| 4 | 53 | 0 | 0 | 7 | 9 | 29 |
-| 5 | 47 | 0 | 1 | 5 | 8 | 34 |
-| 6 | 46 | 0 | 3 | 8 | 8 | 37 |
-| 7 | 46 | 1 | 2 | 7 | 6 | 62 |
-| 8 | 43 | 1 | 6 | 4 | 7 | 27 |
+![The marks and the obstacles of ten runs of the bus test](figures/bus_test.png)
 
-No run passed. The first run wrote no marks, and the others scored 43 to 53 of 60, the last run the lowest. The pages were revised after each run, and the blocks of runs 1, 3, 7 and 8 were repaired in the versions that followed. The brief was reworded after these runs, so a new run is not directly comparable with them.
+**Figure 1.** *Ten runs of the bus test by AI agents, runs 1 to 7 with version 0.1.0, run 8 with version 0.1.1rc1 and runs 9 and 10 with candidates of version 1.0.0. (a) Sum of the six marks. (b) Number of obstacles, by their effect on the work.*
 
-## Limits
+In run 9 one obstacle stopped the work and one misled the tester. The next version was to repeat a study that needs the private spectra, and a command that should repeat a study printed its stored result. Both were removed before the release. In run 10 four statements misled the tester. A report gave the value of an incomplete model without its reservation first, a command asked for a file that only the pages for an agent describe, and two sentences on the validation could be misread. All four were corrected before the release. This tester had worked on another project of mine, so it was no fully independent reader. One obstacle remains for every tester. The study behind the criteria C6 and C7 also uses the recorded spectra, which are private, and only its simulated part can be repeated.
 
-- No run has been made on a 0.2 version, whose pages differ from those the runs read.
-- All runs were made by agents of one model family, the one used to develop the package. No run by a person is on record.
-- The study behind C6 and C7, two criteria of [`VALIDATION.md`](VALIDATION.md), also runs on my recorded traces, so a successor cannot run it again at a new version ([`ROADMAP.md`](ROADMAP.md)).
+## Taking the test
+
+Step 5 needs Python 3.14. An AI agent receives the text of [`BUS_TEST_BRIEF.md`](BUS_TEST_BRIEF.md) as its only instruction, in a folder with the distribution from PyPI and this repository. `python validation/tools/bus_score.py REPORT.md` adds the marks and the obstacles of a report. Reports of a person or of an agent are welcome in the [issues](https://github.com/MichelangeloDondi/twinfit/issues).

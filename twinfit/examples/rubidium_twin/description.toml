@@ -1,26 +1,26 @@
-# The twin of the recorded traces of RUBIDIUM.md: eight synthetic traces of the model of five terms whose values
-# follow the joint fit of the recorded ones, each with the height and the noise of its recorded trace, written by
-# `python -m twinfit example rubidium DIR`. Read by twinfit.description.read.
+# Eight simulated spectra of the experiment of RUBIDIUM.md. The values of the model follow the joint fit of
+# the recorded spectra, and each spectrum has the height and the noise of a recorded one.
+# `python -m twinfit example rubidium DIR` writes this project.
 
 [problem]
-name = "the synthetic traces of the model of detail 5, made as one hyperfine peak of the two photon line of rubidium from 5S to 6S, at 993.4192 nm"
-what = "A heated vapour cell of rubidium, crossed by one laser beam near 993.4 nm whose frequency is scanned across one hyperfine peak of the two photon transition from 5S to 6S. Each trace is the signal of the transition against the frequency of the laser, within 25 MHz of the top of the line. The traces were taken at four temperatures of the cell at one power, and at five powers at one temperature, the two sweeps sharing one trace. The beam has one radius at the atoms in every trace."
-abscissa = "frequency from the top of the line"
+name = "the two-photon line of rubidium"
+what = "One hyperfine peak of the 5S to 6S two-photon transition of rubidium in a heated vapor cell, crossed by a retroreflected laser beam near 993.4 nm. Each spectrum is the fluorescence signal against the frequency of the transition, at one temperature of the cell and one power of the beam. The spectra are simulated."
+abscissa = "frequency"
 abscissa_unit = "MHz"
 value = "signal"
 value_unit = "V"
 
 [covariates.temperature]
-unit = "C"
+unit = "°C"
 
 [covariates.power]
 unit = "mW"
 
 [covariates.density]
-unit = "per cm3"
+unit = "cm⁻³"
 
 [covariates.waist]
-unit = "um"
+unit = "µm"
 
 [[trace]]
 file = "traces/trace_P225mW_T070C.csv"
@@ -79,64 +79,64 @@ power = 25
 waist = 43.0
 
 [setup.oscilloscope]
-words = "an Agilent InfiniiVision DSO-X 3054A, 2000 points a trace over 1.000 s, in its mode of high resolution, 11.86 bits in the saved files, its vertical range changed at every power and not recorded"
+words = "Agilent InfiniiVision DSO-X 3054A in the mode of high resolution, with 2000 samples in 1.000 s and 11.86 bits in the saved files. The vertical range was changed at every power and not recorded"
 known = "set"
 
 [setup.photomultiplier]
-words = "a Hamamatsu R636-10 photomultiplier in a Thorlabs PXT1/M housing, whose gain and high voltage are not in the record"
+words = "Hamamatsu R636-10 in a Thorlabs PXT1/M housing, whose gain and high voltage were not recorded"
 known = "not recorded"
 
 [setup.preamplifier]
-words = "the preamplifier after the photomultiplier, of a gain in volts for each ampere"
+words = "gain of the preamplifier behind the photomultiplier"
 value = 1e6
 unit = "V/A"
 known = "set"
 
 [setup.scan]
-words = "a triangular scan of the cavity of the laser, one side a trace, 85.2 MHz of the transition a trace"
+words = "triangular scan of the cavity of the laser. Each spectrum is one side of the triangle and covers 85.2 MHz of the transition frequency"
 value = 0.085049
 uncertainty = 0.00010
-unit = "MHz of the transition for each ms"
+unit = "MHz/ms"
 known = "measured"
 
 [setup.peaks]
-words = "one hyperfine peak a trace: the four sit at 0, 911.3, 3220.0 and 5225.0 MHz of the transition"
+words = "one hyperfine peak in each spectrum. The four peaks lie at 0, 892.2, 3210.8 and 5220.0 MHz of the transition frequency, and this one is the second, of rubidium 85 with F = 3"
 known = "set"
 
 [setup.retroreflection]
-words = "a flat mirror that returns the beam through the cell, for an excitation free of Doppler: its efficiency at the atoms"
+words = "efficiency at the atoms of the flat mirror that returns the beam through the cell"
 value = 0.94
 uncertainty = 0.04
 unit = "1"
 known = "assumed"
 
 [setup.beam_radius]
-words = "the radius of the beam at its waist, at the atoms, the author's ansatz"
+words = "radius of the beam waist at the atoms"
 value = 43.0
 uncertainty = 1.0
-unit = "um"
+unit = "µm"
 known = "assumed"
 
 [setup.m_squared]
-words = "the M squared of the beam, its quality against a Gaussian beam"
+words = "beam quality factor M squared"
 known = "not recorded"
 
 [setup.aperture]
-words = "the clear aperture of the electro-optic modulator, which can clip the beam"
+words = "clear aperture of the electro-optic modulator, which can clip the beam"
 value = 3.0
 unit = "mm"
 known = "from its maker"
 
 [setup.temperature]
-words = "the temperature of the cell, read by thermocouples on a copper block, with no measured stability in the record"
+words = "temperature of the cell, read by thermocouples on a copper block. Its stability was not recorded"
 known = "measured"
 
 [setup.power]
-words = "the power of the beam, read after the modulator, to 0.5 per cent by the figure of its driver"
+words = "power of the forward beam, read behind the cell with a power meter, to 0.5% by its specification"
 known = "measured"
 
 [noise]
-from = "neighbours"
+from = "neighbors"
 
 [addenda.ansatz.waist]
 value = 43.0
@@ -145,64 +145,64 @@ uncertainty = 1.0
 [addenda.lever.repetitions]
 kind = "repeats"
 factor = 5
-words = "five repetitions of each condition, as the experiment takes them, where one alone is read here"
+words = "five repetitions of each spectrum"
 
 [addenda.lever.gain]
 kind = "noise"
 factor = 0.5
-words = "a higher gain of the photomultiplier, or another oscilloscope, which halves the noise of each sample"
+words = "a higher gain of the photomultiplier or another oscilloscope, with half the noise"
 
 [addenda.lever.slower]
 kind = "samples"
 factor = 2.0
-words = "a scan twice as slow, with twice the samples over the same span"
+words = "a scan twice as slow, with twice as many samples over the same span"
 
 [addenda.lever.wider]
 kind = "span"
 factor = 2.0
-words = "a scan of twice the span about the top of the line"
+words = "a scan twice as wide about the center of the line"
 
 [addenda.lever.hotter]
 kind = "covariate"
 covariate = "temperature"
 values = [150]
 at = { power = 225 }
-words = "one more temperature of the cell, 150 C, at 225 mW"
+words = "another spectrum at 150 °C and 225 mW"
 
 [addenda.lever.waist]
 kind = "covariate"
 covariate = "waist"
 values = [35.0, 51.0]
 at = { temperature = 130, power = 225 }
-words = "two more radii of the beam at the atoms, 35 and 51 um, at 130 C and 225 mW"
+words = "two more beam waists, 35 µm and 51 µm, at 130 °C and 225 mW"
 
 [addenda.lever.stronger]
 kind = "covariate"
 covariate = "power"
 values = [300]
 at = { temperature = 130 }
-words = "one more power of the laser, 300 mW, at 130 C"
+words = "another spectrum at 300 mW and 130 °C"
 
 [addenda.lever.beam]
 kind = "characterization"
 of = "waist"
 factor = 0.5
-words = "the radius of the beam at the atoms measured by a knife edge or a camera, to half its uncertainty"
+words = "a measurement of the beam waist with a knife edge or a camera, with half the uncertainty"
 
 [addenda.lever.m_squared]
 kind = "setup"
 of = "m_squared"
-words = "the M squared of the beam measured with a camera along the focus"
+words = "a measurement of the beam quality factor with a camera along the focus"
 
 [addenda.lever.retroreflection]
 kind = "setup"
 of = "retroreflection"
-words = "the efficiency of the retro reflection measured with a pick-off"
+words = "a measurement of the retroreflected power"
 
 [addenda.lever.photomultiplier]
 kind = "setup"
 of = "photomultiplier"
-words = "the gain and the high voltage of the photomultiplier recorded at each power"
+words = "a record of the gain and the high voltage of the photomultiplier at each power"
 
 [addenda]
 model = "model.py"

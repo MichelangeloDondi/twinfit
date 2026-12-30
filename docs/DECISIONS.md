@@ -1,33 +1,45 @@
 # Design decisions
 
-The decisions that shape what twinfit reports, where each is implemented, and what changing it costs. The terms are those of section 1 of [`TUTORIAL.md`](../twinfit/TUTORIAL.md). A realization is one synthetic data set of the toy model of `toy/`, a model of a rubidium line with five terms (natural width, collisions, permeated gas, laser noise, transit). A Monte Carlo study runs the package on many realizations, and a validation criterion is a rate that `tools/met.py` compares with a threshold of `toy/thresholds.toml`.
+This page gives the reasons for the main choices of the package and the part of the code that contains each of them.
 
-| decision | where | cost of changing it |
-|---|---|---|
-| A general tool. No term of a field is named, and my recorded traces are not needed to use it. Programs that read those traces are not distributed. | the package | none for studies on synthetic data |
-| A blind report. The report names no term. A list of generic terms is read only with the option `--dictionary`. | `twinfit/loop.py` | a table made in another mode meets no validation criterion |
-| Joint fits only, the global parameters being the quantities sought, and the researcher writes each term as `terms/NN.py`, with a reason of six words or more. | `twinfit/fit.py`, `twinfit/loop.py` | a curve-by-curve mode is new code |
-| A theory value is fixed with its uncertainty and freed only as a test. Fixing the transit width at theory moved the fitted laser noise of the recorded traces from 0.455 ± 0.039 to 0.369 ± 0.028 MHz. | `theory_moves` in `twinfit/best.py` | criterion C7 scores the fit that frees it |
-| First-order uncertainties are used only where they agree with a refit within half a standard error on 95 percent of the bootstrap realizations, and no uncertainty is printed for a parameter correlated beyond 0.999 with another. | `twinfit/unsuspected.py`, `TOLD_APART` in `twinfit/best.py` | a lower limit drops strongly correlated parameters, a higher one prints uncertainties the data do not fix |
-| Two locations tie when their statistics differ by less than 1.96 standard deviations of their difference. | `TIE` in `twinfit/where.py` | criterion C1 scores the first location or a tie: on 400 realizations of an earlier table, the first location alone was right on 0.432 ± 0.025 and the first or a tie on 0.780 ± 0.021 |
-| A term is retained when its fit converges inside its bounds, the Bayesian information criterion falls by more than 2 or the term's file says `keep = True`, and the twin, a parametric bootstrap from the fitted model, admits the larger model: fits of data sets simulated from it, started at its fitted values, return its shared parameters inside stated bands. | `twinfit/loop.py` | every Monte Carlo study must be run again |
-| numpy 2.5 is the oldest supported version, for a speed gain measured on one machine. | `pyproject.toml` | the code itself uses nothing newer than numpy 1.17 |
-| Every change is a new version, identified by a digest of the package, and an uploaded version is never replaced. | `twinfit/version.py` | none |
+## The report names no physical cause
+
+Twinfit is a general tool. Its report states where and how a fit deviates, and the researcher finds the physical cause. A list of generic terms exists and is read only with the option `--dictionary` (`twinfit/loop.py`). Results obtained with this option count for no validation criterion.
+
+## Joint fits only
+
+The quantities of interest are the shared parameters, so there is no mode that fits the curves one by one (`twinfit/fit.py`). The researcher writes each new term in a file of its own, with a reason of at least six words.
+
+## Theoretical values
+
+A value from theory enters with its uncertainty and is fixed in the fit. It can be released as a test. The report gives the effect of its uncertainty on the other parameters (`theory_moves` in `twinfit/best.py`). Fixing the transit width at its theoretical value changed the fitted laser noise of the recorded spectra from 0.455 ± 0.039 to 0.369 ± 0.028 MHz. These spectra are private, so this comparison cannot be repeated from the repository.
+
+## Which uncertainties are reported
+
+First-order uncertainties are reported if they agree with a second fit within half a standard error on 95% of the simulated data sets (`twinfit/unsuspected.py`). A parameter that is correlated with another beyond 0.999 gets none (`TOLD_APART` in `twinfit/best.py`). A lower limit would exclude strongly correlated parameters that the data still determine, and a higher one would report uncertainties that the data do not support.
+
+## Equal locations
+
+Two locations are reported as equal if their statistics differ by less than 1.96 standard deviations of the difference (`TIE` in `twinfit/where.py`). This choice affects the validation. In an earlier table the right location was ranked first alone in 43.2 ± 2.5% of 400 realizations and first or equal in 78.0 ± 2.1%.
+
+## Conditions for the retention of a term
+
+The three conditions are given in the [method](METHOD.md#selection-of-a-term) and implemented in `twinfit/loop.py`. The file of a term can override the information criterion with `keep = True`. A change of these conditions requires every simulated study to be repeated.
+
+## Two conditions for a needed cause
+
+The search for the best set of causes charges every cause, so it would prefer one absent cause to several present ones that have the same form together (`twinfit/together.py`). The second condition, a comparison with the fit of the whole list, contains no such charge. Its error rate is known for linear terms and independent normal noise ([tests](CAUSES.md#error-probability-of-the-two-conditions)).
+
+## A digest for every version
+
+`twinfit/version.py` stores a digest of the package, and an uploaded version is never replaced. The oldest supported version of numpy is 2.5 because of its speed on one computer. The newest function that the code uses is `numpy.trapezoid`, of numpy 2.0.
 
 ## Thresholds set after results were seen
 
-The thresholds of `toy/thresholds.toml` were drafted before the first study and revised once. The following were set or changed after tables had been read, and are therefore not independent tests:
-
-- the thresholds of C6, C7 and C10, and the band of C7
-- the minimum number of realizations of C2, from 30 to 36
-- the bound of C5c, 0.12, set while an earlier estimate of 0.188 ± 0.025 stood
-
-Criteria C3 and C8 were withdrawn with the dictionary, C9 has no threshold, and C12 is proposed in [`ROADMAP.md`](ROADMAP.md).
+The criteria of the validation were written before the first study and revised once. Some of them were set or changed after tables had been read, so they are not independent tests. These are the thresholds of C6, C7 and C10 with the range of C7, and the smallest number of realizations of C2, which was raised from 30 to 36. The bound of 0.12 of C5c was set when an earlier estimate was 0.188 ± 0.025. C3 and C8 were withdrawn together with the list of terms, and C9 has no threshold.
 
 ## Open question
 
-C1 on collisions. The collisional term is located first or tied on 0.448 ± 0.025 of 400 realizations, against a threshold of 0.60, while the pooled validation criterion is met. In an earlier study of 100 realizations, with the term at two and three times its value in the toy model, the rate rose to 0.61 and 0.91, but the transit and the laser noise were then located wrongly. A statistic for a broadening of the whole line, estimated by `toy/broad.py`, detects the collisions on 100 of 100 realizations without locating them, but its false-positive rate, 0.300 ± 0.032 on 200 true models, is above the bound of C5c ([`ROADMAP.md`](ROADMAP.md)).
+A missing self-broadening is hard to locate, and the reason is only partly known. Version 0.1.3 finds the right location in 44.8 ± 2.5% of 400 realizations, below the 60% required. In spectra without noise version 1.0.0 finds an excess of 5.1 in the flanks and of 4.6 in the core, so the noise decides between them. The flanks are ranked first in 58.2 ± 2.5% of the same realizations, the core in 34.5 ± 2.4%, and one of the two in 92.8 ± 1.3%.
 
-## Comments in the code
-
-Comments in the code and in `twinfit/version.py` cite my private notes by number. None of them is needed to run or to understand the package.
+With an effect two and three times as large the rate increased to 61% and 91% in an earlier study of 100 realizations, but the transit time and the laser noise were then located wrongly. A statistic for a broadening of the whole line (`validation/toy/broad.py`) detects the effect in all of 100 realizations without locating it. Its false-positive rate of 30.0 ± 3.2% in 200 correct models exceeds the limit of 12%, so it is not part of the report ([roadmap](ROADMAP.md#known-issues)).

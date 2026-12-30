@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "If you use twinfit, please cite it as below."
 type: software
 title: "Twinfit: finding where a fitted physical model falls short, and testing the physical terms proposed to fix it"
-abstract: "Twinfit fits several measured curves jointly, simulates the experiment under the fitted model and compares the residuals with those of the simulations. Its report gives where on the curves the model falls short, with which shape and along which control parameter, under one familywise critical value, which constrains the form of the missing term. It names no physical term: the researcher or an AI agent proposes the term, which is kept when its fit ends inside its bounds, the Bayesian information criterion falls by more than 2, and fits of data simulated from the larger model return its shared parameters."
+abstract: "Twinfit fits one model jointly to curves that were measured at several settings of an experiment, simulates the same measurement from the fitted model and compares the residuals. Its report gives the part of the curves on which the model deviates, the shape of the deviation and the setting with which it changes, which constrains the form of the missing term. The researcher or an AI agent proposes the physical causes. Twinfit fits them one by one and in combination and reports which of them are needed, which ones the data do not distinguish and whether an effect is missing from the list."
 authors:
   - family-names: "Dondi"
     given-names: "Michelangelo"
     orcid: "https://orcid.org/0009-0006-9050-2881"
     affiliation: "University of Bologna"
-version: "0.2.12"
-date-released: "2026-12-19"
+version: "1.0.0"
+date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/MichelangeloDondi/twinfit"
 url: "https://pypi.org/project/twinfit/"

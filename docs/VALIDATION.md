@@ -1,91 +1,83 @@
-# Validation on synthetic data
+# Validation on simulated data
 
-The Monte Carlo studies use simulated spectra from a five-term model of a rubidium transition. The resulting detection and false-positive rates apply to these simulations.
+In simulated data the missing term is known, so the answers of the report can be compared with the truth. The spectra were simulated from a model of the rubidium line with five terms. One term or none was omitted from the model that was fitted to them.
 
-Each trial fits either the full model or a model with one term omitted. The twin of a fit is the fitted model with its noise model, used as a simulator, which is a parametric bootstrap. For a success fraction p in n independent trials, the estimated standard error is √[p(1 − p)/n]. The thresholds were drafted before the studies, and those set or changed after results were seen are listed in [`DECISIONS.md`](DECISIONS.md). The location criterion C1 is scored against the location that the package reads on noiseless curves of the same term, not against an independent truth, and a tie of two locations is credited: one location of four agrees by chance on a quarter of the realizations, and on a half where two tie. The control parameter along which the omitted term changes is ranked first on 0.551 ± 0.018 of 800 realizations, against a threshold of at least 0.60, not met.
+![The rates on simulated data, each with the range that its criterion requires](figures/validation.png)
 
-The studies were run on the code of 0.1.3. 0.2.8 changed the fit, which they use, as the changelog describes, and the studies were not run again on it. The tables are read for the release 0.2.12. The number of release that a table carries is the release that reads it, and the code that it ran on is named by its digest. `toy/benchmark.json` was made at 0.1.1 and is not read, and the `before` entries of `toy/pointing.json` keep a study made at 0.0.8, for comparison. The tables hold the digests that the code of 0.2.7 computes: `toy/carried.json` names the files that 0.2.8 changed, with the lines they were, and what was made again on its code of 16 December 2026, before the last changes of its fit: 33 rows of the study of the worked examples (3 of the 40 realizations of each of its 11 examples), every row equal to the stored one, and the 100 realizations of 8 of the 10 models of `toy/draws.json`, 800 fits, of which 701 are equal to the stored ones. The other 99 are fits of one model, the one with four widths free, in which the laser-noise width stands at its lower bound during the search: the derivative step of 0.2.8 stays inside that bound, their values move by 2.8e-5 of themselves at most and their standard deviations by 2.2e-8, and no fit, share or verdict of that model changes. No row of the pointing, power, chosen, scoreboard or scale studies was made again. This page is written by `python docs/validation.py` from the tables, and `python docs/validation.py --check` verifies that it still is. [`toy/README.md`](../toy/README.md) says how each study is run and how one realization is made again.
+**Figure 1.** *Rates on simulated data with their standard errors. The blue bands are the ranges that the criteria require. (a) Frequency at which the report ranks the right answer first. (b) Coverage of one standard error. (c) Frequency at which the report finds a deviation in a correct model. (d) Frequency at which the refinement retains the four true terms, offered one after the other, and rejects an absent fifth.*
 
-## Summary
+Of the 22 rates, which were measured with version 0.1.3, 19 lie in the required range (Fig. 1). The location of the missing self-broadening is ranked first in 44.8 ± 2.5% of 400 realizations (at least 60% required). The setting with which the missing term changes is ranked first in 55.1 ± 1.8% of 800 realizations (at least 60% required). The kind of effect in the benchmark is ranked first in 48.0 ± 7.9% of 40 realizations (at least 50% required). The first of these is an [open question](DECISIONS.md#open-question).
 
-19 of the 22 readings of the criteria are met. Not met:
+The effects in Fig. 1 have the size that they have in the experiment. At half of this size a deviation is detected in only 26% of the realizations. The right location is then ranked first in 8.38 ± 0.69% of all realizations (Fig. 2a).
 
-- C1, the location, collisions: 0.448 ± 0.025 of 400 realizations, against at least 0.60
-- C4, the control parameter, pooled over the terms that change along one: 0.551 ± 0.018 of 800 realizations, against at least 0.60
-- C2, the kind of effect on the benchmark: 0.480 ± 0.079 of 40 realizations, against at least 0.50
+![The rate of the right location at full and at half amplitude, and the rate at which a difference between two series is found](figures/sensitivity.png)
 
-## Validation criteria
+**Figure 2.** *Dependence of the rates on the size of the effect. (a) Frequency at which the right location is ranked first, with each omitted term at full and at half amplitude, in 400 realizations each. The gray band is the rate of a random choice after a detection. (b) Frequency at which the difference between two series of curves is found, a bump at the line center, in 30 realizations each.*
 
-| criterion | reading | rate | realizations | threshold | |
-|---|---|---|---|---|---|
-| C1 | the location, pooled over the hidden terms | 0.760 ± 0.011 | 1600 | at least 0.60 | met |
-| C1 | the location, collisions | 0.448 ± 0.025 | 400 | at least 0.60 | **not met** |
-| C1 | the location, gas width | 0.660 ± 0.024 | 400 | at least 0.60 | met |
-| C1 | the location, laser noise | 0.9925 ± 0.0043 | 400 | at least 0.60 | met |
-| C1 | the location, transit | 0.940 ± 0.012 | 400 | at least 0.60 | met |
-| C4 | the control parameter, pooled over the terms that change along one | 0.551 ± 0.018 | 800 | at least 0.60 | **not met** |
-| C5 | a false positive on a correct model, pooled | 0.0815 ± 0.0061 | 2000 | at most 0.12 | met |
-| C5c | a false positive on a correct model against its own twin at the default number of simulated data sets, pooled | 0.080 ± 0.017 | 250 | at most 0.12 | met |
-| C2 | the kind of effect on the benchmark | 0.480 ± 0.079 | 40 | at least 0.50 | **not met** |
-| C2b | the kind of effect on the held-out questions | 0.571 ± 0.045 | 120 | at least 0.28 | met |
-| C5b | something missing on a correct model, pooled | 0.060 ± 0.017 | 200 | at most 0.08 | met |
-| C6 | the refinement procedure reaches the fifth model | 0.9725 ± 0.0082 | 400 | at least 0.80 | met |
-| C6 | the refinement procedure rejects the term that the toy model lacks | 1.000, at least 0.993 at 95 percent | 400 | at least 0.85 | met |
-| C7 | the truth within one standard error, collisions, the noise estimated from neighboring samples | 0.720 ± 0.022 | 400 | 0.62 to 0.75 | met |
-| C7 | the truth within one standard error, gas width, the noise estimated from neighboring samples | 0.701 ± 0.023 | 395 | 0.62 to 0.75 | met |
-| C7 | the truth within one standard error, laser noise, the noise estimated from neighboring samples | 0.689 ± 0.023 | 392 | 0.62 to 0.75 | met |
-| C7 | the truth within one standard error, transit, the noise estimated from neighboring samples | 0.703 ± 0.023 | 400 | 0.62 to 0.75 | met |
-| C7 | the truth within one standard error, collisions, the toy model's noise model | 0.744 ± 0.022 | 399 | 0.62 to 0.75 | met |
-| C7 | the truth within one standard error, gas width, the toy model's noise model | 0.722 ± 0.023 | 396 | 0.62 to 0.75 | met |
-| C7 | the truth within one standard error, laser noise, the toy model's noise model | 0.708 ± 0.023 | 390 | 0.62 to 0.75 | met |
-| C7 | the truth within one standard error, transit, the toy model's noise model | 0.707 ± 0.023 | 399 | 0.62 to 0.75 | met |
-| C10 | toy/benchmark.json was made at 0.1.1, not at 0.2.12 | | | not read |
-| C11 | pooled | 0.730 ± 0.021 | 440 | at least 0.50 | met |
+## The location study on version 1.0.0
 
-## Estimators and benchmark datasets
+The study of the location was repeated with version 1.0.0 on the same simulated realizations (Fig. 3). The right location is the one that the same version finds in the spectra without noise. A missing self-broadening deviates in the flanks with an excess of 5.1 and in the core with 4.6. Its location is therefore the flanks for version 1.0.0, while version 0.1.3 found the core.
 
-| criterion | what it measures | the study |
-|---|---|---|
-| C1 | the location of each of the four terms beyond the natural width, hidden at its amplitude in the toy model, put first or tied for first by the report | `toy/pointing.py`, its table `toy/pointing.json` |
-| C4 | the control parameter along which the hidden term changes, named first where it changes along one | `toy/pointing.py`, its table `toy/pointing.json` |
-| C5 | a correct model read against the twin of its case: at least one statistic above its critical value, a false positive | `toy/pointing.py`, its table `toy/pointing.json` |
-| C5c | a correct model read against the twin of its own fit at the refinement procedure's default of 30 simulated data sets, as a researcher runs it: at least one statistic above its critical value, the false-positive rate the default gives | `toy/pointing.py`, its table `toy/pointing.json` |
-| C2 | what the blind report puts first on the benchmark of injected shapes at the noise of the toy model, the location, the shape, the noise and the control parameter pooled over its questions, against keys that name no term | `toy/scoreboard.py`, its table `toy/scoreboard.json` |
-| C2b | the same on the held-out questions, at most 0.20 below the benchmark | `toy/scoreboard.py`, its table `toy/scoreboard.json` |
-| C5b | a correct model: the package says that something is missing, a false positive of toy/power.py | `toy/power.py`, its table `toy/power.json` |
-| C6 | the refinement procedure with the researcher's choices reaches the fifth model, and rejects the term that the toy model lacks | `toy/chosen.py`, its table `toy/chosen.json` |
-| C7 | the truth within one standard error of each parameter of the final model, separately on each arm of the study of the refinement procedure, the noise read from neighboring samples and the toy model's noise model: the collisions and the transit, fixed at their theoretical values, by the fit that frees them as a test | `toy/chosen.py`, its table `toy/chosen.json` |
-| C10 | the package sees a hidden term more often than the best standard test by two standard errors of their difference, each standard test set at a false-positive rate of 5 percent on the correct model of its case and the package at its own, pooled over the terms at their amplitude in the toy model, on the realizations of toy/power.py | `toy/benchmark.py`, its table `toy/benchmark.json` |
-| C11 | another field: location, shape of the residuals and control parameter pooled over the worked examples, against keys that name no term | `toy/gallery_count.py`, its table `toy/gallery.json` |
+![The rates of the right location, of the right setting and of false positives with versions 0.1.3 and 1.0.0](figures/version_1.png)
 
-## Supplementary performance estimates
+**Figure 3.** *The same realizations evaluated with two versions, with 95% confidence intervals. (a) Frequency at which the right location is ranked first. The gray band is the rate of a random choice. (b) Frequency at which the setting is right. The foreign gas and the laser noise change with no setting. (c) Frequency at which the report finds a deviation in a correct model. The dashed line marks the nominal 5%.*
 
-`tools/met.py` does not print these. Each is read here from its source.
+The right location is ranked first in 79.9 ± 1.1% of 1,400 realizations (version 0.1.3: 73.6 ± 1.2%). The self-broadening is the most difficult case. Its right location is ranked first in 58.2 ± 2.5% of 400 realizations, and one of the two nearly equal locations in 92.8 ± 1.3% (version 0.1.3: 44.8 ± 2.5% and 60.5 ± 2.4%). Counted against the core, the location of the first study, the rate of version 1.0.0 is 34.5 ± 2.4%.
 
-| reading | rate | realizations | source |
-|---|---|---|---|
-| the location of a hidden term at half its amplitude in the toy model, pooled over the four | 0.0838 ± 0.0069 | 1600 | `toy/pointing.json` |
-| a false positive on a correct model against its own twin at 100 simulated data sets | not counted at this version | 0 | `runs/pointing_own100_*` |
-| the location on the eleven worked examples of other fields | 0.662 ± 0.037 | 160 | `toy/gallery.json` |
+The right setting is ranked first in 80.5 ± 1.6% of 600 realizations of the two terms that change with the temperature (version 0.1.3: 55.0 ± 2.0%). The rate is 95.5 ± 1.0% for the self-broadening and 50.5 ± 3.5% for the transit time (version 0.1.3: 53.0 ± 2.5% and 59.0 ± 3.5%). The transit width changes by only 8% between the coldest and the hottest spectrum, so its deviation is nearly the same in all spectra.
 
-Not measured at all: use by a researcher outside the project, the agent-driven workflow, and terms beyond the fifth ([`CONTINUING.md`](../twinfit/CONTINUING.md)).
+A correct model shows a deviation in 4.0 ± 1.6% of 150 realizations (version 0.1.3: 7.3 ± 2.1%). The realizations are stored in [`version-1.0/`](../validation/version-1.0).
 
-## The optional grouping covariate
+## Definition of the rates
 
-A covariate marked `group = true` in the description is read even where it takes two values, by the optional module `twinfit/groups.py`, added in 0.2.0. It changes no file that the studies above use, except that of the worked examples, which was run again on the code of 0.2.0 with identical results on its 440 realizations. Its own study, `toy/grouping.py`, simulates twelve Lorentzian curves in two marked series, the second with a bump at the line center. The report ranks the series first, above the bootstrap critical value, on 30 of 30 realizations with a bump 6.7 times the noise at its peak, against a threshold of 24. With no bump, a statistic along the series exceeds the critical value on 0 of 30 realizations, against a threshold of at most 5. With smaller bumps it ranks the series first on 30 of 30 at 3 times the noise, 24 of 30 at 2 times and 9 of 30 at the noise level, with no threshold. The thresholds were fixed before the realizations, and the bootstrap injects one shape only, a bump at the line center. On public data, the CO2 spectra of [`analyses/co2-series`](analyses/co2-series/README.md), I identified the series before the validation criteria were fixed, so that test is not blind: a covariate that separates them was ranked first on 0 of 4 lines with the step alone marked, and on 1 of 4 with every field marked.
+### Location (C1) and setting (C4)
 
-## Reproduction of validation tables
+One of the four terms beyond the natural width is omitted. The report has to name the part of the line on which it acts (core, flanks, wings or asymmetry) and the setting with which it changes. The reference is the location that the package finds in noiseless curves, which is not an independent truth. A tie of two locations counts as right, so a random choice is right in 25% of the cases with one location and in 50% of those with two. The program is `toy/pointing.py`.
+
+### Kind of effect (C2, C2b) and other fields (C11)
+
+For C2 and C2b known shapes are added to curves with the noise of the rubidium spectra. Each rate is the mean over the questions of its group, so it need not correspond to a whole number of realizations. C11 pools the questions on eleven worked examples from other fields. One of these is the location, which is right in 66.2 ± 3.7% of 160 cases. The right answers were fixed before the counts. The programs are `toy/scoreboard.py` and `toy/gallery_count.py`.
+
+### False positives (C5, C5c, C5b)
+
+The fitted model is correct, and the report should find no deviation. C5 uses one set of simulations for each case. C5c uses simulations of each fit with the default of 30 data sets, as in normal use. C5b counts any evidence of a missing term. The programs are `toy/pointing.py` and `toy/power.py`.
+
+### Retained terms (C6) and coverage (C7)
+
+The refinement is offered the four terms one after the other and then an absent pedestal. C7 is the frequency at which a parameter of the final model lies within one standard error of its true value, with the noise estimated from neighboring samples or given. The 8 rates lie between 68.9% and 74.4%. The program is `toy/chosen.py`.
+
+The comparison with seven standard residual tests at equal false-positive rates has [its own page](../validation/standard-tests/README.md). Criterion C10, an earlier comparison made with version 0.1.1, is not evaluated.
+
+## Conditions and versions
+
+The rates hold for these simulations. The use by a researcher outside the project, the workflow with an AI agent and models with more than five terms were not tested. Some criteria were set [after results had been seen](DECISIONS.md#thresholds-set-after-results-were-seen).
+
+The studies were made with version 0.1.3. Later versions changed the fit and the report ([numerical notes](NUMERICS.md#versions-of-the-fit)), and only the studies of the location (Fig. 3) and of two series of curves (Fig. 2b) were repeated. The tables are evaluated for the release 1.0.0. `toy/carried.json` records the files that changed since the studies.
+
+A setting with two values, such as two series of curves, is tested in the same way as the others. In the study of Fig. 2b (`toy/grouping.py`) version 1.0.0 finds no difference in 30 of 30 realizations without one, and the right difference in 30 of 30 with a bump of 6.7 times the noise. In the public CO₂ spectra version 0.2.0 ranked two series first for 0 of 4 lines if only the step between the series was marked, and for 1 of 4 if every field of the file names was marked. The difference was known from [the analysis](../examples/co2/README.md) before this test.
+
+## Reproducing the numbers
+
+The programs, their tables and the stored realizations are in [`validation/`](../validation/README.md). In that folder, with Python 3.14:
 
 ```bash
-python tools/met.py M456,M505,M457,M458,M441,M444,M459 --counted
+python tools/met.py M456,M505,M457,M458,M441,M444,M459 --counted     # every rate of Fig. 1
+python toy/pointing.py --check                              # a table against its stored realizations
+python criteria.py                                          # this page and its figures
 ```
 
-```bash
-python toy/pointing.py --check
-```
+The first command prints `not met` for the three rates outside their required range and ends with exit code 1. This is the published result.
+
+A realization of the study that was repeated with version 1.0.0 is simulated again and compared with its stored row in half a minute:
 
 ```bash
+python version-1.0/count.py make "2 hidden under 1" 7
+```
+
+For the studies of version 0.1.3, version 0.2.12 contains the report and repeats a realization from its seed:
+
+```bash
+git clone --branch v0.2.12 https://github.com/MichelangeloDondi/twinfit twinfit-0.2.12
+cd twinfit-0.2.12
 python toy/again.py "2 hidden under 1" 7
 ```
-
-The first prints every validation criterion of this page from the seven tables of the studies, named by their identifiers, and not the three rates of the third table, which no validation criterion reads. The second compares the digest of the code of the study of the location and the control parameter with that of its table and sums again the rows that the table holds. The third makes one realization of that study again from its seed and sets it beside its stored row.

@@ -1,0 +1,231 @@
+{
+ "2 hidden under 1": {
+  "term": "collisions",
+  "critical value": 2.75,
+  "first": {
+   "where": "the flanks",
+   "shape": null,
+   "what": null,
+   "changes along": "the flanks along T",
+   "seen by": "the chi functions in windows of the residual's value: every cost of the residual in every band of its value",
+   "noise": null
+  },
+  "tied": {
+   "where": []
+  },
+  "where": [
+   [
+    "the core",
+    0.353
+   ],
+   [
+    "the flanks",
+    0.14
+   ],
+   [
+    "the wings",
+    -0.085
+   ],
+   [
+    "the asymmetry",
+    -0.391
+   ]
+  ],
+  "changes along": [
+   [
+    "the flanks along T",
+    5.125
+   ],
+   [
+    "the core along T",
+    4.609
+   ],
+   [
+    "the wings along T",
+    1.446
+   ],
+   [
+    "the core along P",
+    0.508
+   ],
+   [
+    "the flanks along P",
+    0.18
+   ]
+  ],
+  "the reference of the first study": "the core"
+ },
+ "3 hidden under 2 with nothing free": {
+  "term": "gas_width",
+  "critical value": 2.674,
+  "first": {
+   "where": "the core",
+   "shape": null,
+   "what": null,
+   "changes along": null,
+   "seen by": "the chi functions in windows of the residual's value: every cost of the residual in every band of its value",
+   "noise": null
+  },
+  "tied": {
+   "where": []
+  },
+  "where": [
+   [
+    "the core",
+    3.294
+   ],
+   [
+    "the flanks",
+    2.786
+   ],
+   [
+    "the wings",
+    1.435
+   ],
+   [
+    "the asymmetry",
+    -0.432
+   ]
+  ],
+  "changes along": [
+   [
+    "the wings along P",
+    -0.15
+   ],
+   [
+    "the wings along T",
+    -0.18
+   ],
+   [
+    "the core along T",
+    -0.26
+   ],
+   [
+    "the core along P",
+    -0.347
+   ],
+   [
+    "the flanks along P",
+    -0.357
+   ]
+  ],
+  "the reference of the first study": "the core"
+ },
+ "4 hidden under 3": {
+  "term": "laser_noise",
+  "critical value": 2.799,
+  "first": {
+   "where": "the core",
+   "shape": null,
+   "what": null,
+   "changes along": null,
+   "seen by": "the chi functions in windows of the residual's value: every cost of the residual in every band of its value",
+   "noise": null
+  },
+  "tied": {
+   "where": [
+    "the flanks",
+    "the wings"
+   ]
+  },
+  "where": [
+   [
+    "the core",
+    10.948
+   ],
+   [
+    "the flanks",
+    9.359
+   ],
+   [
+    "the wings",
+    3.912
+   ],
+   [
+    "the asymmetry",
+    -0.521
+   ]
+  ],
+  "changes along": [
+   [
+    "the wings along P",
+    -0.106
+   ],
+   [
+    "the wings along T",
+    -0.178
+   ],
+   [
+    "the flanks along T",
+    -0.231
+   ],
+   [
+    "the core along T",
+    -0.247
+   ],
+   [
+    "the flanks along P",
+    -0.305
+   ]
+  ],
+  "the reference of the first study": "the core"
+ },
+ "5 hidden under 4": {
+  "term": "transit",
+  "critical value": 3.196,
+  "first": {
+   "where": "the core",
+   "shape": "a slow trend over the span of each curve",
+   "what": null,
+   "changes along": null,
+   "seen by": "the chi functions in windows of the residual's value: every cost of the residual in every band of its value",
+   "noise": null
+  },
+  "tied": {
+   "where": [
+    "the flanks"
+   ]
+  },
+  "where": [
+   [
+    "the core",
+    22.322
+   ],
+   [
+    "the flanks",
+    18.045
+   ],
+   [
+    "the wings",
+    5.698
+   ],
+   [
+    "the asymmetry",
+    -0.634
+   ]
+  ],
+  "changes along": [
+   [
+    "the core along T",
+    3.133
+   ],
+   [
+    "the flanks along T",
+    2.056
+   ],
+   [
+    "the wings along T",
+    -0.037
+   ],
+   [
+    "the wings along P",
+    -0.119
+   ],
+   [
+    "the flanks along P",
+    -0.144
+   ]
+  ],
+  "the reference of the first study": "the flanks"
+ }
+}

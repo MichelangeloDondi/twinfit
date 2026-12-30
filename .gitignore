@@ -2,4 +2,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .pytest_cache/
-toy/*.lock
+validation/toy/*.lock
+validation/runs/*.lock

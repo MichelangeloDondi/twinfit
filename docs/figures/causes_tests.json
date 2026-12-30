@@ -1,0 +1,190 @@
+{
+ "what": "simulated spectra of the 5S-6S two-photon line of rubidium at 130 C and 225 mW, 2000 samples over 80 MHz, with a noise given over that of the recorded spectra",
+ "on the list": {
+  "0.0001": {
+   "spectra": 60,
+   "effects that the spectrum shows": 365,
+   "named alone": 300,
+   "one of a group": 56,
+   "absent effect named": 0
+  },
+  "0.01": {
+   "spectra": 72,
+   "effects that the spectrum shows": 294,
+   "named alone": 190,
+   "one of a group": 72,
+   "absent effect named": 0
+  },
+  "0.1": {
+   "spectra": 72,
+   "effects that the spectrum shows": 150,
+   "named alone": 129,
+   "one of a group": 16,
+   "absent effect named": 0
+  },
+  "1": {
+   "spectra": 156,
+   "effects that the spectrum shows": 156,
+   "named alone": 156,
+   "one of a group": 0,
+   "absent effect named": 0
+  }
+ },
+ "joint fits, on the list": {
+  "fits": 48,
+  "absent effect named": 0
+ },
+ "off the list": {
+  "one spectrum": {
+   "0.0001": {
+    "fits": 36,
+    "says that an effect is missing": 33,
+    "names a wrong effect": 3,
+    "neither": 0
+   },
+   "0.01": {
+    "fits": 36,
+    "says that an effect is missing": 9,
+    "names a wrong effect": 16,
+    "neither": 11
+   },
+   "0.1": {
+    "fits": 36,
+    "says that an effect is missing": 3,
+    "names a wrong effect": 18,
+    "neither": 15
+   },
+   "1": {
+    "fits": 36,
+    "says that an effect is missing": 0,
+    "names a wrong effect": 5,
+    "neither": 31
+   }
+  },
+  "five equal spectra": {
+   "0.0001": {
+    "fits": 6,
+    "says that an effect is missing": 6,
+    "names a wrong effect": 0,
+    "neither": 0
+   },
+   "0.01": {
+    "fits": 6,
+    "says that an effect is missing": 0,
+    "names a wrong effect": 4,
+    "neither": 2
+   },
+   "0.1": {
+    "fits": 6,
+    "says that an effect is missing": 0,
+    "names a wrong effect": 0,
+    "neither": 6
+   },
+   "1": {
+    "fits": 6,
+    "says that an effect is missing": 0,
+    "names a wrong effect": 1,
+    "neither": 5
+   }
+  },
+  "twenty spectra at four temperatures": {
+   "0.0001": {
+    "fits": 6,
+    "says that an effect is missing": 6,
+    "names a wrong effect": 0,
+    "neither": 0
+   },
+   "0.01": {
+    "fits": 6,
+    "says that an effect is missing": 2,
+    "names a wrong effect": 4,
+    "neither": 0
+   },
+   "0.1": {
+    "fits": 6,
+    "says that an effect is missing": 0,
+    "names a wrong effect": 4,
+    "neither": 2
+   },
+   "1": {
+    "fits": 6,
+    "says that an effect is missing": 0,
+    "names a wrong effect": 0,
+    "neither": 6
+   }
+  }
+ },
+ "wrong names of an effect at 1%": {
+  "one spectrum": 11,
+  "five equal spectra": 1,
+  "twenty spectra at four temperatures": 2
+ },
+ "the sums of neighboring residuals": {
+  "one spectrum": {
+   "0.0001": {
+    "wrong names": 3,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   },
+   "0.01": {
+    "wrong names": 16,
+    "with a warning": 5,
+    "warnings without a wrong name": 0
+   },
+   "0.1": {
+    "wrong names": 18,
+    "with a warning": 5,
+    "warnings without a wrong name": 0
+   },
+   "1": {
+    "wrong names": 5,
+    "with a warning": 3,
+    "warnings without a wrong name": 0
+   }
+  },
+  "five equal spectra": {
+   "0.0001": {
+    "wrong names": 0,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   },
+   "0.01": {
+    "wrong names": 4,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   },
+   "0.1": {
+    "wrong names": 0,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   },
+   "1": {
+    "wrong names": 1,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   }
+  },
+  "twenty spectra at four temperatures": {
+   "0.0001": {
+    "wrong names": 0,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   },
+   "0.01": {
+    "wrong names": 4,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   },
+   "0.1": {
+    "wrong names": 4,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   },
+   "1": {
+    "wrong names": 0,
+    "with a warning": 0,
+    "warnings without a wrong name": 0
+   }
+  }
+ }
+}

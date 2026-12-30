@@ -10,8 +10,8 @@ it does.{{FROM_A_COPY}}
 
 1. Read the guide of the package before anything else: `python -m twinfit guide` prints it, the file `AGENT.md` of the package. It holds the order of the
    work, what to tell the researcher at the start, and the rules that hold at every step. The tutorial, `TUTORIAL.md`
-   in the folder of the package, runs the refinement procedure from nothing on two worked projects.
-2. The project was started with `python -m twinfit init .`: `description.toml` describes the data collection, the
+   in the folder of the package, runs the refinement procedure from nothing on a worked project.
+2. The project was started with `python -m twinfit init . --agent`: `description.toml` describes the data collection, the
    curves are in `traces/`, and `model.py` is the first model. Fill them with the researcher, or read them as given.
 3. Start `mkdir -p agent && python -m twinfit loop . > agent/run.log 2>&1` in the background and run `python -m twinfit wait .`,
    as the card of the guide does. The procedure fits the model, compares what it leaves with its twin, the fitted model used as a simulator, and writes

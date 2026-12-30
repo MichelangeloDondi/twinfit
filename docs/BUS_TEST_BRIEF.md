@@ -1,6 +1,6 @@
-# The brief of the bus test, for an agent
+# Instructions of the bus test for an AI agent
 
-Given word for word as the agent's only instruction, in a folder that holds `dist/` with the wheel and the source distribution, `README.md` as PyPI shows it, `FRESH.md`, a list of what the folder holds, and `repository/` as this repository stands. The eight runs on record used an earlier wording, which framed the task as a hand-over after I could no longer be reached.
+This text is the only instruction that an agent receives for the [bus test](BUS_TEST.md). Its folder contains `dist/` with the wheel and the source distribution, `README.md` as PyPI shows it, `repository/` with this repository, and `FRESH.md`, a list of these files. The eight recorded runs used an earlier wording.
 
 ```
 You are a researcher who takes over the work of the author of the Python package twinfit, whom you cannot contact:

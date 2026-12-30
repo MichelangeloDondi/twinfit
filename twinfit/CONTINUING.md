@@ -1,86 +1,85 @@
-# Continuing this work
+# Maintenance
 
-For a researcher who takes over twinfit: what the package is, where its parts are, what was measured, what to run in the first hour, and where each line of work starts. Section 1 of `TUTORIAL.md` defines the terms.
+This page is for a person who continues the development of Twinfit without the author. It describes the program, how its results are reproduced and how a version is released.
 
-## The package and its example
+## Structure of the program
 
-twinfit is a general-purpose tool. One model is fitted jointly to several curves, for example spectra at several temperatures. twinfit compares statistics of the residuals with their values on a parametric bootstrap of the fit, the twin: synthetic curves simulated from the fitted model with the noise model of the data, fitted and analyzed in the same way. It reports where the model fails, the shape of the residual structure and the control parameter along which it changes. The researcher writes the missing term.
+![The modules of the program in the order in which a run uses them](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/architecture.png)
 
-The worked example, and the test bench on which the package was measured, is a line of my own experiment. A five-term model of that line simulates synthetic curves of known truth, on which the rates of `docs/VALIDATION.md` were measured, together with eleven synthetic projects of other fields. The five values of the model have these sources:
+**Figure 1.** *Modules of the package in the order of a run. The docstring of each module states what it calculates.*
 
-| value | source |
-|---|---|
-| a constant width | fitted to my recorded curves, 0.037 ± 0.015 megahertz |
-| the standard deviation of the frequency noise of the light source | fitted to my recorded curves, 0.369 ± 0.028 megahertz |
-| two further terms | fixed at theory with their uncertainties |
-| one term | taken from the literature |
+The repository has four other folders. `docs/` contains the method, the validation, the limits and the [roadmap](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/ROADMAP.md), `examples/` the analyses of published data, `validation/` the programs and tables of the simulated studies, and `tests/` the tests. The page of the project on PyPI is `twinfit/PAGE.md`. It repeats the first page of the repository in general words, because the package names no physical system outside its examples.
 
-`toy/README.md` gives the model, its terms and the source of each value, and the `source` fields of `toy/config.toml`, `toy/const.toml` and `toy/twin.toml` give each value's condition, fit and uncertainty. The recorded curves are private, and the package needs none of them.
+## Words of the code
 
-## Where each part is
+The comments and the names in the code use some words of their own.
 
-PyPI distributes the package and its pages: this page, the manual `README.md`, `TUTORIAL.md`, `EXAMPLES.md`, `RUBIDIUM.md` (my case, as figures), the pages for an AI agent in `agent/`, and `version.py`, the list of versions with their digests and changes. The repository, https://github.com/MichelangeloDondi/twinfit, also holds the test bench:
-
-| path | contents | use |
-|---|---|---|
-| `twinfit/` | the package | use and change |
-| `toy/` | the five-term model, the programs of the Monte Carlo studies, their tables, the thresholds of the criteria, `again.py` and `count.py` | checks, one realization made again, a study run again |
-| `runs/` | the result of each realization of three studies, and the bootstrap of each of their cases | recomputing a table |
-| `tools/met.py` | the comparison of each validation criterion of `toy/thresholds.toml` with the tables | reading the criteria |
-| `docs/` | `VALIDATION.md`, `ANALYSES.md`, `ROADMAP.md`, `DECISIONS.md` | reading before any change |
-| `data/noise/` | the noise model of each recorded curve, one per peak and condition: the variance of a sample, a² + b h + c h² + d s², in the height h of the curve and its slope s, with no sample of any curve | the noise of the model's realizations |
-
-Comments in the code cite my private notes by number. None of them is needed to run or to understand the package, and `docs/DECISIONS.md` gives the reasons that matter.
-
-## What was measured
-
-`docs/VALIDATION.md`, written from the tables by `docs/validation.py`, lists every validation criterion. Three are not met, and one, C10, is not read, its table having been made at another version:
-
-| criterion | rate | realizations | threshold |
-|---|---|---|---|
-| C1, location of a width growing steeply along a control parameter, ranked first or tied | 0.448 ± 0.025 | 400 | at least 0.60 |
-| C4, control parameter along which the omitted term changes, ranked first | 0.551 ± 0.018 | 800 | at least 0.60 |
-| C2, first finding on a benchmark of injected shapes, pooled over its questions | 0.480 ± 0.079 | 40 | at least 0.50 |
-
-The other criteria are met, among them the location of an omitted term pooled over four terms, 0.760 ± 0.011 of 1600 simulated cases, the false-positive rate with twins of 30 simulated data sets, the default, 0.080 ± 0.017 of 250 simulated cases, and the coverage of the standard errors, 0.689 to 0.744 over eight values under noise models estimated from the recorded curves. The eleven projects of other fields give 0.730 ± 0.021 of 440. Not yet validated: the agent-driven workflow, use by researchers other than me, and terms beyond the fifth of the model.
+- *record*: one measured curve with its settings
+- *twin*: the data sets simulated from the fitted model
+- *turn* or *rung*: one model in the series of refinements, with its candidate terms
+- *bar*: the standard error of a parameter
+- *reading*: the value of a statistic of the residuals, and *excess*: this value on the scale of the simulations
+- *misfit*: what a model leaves of the curves above the noise, and *fall*: a decrease of χ²
+- *held*: fixed at a value, and *told apart*: determined separately by the data
+- *lever*: a change of the experiment that could be made
+- *stamp*: the digest of a version, written into `version.py`
 
 ## The first hour
 
-The package runs on Python 3.12 or later. The checks of the bench need Python 3.14, because the digest of a study hashes the syntax tree of its code, which differs between versions of Python.
+1. Install the development version and run the tests, as [CONTRIBUTING.md](https://github.com/MichelangeloDondi/twinfit/blob/main/CONTRIBUTING.md) describes. They take about three minutes.
+2. Work through the [tutorial](TUTORIAL.md). `python -m twinfit.tutorial --check` runs all its commands again and compares every output with the page, in about five minutes.
+3. Read the [method](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/METHOD.md) and the [design decisions](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/DECISIONS.md).
+4. Reproduce the validation, as described below.
 
-1. Install the package with matplotlib, which the tutorial and the figures need: `pip install "twinfit[log]"`.
-2. Run the five-minute example of the manual, the clock at five probe powers.
-3. Run every command of the tutorial again, on an unloaded machine, and twice where matplotlib has not yet built its font cache, since its first import prints a line that the page does not hold. It takes one to five minutes:
+## Reproducing the results
+
+The studies of the location, of the detection and of other fields are stored with every simulated realization. For the kind of effect and for the refinement only the tables are stored. In the folder `validation/`, with Python 3.14,
 
 ```bash
-python -m twinfit.tutorial --check
+python tools/met.py M456,M505,M457,M458,M441,M444,M459 --counted   # every rate against its criterion
+python toy/pointing.py --check                                     # one table against its realizations
+python causes/count.py                                             # the comparison of causes
+python causes/search.py                                            # its search against the exact answer
+python version-1.0/count.py                                        # the location study with version 1.0.0
 ```
 
-It ends with "the tutorial: every output of TUTORIAL.md is what its command prints now".
+take less than two minutes. The first command prints `not met` for the three rates outside their required range and ends with exit code 1. This is the published result. `python toy/count.py PROGRAM --workers N` simulates the realizations of a study that are not stored, on N cores. `python version-1.0/count.py all FOLDER 400` repeats the study of the location with another version. To repeat a whole study, first move its rows in `runs/` and the file `toy/carried.json` to another folder, as section 6 of the [guide of these programs](https://github.com/MichelangeloDondi/twinfit/blob/main/validation/toy/README.md) describes. A whole study takes between one and several hours on ten cores.
 
-4. Clone the repository and run its checks, on Python 3.14:
+A realization of the study that was repeated with version 1.0.0 is simulated again and compared with its stored row in half a minute:
 
 ```bash
-git clone https://github.com/MichelangeloDondi/twinfit
-cd twinfit
-python toy/pointing.py --check
-python toy/power.py --check
-python toy/gallery_count.py --check
-python toy/draws.py --check
-python tools/met.py M456,M505,M457,M458,M441,M444,M459 --counted
+python version-1.0/count.py make "2 hidden under 1" 7
+```
+
+For the studies of version 0.1.3, version 0.2.12 repeats a realization from its seed:
+
+```bash
+git clone --branch v0.2.12 https://github.com/MichelangeloDondi/twinfit twinfit-0.2.12
+cd twinfit-0.2.12
 python toy/again.py "2 hidden under 1" 7
 ```
 
-Each check compares the digest of a study's code with that of its table and sums the table's rows again, and passes with "made from the files as they are". `draws.py` refits the stored fits of each model on its 100 realizations, makes three again, and ends with "every model passes, and three fits of each were made again". `tools/met.py` prints the 23 readings of `docs/VALIDATION.md`, grouped by the `row` field of `toy/thresholds.toml`: 22 read, and C10 not read. `toy/again.py` makes realization 7 of that case again from its seed, in seconds to a few minutes, and ends by printing `the kept row, field for field`: the realization made again equals the retained row in every field.
+The figures are drawn by the programs `make_*.py` in `docs/figures/` and by the program in the folder of each example.
 
-## Three lines of work
+## Changing the program
 
-- Use: the manual, `TUTORIAL.md`, and, for an AI agent, `agent/AGENT.md`.
-- Test: `toy/README.md` states how each Monte Carlo study is run, by `python toy/count.py PROGRAM`, what it costs, and how one realization is made again. `docs/BUS_TEST.md` tests this page itself: whether a newcomer continues the work from PyPI and the repository alone.
-- Development: `docs/ROADMAP.md` gives the next versions, the known issues, the first of which is a repair of about an hour, and the rules for a new version. `docs/DECISIONS.md` gives the design decisions and the open question.
+- `twinfit/version.py` stores a digest of the files of the package. Every change receives a new version number, and `python -m twinfit.version --stamp` writes the digest.
+- A change of a statistic or of the fit requires the studies that use it to be repeated. The `--check` of a study tells whether its table still belongs to the code.
+- The names, commands and files of `tests/interface.json` stay the same in every version 1.x.
 
-## Rules of the work
+## Releasing a version
 
-1. A change of any file of `twinfit/` is a new version: `twinfit.version.check()` raises until `version.py` holds the new number, its digest and its changes.
-2. A Monte Carlo study is run again after a change of the code it uses, and its `--check` says when. The study of the worked examples hashes the bytes of the whole package and is run again after any change of its code.
-3. A validation criterion is read with `tools/met.py` against thresholds drafted before the studies. The header of `toy/thresholds.toml` and `docs/DECISIONS.md` list those set after results were seen.
+1. Write the new number into `twinfit/version.py`, `CITATION.cff` and `CHANGELOG.md`. In `version.py` the dictionary `VERSIONS` also needs an entry of this number with `"digest": "PENDING"` and its changes. `python -m twinfit.version --stamp` then writes the digest.
+2. Run the tests, `python -m twinfit.tutorial --check` and `python validation/criteria.py --check`.
+3. Build the distribution with `python -m build`, install the wheel in a new environment and run the tests there.
+4. Push the branch `next` and wait for the tests on GitHub.
+5. Merge it into `main`, tag the commit as `vX.Y.Z` and publish a release on GitHub with the wheel and the source distribution that were tested. Zenodo then stores the version under the DOI of the project.
+6. Run the workflow `publish` on GitHub with the number of the version. It uploads the two files of the release to PyPI.
+
+## What only the author has
+
+The recorded spectra of [`RUBIDIUM.md`](RUBIDIUM.md) are private. The package does not need them. Two programs also use them and cannot be repeated without them, the study `toy/chosen.py` and the figure of the recorded spectra. The accounts on GitHub, PyPI and Zenodo belong to the author. If the author cannot be reached, the MIT license permits a fork under a new name, and [PEP 541](https://peps.python.org/pep-0541/) describes how an abandoned name on PyPI is transferred.
+
+## Open work
+
+The [roadmap](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/ROADMAP.md) lists the next versions and the known issues. One of these, a search that ends at a bound and is reported as not converged, is a suitable first task. The [bus test](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/BUS_TEST.md) examines whether these pages are sufficient, and a report of your experience with them is welcome.

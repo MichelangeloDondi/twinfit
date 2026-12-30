@@ -1,0 +1,317 @@
+{
+ "what": "how often Twinfit 1.0.0 names an absent cause if neighboring samples share their noise and the fit takes them as independent, counted by validation/causes/correlated.py",
+ "cases": [
+  {
+   "noise": "0",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 0,
+   "with a warning": 0,
+   "still named at the higher limit": 0,
+   "present causes named": 6646,
+   "present causes at the higher limit": 6636,
+   "warnings": 6,
+   "draws": 2000
+  },
+  {
+   "noise": "0",
+   "one sample in": 1,
+   "curves": "line",
+   "an absent cause named": 0,
+   "with a warning": 0,
+   "still named at the higher limit": 0,
+   "present causes named": 1994,
+   "present causes at the higher limit": 1988,
+   "warnings": 26,
+   "draws": 2000
+  },
+  {
+   "noise": "0",
+   "one sample in": 1,
+   "curves": "lines",
+   "an absent cause named": 0,
+   "with a warning": 0,
+   "still named at the higher limit": 0,
+   "present causes named": 1955,
+   "present causes at the higher limit": 1949,
+   "warnings": 22,
+   "draws": 2000
+  },
+  {
+   "noise": "0.15",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 1,
+   "with a warning": 0,
+   "still named at the higher limit": 1,
+   "present causes named": 6498,
+   "present causes at the higher limit": 6393,
+   "warnings": 163,
+   "draws": 2000
+  },
+  {
+   "noise": "0.3",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 4,
+   "with a warning": 2,
+   "still named at the higher limit": 2,
+   "present causes named": 6364,
+   "present causes at the higher limit": 5701,
+   "warnings": 1176,
+   "draws": 2000
+  },
+  {
+   "noise": "0.55",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 90,
+   "with a warning": 90,
+   "still named at the higher limit": 4,
+   "present causes named": 6122,
+   "present causes at the higher limit": 4362,
+   "warnings": 1999,
+   "draws": 2000
+  },
+  {
+   "noise": "0.7",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 266,
+   "with a warning": 266,
+   "still named at the higher limit": 12,
+   "present causes named": 5923,
+   "present causes at the higher limit": 3481,
+   "warnings": 2000,
+   "draws": 2000
+  },
+  {
+   "noise": "0.8",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 475,
+   "with a warning": 475,
+   "still named at the higher limit": 22,
+   "present causes named": 5689,
+   "present causes at the higher limit": 2782,
+   "warnings": 2000,
+   "draws": 2000
+  },
+  {
+   "noise": "0.8",
+   "one sample in": 10,
+   "curves": "1",
+   "an absent cause named": 2,
+   "with a warning": 0,
+   "still named at the higher limit": 2,
+   "present causes named": 6561,
+   "present causes at the higher limit": 6508,
+   "warnings": 76,
+   "draws": 2000
+  },
+  {
+   "noise": "0.9",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 762,
+   "with a warning": 762,
+   "still named at the higher limit": 50,
+   "present causes named": 5351,
+   "present causes at the higher limit": 2039,
+   "warnings": 2000,
+   "draws": 2000
+  },
+  {
+   "noise": "slow",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 128,
+   "with a warning": 14,
+   "still named at the higher limit": 114,
+   "present causes named": 6074,
+   "present causes at the higher limit": 5747,
+   "warnings": 390,
+   "draws": 2000
+  },
+  {
+   "noise": "slow",
+   "one sample in": 1,
+   "curves": "5",
+   "an absent cause named": 96,
+   "with a warning": 95,
+   "still named at the higher limit": 14,
+   "present causes named": 5950,
+   "present causes at the higher limit": 3798,
+   "warnings": 1984,
+   "draws": 2000
+  },
+  {
+   "noise": "slow",
+   "one sample in": 1,
+   "curves": "line",
+   "an absent cause named": 487,
+   "with a warning": 487,
+   "still named at the higher limit": 39,
+   "present causes named": 2037,
+   "present causes at the higher limit": 278,
+   "warnings": 2000,
+   "draws": 2000
+  },
+  {
+   "noise": "slow",
+   "one sample in": 1,
+   "curves": "lines",
+   "an absent cause named": 1316,
+   "with a warning": 1316,
+   "still named at the higher limit": 39,
+   "present causes named": 2344,
+   "present causes at the higher limit": 28,
+   "warnings": 2000,
+   "draws": 2000
+  }
+ ],
+ "declared by the curve": [
+  {
+   "noise": "0.55",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 90,
+   "still named at the higher limit": 1,
+   "present causes named": 6122,
+   "present causes at the higher limit": 3977,
+   "warnings": 2000,
+   "draws": 2000
+  },
+  {
+   "noise": "0.8",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 475,
+   "still named at the higher limit": 2,
+   "present causes named": 5689,
+   "present causes at the higher limit": 1763,
+   "warnings": 2000,
+   "draws": 2000
+  },
+  {
+   "noise": "0.9",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 762,
+   "still named at the higher limit": 1,
+   "present causes named": 5351,
+   "present causes at the higher limit": 521,
+   "warnings": 2000,
+   "draws": 2000
+  }
+ ],
+ "read from the residuals": [
+  {
+   "noise": "0.55",
+   "one sample in": 1,
+   "curves": "1",
+   "an absent cause named": 90,
+   "still named at the higher limit": 1,
+   "present causes named": 6122,
+   "present causes at the higher limit": 3822,
+   "warnings": 2000,
+   "draws": 2000
+  }
+ ],
+ "a drift of the frequency during the scan": [
+  {
+   "noise": "drift",
+   "one sample in": 1,
+   "curves": "line",
+   "an absent cause named": 919,
+   "with a warning": 876,
+   "still named at the higher limit": 620,
+   "present causes named": 1819,
+   "present causes at the higher limit": 1050,
+   "warnings": 1916,
+   "draws": 2000
+  }
+ ],
+ "slow noise": {
+  "correlation of neighbors": 0.15,
+  "of its slow part": 0.97
+ },
+ "the page warns above": 1.5,
+ "recorded spectra": {
+  "samples in a sum": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "marked": "225 mW, 130 °C",
+  "ratios": {
+   "25 mW, 130 °C": [
+    1.01,
+    0.89,
+    1.0,
+    0.99,
+    1.27,
+    1.33
+   ],
+   "75 mW, 130 °C": [
+    1.1,
+    1.2,
+    1.27,
+    1.4,
+    1.77,
+    2.4
+   ],
+   "125 mW, 130 °C": [
+    1.06,
+    1.2,
+    1.2,
+    1.19,
+    1.09,
+    1.2
+   ],
+   "175 mW, 130 °C": [
+    1.06,
+    1.26,
+    1.52,
+    1.42,
+    1.8,
+    1.81
+   ],
+   "225 mW, 130 °C": [
+    1.12,
+    1.24,
+    1.45,
+    1.82,
+    2.41,
+    2.55
+   ],
+   "225 mW, 70 °C": [
+    0.99,
+    1.04,
+    1.05,
+    0.82,
+    0.63,
+    0.87
+   ],
+   "225 mW, 90 °C": [
+    0.97,
+    0.9,
+    0.89,
+    0.88,
+    0.98,
+    0.79
+   ],
+   "225 mW, 110 °C": [
+    0.95,
+    0.91,
+    1.0,
+    1.21,
+    1.46,
+    1.23
+   ]
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "one-density, collisions": {
+  "chi_square": 1429.1595371449328,
+  "degrees_of_freedom": 1493,
+  "widths": [
+   0.9957660312463554
+  ],
+  "uncertainties": [
+   0.004068084246190194
+  ]
+ },
+ "one-density, foreign gas": {
+  "chi_square": 1429.159537147651,
+  "degrees_of_freedom": 1493,
+  "widths": [
+   0.9957661098721036
+  ],
+  "uncertainties": [
+   0.004068084323614438
+  ]
+ },
+ "one-density, both": {
+  "chi_square": 1429.159537144739,
+  "degrees_of_freedom": 1493,
+  "widths": [
+   0.5978829999502926,
+   0.3978830143986917
+  ],
+  "uncertainties": [
+   NaN,
+   NaN
+  ]
+ },
+ "one-density, each alone": {
+  "widths": [
+   4.492526624751864,
+   4.492338010981487,
+   4.502459511135741
+  ],
+  "uncertainties": [
+   0.0070367193898127345,
+   0.007048441390600902,
+   0.0070532753485058495
+  ]
+ },
+ "three-densities, collisions": {
+  "chi_square": 4807.983527858943,
+  "degrees_of_freedom": 1493,
+  "widths": [
+   0.8748871064942573
+  ],
+  "uncertainties": [
+   0.003374420259735154
+  ]
+ },
+ "three-densities, foreign gas": {
+  "chi_square": 11654.184109229294,
+  "degrees_of_freedom": 1493,
+  "widths": [
+   1.0661667338936145
+  ],
+  "uncertainties": [
+   0.00411809455284706
+  ]
+ },
+ "three-densities, both": {
+  "chi_square": 1532.2849398065289,
+  "degrees_of_freedom": 1492,
+  "widths": [
+   0.5941957705462392,
+   0.40497875680034445
+  ],
+  "uncertainties": [
+   0.005948123294813139,
+   0.007295059679133778
+  ]
+ },
+ "three-densities, each alone": {
+  "widths": [
+   4.080952502661367,
+   4.503589775886154,
+   5.091228681851352
+  ],
+  "uncertainties": [
+   0.006601491081480553,
+   0.007058036255260936,
+   0.007655062149171948
+  ]
+ },
+ "without-collisions, foreign gas": {
+  "chi_square": 11654.184109229294,
+  "degrees_of_freedom": 1493,
+  "widths": [
+   1.0661667338936145
+  ],
+  "uncertainties": [
+   0.00411809455284706
+  ]
+ }
+}

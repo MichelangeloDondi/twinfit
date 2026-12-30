@@ -10,5 +10,43 @@
  "largest_statistic": 4.377205274594349,
  "critical": 2.677225259927849,
  "seed": 680,
- "sigma": 0.02
+ "sigma": 0.02,
+ "method": {
+  "seed": 749,
+  "powers": [
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0
+  ],
+  "noise": 0.03,
+  "shift_for_each_unit_of_power": 0.03,
+  "fitted_shift": 0.02886561756492966,
+  "fall_of_the_bayesian_criterion": 354.6232607759228,
+  "chi_square_per_degree_without": 1.3306337465874005,
+  "chi_square_per_degree_with": 0.967523494722654,
+  "sets": 200
+ },
+ "determined": {
+  "one density": {
+   "range_of_the_width_at_zero_density_within_one": [
+    0.45,
+    0.75
+   ]
+  },
+  "three densities": {
+   "range_of_the_width_at_zero_density_within_one": [
+    0.5925,
+    0.605
+   ]
+  }
+ },
+ "results": {
+  "located_first_pooled": 0.7985714285714286,
+  "of": 1400,
+  "all_four_kept": 0.9725,
+  "selections": 400,
+  "absent_term_refused": 1.0
+ }
 }

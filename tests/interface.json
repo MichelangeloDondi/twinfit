@@ -1,0 +1,347 @@
+{
+ "version": "1.0.0",
+ "python": {
+  "twinfit.fit": [
+   "problem",
+   "shared0",
+   "own0",
+   "max_iter",
+   "tol"
+  ],
+  "twinfit.Problem": [
+   "records",
+   "model",
+   "shared",
+   "own",
+   "start_shared",
+   "start_own",
+   "centre",
+   "name",
+   "bounds_shared",
+   "bounds_own",
+   "center"
+  ],
+  "twinfit.Record": [
+   "x",
+   "y",
+   "sd",
+   "design",
+   "name",
+   "correlation"
+  ],
+  "twinfit.even": [
+   "x",
+   "within"
+  ],
+  "twinfit.loop.run": [
+   "folder",
+   "n",
+   "sets",
+   "report",
+   "max_seconds",
+   "workers",
+   "dictionary"
+  ],
+  "twinfit.turns.run": [
+   "folder",
+   "sets",
+   "most",
+   "reviews",
+   "sizes"
+  ],
+  "twinfit.turns.attempt": [
+   "folder",
+   "trials",
+   "sizes"
+  ],
+  "twinfit.description.read": [
+   "path"
+  ],
+  "twinfit.examples.gallery.write": [
+   "name",
+   "folder",
+   "level",
+   "kind"
+  ],
+  "twinfit.version.check": [
+   "root"
+  ],
+  "twinfit.mechanisms.Mechanism": [
+   "name",
+   "family",
+   "parameter",
+   "start",
+   "wrap",
+   "lower",
+   "upper",
+   "ground",
+   "theory",
+   "formula"
+  ],
+  "twinfit.mechanisms.widened": [
+   "size",
+   "name",
+   "parameter",
+   "start",
+   "ground",
+   "theory"
+  ],
+  "twinfit.mechanisms.displaced": [
+   "reach",
+   "name",
+   "parameter",
+   "start",
+   "ground",
+   "theory"
+  ],
+  "twinfit.mechanisms.along": [
+   "parameter",
+   "key",
+   "power",
+   "ground",
+   "theory",
+   "lower",
+   "upper"
+  ],
+  "twinfit.mechanisms.gaussian_width": [
+   "along",
+   "name",
+   "parameter",
+   "ground",
+   "theory",
+   "start"
+  ],
+  "twinfit.mechanisms.lorentzian_width": [
+   "along",
+   "name",
+   "parameter",
+   "ground",
+   "theory",
+   "start"
+  ],
+  "twinfit.mechanisms.exponential_width": [
+   "along",
+   "name",
+   "parameter",
+   "ground",
+   "theory",
+   "start"
+  ],
+  "twinfit.mechanisms.pedestal": [
+   "stretch",
+   "ground",
+   "theory",
+   "lower",
+   "upper"
+  ],
+  "twinfit.mechanisms.bent": [
+   "ground",
+   "theory"
+  ],
+  "twinfit.mechanisms.second": [
+   "distance",
+   "ground",
+   "theory",
+   "lower",
+   "upper"
+  ],
+  "twinfit.mechanisms.tail": [
+   "stretch",
+   "side",
+   "ground",
+   "theory",
+   "lower",
+   "upper"
+  ],
+  "twinfit.mechanisms.level": [
+   "power",
+   "ground",
+   "theory"
+  ],
+  "twinfit.mechanisms.periodic": [
+   "period",
+   "part",
+   "ground",
+   "theory"
+  ]
+ },
+ "what a fit gives": [
+  "shared",
+  "own",
+  "sd",
+  "cov",
+  "chi2",
+  "dof",
+  "converged",
+  "at_bound",
+  "interchangeable",
+  "sd_released",
+  "correlated",
+  "no_bar"
+ ],
+ "commands": {
+  "example": [
+   "--noise",
+   "--kind"
+  ],
+  "init": [
+   "--agent"
+  ],
+  "loop": [
+   "--n",
+   "--sets",
+   "--max-seconds",
+   "--workers",
+   "--dictionary"
+  ],
+  "turn": [
+   "--sets",
+   "--alone"
+  ],
+  "try": [
+   "--alone"
+  ],
+  "turnlog": [],
+  "terms": [],
+  "card": [],
+  "log": [],
+  "wait": [
+   "--timeout"
+  ],
+  "literature": [],
+  "scan": [],
+  "matrix": [],
+  "traces": [],
+  "counts": [
+   "--floor"
+  ],
+  "thin": [],
+  "guide": [],
+  "--version": []
+ },
+ "description": {
+  "": [
+   "addenda",
+   "covariates",
+   "literature",
+   "noise",
+   "output",
+   "problem",
+   "setup",
+   "trace"
+  ],
+  "setup.*": [
+   "known",
+   "uncertainty",
+   "unit",
+   "value",
+   "words"
+  ],
+  "output": [
+   "for"
+  ],
+  "literature": [
+   "effort",
+   "folder",
+   "model",
+   "search",
+   "words"
+  ],
+  "problem": [
+   "abscissa",
+   "abscissa_offset",
+   "abscissa_unit",
+   "name",
+   "order",
+   "value",
+   "value_unit",
+   "what"
+  ],
+  "covariates.*": [
+   "unit"
+  ],
+  "noise": [
+   "column",
+   "correlated",
+   "from",
+   "value"
+  ],
+  "addenda": [
+   "ansatz",
+   "lever",
+   "list_of_terms",
+   "manuals",
+   "model",
+   "notes",
+   "papers"
+  ],
+  "addenda.ansatz.*": [
+   "uncertainty",
+   "value"
+  ],
+  "addenda.lever.*": [
+   "at",
+   "covariate",
+   "factor",
+   "kind",
+   "of",
+   "values",
+   "words"
+  ]
+ },
+ "noise": [
+  "column",
+  "value",
+  "neighbours",
+  "residuals",
+  "model"
+ ],
+ "results": {
+  "best.json": [
+   "best",
+   "terms",
+   "chi_square_per_degree",
+   "parameters.*.value",
+   "parameters.*.bar_of_the_fit"
+  ],
+  "model_0.json": [
+   "model",
+   "chi_square",
+   "degrees_of_freedom",
+   "criterion",
+   "parameters",
+   "where.sets",
+   "where.answers",
+   "where.first_of_each_question"
+  ]
+ },
+ "model.py": {
+  "required": [
+   "model",
+   "SHARED",
+   "OWN",
+   "START_SHARED or start_shared",
+   "start_own"
+  ],
+  "optional": [
+   "BOUNDS_SHARED",
+   "bounds_own",
+   "CENTRE and centre",
+   "HELD",
+   "NAME",
+   "EQUATION",
+   "LETTERS",
+   "variance"
+  ]
+ },
+ "terms/NN.py": {
+  "required": [
+   "term",
+   "why"
+  ],
+  "optional": [
+   "keep",
+   "hold"
+  ]
+ }
+}

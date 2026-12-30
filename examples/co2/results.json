@@ -1,0 +1,266 @@
+{
+ "P(16)": {
+  "gamma0_of_table_2": 0.07531,
+  "joint fit of all temperatures": {
+   "gamma0": 0.07466,
+   "standard_deviation": 2e-05,
+   "chi_square_per_degree": 24.1,
+   "n": 0.725
+  },
+  "joint fit, Voigt profile": {
+   "gamma0": 0.07412,
+   "chi_square_per_degree": 59.5,
+   "first_location": "the wings",
+   "first_along": "the flanks along pressure"
+  },
+  "chi_square_per_degree_of_each_temperature": {
+   "245": 3.1,
+   "260": 2.3,
+   "275": 2.5,
+   "296": 70.1,
+   "330": 47.4
+  },
+  "n_of_table_2": 0.684,
+  "a_w_of_table_2": 0.0911,
+  "beta_of_table_2": 0.00173,
+  "zeta_of_table_2": -0.00075,
+  "each temperature on its own, then the power laws": {
+   "gamma0": 0.07506,
+   "standard_deviation": 0.00022,
+   "n": [
+    0.704,
+    0.021
+   ],
+   "a_w": [
+    0.0913,
+    0.0063
+   ],
+   "beta": [
+    0.00102,
+    0.00064
+   ],
+   "zeta": [
+    -0.00171,
+    0.00072
+   ]
+  },
+  "the same, without 296 K": {
+   "gamma0": 0.07518,
+   "standard_deviation": 0.00015,
+   "n": [
+    0.693,
+    0.015
+   ],
+   "a_w": [
+    0.0917,
+    0.0066
+   ],
+   "beta": [
+    0.00097,
+    0.00055
+   ],
+   "zeta": [
+    -0.00057,
+    0.00056
+   ]
+  },
+  "joint fit of the dated series": {
+   "gamma0": 0.07532,
+   "standard_deviation": 2e-05,
+   "chi_square_per_degree": 2.5
+  }
+ },
+ "P(28)": {
+  "gamma0_of_table_2": 0.06986,
+  "joint fit of all temperatures": {
+   "gamma0": 0.06973,
+   "standard_deviation": 1e-05,
+   "chi_square_per_degree": 4.9,
+   "n": 0.735
+  },
+  "joint fit, Voigt profile": {
+   "gamma0": 0.06895,
+   "chi_square_per_degree": 34.8,
+   "first_location": "the wings",
+   "first_along": "the wings along pressure"
+  },
+  "chi_square_per_degree_of_each_temperature": {
+   "245": 2.7,
+   "260": 2.6,
+   "275": 2.8,
+   "296": 13.7,
+   "330": 5.6
+  },
+  "n_of_table_2": 0.741,
+  "a_w_of_table_2": 0.0794,
+  "beta_of_table_2": 0.00259,
+  "zeta_of_table_2": 0.00327,
+  "each temperature on its own, then the power laws": {
+   "gamma0": 0.06978,
+   "standard_deviation": 5e-05,
+   "n": [
+    0.735,
+    0.005
+   ],
+   "a_w": [
+    0.0752,
+    0.0025
+   ],
+   "beta": [
+    0.00323,
+    0.00041
+   ],
+   "zeta": [
+    0.00382,
+    0.00037
+   ]
+  },
+  "the same, without 296 K": {
+   "gamma0": 0.06981,
+   "standard_deviation": 1e-05,
+   "n": [
+    0.733,
+    0.001
+   ],
+   "a_w": [
+    0.0764,
+    0.0012
+   ],
+   "beta": [
+    0.00305,
+    0.00022
+   ],
+   "zeta": [
+    0.00382,
+    0.00053
+   ]
+  },
+  "joint fit of the dated series": {
+   "gamma0": 0.0698,
+   "standard_deviation": 1e-05,
+   "chi_square_per_degree": 3.3
+  }
+ },
+ "R(24)": {
+  "gamma0_of_table_2": 0.07049,
+  "joint fit of all temperatures": {
+   "gamma0": 0.07061,
+   "standard_deviation": 1e-05,
+   "chi_square_per_degree": 7.4,
+   "n": 0.711
+  },
+  "joint fit, Voigt profile": {
+   "gamma0": 0.06968,
+   "chi_square_per_degree": 78.6,
+   "first_location": "the core",
+   "first_along": "the wings along pressure"
+  },
+  "chi_square_per_degree_of_each_temperature": {
+   "245": 2.9,
+   "260": 6.4,
+   "275": 4.7,
+   "296": 15.6,
+   "330": 9.8
+  },
+  "n_of_table_2": 0.738,
+  "a_w_of_table_2": 0.0847,
+  "beta_of_table_2": 0.00269,
+  "zeta_of_table_2": -0.00556,
+  "each temperature on its own, then the power laws": {
+   "gamma0": 0.07061,
+   "standard_deviation": 5e-05,
+   "n": [
+    0.711,
+    0.005
+   ],
+   "a_w": [
+    0.089,
+    0.0013
+   ],
+   "beta": [
+    0.00187,
+    0.00022
+   ],
+   "zeta": [
+    -0.00344,
+    0.00014
+   ]
+  },
+  "the same, without 296 K": {
+   "gamma0": 0.07058,
+   "standard_deviation": 6e-05,
+   "n": [
+    0.713,
+    0.006
+   ],
+   "a_w": [
+    0.0883,
+    0.0012
+   ],
+   "beta": [
+    0.0019,
+    0.00028
+   ],
+   "zeta": [
+    -0.00361,
+    8e-05
+   ]
+  },
+  "joint fit of the dated series": {
+   "gamma0": 0.07057,
+   "standard_deviation": 1e-05,
+   "chi_square_per_degree": 5.9
+  }
+ },
+ "R(30)": {
+  "gamma0_of_table_2": 0.0689,
+  "joint fit of all temperatures": {
+   "gamma0": 0.06854,
+   "standard_deviation": 1e-05,
+   "chi_square_per_degree": 9.8,
+   "n": 0.751
+  },
+  "joint fit, Voigt profile": {
+   "gamma0": 0.06798,
+   "chi_square_per_degree": 57.7,
+   "first_location": "the asymmetry",
+   "first_along": "the asymmetry along pressure"
+  },
+  "chi_square_per_degree_of_each_temperature": {
+   "245": 17.5,
+   "260": 6.7,
+   "275": 8.4,
+   "296": null,
+   "330": 6.0
+  },
+  "n_of_table_2": 0.744,
+  "a_w_of_table_2": 0.0774,
+  "beta_of_table_2": 0.00257,
+  "zeta_of_table_2": -0.00897,
+  "each temperature on its own, then the power laws": {
+   "gamma0": 0.06854,
+   "standard_deviation": 3e-05,
+   "n": [
+    0.747,
+    0.004
+   ],
+   "a_w": [
+    0.0606,
+    0.0011
+   ],
+   "beta": [
+    0.00452,
+    0.00032
+   ],
+   "zeta": [
+    -0.0117,
+    0.00034
+   ]
+  },
+  "joint fit of the dated series": {
+   "gamma0": 0.06841,
+   "standard_deviation": 4e-05,
+   "chi_square_per_degree": 10.8
+  }
+ }
+}

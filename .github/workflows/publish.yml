@@ -1,0 +1,39 @@
+# Uploads the two files of a GitHub release to PyPI. They were built and tested before the release, and
+# nothing is built here. PyPI accepts them because the project names this workflow as its publisher.
+name: publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish, for example 1.0.0"
+        required: true
+      sha256:
+        description: "SHA-256 of the wheel, to check that it is the tested one (optional)"
+        required: false
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: the two files of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          SHA256: ${{ inputs.sha256 }}
+        run: |
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "twinfit-$VERSION*" --dir dist
+          test -f "dist/twinfit-$VERSION-py3-none-any.whl"
+          test -f "dist/twinfit-$VERSION.tar.gz"
+          test "$(ls dist | wc -l)" -eq 2
+          sha256sum dist/*
+          if [ -n "$SHA256" ]; then
+            echo "$SHA256  dist/twinfit-$VERSION-py3-none-any.whl" | sha256sum --check
+          fi
+      - name: the upload to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
