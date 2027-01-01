@@ -41,6 +41,9 @@ def drawn(rates: list):
                 continue
             for label, dy, face in (("0.1.3", -0.15, "white"), ("1.0.0", 0.15, style.BLUE)):
                 s, e = (100 * v for v in r[label][question])
+                if question == "place":  # a random choice of as many places as the reports give
+                    at_random = 100 * r[label]["the places given"]["at random"]
+                    ax.plot(at_random, i + dy, "|", color=style.SOFT, ms=11, mew=3.0, zorder=1)
                 ax.errorbar(
                     s,
                     i + dy,
@@ -57,14 +60,11 @@ def drawn(rates: list):
             xlim=(0, 104),
             ylim=(3.6, -0.6),
             yticks=range(4),
-            xlabel=f"right {'location' if question == 'place' else question} first (%)",
+            xlabel="right location named (%)" if question == "place" else "right setting first (%)",
         )
         style.names(ax)
         ax.grid(axis="x", color=style.PALE)
         ax.set_axisbelow(True)
-    # one place of four, or one of two where two tie
-    axes[0].axvspan(25, 50, color=style.PALE, lw=0, zorder=0)
-    axes[0].text(37.5, 3.42, "random", color="#555555", fontsize=14.5, ha="center", va="center")
     axes[0].set_yticklabels(list(TERMS.values()))
     axes[1].set_yticklabels([])
     n = sum(r["realizations"] for r in right)
@@ -91,16 +91,12 @@ def drawn(rates: list):
         xticklabels=("0.1.3", "1.0.0"),
         xlabel="version",
     )
-    for x, face, said in ((0.33, "white", "version 0.1.3"), (0.52, style.BLUE, "version 1.0.0")):
-        fig.text(
-            x,
-            1.075,
-            "\u25cf" if face != "white" else "\u25cb",
-            color=style.BLUE if face != "white" else style.GRAY,
-            fontsize=17,
-            va="center",
-            fontfamily="DejaVu Sans",
-        )
+    for x, mark, color, said in (
+        (0.2, "\u25cb", style.GRAY, "version 0.1.3"),
+        (0.39, "\u25cf", style.BLUE, "version 1.0.0"),
+        (0.58, "\u275a", style.SOFT, "random choice of as many locations"),
+    ):
+        fig.text(x, 1.075, mark, color=color, fontsize=17, va="center", fontfamily="DejaVu Sans")
         fig.text(x + 0.022, 1.075, said, fontsize=14.5, va="center")
     axes[2].set_ylabel("false positives (%)")
     for ax, letter in zip(axes, "abc"):

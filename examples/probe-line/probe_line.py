@@ -17,6 +17,8 @@ Nothing here is a recorded datum. The program uses numpy, scipy and matplotlib a
     python probe_line.py figure          writes probe_line.png from the two
     python probe_line.py free            the bars with the center, the width and the distances free,
                                          free.json
+    python probe_line.py controls        controls.json: a second cloud in the place of the single
+                                         atom, and a jitter of its own for the cloud and for the atom
     python probe_line.py check           the quadrature of the cloud's line against atoms drawn at
                                          random, a second route, and prints the largest difference
 """
@@ -180,6 +182,37 @@ def free_bars() -> dict:
     return out
 
 
+def controls() -> dict:
+    """Two questions about the plan of one cloud and one point-like partner. Does the partner make
+    the difference? Its bars with a second cloud in the place of the partner, at the same distances
+    and with the same shots. And what if the two distances do not jitter alike? Its bars with one
+    jitter for each, and the size of the cloud from a fit that takes the jitter of the partner for
+    both, where that of the cloud is another one."""
+    (cloud, near, some), (point, far, others) = PLANS["one cloud and one point-like partner"]
+    scale = np.array([1.0, S0, J0, J0])
+    twice = information(cloud, near, M * some) + information(cloud, far, M * others)
+    of_each = np.zeros((4, 4))  # log C, the size, the jitter of the cloud, that of the partner
+    of_each[:3, :3] += information(cloud, near, M * some)
+    of_each[np.ix_([0, 3], [0, 3])] += information(point, far, M * others)[np.ix_([0, 2], [0, 2])]
+    bars = lambda F: (np.sqrt(np.diag(np.linalg.inv(F))) / scale[: len(F)]).tolist()  # noqa: E731
+
+    def size(times: float) -> float:
+        """The size that is fitted to the line of a cloud whose distance jitters so many times as
+        much as that of the partner."""
+        y = line(cloud, np.array([TRUTH[0], S0, times * J0]), near)
+        error = np.sqrt(y * (1.0 - y) / (M * some))
+        left = lambda v: (v[2] + v[1] * shape_cloud(TRUTH[0], v[0], J0, near) - y) / error  # noqa: E731
+        return float(least_squares(left, [S0, AMP, OFF], x_scale=[0.1, 0.05, 0.02]).x[0])
+
+    ratios = [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0]
+    return {
+        "two_clouds": bars(twice),
+        "a_jitter_for_each": bars(of_each),
+        "jitter_of_the_cloud_over_that_of_the_partner": ratios,
+        "size_with_one_jitter_fitted": [size(r) for r in ratios],
+    }
+
+
 def drawn_line(p, d, n: int = 400000, seed: int = 1) -> np.ndarray:
     """The line of the mixture by atoms drawn at random, a second route to the quadrature of
     `shape_cloud`, with the same cut at 0.4 sigma."""
@@ -294,16 +327,16 @@ def fits(n: int = 200) -> dict:
 
 def figure():
     """lines.png, the lines that the probe shows under the two plans and the uncertainty of each,
-    and nuisance.png, what the second plan loses when the line and the distances are not known."""
+    and nuisance.png, what the second plan loses when the line, the distances or the jitter of the
+    cloud are not known."""
     import sys as system
 
     system.path.insert(0, str(HERE.parents[1] / "docs" / "figures"))
     import style
     import matplotlib.pyplot as plt
 
-    f, free = (
-        json.loads((HERE / "fits.json").read_text()),
-        json.loads((HERE / "free.json").read_text()),
+    f, free, held = (
+        json.loads((HERE / n).read_text()) for n in ("fits.json", "free.json", "controls.json")
     )
     fig = plt.figure(figsize=(style.WIDE, 4.5))
     axes = [
@@ -413,11 +446,13 @@ def figure():
     style.letter(right, "c")
     style.save(fig, HERE / "lines.png")
 
-    fig, axis = plt.subplots(figsize=(style.WIDE * 0.72, 3.9))
+    fig = plt.figure(figsize=(style.WIDE, 3.9))
+    axis = fig.add_axes([0.075, 0.2, 0.565, 0.68])
+    shift = fig.add_axes([0.75, 0.2, 0.24, 0.68])
     steps = (
         "line\nknown",
         "center\nfree",
-        "center and\nwidth free",
+        "and width\nfree",
         "distances\nto 1%",
         "distances\nto 5%",
     )
@@ -440,6 +475,23 @@ def figure():
         ylabel="uncertainty (%)",
     )
     axis.minorticks_off()
+    ratio = held["jitter_of_the_cloud_over_that_of_the_partner"]
+    moved = [100 * (v / S0 - 1.0) for v in held["size_with_one_jitter_fitted"]]
+    bar = 100 * free["the center and the width held"]["size"]
+    shift.axhspan(-bar, bar, color=style.PALE, lw=0, zorder=0)
+    shift.axhline(0, color=style.GRAY, lw=0.8)
+    shift.plot(ratio, moved, "o-", color=style.GREEN, lw=2, ms=7)
+    shift.text(0.08, bar - 0.25, "uncertainty", color="#555555", va="top")
+    shift.set(
+        xlim=(-0.1, 2.1),
+        ylim=(-4.5, 7.5),
+        xticks=[0, 1, 2],
+        yticks=[-4, 0, 4],
+        xlabel="jitter, cloud / atom",
+        ylabel="shift of the size (%)",
+    )
+    style.letter(axis, "a")
+    style.letter(shift, "b")
     style.save(fig, HERE / "nuisance.png")
 
 
@@ -458,6 +510,9 @@ if __name__ == "__main__":
     elif word == "free":
         (HERE / "free.json").write_text(json.dumps(free_bars(), indent=1) + "\n")
         print((HERE / "free.json").read_text())
+    elif word == "controls":
+        (HERE / "controls.json").write_text(json.dumps(controls(), indent=1) + "\n")
+        print((HERE / "controls.json").read_text())
     elif word == "check":
         print(json.dumps(check(), indent=1))
     else:

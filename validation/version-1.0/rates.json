@@ -30,7 +30,25 @@
    "one of the two first places": [
     0.605,
     0.0244
-   ]
+   ],
+   "the places given": {
+    "the first of the report": [
+     0.4475,
+     0.0249
+    ],
+    "the only one": [
+     0.4475,
+     0.0249
+    ],
+    "at random": 0.1619,
+    "reports with 0, 1, 2, 3 and 4 places": [
+     141,
+     259,
+     0,
+     0,
+     0
+    ]
+   }
   },
   "1.0.0": {
    "place": [
@@ -52,7 +70,25 @@
    "one of the two first places": [
     0.9275,
     0.013
-   ]
+   ],
+   "the places given": {
+    "the first of the report": [
+     0.5825,
+     0.0247
+    ],
+    "the only one": [
+     0.5825,
+     0.0247
+    ],
+    "at random": 0.2431,
+    "reports with 0, 1, 2, 3 and 4 places": [
+     11,
+     389,
+     0,
+     0,
+     0
+    ]
+   }
   }
  },
  {
@@ -86,7 +122,25 @@
    "one of the two first places": [
     0.76,
     0.0214
-   ]
+   ],
+   "the places given": {
+    "the first of the report": [
+     0.43,
+     0.0248
+    ],
+    "the only one": [
+     0.2125,
+     0.0205
+    ],
+    "at random": 0.3375,
+    "reports with 0, 1, 2, 3 and 4 places": [
+     79,
+     139,
+     145,
+     37,
+     0
+    ]
+   }
   },
   "1.0.0": {
    "place": [
@@ -108,7 +162,25 @@
    "one of the two first places": [
     0.7925,
     0.0203
-   ]
+   ],
+   "the places given": {
+    "the first of the report": [
+     0.455,
+     0.0249
+    ],
+    "the only one": [
+     0.225,
+     0.0209
+    ],
+    "at random": 0.3638,
+    "reports with 0, 1, 2, 3 and 4 places": [
+     65,
+     136,
+     151,
+     48,
+     0
+    ]
+   }
   }
  },
  {
@@ -142,7 +214,25 @@
    "one of the two first places": [
     1.0,
     0.0
-   ]
+   ],
+   "the places given": {
+    "the first of the report": [
+     0.5975,
+     0.0245
+    ],
+    "the only one": [
+     0.0475,
+     0.0106
+    ],
+    "at random": 0.6,
+    "reports with 0, 1, 2, 3 and 4 places": [
+     0,
+     22,
+     196,
+     182,
+     0
+    ]
+   }
   },
   "1.0.0": {
    "place": [
@@ -164,7 +254,25 @@
    "one of the two first places": [
     1.0,
     0.0
-   ]
+   ],
+   "the places given": {
+    "the first of the report": [
+     0.5975,
+     0.0245
+    ],
+    "the only one": [
+     0.0475,
+     0.0106
+    ],
+    "at random": 0.6006,
+    "reports with 0, 1, 2, 3 and 4 places": [
+     0,
+     22,
+     195,
+     183,
+     0
+    ]
+   }
   }
  },
  {
@@ -198,7 +306,25 @@
    "one of the two first places": [
     1.0,
     0.0
-   ]
+   ],
+   "the places given": {
+    "the first of the report": [
+     0.215,
+     0.029
+    ],
+    "the only one": [
+     0.0,
+     0.0
+    ],
+    "at random": 0.5162,
+    "reports with 0, 1, 2, 3 and 4 places": [
+     0,
+     10,
+     167,
+     23,
+     0
+    ]
+   }
   },
   "1.0.0": {
    "place": [
@@ -220,7 +346,25 @@
    "one of the two first places": [
     1.0,
     0.0
-   ]
+   ],
+   "the places given": {
+    "the first of the report": [
+     0.785,
+     0.029
+    ],
+    "the only one": [
+     0.05,
+     0.0154
+    ],
+    "at random": 0.5162,
+    "reports with 0, 1, 2, 3 and 4 places": [
+     0,
+     10,
+     167,
+     23,
+     0
+    ]
+   }
   }
  },
  {

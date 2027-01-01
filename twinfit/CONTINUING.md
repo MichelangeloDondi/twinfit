@@ -26,7 +26,7 @@ The comments and the names in the code use some words of their own.
 
 ## The first hour
 
-1. Install the development version and run the tests, as [CONTRIBUTING.md](https://github.com/MichelangeloDondi/twinfit/blob/main/CONTRIBUTING.md) describes. They take about three minutes.
+1. Install the development version and run the tests, as [CONTRIBUTING.md](https://github.com/MichelangeloDondi/twinfit/blob/main/CONTRIBUTING.md) describes. They take about four minutes.
 2. Work through the [tutorial](TUTORIAL.md). `python -m twinfit.tutorial --check` runs all its commands again and compares every output with the page, in about five minutes.
 3. Read the [method](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/METHOD.md) and the [design decisions](https://github.com/MichelangeloDondi/twinfit/blob/main/docs/DECISIONS.md).
 4. Reproduce the validation, as described below.
@@ -69,16 +69,16 @@ The figures are drawn by the programs `make_*.py` in `docs/figures/` and by the 
 
 ## Releasing a version
 
-1. Write the new number into `twinfit/version.py`, `CITATION.cff` and `CHANGELOG.md`. In `version.py` the dictionary `VERSIONS` also needs an entry of this number with `"digest": "PENDING"` and its changes. `python -m twinfit.version --stamp` then writes the digest.
+1. Write the new number into `twinfit/version.py`, `CITATION.cff`, `CHANGELOG.md` and the links of `twinfit/PAGE.md`, the page that PyPI shows. In `version.py` the dictionary `VERSIONS` also needs an entry of this number with `"digest": "PENDING"` and its changes. `python -m twinfit.version --stamp` then writes the digest.
 2. Run the tests, `python -m twinfit.tutorial --check` and `python validation/criteria.py --check`.
 3. Build the distribution with `python -m build`, install the wheel in a new environment and run the tests there.
 4. Push the branch `next` and wait for the tests on GitHub.
 5. Merge it into `main`, tag the commit as `vX.Y.Z` and publish a release on GitHub with the wheel and the source distribution that were tested. Zenodo then stores the version under the DOI of the project.
 6. Run the workflow `publish` on GitHub with the number of the version. It uploads the two files of the release to PyPI.
 
-## What only the author has
+## Material held only by the author
 
-The recorded spectra of [`RUBIDIUM.md`](RUBIDIUM.md) are private. The package does not need them. Two programs also use them and cannot be repeated without them, the study `toy/chosen.py` and the figure of the recorded spectra. The accounts on GitHub, PyPI and Zenodo belong to the author. If the author cannot be reached, the MIT license permits a fork under a new name, and [PEP 541](https://peps.python.org/pep-0541/) describes how an abandoned name on PyPI is transferred.
+The recorded spectra of [`RUBIDIUM.md`](RUBIDIUM.md) are private. The package does not need them. The study `toy/chosen.py` uses them for a part of its results, and the check of `toy/convergence.py` and the figures of recorded spectra cannot be repeated without them. The accounts on GitHub, PyPI and Zenodo belong to the author. If the author cannot be reached, the MIT license permits a fork under a new name, and [PEP 541](https://peps.python.org/pep-0541/) describes how an abandoned name on PyPI is transferred.
 
 ## Open work
 

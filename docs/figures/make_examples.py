@@ -30,17 +30,17 @@ from twinfit import loop  # noqa: E402
 from twinfit.examples import gallery  # noqa: E402
 
 TITLE = {
-    "pedestal": "gas cell, a broad pedestal",
-    "satellite": "gas cell, weak satellites",
-    "saturation": "fluorescence, saturation",
+    "pedestal": "pedestal in a gas cell",
+    "satellite": "satellites in a gas cell",
+    "saturation": "saturated fluorescence",
     "filter": "detector with a slow filter",
     "fano": "autoionizing resonance",
     "counts": "photon counting",
-    "clock": "atomic clock, light shift",
-    "gel": "gel electrophoresis, a tail",
+    "clock": "light shift of a clock",
+    "gel": "tail in gel electrophoresis",
     "transit": "transit of an exoplanet",
-    "fringes": "interferometer, bent scan",
-    "returns": "stock index returns",
+    "fringes": "nonlinear scan of fringes",
+    "returns": "returns of a stock index",
 }
 
 

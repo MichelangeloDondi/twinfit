@@ -1,5 +1,5 @@
 {
- "what": "how often Twinfit 1.0.0 names an absent cause if neighboring samples share their noise and the fit takes them as independent, counted by validation/causes/correlated.py",
+ "what": "how often Twinfit 1.0.1 names an absent cause if the noise of neighboring samples is correlated and the fit takes them as independent, counted by validation/causes/correlated.py",
  "cases": [
   {
    "noise": "0",
@@ -81,7 +81,7 @@
    "with a warning": 266,
    "still named at the higher limit": 12,
    "present causes named": 5923,
-   "present causes at the higher limit": 3481,
+   "present causes at the higher limit": 3480,
    "warnings": 2000,
    "draws": 2000
   },
@@ -93,7 +93,7 @@
    "with a warning": 475,
    "still named at the higher limit": 22,
    "present causes named": 5689,
-   "present causes at the higher limit": 2782,
+   "present causes at the higher limit": 2780,
    "warnings": 2000,
    "draws": 2000
   },
@@ -178,7 +178,7 @@
    "an absent cause named": 90,
    "still named at the higher limit": 1,
    "present causes named": 6122,
-   "present causes at the higher limit": 3977,
+   "present causes at the higher limit": 3975,
    "warnings": 2000,
    "draws": 2000
   },
@@ -189,7 +189,7 @@
    "an absent cause named": 475,
    "still named at the higher limit": 2,
    "present causes named": 5689,
-   "present causes at the higher limit": 1763,
+   "present causes at the higher limit": 1761,
    "warnings": 2000,
    "draws": 2000
   },
@@ -213,7 +213,7 @@
    "an absent cause named": 90,
    "still named at the higher limit": 1,
    "present causes named": 6122,
-   "present causes at the higher limit": 3822,
+   "present causes at the higher limit": 3820,
    "warnings": 2000,
    "draws": 2000
   }
@@ -286,7 +286,7 @@
     1.45,
     1.82,
     2.41,
-    2.55
+    2.555
    ],
    "225 mW, 70 °C": [
     0.99,

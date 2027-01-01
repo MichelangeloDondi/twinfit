@@ -1,18 +1,19 @@
 cff-version: 1.2.0
 message: "If you use twinfit, please cite it as below."
 type: software
-title: "Twinfit: finding where a fitted physical model falls short, and testing the physical terms proposed to fix it"
-abstract: "Twinfit fits one model jointly to curves that were measured at several settings of an experiment, simulates the same measurement from the fitted model and compares the residuals. Its report gives the part of the curves on which the model deviates, the shape of the deviation and the setting with which it changes, which constrains the form of the missing term. The researcher or an AI agent proposes the physical causes. Twinfit fits them one by one and in combination and reports which of them are needed, which ones the data do not distinguish and whether an effect is missing from the list."
+title: "Twinfit: locating the deviations of a fitted physical model from data, and testing the physical terms proposed to describe them"
+abstract: "Twinfit fits one model jointly to curves that were measured at several settings of an experiment, simulates the same measurement from the fitted model and compares the residuals. Its report gives the part of the curves on which the model deviates, the shape of the deviation and the setting with which it changes, which constrains the form of the missing term. The researcher proposes the physical causes, optionally with the help of an AI agent. Twinfit fits them one by one and in combination and reports which of them are needed, which ones the data do not distinguish and whether an effect is missing from the list."
 authors:
   - family-names: "Dondi"
     given-names: "Michelangelo"
     orcid: "https://orcid.org/0009-0006-9050-2881"
     affiliation: "University of Bologna"
-version: "1.0.0"
-date-released: "2026-12-30"
+version: "1.0.1"
+date-released: "2027-01-01"
 license: MIT
 repository-code: "https://github.com/MichelangeloDondi/twinfit"
 url: "https://pypi.org/project/twinfit/"
+doi: 10.5281/zenodo.24731495
 keywords:
   - "curve fitting"
   - "joint fit"

@@ -1,14 +1,17 @@
-"""One linewidth with two causes: collisions between the atoms, whose width grows with the density,
-and a foreign gas, whose width does not.
+"""One linewidth with two causes: self-broadening by collisions between the atoms, which grows with
+the density, and broadening by a foreign gas, which does not.
 
 Simulated spectra, three projects and one turn of Twinfit on each:
 
-    one-density        three spectra at one density, three causes on the list
-    three-densities    three spectra at three densities, the same list
-    without-collisions the same spectra as in three-densities, with the collisions left off the list
+    one-density              three spectra at one density, three causes on the list
+    three-densities          three spectra at three densities, the same list
+    without-self-broadening  the spectra of three-densities, with the self-broadening omitted from
+                             the list
 
     python two_causes.py run       writes the projects into runs/ and makes the turns, ten seconds
     python two_causes.py figure    draws causes.png, the widths and what each fit leaves
+
+calibration.py makes the same comparison with a frequency axis that drifts.
 """
 
 import json
@@ -35,7 +38,7 @@ value_unit = "1"
 
 [covariates.density]
 unit = "1"
-{traces}
+{others}{traces}
 [noise]
 from = "value"
 value = {noise}
@@ -103,20 +106,20 @@ why = {why!r}
 CAUSES = {
     "collisions": (
         "a.py",
-        "collisions between the atoms",
-        "width by collisions at the density 1",
+        "self-broadening",
+        "width by self-broadening at the density 1",
         0.5,
         "MHz",
-        "an atom that collides loses its phase, and the rate grows with the density",
+        "collisions between the atoms interrupt their phase, and the rate grows with the density",
         "a cross section of the usual size at the density of the cell",
     ),
     "gas": (
         "b.py",
-        "a foreign gas in the cell",
+        "broadening by a foreign gas",
         "width by the foreign gas",
         0.3,
         "MHz",
-        "a gas that entered through the glass broadens the line at any density of the atoms",
+        "collisions with a gas that entered through the glass, at any density of the atoms",
         "a few tenths of a millibar after some years",
     ),
     "laser": (
@@ -135,13 +138,17 @@ def profile(x, width):
     return (width / 2.0) ** 2 / (x**2 + (width / 2.0) ** 2)
 
 
-def write(name, densities, causes, seed):
-    """One project of Twinfit, with everything that a researcher would write."""
+def write(name, densities, causes, seed, collisions=COLLISIONS, drift=None):
+    """One project of Twinfit, with everything that a researcher would write. `drift`: the error of
+    the scale of the frequency axis in the last scan, in percent. It rises evenly from the opposite
+    error in the first scan, and the time of each scan, from -1 to 1, is then a setting."""
     home, rng, table = RUNS / name, np.random.default_rng(seed), ""
     for sub in ("traces", "candidates/01", "terms", "notes"):
         (home / sub).mkdir(parents=True, exist_ok=True)
-    for i, n in enumerate(densities, 1):
-        y = 0.1 + profile(X, NATURAL + COLLISIONS * n + GAS) + NOISE * rng.standard_normal(X.size)
+    for i, (n, time) in enumerate(zip(densities, np.linspace(-1.0, 1.0, len(densities))), 1):
+        true = X / (1.0 + (drift or 0.0) * time / 100.0)  # the detuning where the axis reads X
+        y = 0.1 + profile(true, NATURAL + collisions * n + GAS)
+        y += NOISE * rng.standard_normal(X.size)
         np.savetxt(
             home / f"traces/{i}.csv",
             np.column_stack([X, y]),
@@ -152,10 +159,15 @@ def write(name, densities, causes, seed):
         )
         table += (
             f'\n[[trace]]\nfile = "traces/{i}.csv"\ncolumns = ["detuning", '
-            f'"signal"]\ndensity = {n}\n'
+            f'"signal"]\ndensity = {n}\n' + (f"time = {time:.1f}\n" if drift is not None else "")
         )
     (home / "description.toml").write_text(
-        DESCRIPTION.format(name=name.replace("-", " "), traces=table, noise=NOISE)
+        DESCRIPTION.format(
+            name=name.replace("-", " "),
+            others='\n[covariates.time]\nunit = "1"\n' if drift is not None else "",
+            traces=table,
+            noise=NOISE,
+        )
     )
     (home / "model.py").write_text(MODEL)
     notes = ""
@@ -184,7 +196,7 @@ def run():
     for name, densities, causes in (
         ("one-density", PLANS["one-density"], ("collisions", "gas", "laser")),
         ("three-densities", PLANS["three-densities"], ("collisions", "gas", "laser")),
-        ("without-collisions", PLANS["three-densities"], ("gas", "laser")),
+        ("without-self-broadening", PLANS["three-densities"], ("gas", "laser")),
     ):
         home = write(name, densities, causes, seed=3 if name == "one-density" else 4)
         subprocess.run(
@@ -226,6 +238,11 @@ def fitted(home, causes):
     ], out
 
 
+def listed(values) -> list:
+    """The values for a JSON file, with null for an uncertainty that the data do not determine."""
+    return [float(v) if np.isfinite(v) else None for v in values]
+
+
 def widths(home) -> tuple:
     """The linewidth of each spectrum of a project fitted alone, and its standard error."""
     from twinfit import Problem, Record, fit
@@ -252,7 +269,7 @@ def figure():
     import style
 
     fits = (
-        (("collisions",), "collisions", style.BLUE, "-"),
+        (("collisions",), "self-broadening", style.BLUE, "-"),
         (("gas",), "foreign gas", style.ORANGE, (0, (5, 2))),
         (("collisions", "gas"), "both", style.INK, "-"),
     )
@@ -267,7 +284,7 @@ def figure():
                 "chi_square": out.chi2,
                 "degrees_of_freedom": out.dof,
                 "widths": out.shared.tolist(),
-                "uncertainties": out.sd.tolist(),
+                "uncertainties": listed(out.sd),
             }
             if name == "one-density" and words == "both":
                 continue  # any mixture of the two passes through the points
@@ -293,16 +310,16 @@ def figure():
         }
         ax.set(xlim=(0.0, 2.3), ylim=(3.4, 5.6), xticks=[0, 1, 2], yticks=[3.5, 4, 4.5, 5, 5.5])
         ax.set_xlabel("density (arb. units)")
-    left, out = fitted(RUNS / "without-collisions", ("gas",))
-    numbers["without-collisions, foreign gas"] = {
+    left, out = fitted(RUNS / "without-self-broadening", ("gas",))
+    numbers["without-self-broadening, foreign gas"] = {
         "chi_square": out.chi2,
         "degrees_of_freedom": out.dof,
         "widths": out.shared.tolist(),
-        "uncertainties": out.sd.tolist(),
+        "uncertainties": listed(out.sd),
     }
     a.set_ylabel("linewidth (MHz)")
     b.set_yticklabels([])
-    a.text(1.55, 5.33, "collisions", color=style.BLUE, ha="right", va="center")
+    a.text(1.55, 5.33, "self-broadening", color=style.BLUE, ha="right", va="center")
     a.text(2.22, 4.62, "foreign gas", color=style.ORANGE, ha="right", va="bottom")
     b.text(2.02, 4.83, "both", color=style.INK, ha="center", va="center")
     c.set(xlim=(-25, 25), ylim=(-4.3, 4.3), xticks=[-20, 0, 20], yticks=[-4, -2, 0, 2, 4])

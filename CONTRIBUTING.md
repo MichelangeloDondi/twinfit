@@ -23,7 +23,7 @@ python -m pip install -e ".[log]" pytest ruff
 python -m pytest -q tests
 ```
 
-The tests take about three minutes. They also run on GitHub for each pull request, with Python 3.12 to 3.15 on Linux and with Python 3.14 on macOS.
+The tests take about four minutes. They also run on GitHub for each pull request, with Python 3.12 to 3.15 on Linux and with Python 3.14 on macOS.
 
 ## Pull requests
 

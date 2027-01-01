@@ -387,7 +387,7 @@ def test_the_example_of_the_notes_on_which_parameters_the_data_determine():
         pytest.skip("the notes are in the public repository")
     page = path.read_text(encoding="utf-8")
     # the first example after the heading
-    section = page[page.index("## Which parameters the data determine") :]
+    section = page[page.index("## Parameters that the data determine") :]
     code, shown = re.search(
         r"```python\n(.*?)```\n\n```\n(.*?)```", section, flags=re.DOTALL
     ).groups()

@@ -2,11 +2,11 @@
 
 This page gives the reasons for the main choices of the package and the part of the code that contains each of them.
 
-## The report names no physical cause
+## No physical cause in the report
 
 Twinfit is a general tool. Its report states where and how a fit deviates, and the researcher finds the physical cause. A list of generic terms exists and is read only with the option `--dictionary` (`twinfit/loop.py`). Results obtained with this option count for no validation criterion.
 
-## Joint fits only
+## Joint fits
 
 The quantities of interest are the shared parameters, so there is no mode that fits the curves one by one (`twinfit/fit.py`). The researcher writes each new term in a file of its own, with a reason of at least six words.
 
@@ -14,7 +14,7 @@ The quantities of interest are the shared parameters, so there is no mode that f
 
 A value from theory enters with its uncertainty and is fixed in the fit. It can be released as a test. The report gives the effect of its uncertainty on the other parameters (`theory_moves` in `twinfit/best.py`). Fixing the transit width at its theoretical value changed the fitted laser noise of the recorded spectra from 0.455 ± 0.039 to 0.369 ± 0.028 MHz. These spectra are private, so this comparison cannot be repeated from the repository.
 
-## Which uncertainties are reported
+## Reported uncertainties
 
 First-order uncertainties are reported if they agree with a second fit within half a standard error on 95% of the simulated data sets (`twinfit/unsuspected.py`). A parameter that is correlated with another beyond 0.999 gets none (`TOLD_APART` in `twinfit/best.py`). A lower limit would exclude strongly correlated parameters that the data still determine, and a higher one would report uncertainties that the data do not support.
 
@@ -28,7 +28,7 @@ The three conditions are given in the [method](METHOD.md#selection-of-a-term) an
 
 ## Two conditions for a needed cause
 
-The search for the best set of causes charges every cause, so it would prefer one absent cause to several present ones that have the same form together (`twinfit/together.py`). The second condition, a comparison with the fit of the whole list, contains no such charge. Its error rate is known for linear terms and independent normal noise ([tests](CAUSES.md#error-probability-of-the-two-conditions)).
+The search for the best set of causes penalizes every cause, so it would prefer one absent cause to several present ones that have the same form together (`twinfit/together.py`). The second condition, a comparison with the fit of the whole list, contains no such penalty. Its error rate is known for linear terms and independent normal noise ([tests](CAUSES.md#error-probability-of-the-two-conditions)).
 
 ## A digest for every version
 

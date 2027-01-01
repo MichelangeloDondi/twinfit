@@ -52,7 +52,7 @@ for y, (key, _) in enumerate(reversed(ROWS)):
     row = CASES[key]
     for field, color, face, up, words in (
         ("an absent cause named", style.ORANGE, style.ORANGE, 0.12, "limit c"),
-        ("still named at the higher limit", style.BLUE, "white", -0.12, "higher limit"),
+        ("still named at the higher limit", style.BLUE, "white", -0.12, "raised limit"),
     ):
         p, e = share(row[field], row["draws"])
         ax.errorbar(

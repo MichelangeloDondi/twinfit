@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "twinfit"
 dynamic = ["version"]
-description = "Shows where a fitted physical model falls short and at which settings of the experiment, and tests the physical terms proposed to repair it"
+description = "Locates the deviations of a fitted physical model from the data, along the curve and along the settings of the experiment, and tests the physical terms proposed to describe them"
 readme = "twinfit/PAGE.md"
 requires-python = ">=3.12"
 license = "MIT"

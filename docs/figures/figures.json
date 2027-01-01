@@ -43,10 +43,13 @@
   }
  },
  "results": {
-  "located_first_pooled": 0.7985714285714286,
+  "located_pooled": 0.7985714285714286,
+  "located_first_pooled": 0.5792857142857143,
+  "located_at_random": 0.41874285714285714,
   "of": 1400,
   "all_four_kept": 0.9725,
   "selections": 400,
-  "absent_term_refused": 1.0
+  "absent_term_refused": 1.0,
+  "largest_standard_error_in_percent": 2.8851471494663965
  }
 }

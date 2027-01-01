@@ -82,7 +82,7 @@ Each curve is a comma-separated text file whose first line names the columns. Th
 - `residuals` estimates it in the same way from the residuals of the first fit
 - `model` calls a function `variance(mean, record, own)` of `model.py`.
 
-The entry `correlated` describes a noise that neighboring samples share, for example behind a filter. A number from 0 to below 1 states the correlation of two neighboring samples, which falls by the same factor from each sample to the next. With `correlated = true` it is estimated from the residuals, which gives too small a value on average. The simulations and the standard errors contain it. The size of the noise then has to be stated by `value`, `column` or `model`. `[addenda.ansatz.NAME]` gives a constant with its uncertainty, `[addenda.lever.NAME]` a possible change of the experiment, and `[setup.NAME]` a property of the apparatus in words.
+The entry `correlated` describes a noise whose neighboring samples are correlated, for example behind a filter. A number from 0 to below 1 states the correlation of two neighboring samples, which falls by the same factor from each sample to the next. With `correlated = true` it is estimated from the residuals, which gives too small a value on average. The simulations and the standard errors contain it. The size of the noise then has to be stated by `value`, `column` or `model`. `[addenda.ansatz.NAME]` gives a constant with its uncertainty, `[addenda.lever.NAME]` a possible change of the experiment, and `[setup.NAME]` a property of the apparatus in words.
 
 ### `model.py`
 
@@ -156,7 +156,7 @@ print(f"{result.shared[0]:.4f} ± {result.sd[0]:.4f}")
 
 The loop stores intermediate results in the project folder with `pickle`, and it runs the Python files of the project. Run it only on a project from a source that you trust.
 
-## What version 1 keeps
+## Names kept in version 1
 
 The following names and files stay the same in every version 1.x:
 

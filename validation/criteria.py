@@ -76,10 +76,12 @@ def said(name: str, r: dict) -> str:
         "C2": "kind of effect, benchmark",
         "C2b": "kind of effect, held-out set",
         "C11": "other fields, all questions",
-        "C5": "against the simulations of the case",
-        "C5c": "against its own, 30 data sets",
-        "C5b": "any evidence of a missing term",
-    }.get(name) or ("all four terms retained" if "reached" in r["reading"] else "absent term rejected")
+        "C5": "one set of simulations\nfor each case",
+        "C5c": "30 data sets\nfor each fit",
+        "C5b": "any evidence of\na missing term",
+    }.get(name) or (
+        "all four terms retained" if "reached" in r["reading"] else "absent term rejected"
+    )
 
 
 def quoted(root: Path = ROOT) -> dict:
@@ -116,6 +118,19 @@ def quoted(root: Path = ROOT) -> dict:
     }
 
 
+def at_random(root: Path = ROOT) -> dict:
+    """How often as many locations as each report of the first study gives would hold the right one
+    if they were drawn at random from the four, over all terms, at full and at half amplitude."""
+    sizes = {"full": [], "half": []}
+    for held in sorted((root / "runs").glob("pointing_*_hidden_under_*.jsonl")):
+        for row in map(json.loads, held.read_text().splitlines()):
+            if "failed" not in row:
+                tied = (row.get("tied") or {}).get("where") or []
+                given = {row["first"].get("where"), *tied} - {None}
+                sizes["half" if "_at_0.5_" in held.name else "full"].append(len(given))
+    return {k: sum(v) / (4 * len(v)) for k, v in sizes.items()}
+
+
 def figures(root: Path = ROOT) -> None:
     sys.path.insert(0, str(DOCS / "figures"))
     import style
@@ -131,8 +146,8 @@ def figures(root: Path = ROOT) -> None:
             [0.235, 0.56, 0.255, 0.36],
         ),
         ("b", ("C7",), (55, 85), [60, 70, 80], [0.755, 0.56, 0.235, 0.36]),
-        ("c", ("C5", "C5c", "C5b"), (0, 15), [0, 5, 10, 15], [0.235, 0.33, 0.255, 0.12]),
-        ("d", ("C6",), (75, 100), [80, 90, 100], [0.235, 0.12, 0.255, 0.08]),
+        ("c", ("C5", "C5c", "C5b"), (0, 15), [0, 5, 10, 15], [0.235, 0.285, 0.255, 0.18]),
+        ("d", ("C6",), (75, 100), [80, 90, 100], [0.235, 0.11, 0.255, 0.08]),
     )
     fig = plt.figure(figsize=(style.WIDE, 9.2))
     for n, names, span, ticks, box in panels:
@@ -227,8 +242,9 @@ def figures(root: Path = ROOT) -> None:
             ms=7,
         )
         a.text(1.03, ys[1] + lift[k], TERM[k], color=color, va="center")
-    a.axhspan(25, 50, color=style.PALE, lw=0, zorder=0)
-    a.text(0.42, 37.5, "random", color="#555555", fontsize=14.5, va="center")
+    random = [100 * at_random(root)[k] for k in ("half", "full")]
+    a.plot([0.5, 1.0], random, color=style.GRAY, lw=1.6, ls=(0, (5, 3)), zorder=1)
+    a.text(1.03, random[1] - 5, "random choice", color="#555555", va="center")
     a.set(
         xlim=(0.4, 1.46),
         ylim=(0, 112),
@@ -236,7 +252,7 @@ def figures(root: Path = ROOT) -> None:
         xticklabels=["half", "full"],
         yticks=[0, 50, 100],
         xlabel="amplitude of the omitted term",
-        ylabel="right location first (%)",
+        ylabel="right location named (%)",
     )
     style.letter(a, "a")
     tally = q["grouping"]["tally"]
@@ -246,7 +262,17 @@ def figures(root: Path = ROOT) -> None:
             for s, c in ((0.0, "Z"), (1.0, "H1"), (2.0, "H2"), (3.0, "H3"), (6.7, "G"))
         ]
     )
-    b.plot(size, [100 * x for x in share], "o-", color=style.BLUE, lw=2, ms=7, clip_on=False)
+    draws = [tally[c]["draws"] for c in ("Z", "H1", "H2", "H3", "G")]
+    b.errorbar(
+        size,
+        [100 * x for x in share],
+        yerr=[100 * math.sqrt(x * (1 - x) / n) for x, n in zip(share, draws)],
+        fmt="o-",
+        color=style.BLUE,
+        lw=2,
+        ms=7,
+        clip_on=False,
+    )
     b.set(
         xlim=(0, 7),
         ylim=(0, 112),
@@ -287,16 +313,40 @@ def repeated(root: Path = ROOT) -> str:
     setting = [pooled(moving, v, "setting") for v in ("1.0.0", "0.1.3")]
     alarm = [pooled(right, v, "something_beyond_the_twin") for v in ("1.0.0", "0.1.3")]
     now, was, late, before = wide["1.0.0"], wide["0.1.3"], slow["1.0.0"], slow["0.1.3"]
+    first_study = pooled(whole, "1.0.0", "the place of the first study")
+    given = [(r["realizations"], r["1.0.0"]["the places given"]) for r in whole]
+    total = sum(n for n, _ in given)
+
+    def of_all(question: str) -> tuple:
+        s = sum(n * g[question][0] for n, g in given) / total
+        return s, math.sqrt(s * (1 - s) / total)
+
+    drawn = sum(n * g["at random"] for n, g in given) / total
+    none, one, two, three, four = (
+        sum(g["reports with 0, 1, 2, 3 and 4 places"][k] for _, g in given) for k in range(5)
+    )
+    assert not four, "a report gives all four locations"
+    core = sum(r["realizations"] for r in whole if r["right place"]["1.0.0"] == "the core")
+    first = {
+        v["term"]: v["place"]["of"]
+        for k, v in json.loads((root / "toy" / "pointing.json").read_text())["cases"].items()
+        if " hidden under " in k and " at 0.5 " not in k
+    }
+    first_draws, slow_draws = sum(first.values()), first["transit"]
     a, b = (k.removesuffix(" along T") for k, _ in near)
     return f"""## The location study on version 1.0.0
 
-The study of the location was repeated with version 1.0.0 on the same simulated realizations (Fig. 3). The right location is the one that the same version finds in the spectra without noise. A missing self-broadening deviates in {a} with an excess of {near[0][1]:.1f} and in {b} with {near[1][1]:.1f}. Its location is therefore {clean["first"]["where"]} for version 1.0.0, while version 0.1.3 found {wide["right place"]["0.1.3"]}.
-
 ![The rates of the right location, of the right setting and of false positives with versions 0.1.3 and 1.0.0](figures/version_1.png)
 
-**Figure 3.** *The same realizations evaluated with two versions, with 95% confidence intervals. (a) Frequency at which the right location is ranked first. The gray band is the rate of a random choice. (b) Frequency at which the setting is right. The foreign gas and the laser noise change with no setting. (c) Frequency at which the report finds a deviation in a correct model. The dashed line marks the nominal 5%.*
+**Figure 3.** *The same realizations evaluated with two versions, with 95% confidence intervals. (a) Share of the realizations in which the report names the right location. The gray marks are the rate of a random choice of as many locations as the reports name. (b) Share in which the right setting is ranked first. The foreign gas and the laser noise change with no setting. (c) Share in which the report finds a deviation in a correct model. The dashed line marks the nominal 5%.*
 
-The right location is ranked first in {pm(*place[0])} of {place[0][2]:,} realizations (version 0.1.3: {pm(*place[1])}). The self-broadening is the most difficult case. Its right location is ranked first in {pm(*now["place"])} of {wide["realizations"]} realizations, and one of the two nearly equal locations in {pm(*now["one of the two first places"])} (version 0.1.3: {pm(*was["place"])} and {pm(*was["one of the two first places"])}). Counted against {wide["right place"]["0.1.3"]}, the location of the first study, the rate of version 1.0.0 is {pm(*now["the place of the first study"])}.
+The study of the location was repeated with version 1.0.0 on {place[0][2]:,} of the {first_draws:,} simulated realizations, with {slow["realizations"]} of the {slow_draws} for the transit time (Fig. 3). The rates of version 0.1.3 below are those of the repeated realizations and therefore differ slightly from the rates of Fig. 1. The right location is the one that the same version finds in the spectra without noise. A missing self-broadening deviates in {a} with an excess of {near[0][1]:.1f} and in {b} with {near[1][1]:.1f}. Its location is therefore {clean["first"]["where"]} for version 1.0.0, while version 0.1.3 found {wide["right place"]["0.1.3"]}.
+
+The report names the right location in {pm(*place[0])} of {place[0][2]:,} realizations (version 0.1.3: {pm(*place[1])}). It names one location in {one} of them, two in {two} and three in {three}, because locations that it cannot distinguish share the first rank. In the other {none} no location exceeds the critical value. As many locations drawn at random contain the right one in {100 * drawn:.1f}%. The right location is listed first in {pm(*of_all("the first of the report"))}, and it is the only one in {pm(*of_all("the only one"))}.
+
+The core is the right location for three of the four terms. The constant answer *core* would therefore be right in {core:,} of the {total:,} realizations, and the study does not show how well the report distinguishes the four locations. Counted against the locations of the first study, the rate of version 1.0.0 is {pm(*first_study[:2])}, so an improvement over version 0.1.3 is not established.
+
+The self-broadening is the most difficult case. Its right location is named in {pm(*now["place"])} of {wide["realizations"]} realizations, and one of the two nearly equal locations in {pm(*now["one of the two first places"])} (version 0.1.3: {pm(*was["place"])} and {pm(*was["one of the two first places"])}). Counted against {wide["right place"]["0.1.3"]}, the location of the first study, the rate of version 1.0.0 is {pm(*now["the place of the first study"])}.
 
 The right setting is ranked first in {pm(*setting[0])} of {setting[0][2]} realizations of the two terms that change with the temperature (version 0.1.3: {pm(*setting[1])}). The rate is {pm(*now["setting"])} for the self-broadening and {pm(*late["setting"])} for the transit time (version 0.1.3: {pm(*was["setting"])} and {pm(*before["setting"])}). The transit width changes by only 8% between the coldest and the hottest spectrum, so its deviation is nearly the same in all spectra.
 
@@ -346,39 +396,41 @@ def page(root: Path = ROOT) -> str:
     where = q["where"]
     return f"""# Validation on simulated data
 
-In simulated data the missing term is known, so the answers of the report can be compared with the truth. The spectra were simulated from a model of the rubidium line with five terms. One term or none was omitted from the model that was fitted to them.
+In simulated data the missing term is known, so the answers of the report can be compared with the truth. The spectra were simulated from a model of the rubidium line with five terms. One term or none was omitted from the model that was fitted to them. Every rate is a share of the simulated realizations.
 
 ![The rates on simulated data, each with the range that its criterion requires](figures/validation.png)
 
-**Figure 1.** *Rates on simulated data with their standard errors. The blue bands are the ranges that the criteria require. (a) Frequency at which the report ranks the right answer first. (b) Coverage of one standard error. (c) Frequency at which the report finds a deviation in a correct model. (d) Frequency at which the refinement retains the four true terms, offered one after the other, and rejects an absent fifth.*
+**Figure 1.** *Rates on simulated data with their standard errors. The blue bands are the ranges that the criteria require. (a) Share of the realizations in which the report ranks the right answer first, alone or with other locations that it cannot distinguish. (b) Coverage of the interval of one standard error. (c) Share in which the report finds a deviation in a correct model. (d) Share in which the selection retains the four true terms, offered one after the other, and rejects an absent fifth.*
 
 Of the {len(every)} rates, which were measured with version 0.1.3, {word(good)} lie in the required range (Fig. 1). {missed} The first of these is an [open question](DECISIONS.md#open-question).
 
-The effects in Fig. 1 have the size that they have in the experiment. At half of this size a deviation is detected in only {100 * seen:.0f}% of the realizations. The right location is then ranked first in {pm(half, math.sqrt(half * (1 - half) / n_half))} of all realizations (Fig. 2a).
+## Dependence on the size of the effect
 
 ![The rate of the right location at full and at half amplitude, and the rate at which a difference between two series is found](figures/sensitivity.png)
 
-**Figure 2.** *Dependence of the rates on the size of the effect. (a) Frequency at which the right location is ranked first, with each omitted term at full and at half amplitude, in 400 realizations each. The gray band is the rate of a random choice after a detection. (b) Frequency at which the difference between two series of curves is found, a bump at the line center, in 30 realizations each.*
+**Figure 2.** *Dependence of the rates on the size of the effect. (a) Share of 400 realizations in which the report names the right location, with each omitted term at full and at half amplitude (version 0.1.3). The dashed line is the mean rate of a random choice of as many locations. (b) Share of 30 realizations in which the difference between two series of curves is found, for a bump of increasing height at the line center (version 1.0.0). The bars are standard errors, and a rate of 0 or 100% has none.*
+
+The effects in Fig. 1 have the size that they have in the experiment. At half of this size a deviation is detected in only {100 * seen:.0f}% of the realizations. The right location is then named in {pm(half, math.sqrt(half * (1 - half) / n_half))} of all realizations, where a random choice of as many locations gives {100 * at_random(root)["half"]:.1f}% (Fig. 2a).
 
 {repeated(root)}## Definition of the rates
 
-### Location (C1) and setting (C4)
+### Location and setting
 
-One of the four terms beyond the natural width is omitted. The report has to name the part of the line on which it acts (core, flanks, wings or asymmetry) and the setting with which it changes. The reference is the location that the package finds in noiseless curves, which is not an independent truth. A tie of two locations counts as right, so a random choice is right in 25% of the cases with one location and in 50% of those with two. The program is `toy/pointing.py`.
+One of the four terms beyond the natural width is omitted. The report has to name the part of the line on which it acts (core, flanks, wings or asymmetry, criterion C1) and the setting with which it changes (C4). The reference is the location that the package itself finds in noiseless curves. Locations that the report cannot distinguish share the first rank, and the answer counts as right if the reference is one of them. A random choice of k of the four locations is right with a probability of k/4. The program is `toy/pointing.py`.
 
-### Kind of effect (C2, C2b) and other fields (C11)
+### Kind of effect and other fields
 
-For C2 and C2b known shapes are added to curves with the noise of the rubidium spectra. Each rate is the mean over the questions of its group, so it need not correspond to a whole number of realizations. C11 pools the questions on eleven worked examples from other fields. One of these is the location, which is right in {pm(where["share"], where["standard_error"])} of {where["of"]} cases. The right answers were fixed before the counts. The programs are `toy/scoreboard.py` and `toy/gallery_count.py`.
+For the kind of effect, known shapes are added to curves with the noise of the rubidium spectra, in a benchmark (C2) and in a set held out during the development (C2b). Each rate is the mean over the questions of its group, so it need not correspond to a whole number of realizations. The rate for other fields (C11) pools the questions on eleven worked examples. For the question of the location, the first answer of the report is right in {pm(where["share"], where["standard_error"])} of {where["of"]} cases, where a random choice gives 25%. The right answers were fixed before the counts. The programs are `toy/scoreboard.py` and `toy/gallery_count.py`.
 
-### False positives (C5, C5c, C5b)
+### False positives
 
-The fitted model is correct, and the report should find no deviation. C5 uses one set of simulations for each case. C5c uses simulations of each fit with the default of 30 data sets, as in normal use. C5b counts any evidence of a missing term. The programs are `toy/pointing.py` and `toy/power.py`.
+The fitted model is correct, and the report should find no deviation. The first rate of Fig. 1c uses one set of simulations for each case (C5). The second uses simulations of each fit with the default of 30 data sets, as in normal use (C5c). The third counts any evidence of a missing term (C5b). The programs are `toy/pointing.py` and `toy/power.py`.
 
-### Retained terms (C6) and coverage (C7)
+### Retained terms and coverage
 
-The refinement is offered the four terms one after the other and then an absent pedestal. C7 is the frequency at which a parameter of the final model lies within one standard error of its true value, with the noise estimated from neighboring samples or given. The {len(cover)} rates lie between {100 * min(cover):.1f}% and {100 * max(cover):.1f}%. The program is `toy/chosen.py`.
+The selection receives the four terms one after the other and then an absent one, a broad pedestal under the line (C6). The coverage (C7) is the share of the realizations in which a parameter of the final model lies within one standard error of its true value, with the noise estimated from neighboring samples or given. The {word(len(cover))} rates lie between {100 * min(cover):.1f}% and {100 * max(cover):.1f}%. The program is `toy/chosen.py`.
 
-The comparison with seven standard residual tests at equal false-positive rates has [its own page](../validation/standard-tests/README.md). Criterion C10, an earlier comparison made with version 0.1.1, is not evaluated.
+The comparison with seven standard residual tests at equal false-positive rates has [its own page](../validation/standard-tests/README.md). An earlier comparison made with version 0.1.1 (C10) is not evaluated.
 
 ## Conditions and versions
 

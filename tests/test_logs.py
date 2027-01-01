@@ -163,8 +163,14 @@ def test_a_set_with_a_lower_criterion_that_changes_the_model_is_named_with_the_r
     better["criterion"] = 3.3
     said = " ".join(compare._together_said(table | {"as_good": [better]}, []))
     assert "leaves out" not in said
-    page = (Path(__file__).parents[1] / "docs/METHOD.md").read_text(encoding="utf-8")
-    assert f"is taken only if its $B$ is lower by more than {compare.CLOSE:g}" in page
+
+
+def test_the_method_page_has_the_rule_for_a_set_that_changes_the_model():
+    page = Path(__file__).parents[1] / "docs/METHOD.md"
+    if not page.is_file():
+        pytest.skip("the page is in the public repository")
+    rule = f"is taken only if its $B$ is lower by more than {compare.CLOSE:g}"
+    assert rule in page.read_text(encoding="utf-8")
 
 
 def test_causes_beside_a_missing_effect_are_not_said_to_act_together():

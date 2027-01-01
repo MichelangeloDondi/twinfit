@@ -2,6 +2,29 @@
 
 The rates of the [validation](docs/VALIDATION.md) name the version on which they were measured. The full notes of the earlier versions are in the [releases](https://github.com/MichelangeloDondi/twinfit/releases).
 
+## 1.0.1
+
+Corrections of the pages and of the search for causes. The interface is that of 1.0.0.
+
+**Fixed**
+
+- The first page named the light shift and the saturation as possible causes of the change of the recorded spectra with the power. The recorded line becomes narrower by 0.14 MHz between 75 and 225 mW. Calculated for this experiment, the two effects together broaden it by 0.14 MHz. The repeated recordings show the narrowing too and exclude a random drift of the laser as the cause ([recorded spectra](docs/LIMITS.md#recorded-spectra)).
+- With a declared correlation of the noise and seven to twelve causes, `turn` could call a cause needed although another set can replace it. This happened for 2 of 1,426 needed causes in 1,000 random problems, and for none with the repair ([comparison with the exact answer](docs/CAUSES.md#search-against-the-exact-answer)).
+- With more than twelve causes, the search of `turn` read a size at its bound as if it could still change. It could then miss a set that describes the curves equally well, and the cause that can replace another one was not named. No absent cause was called needed because of this. Of the 600 stored answers 30 change, and of the 965 visible effects 774 are identified uniquely and 148 as members of a group, where 1.0.0 had 775 and 144 ([tests](docs/CAUSES.md#every-cause-on-the-list)).
+- The rate of a random choice in the study of the location was given as 25 to 50%. It is 42%, since a report names up to three of the four locations if it cannot distinguish them ([validation](docs/VALIDATION.md#the-location-study-on-version-100)).
+- The first page stated that no absent effect is named. An absent effect can stand in a group beside a present one.
+- The report on the recorded spectra is made with 100 simulated data sets, and so is its check with a drift of the laser. Version 1.0.0 compared 30 with 100. Its drift was also too small. The asymmetries of the recordings suggest a random walk of the laser frequency. With this walk the eight spectra alone do not establish the change, where 1.0.0 stated that a change of the core remains. With 100 the change with the power is larger in the core of the line than in its flanks, where 30 gave the opposite order ([rubidium](twinfit/RUBIDIUM.md)).
+- Five of the 600 stored answers of the comparison of causes in 1.0.0 were those of an earlier version. All answers are now calculated with 1.0.1.
+- All tests pass in the source distribution on PyPI.
+
+**Added**
+
+- An [example](examples/two-causes/README.md#a-drift-of-the-frequency-axis) in which a drift of the frequency axis takes the place of self-broadening, with the order of the scans that reveals it.
+- Two controls in the [design study of a probe line](examples/probe-line/README.md): a second cloud in the place of the single atom, and a jitter of its own for the cloud.
+- Eight figures: the definition of the [excess and the critical value](docs/METHOD.md#statistics-of-the-residuals), the effect of a [drift of the laser](docs/LIMITS.md#recorded-spectra), a [parameter that the data do not determine](docs/NUMERICS.md#dependence-through-the-curvature), the effect of [each term](docs/INTERFACE.md#terms) on a line, the [rubidium experiment](twinfit/RUBIDIUM.md#experiment), the [contributions](validation/toy/README.md#the-model-of-the-line) to its line with their [derivation](validation/toy/DERIVATION.md), and the spectra of the [tutorial](twinfit/TUTORIAL.md#1-terms-used).
+- The page on PyPI links to the files of its own version.
+- The first page compares the rate of the right location also with a constant answer, and gives the rate of the location listed first and that of the right setting.
+
 ## 1.0.0
 
 The interface is fixed, and several causes of a deviation can be compared at once.
@@ -33,7 +56,7 @@ The interface is fixed, and several causes of a deviation can be compared at onc
 - The noise of a curve of 7 to 54 samples was read from the longer curves beside it.
 - A file with a byte order mark, as spreadsheets write it, was refused. A refusal of a file now names its line.
 
-The names, commands and files that [every version 1.x keeps](twinfit/README.md#what-version-1-keeps) are listed in `tests/interface.json`. The study of the location was repeated on this version ([results](docs/VALIDATION.md#the-location-study-on-version-100)).
+The names, commands and files that [every version 1.x keeps](twinfit/README.md#names-kept-in-version-1) are listed in `tests/interface.json`. The study of the location was repeated on this version ([results](docs/VALIDATION.md#the-location-study-on-version-100)).
 
 ## 0.2.12
 

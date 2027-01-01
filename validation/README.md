@@ -8,7 +8,7 @@ This folder contains the programs and the stored results of the [validation](../
 
 [`standard-tests/`](standard-tests/README.md) compares Twinfit with seven standard tests of the residuals on simulated data of seven experiments.
 
-[`causes/`](causes) contains the answer of Twinfit for each simulated spectrum of the [comparison of causes](../docs/CAUSES.md), and `count.py` counts them. `search.py` compares the search with a fit of every possible set in 4000 random problems, `limit.py` calculates the error probability of the two conditions, and `correlated.py` the effect of a noise that neighboring samples share.
+[`causes/`](causes) contains the answer of Twinfit for each simulated spectrum of the [comparison of causes](../docs/CAUSES.md), and `count.py` counts them. `search.py` compares the search with a fit of every possible set in 5,000 random problems and in 1,000 with a longer list, `limit.py` calculates the error probability of the two conditions, and `correlated.py` the effect of a correlated noise.
 
 [`version-1.0/`](version-1.0) contains the study of the location with version 1.0.0 on the same simulated realizations. `count.py` sums its rows, repeats a realization from its seed and repeats the whole study with another version.
 

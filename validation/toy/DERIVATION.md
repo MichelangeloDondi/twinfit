@@ -1,79 +1,83 @@
-# Details 1 to 3 from the physics alone
-An independent derivation, made to check the code of the model: an AI agent was given the experiment and the three details, did not read the code of the model, and derived the numbers below from the physics alone.
+# Lorentzian width of the two-photon line
 
-## 1. The natural width
+This page derives the first three terms of the [model of the line](README.md#the-model-of-the-line): the natural linewidth, the self-broadening and the broadening by a foreign gas that permeated the cell. An AI agent first made the derivation from a description of the experiment, without the code of the model, and its numbers were then compared with those of the code.
 
-Let Gamma = 1/tau = 2.1944e7 per s be the decay rate of the 6S population, with tau = 45.57 ns. In a weak field the 5P states are far off resonance and drop out, leaving one coupling of Rabi frequency Omega2 between 5S and 6S. The coherence obeys d(rho_eg)/dt = -(gamma_c + i Delta) rho_eg - i Omega2/2, with Delta = 2 pi (nu_0 - 2 nu_L). Its steady state gives the 6S population
+![Density of the rubidium vapor and Lorentzian width of the line against the temperature](../../docs/figures/density.png)
 
-`rho_ee = (Omega2^2 / (2 Gamma)) gamma_c / (gamma_c^2 + Delta^2)`.
+**Figure 1.** *Calculated density and width. (a) Density of saturated rubidium vapor, with the four temperatures of the spectra. (b) Lorentzian width of the line with the three contributions added one after the other. The bands are the uncertainties of the values in the [guide](README.md#the-model-of-the-line).*
 
-The ground state is stable, so the coherence decays at half the population rate, gamma_c = Gamma/2, and the line is a Lorentzian of FWHM Gamma in angular frequency:
+## Natural linewidth
 
-- On the axis of the atomic transition frequency (2 nu_L): w_N = 1/(2 pi tau) = 3.4925 MHz. The uncertainty is 3.4925 x 0.17/45.57 = 0.013 MHz, so w_N = 3.493 ± 0.013 MHz.
-- On the axis of the laser frequency: nu_atom = 2 nu_L halves every width, giving 1.7463 ± 0.0065 MHz.
+The population of the 6S state decays at the rate $\gamma_2 = 1/\tau$, with the lifetime $\tau$ = 45.57 ± 0.17 ns. The 5P states are far from resonance, so one Rabi frequency $\Omega$ of the two photons couples 5S and 6S. The coherence $\rho_{eg}$ of the two states obeys
 
-Time domain: the line is the Fourier transform of the coherence, L(nu) = integral of C(t) exp(2 pi i (nu - nu_0) t) dt, with
+```math
+\frac{d\rho_{eg}}{dt} = -(\gamma + i\Delta)\,\rho_{eg} - \frac{i\Omega}{2}, \qquad \Delta = 2\pi(\nu_0 - \nu),
+```
 
-`C(t) = exp(-|t| / (2 tau)) = exp(-pi w_N |t|)`,
+where $\nu$ is twice the frequency of the laser and $\nu_0$ that of the transition. In a weak field the steady state gives the population of 6S,
 
-a decay rate of 10.972 per microsecond.
+```math
+\rho_{ee} = \frac{\Omega^2}{2\gamma_2}\,\frac{\gamma}{\gamma^2 + \Delta^2}.
+```
 
-## 2. Collisions between Rb atoms
+The ground state does not decay, so the coherence decays at half the rate of the population, $\gamma = \gamma_2/2$. The line is a Lorentzian with the full width at half maximum
 
-A (6S, 5S) pair has no resonant 1/R^3 coupling, because the 5S-6S dipole matrix element vanishes by parity. It feels the van der Waals potential -C6/R^6, and C6 is far larger than for (5S, 5S) because 6S is much more polarizable. During an encounter the transition energy shifts by Delta V(R(t)) and the coherence gains a random phase phi = (1/hbar) integral of Delta V dt. Encounters last about 1e-11 s, far less than the microseconds between them, so they are independent and Poisson distributed (impact limit). Averaging exp(-i sum of phi) over encounters at the rate nu_c = n sigma vbar (density times cross section times mean relative speed) gives exp(-nu_c (1 - <exp(-i phi)>) t). The real part is an extra coherence decay rate gamma_col = n sigma_eff vbar and the imaginary part a small pressure shift. The rate is linear in n because each atom meets perturbers independently and only binary encounters matter.
+```math
+\Gamma_\mathrm{nat} = \frac{1}{2\pi\tau} = 3.493 \pm 0.013\ \mathrm{MHz}.
+```
 
-Density: n = p / (kB T), with p = 101325 Pa x 10^(4.312 - 4040/T).
+It is the Fourier transform of the correlation function $C(t) = e^{-\pi\Gamma_\mathrm{nat}\lvert t\rvert}$.
 
-| T (C) | p (atm) | n (cm^-3) |
-|---|---|---|
-| 70 | 3.457e-8 | 7.39e11 |
-| 90 | 1.539e-7 | 3.11e12 |
-| 110 | 5.859e-7 | 1.12e13 |
-| 130 | 1.954e-6 | 3.56e13 |
+## Self-broadening
 
-So n rises 48.1-fold from 70 to 130 C. The extra decay multiplies C(t):
+The electric dipole matrix element between 5S and 6S vanishes by parity. The interaction of an excited atom with an atom in the ground state is therefore of the van der Waals type, $-C_6/R^6$. In a collision it shifts the frequency of the transition, and the coherence acquires a random phase $\varphi$. A collision lasts about 10 ps. For the cross sections below, the mean time between two collisions of an atom is at least 0.6 µs, so the collisions are independent (impact approximation). At the density $n$, with a cross section $\sigma$ and a mean relative speed $\bar v$, their average multiplies the coherence by
 
-`C(t) = exp(-pi (w_N + k n) |t|)`, with k n = gamma_col / pi, so k = sigma_eff vbar / pi.
+```math
+\exp\left[-n\sigma\bar v\left(1 - \langle e^{-i\varphi}\rangle\right)t\right].
+```
 
-The line stays one Lorentzian and the widths add. The unit of k is MHz cm^3 (MHz per atom per cm^3). The total width w_N + k n(T) rises with T through n(T) alone and does not depend on power. Order of magnitude: with vbar near 450 m/s and a cross section sigma_eff of 1e-13 to 1e-12 cm^2 (the van der Waals phase reaches one radian at a few nm), k is near 1e-14 MHz cm^3, uncertain by a factor of ten either way, so k n(130 C) lies between 0.04 and 4 MHz.
+The real part of the exponent broadens the line in proportion to the density, by $\beta_\mathrm{self} n/n_0$ with
 
-## 3. Gas that permeated into the cell
+```math
+\beta_\mathrm{self} = \frac{n_0}{\pi}\,\sigma\bar v\,\langle 1 - \cos\varphi\rangle, \qquad n_0 = 10^{15}\ \mathrm{cm}^{-3}.
+```
 
-Helium broadens the line by the same impact mechanism, with the helium density n_g as perturber density: w_g = n_g sigma_g vbar_g / pi. A closed cell keeps a fixed number of helium atoms over the days of a measurement, because permeation takes years, so n_g is constant: it does not follow the Rb vapor pressure and does not change with T. Only the collision speed and cross section vary: for a van der Waals potential sigma is proportional to v^(-2/5), so sigma v is proportional to T^(3/10), a rise of 5 % from 70 to 130 C. At fixed gas content w_g is a constant of the cell, independent of power and, to about 5 %, of T. It adds a factor exp(-pi w_g |t|) to C(t), so the line stays a Lorentzian and the widths add.
+The imaginary part shifts its center, which is free in each fit. The density follows from the vapor pressure,
 
-## 4. The line shape and its width
+```math
+n(T) = \frac{p(T)}{k_B T}, \qquad p(T) = 101325\ \mathrm{Pa} \times 10^{\,4.312 - 4040\,\mathrm{K}/T},
+```
 
-The three decays are independent, so their factors multiply and C(t) = exp(-pi w |t|). The line is one Lorentzian, `L(nu) = (w / (2 pi)) / ((nu - nu_c)^2 + w^2 / 4)`, centered at nu_c, which carries the pressure shifts. Its width is
+and it increases by a factor of 48 from 70 to 130 °C (Fig. 1a). At 130 °C the mean relative speed is 450 m/s. For an effective cross section $\sigma\langle 1 - \cos\varphi\rangle$ between $10^{-13}$ and $10^{-12}$ cm² the coefficient $\beta_\mathrm{self}$ then lies between 1.4 and 14 MHz. The guide takes 3.50 ± 0.75 MHz, from a measurement on the 7S state that theory transfers to 6S. At 130 °C the self-broadening is then 0.12 MHz.
 
-`w(T) = 1/(2 pi tau) + k n(T) + w_g = 3.4925 MHz + k n(T) + w_g`,
+## Broadening by a foreign gas
 
-with n(T) from section 2.
+Helium that permeated the glass broadens the line by the same mechanism. Permeation takes years, so the number of helium atoms in the closed cell is constant during a measurement and does not follow the vapor pressure of rubidium. For a van der Waals interaction the product of cross section and speed increases as $T^{3/10}$, by 5% from 70 to 130 °C. The model neglects this increase and takes a constant width $\beta$.
 
-## 5. Area and height
+## Line shape
 
-Take a signal proportional to the 6S population. The two-photon Rabi frequency Omega2 = Omega_a Omega_b / (2 Delta_int), summed over the 5P intermediate states, is a product of two fields, so it is proportional to the intensity and hence to P. Integrating the weak-field population of section 1 over Delta gives pi Omega2^2 / (2 Gamma) per atom, which does not contain gamma_c: collisions move area from the peak to the shoulders and leave it unchanged. The number of atoms in the beam is proportional to n(T). So
+The three processes are independent, so their factors of $C(t)$ multiply. The line remains a Lorentzian, with the width
 
-`area ∝ P^2 n(T)`, `height ∝ P^2 n(T) / (w_N + k n(T) + w_g)`.
+```math
+W(T) = \Gamma_\mathrm{nat} + \beta_\mathrm{self}\,\frac{n(T)}{n_0} + \beta,
+```
 
-From 25 to 225 mW the area grows by 9^2 = 81. From 70 to 130 C it grows by 48.1 and the height by slightly less.
+which is 3.65 MHz at 130 °C (Fig. 1b).
 
-## 6. Identifiability
+## Area and height
 
-Trace i has width w_i = w_N + k n(T_i) + w_g, with its own height, center and baseline.
+The Rabi frequency of the two photons is proportional to the intensity of the beam. The integral of $\rho_{ee}$ over the detuning is $\pi\Omega^2/2\gamma_2$ and does not contain $\gamma$. Collisions therefore move a part of the signal from the center of the line to its wings and leave its area unchanged. With the power $P$ of the beam
 
-(a) The power sweep alone cannot separate w_N and k: its five traces share one density, so only w_N + k n(130 C) is determined and the two estimates are perfectly anticorrelated. The temperature sweep can, if k n(130 C) exceeds the width error, because four densities spanning a factor 48.1 make the columns 1 and n(T_i) independent: the 70 C trace has 2 % of the 130 C collisional width and fixes w_N, then the 130 C trace fixes k. All eight traces can and do best, since the power traces repeat the top density and cut the variance of k by about 2.4 for equal weights.
+```math
+\mathrm{area} \propto P^2\,n(T), \qquad \mathrm{height} \propto \frac{P^2\,n(T)}{W(T)}.
+```
 
-(b) With w_N, k and w_g free, w_N and w_g multiply the same column of ones, up to the 5 % factor T^(3/10), so the fit is degenerate: the likelihood is flat along w_N + s, w_g - s, and even keeping the T^(3/10) factor the variance inflation is near 3e3. The sum w_0 = w_N + w_g is determined, and k from the temperature sweep. The lifetime breaks the tie: w_N = 3.493 ± 0.013 MHz gives w_g = w_0 - w_N. Without a model of transit and laser noise, w_g absorbs every constant excess width and only bounds the gas width from above.
+The area increases by a factor of 81 from 25 to 225 mW and by a factor of 48 from 70 to 130 °C.
 
-(c) With one constant width w_1 and no collisions, w_1 averages the true widths with weights equal to the squared peak height, proportional to (P^2 n)^2 for equal noise. The 130 C traces at 225, 175 and 125 mW carry 92 % of the weight, so w_1 = w_N + w_g + 0.95 k n(130 C): about 3.5 MHz plus a few tenths of MHz for k near 1e-14 MHz cm^3, above the natural width by far more than its 0.4 % uncertainty. For a relative width error eps the misfit is an even residual of eps/2 of the peak height at the line center, with opposite sign on the shoulders. It is negligible at 130 C and about 5 % of the peak on the 70 and 90 C traces, where the model is too wide, but visible only where the peak signal to noise exceeds a few tens.
+## Parameters that the spectra determine
 
-## 7. What the model leaves out
+The five spectra at different powers have one density and determine only the sum $W$ at 130 °C. The four temperatures change the density by a factor of 48 and separate the self-broadening from the constant width. The natural linewidth and the broadening by the gas are both constant, so the spectra determine only their sum. The natural linewidth is therefore taken from the lifetime.
 
-In order of expected importance for these traces:
+## Effects outside this derivation
 
-1. Transit-time broadening: atoms cross a beam focused to tens of micrometers in about 0.2 microsecond, comparable to the 6S lifetime, giving a non-Lorentzian width of 1 to 4 MHz that scales as sqrt(T) / waist.
-2. The AC Stark shift follows the local intensity, so over the beam profile it gives a shift, skew and broadening that grow linearly with power.
-3. Saturation and depletion at the highest powers: when Omega2 nears Gamma the area grows slower than P^2 and the line broadens.
-4. Laser frequency noise and scan imperfections (nonlinearity, hysteresis, drift): laser jitter counts twice on the atomic axis.
-5. The Doppler pedestal of same-direction photon pairs (about 0.9 GHz wide at 130 C) and neighboring hyperfine and isotope lines: a slope under the line that a straight baseline only partly absorbs.
-6. The detection chain: filter bandwidth and the noise law.
+The guide adds the noise of the laser frequency and the transit time of the atoms, which are not Lorentzian. The model does not contain the light shift, which follows the intensity over the profile of the beam and makes the line asymmetric in proportion to the power. It also leaves out the saturation at the highest powers, the Doppler background of photon pairs from one direction, 0.9 GHz wide at 130 °C, and the bandwidth of the detector.

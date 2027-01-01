@@ -2,9 +2,13 @@
 
 This page gives the numerical checks of the fit. [Scope and limits](LIMITS.md#fit) summarizes them.
 
-## Which parameters the data determine
+## Parameters that the data determine
 
-Fig. 5 of the [first page](https://github.com/MichelangeloDondi/twinfit#parameters-that-the-data-determine) shows a width that is the sum of a constant part and a part proportional to the density. This program fits the curves of the figure:
+![The region of the two widths allowed by the data, for one density and for three](figures/determined.png)
+
+**Figure 1.** *Two contributions to the width of a simulated line, from curves (a) at one density and (b) at three densities. The colors give the regions allowed at one, two and three standard deviations, and the cross marks the true values.*
+
+The width of the line in Fig. 1 is the sum of a constant part and a part proportional to the density. This program fits such curves:
 
 ```python
 import numpy as np
@@ -69,9 +73,19 @@ On 200 noise seeds of this example the fit converges each time and reports each 
 
 ## Dependence through the curvature
 
-A direction that the data leave free can move another parameter. In y = (a + b) x + c + 0.01 b the curve is unchanged by (a + t, b − t, c + 0.01 t), so the data determine a + b and c + 0.01 b, and c itself is not determined. In y = (a + b) x + c + k b² at b = 0 the same direction moves c only at second order.
+![Regions allowed for two parameters, straight for k = 0 and curved for k = 0.1](figures/valley.png)
 
-The fit therefore moves the parameters along each free direction, by up to 4096 times their size or to a bound, and fits the others again. A parameter that moves farther than half of its standard error while χ² increases by at most 1/4 gets no standard error. In both examples c has none for k = 0.01 and 0.1, and for k = 0 it has σ/√65 for 65 samples with noise σ. `tests/test_fit.py` checks this on four noise seeds. The moves are finite in number, so a dependence that appears only beyond them is not found.
+**Figure 2.** *Regions allowed at one, two and three standard deviations for b and c in the model y = (a + b) x + c + k b², with a fitted, (a) for k = 0 and (b) for k = 0.1. The regions are calculated for 65 samples with a noise of 0.01. The cross marks the minimum.*
+
+A direction that the data leave free can move another parameter. The model
+
+```math
+y = (a + b)\,x + c + k\,b^2
+```
+
+gives the same curve for all values of $b$ if $a$ and $c$ follow. For $k = 0$ the parameter $c$ stays where it is and is determined. For $k \neq 0$ it moves by $-k b^2$. This is of second order at the minimum, $b = 0$, so the derivatives there give $c$ a finite standard error although the data do not determine it (Fig. 2b). In the model $y = (a + b) x + c + k b$ the parameter $c$ moves by $-k b$, at first order.
+
+The fit therefore moves the parameters along each free direction, by up to 4,096 times their size or to a bound, and fits the others again. A parameter that moves farther than half of its standard error while χ² increases by at most 1/4 gets no standard error. In both examples $c$ has none for $k = 0.01$ and $0.1$, and for $k = 0$ it has $\sigma/\sqrt{65}$ for 65 samples with the noise $\sigma$. `tests/test_fit.py` checks this on four noise seeds. The moves are finite in number, so a dependence that appears only beyond them is not found.
 
 ## Convergence
 
@@ -89,10 +103,10 @@ A strong correlation also lowers the mean of χ², since the fit follows a large
 
 If a parameter is at a bound, the standard errors of the others are conditional on it. `Fit.sd_released` gives them with the bound released, and is infinite for a parameter that is then not determined.
 
-Each combination of parameters is compared with the rounding error of its derivatives, so that an imprecise derivative does not remove a combination that the data determine weakly. For two Lorentzian heights whose widths differ by 1e-6 to 3e-5, 148 of the 151 fits that converge give the standard error of the linear problem to 1%, and three give none.
+Each combination of parameters is compared with the rounding error of its derivatives, so that an imprecise derivative does not remove a combination that the data determine weakly. For two Lorentzian heights whose widths differ by 10⁻⁶ to 3 × 10⁻⁵, 148 of the 151 fits that converge give the standard error of the linear problem to 1%, and three give none.
 
 The coverage of the standard errors on simulated data sets, which every report contains, tests these assumptions.
 
 ## Versions of the fit
 
-Version 0.2.8 introduced these checks, and 0.2.12 made the check along free directions independent of the origin of the parameter values. The studies of the [validation](VALIDATION.md) were made with version 0.1.3 and the comparison with standard tests with 0.2.0. A sample of 33 realizations and 800 fits was calculated again with the code of 0.2.8. All realizations and 701 fits were identical. In the other 99 fits a parameter is at a bound during the search, and they changed by at most 2.8e-5 in relative terms, with no change of an outcome. The study of the location was repeated with version 1.0.0.
+Version 0.2.8 introduced these checks, and 0.2.12 made the check along free directions independent of the origin of the parameter values. The studies of the [validation](VALIDATION.md) were made with version 0.1.3 and the comparison with standard tests with 0.2.0. A sample of 33 realizations and 800 fits was calculated again with the code of 0.2.8. All realizations and 701 fits were identical. In the other 99 fits a parameter is at a bound during the search, and they changed by at most 2.8 × 10⁻⁵ in relative terms, with no change of an outcome. The study of the location was repeated with version 1.0.0.

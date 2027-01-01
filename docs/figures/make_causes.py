@@ -105,12 +105,12 @@ fig.text(
     fontsize=16,
 )
 for x, y, c, said in (
-    (0.137, 1.085, GREEN, "named alone"),
-    (0.137, 1.025, LIGHT, "one of a group"),
-    (0.300, 1.085, PALE, "neither"),
-    (0.436, 1.085, GREEN, "an effect is missing"),
-    (0.436, 1.025, RED, "a wrong effect is named"),
-    (0.660, 1.085, PALE, "neither"),
+    (0.137, 1.145, GREEN, "identified uniquely"),
+    (0.137, 1.085, LIGHT, "member of a group"),
+    (0.137, 1.025, PALE, "not named"),
+    (0.436, 1.085, GREEN, "missing effect reported"),
+    (0.436, 1.025, RED, "wrong effect named"),
+    (0.690, 1.085, PALE, "neither"),
 ):
     fig.patches.append(
         plt.Rectangle(

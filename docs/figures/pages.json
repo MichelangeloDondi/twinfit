@@ -1,0 +1,65 @@
+{
+ "statistics": {
+  "sets": 300,
+  "statistic": 52.719126225701345,
+  "median": 4.855835697465821,
+  "95th percentile": 12.461420208568624,
+  "excess": 6.293177132982168,
+  "critical value": 2.6834410988959654
+ },
+ "drift": {
+  "change of the frequency in 60 ms in MHz": 0.055,
+  "largest residual": 1.814517625329225
+ },
+ "terms": {
+  "functions": [
+   "gaussian_width",
+   "lorentzian_width",
+   "exponential_width",
+   "widened",
+   "displaced",
+   "tail",
+   "pedestal",
+   "second",
+   "periodic",
+   "level",
+   "bent",
+   "along"
+  ]
+ },
+ "valley": {
+  "samples": 65,
+  "noise": 0.01
+ },
+ "density": {
+  "density per cubic centimeter": {
+   "70": 739387891189.8378,
+   "90": 3109336713883.486,
+   "110": 11222540970473.955,
+   "130": 35569904716621.21
+  },
+  "self-broadening at 130 degrees in MHz": 0.12449466650817424,
+  "Lorentzian width at 130 degrees in MHz": 3.6540323687661367
+ },
+ "line": {
+  "full width at half maximum in MHz": {
+   "70": [
+    3.4925467766081466,
+    3.495134651114043,
+    3.532134710109418,
+    3.7483729609578256,
+    5.108896675112974
+   ],
+   "130": [
+    3.4925467766081466,
+    3.617042381082915,
+    3.6540424827754037,
+    3.863897602073373,
+    5.363145401001756
+   ]
+  }
+ },
+ "experiment": {
+  "waist in micrometers": 43.0
+ }
+}

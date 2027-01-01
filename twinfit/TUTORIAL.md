@@ -1,16 +1,20 @@
 # Tutorial
 
-This tutorial leads from a set of simulated spectra to a model whose terms are tested. The commands take about five minutes on a laptop. The numbers and figures below are their output with version 1.0.0.
+This tutorial leads from a set of simulated spectra to a model whose terms are tested. The commands take about five minutes on a laptop. The numbers and figures below are their output with version 1.0.1.
 
 ## 1. Terms used
 
-A **shared parameter** has one value for all the curves, and an **own parameter** has one value for each curve. A **setting** is a condition of the experiment that changes from curve to curve, such as a temperature.
+![Four simulated spectra at four temperatures, and the parts of a curve](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/twinfit/examples/figures/tutorial_0.png)
+
+**Figure 1.** *The simulated spectra of this tutorial. (a) Four spectra of one resonance at four temperatures, displaced vertically. (b) The parts of a curve, on the spectrum at 290 K. The width is that of the joint fit of section 4.*
+
+Each spectrum of Fig. 1 is a curve. A **shared parameter** has one value for all the curves, and an **own parameter** has one value for each curve. A **setting** is a condition of the experiment that changes from curve to curve, here the temperature.
 
 The **simulated data sets** are drawn from the fitted model with the stated noise and are fitted in the same way as the data. This is a parametric bootstrap (Efron and Tibshirani, *An Introduction to the Bootstrap*, 1993). Twinfit calls them the twin of the fit.
 
 The **excess** of a statistic S of the residuals is E = (S − m)/(q − m), where m and q are its median and its 95th percentile over the simulated data sets. A report contains many statistics. Its **critical value** is the 95th percentile, over the simulated data sets, of the largest excess of the whole report, which accounts for their number (Westfall and Young, *Resampling-Based Multiple Testing*, 1993).
 
-The **core** of a curve ends at half a width from its center, the **flanks** at two widths and the **wings** at eight. The **asymmetry** is the difference between the two sides.
+The **core** of a curve ends at half a width from its center, the **flanks** at two widths and the **wings** at eight (Fig. 1b). The **asymmetry** is the difference between the two sides.
 
 A **term** adds one effect and one parameter to the model. The **Bayesian information criterion** is χ² plus the number of parameters times the logarithm of the number of samples.
 
@@ -107,15 +111,17 @@ The folder `terms/` is empty. It will contain the terms that you add.
 python -m twinfit loop my_nmr
 ```
 
-The four spectra are fitted jointly, and 30 data sets are simulated from the fit and fitted again. The result is in `my_nmr/loop/report.md`:
-
-> The four curves were jointly fitted with the model "one Lorentzian line of one width". The curves share the parameter width, and each has its own height, center and baseline. The fit gives χ² = 1923.0 for 1591 degrees of freedom. The reduced χ² of 1.21 lies 6 standard deviations above one, so the model is incomplete or the noise is underestimated.
-
-> The residuals in the flanks and core of the curves change with temperature, with excesses of 37.0 and 25.6 (Fig. 1b). In the flanks they are negative at 290 K and positive at 320 K, and in the core the signs are reversed. Other statistics exceed the critical value of 4.0 as well, since one deviation affects many of them. What is missing from the model therefore changes the flanks and core of the curves with temperature. Its physical origin is to be proposed by the researcher.
+The four spectra are fitted jointly, and 30 data sets are simulated from the fit and fitted again. The result is in `my_nmr/loop/report.md`, a page with this figure:
 
 ![The residuals of the first model at four temperatures, and the excess of their statistics](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/twinfit/examples/figures/tutorial_1.png)
 
-**Figure 1.** *Report of the first model. (a) Residuals averaged over 25 intervals, with their standard errors. (b) Excess of each statistic of the residuals. The dashed line is the critical value.*
+**Figure 2.** *Report of the first model. (a) Residuals averaged over 25 intervals, with their standard errors. (b) Excess of each statistic of the residuals. The dashed line is the critical value.*
+
+The report says, with its figure numbered as on this page:
+
+> The four curves were jointly fitted with the model "one Lorentzian line of one width". The curves share the parameter width, and each has its own height, center and baseline. The fit gives χ² = 1923.0 for 1591 degrees of freedom. The reduced χ² of 1.21 lies 6 standard deviations above one, so the model is incomplete or the noise is underestimated.
+
+> The residuals in the flanks and core of the curves change with temperature, with excesses of 37.0 and 25.6 (Fig. 2b). In the flanks they are negative at 290 K and positive at 320 K, and in the core the signs are reversed. Other statistics exceed the critical value of 4.0 as well, since one deviation affects many of them. What is missing from the model therefore changes the flanks and core of the curves with temperature. Its physical origin is to be proposed by the researcher.
 
 The report gives the part of the line and the setting along which the residuals change. It names no physical cause.
 
@@ -142,15 +148,15 @@ Run the same command again:
 python -m twinfit loop my_nmr
 ```
 
-> The four curves were jointly fitted with the model "one Lorentzian line of one width", extended by "width changes with temperature". The curves share the parameters width and width along temperature, and each has its own height, center and baseline. The fit gives χ² = 1587.4 for 1590 degrees of freedom. The reduced χ² of 1.00 is consistent with one, which is expected with a standard deviation of 0.035. The term "width changes with temperature" reduces χ² from 1923.0 to 1587.4 and the Bayesian information criterion by 328.2.
-
-> No statistic of the position, the shape or the noise exceeds the critical value of 3.8 (Fig. 2b). The data give no evidence for a further term. A term much smaller than the noise can still be missing.
-
-> The fit gives width = 2.1182 ± 0.0050 and width along temperature = 0.0433 ± 0.0024, where the uncertainties are standard errors of the fit. The width changes by 0.00820 ± 0.00044 per K. Fits of 30 simulated data sets recover them without a significant bias, and 97% of their 95% confidence intervals contain them. The variance of the residuals agrees with the stated noise at every height of the curves.
-
 ![The residuals of the second model at four temperatures, and the excess of their statistics](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/twinfit/examples/figures/tutorial_2.png)
 
-**Figure 2.** *Report of the second model, as in Fig. 1. No statistic exceeds the critical value.*
+**Figure 3.** *Report of the second model, as in Fig. 2. No statistic exceeds the critical value.*
+
+> The four curves were jointly fitted with the model "one Lorentzian line of one width", extended by "width changes with temperature". The curves share the parameters width and width along temperature, and each has its own height, center and baseline. The fit gives χ² = 1587.4 for 1590 degrees of freedom. The reduced χ² of 1.00 is consistent with one, which is expected with a standard deviation of 0.035. The term "width changes with temperature" reduces χ² from 1923.0 to 1587.4 and the Bayesian information criterion by 328.2.
+
+> No statistic of the position, the shape or the noise exceeds the critical value of 3.8 (Fig. 3b). The data give no evidence for a further term. A term much smaller than the noise can still be missing.
+
+> The fit gives width = 2.1182 ± 0.0050 and width along temperature = 0.0433 ± 0.0024, where the uncertainties are standard errors of the fit. The width changes by 0.00820 ± 0.00044 per K. Fits of 30 simulated data sets recover them without a significant bias, and 97% of their 95% confidence intervals contain them. The variance of the residuals agrees with the stated noise at every height of the curves.
 
 A term is retained if its fit converges inside its bounds, the Bayesian information criterion decreases by more than 2, and fits of data simulated from the new model return its parameters. The visual log `my_nmr/loop/log.pdf` shows each step of the procedure in figures with captions, on 17 slides.
 
@@ -202,7 +208,7 @@ This writes a `description.toml` and a `model.py` with comments. Fill them in th
 3. Write the model in `model.py`. The function `model(x, shared, own, design)` returns the curve, where `design` contains its settings. `SHARED` and `OWN` name the parameters, `START_SHARED` and `start_own(record)` give their starting values, and `BOUNDS_SHARED` limits them.
 4. State the noise.
 
-The noise can be one standard deviation (`from = "value"`), a column of the data files (`"column"`), a law of your own (`"model"`), or an estimate from the differences of neighboring samples (`"neighbors"`, the default) or from the residuals of the first fit (`"residuals"`). If a detector filters the signal, neighboring samples share their noise. State the size of the noise in this case and add `correlated = true`, or the correlation of two neighboring samples as a number. For photon counts use `python -m twinfit counts DIR`.
+The noise can be one standard deviation (`from = "value"`), a column of the data files (`"column"`), a law of your own (`"model"`), or an estimate from the differences of neighboring samples (`"neighbors"`, the default) or from the residuals of the first fit (`"residuals"`). If a detector filters the signal, the noise of neighboring samples is correlated. State the size of the noise in this case and add `correlated = true`, or the correlation of two neighboring samples as a number. For photon counts use `python -m twinfit counts DIR`.
 
 If the physics gives the functional form of an effect, write it into `model.py` with its constants as shared parameters. The [worked examples](EXAMPLES.md) contain five such models.
 

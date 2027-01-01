@@ -42,7 +42,6 @@ def gamma0():
                     color=COLOR[line],
                     ms=8,
                     lw=1.8,
-                    label=line if key == ROUTE else None,
                 )
         if y:
             ax.axhline(y - 0.5, color=style.PALE, lw=1)
@@ -55,7 +54,16 @@ def gamma0():
         xlabel="deviation of $\\gamma_0$ from the published value (%)",
     )
     ax.tick_params(axis="y", length=0)
-    ax.legend(loc="lower left", title="line", alignment="left", handletextpad=0.1)
+    dots = [plt.Line2D([], [], ls="", marker="o", ms=8, color=color) for color in COLOR.values()]
+    ax.legend(
+        dots,
+        list(COLOR),
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.0),
+        ncol=4,
+        handletextpad=0.1,
+        columnspacing=1.6,
+    )
     ax.text(0.11, 4.42, "±0.1%\nrequired", color=style.BLUE, fontsize=13, va="top")
     style.save(fig, HERE / "gamma0.png")
 
@@ -98,10 +106,10 @@ def coefficients():
         axes,
         ("n", "a_w", "beta", "zeta"),
         (
-            "temperature\nexponent n",
-            "speed\ndependence",
-            "narrowing β\n(10⁻³ cm⁻¹/atm)",
-            "line mixing ζ\n(10⁻³ atm⁻¹)",
+            "temperature\nexponent $n$",
+            "speed\ndependence $a_w$",
+            "narrowing $\\beta$\n(10⁻³ cm⁻¹/atm)",
+            "line mixing $\\zeta$\n(10⁻³ atm⁻¹)",
         ),
         (1, 1, 1e3, 1e3),
     ):

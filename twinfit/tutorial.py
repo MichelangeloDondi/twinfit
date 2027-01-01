@@ -94,12 +94,58 @@ def criterion(home: Path, name: str) -> float:
     return -float(re.search(r"by (-?[\d.]+) with it", rows[0]["why"]).group(1))
 
 
+def spectra(project: Path, out: Path) -> None:
+    """The figure of the simulated spectra, and of the parts of a curve on the first of them."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from .fit import fit
+    from .loop import initial
+    from .look import look
+    from .summary import COLORS
+
+    _, problem, _ = initial(project)
+    result = fit(problem)
+    with plt.rc_context(look(15.0, 13.0)):
+        fig, (a, b) = plt.subplots(1, 2, figsize=(11.0, 4.3), gridspec_kw={"wspace": 0.22})
+        last = len(problem.records) - 1
+        for k, rec in enumerate(problem.records):
+            color, kelvin = COLORS[round(k * (len(COLORS) - 1) / last)], rec.design["temperature"]
+            a.plot(rec.x, rec.y + 0.35 * k, color=color, lw=1.4)
+            at = 0.96 * rec.x[-1], rec.y[-1] + 0.35 * k + 0.06
+            a.text(*at, f"{kelvin:g} K", ha="right", color=color)
+        a.set(xlabel="frequency (Hz)", ylabel="intensity (a.u.)", xlim=(rec.x[0], rec.x[-1]))
+        first, own, width = problem.records[0], result.own[0], float(result.shared[0])
+        far = (first.x - problem.centre_of(0, result.shared, own)) / width
+        top = float(first.y.max())
+        for low, high, shade, word, up in (
+            (0.0, 0.5, "#D9E8F3", "core", 1.32),
+            (0.5, 2.0, "#F6E3D3", "flank", 1.18),
+            (2.0, 8.0, "#EFEFEF", "wing", 1.18),
+        ):
+            for side in (-1, 1):
+                b.axvspan(side * low, side * high, color=shade, lw=0, zorder=0)
+                if low:
+                    b.text(side * min((low + high) / 2, 3.0), up * top, word, ha="center")
+        b.text(0, 1.32 * top, "core", ha="center")
+        b.plot(far, first.y, ".", color=COLORS[0], ms=4)
+        b.set(xlabel="distance from the center, in widths", ylabel="intensity (a.u.)", xlim=(-4, 4))
+        b.set_ylim(-0.12 * top, 1.5 * top)
+        for ax, letter in ((a, "(a)"), (b, "(b)")):
+            ax.text(0.0, 1.03, letter, transform=ax.transAxes)
+        fig.savefig(out, dpi=200, bbox_inches="tight", metadata={"Software": None})
+        plt.close(fig)
+
+
 def page(home: Path, figures: Path) -> str:
     """The text of the tutorial, from runs in the empty folder `home`."""
     from .version import __version__
 
     nmr, cells = home / "my_nmr", home / "cells"
     typed("python -m twinfit example nmr my_nmr", home)
+    spectra(nmr, figures / "tutorial_0.png")
     typed("python -m twinfit loop my_nmr", home)
     shutil.copy(nmr / "loop" / "report.png", figures / "tutorial_1.png")
     first = paragraphs(nmr)
@@ -148,13 +194,17 @@ This tutorial leads from a set of simulated spectra to a model whose terms are t
 
 ## 1. Terms used
 
-A **shared parameter** has one value for all the curves, and an **own parameter** has one value for each curve. A **setting** is a condition of the experiment that changes from curve to curve, such as a temperature.
+![Four simulated spectra at four temperatures, and the parts of a curve]({RAW}tutorial_0.png)
+
+**Figure 1.** *The simulated spectra of this tutorial. (a) Four spectra of one resonance at four temperatures, displaced vertically. (b) The parts of a curve, on the spectrum at 290 K. The width is that of the joint fit of section 4.*
+
+Each spectrum of Fig. 1 is a curve. A **shared parameter** has one value for all the curves, and an **own parameter** has one value for each curve. A **setting** is a condition of the experiment that changes from curve to curve, here the temperature.
 
 The **simulated data sets** are drawn from the fitted model with the stated noise and are fitted in the same way as the data. This is a parametric bootstrap (Efron and Tibshirani, *An Introduction to the Bootstrap*, 1993). Twinfit calls them the twin of the fit.
 
 The **excess** of a statistic S of the residuals is E = (S − m)/(q − m), where m and q are its median and its 95th percentile over the simulated data sets. A report contains many statistics. Its **critical value** is the 95th percentile, over the simulated data sets, of the largest excess of the whole report, which accounts for their number (Westfall and Young, *Resampling-Based Multiple Testing*, 1993).
 
-The **core** of a curve ends at half a width from its center, the **flanks** at two widths and the **wings** at eight. The **asymmetry** is the difference between the two sides.
+The **core** of a curve ends at half a width from its center, the **flanks** at two widths and the **wings** at eight (Fig. 1b). The **asymmetry** is the difference between the two sides.
 
 A **term** adds one effect and one parameter to the model. The **Bayesian information criterion** is χ² plus the number of parameters times the logarithm of the number of samples.
 
@@ -198,15 +248,17 @@ The folder `terms/` is empty. It will contain the terms that you add.
 python -m twinfit loop my_nmr
 ```
 
-The four spectra are fitted jointly, and 30 data sets are simulated from the fit and fitted again. The result is in `my_nmr/loop/report.md`:
-
-{quoted(first[0])}
-
-{quoted(first[1])}
+The four spectra are fitted jointly, and 30 data sets are simulated from the fit and fitted again. The result is in `my_nmr/loop/report.md`, a page with this figure:
 
 ![The residuals of the first model at four temperatures, and the excess of their statistics]({RAW}tutorial_1.png)
 
-**Figure 1.** *Report of the first model. (a) Residuals averaged over 25 intervals, with their standard errors. (b) Excess of each statistic of the residuals. The dashed line is the critical value.*
+**Figure 2.** *Report of the first model. (a) Residuals averaged over 25 intervals, with their standard errors. (b) Excess of each statistic of the residuals. The dashed line is the critical value.*
+
+The report says, with its figure numbered as on this page:
+
+{quoted(first[0])}
+
+{quoted(first[1].replace("(Fig. 1b)", "(Fig. 2b)"))}
 
 The report gives the part of the line and the setting along which the residuals change. It names no physical cause.
 
@@ -230,15 +282,15 @@ Run the same command again:
 python -m twinfit loop my_nmr
 ```
 
-{quoted(second[0])}
-
-{quoted(second[1].replace("(Fig. 1b)", "(Fig. 2b)"))}
-
-{quoted(second[2])}
-
 ![The residuals of the second model at four temperatures, and the excess of their statistics]({RAW}tutorial_2.png)
 
-**Figure 2.** *Report of the second model, as in Fig. 1. No statistic exceeds the critical value.*
+**Figure 3.** *Report of the second model, as in Fig. 2. No statistic exceeds the critical value.*
+
+{quoted(second[0])}
+
+{quoted(second[1].replace("(Fig. 1b)", "(Fig. 3b)"))}
+
+{quoted(second[2])}
 
 A term is retained if its fit converges inside its bounds, the Bayesian information criterion decreases by more than 2, and fits of data simulated from the new model return its parameters. The visual log `my_nmr/loop/log.pdf` shows each step of the procedure in figures with captions, on {log or "a series of"} slides.
 
@@ -284,7 +336,7 @@ This writes a `description.toml` and a `model.py` with comments. Fill them in th
 3. Write the model in `model.py`. The function `model(x, shared, own, design)` returns the curve, where `design` contains its settings. `SHARED` and `OWN` name the parameters, `START_SHARED` and `start_own(record)` give their starting values, and `BOUNDS_SHARED` limits them.
 4. State the noise.
 
-The noise can be one standard deviation (`from = "value"`), a column of the data files (`"column"`), a law of your own (`"model"`), or an estimate from the differences of neighboring samples (`"neighbors"`, the default) or from the residuals of the first fit (`"residuals"`). If a detector filters the signal, neighboring samples share their noise. State the size of the noise in this case and add `correlated = true`, or the correlation of two neighboring samples as a number. For photon counts use `python -m twinfit counts DIR`.
+The noise can be one standard deviation (`from = "value"`), a column of the data files (`"column"`), a law of your own (`"model"`), or an estimate from the differences of neighboring samples (`"neighbors"`, the default) or from the residuals of the first fit (`"residuals"`). If a detector filters the signal, the noise of neighboring samples is correlated. State the size of the noise in this case and add `correlated = true`, or the correlation of two neighboring samples as a number. For photon counts use `python -m twinfit counts DIR`.
 
 If the physics gives the functional form of an effect, write it into `model.py` with its constants as shared parameters. The [worked examples](EXAMPLES.md) contain five such models.
 

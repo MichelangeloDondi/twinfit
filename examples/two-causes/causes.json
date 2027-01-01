@@ -1,5 +1,5 @@
 {
- "one-density, collisions": {
+ "one-density, self-broadening": {
   "chi_square": 1429.1595371449328,
   "degrees_of_freedom": 1493,
   "widths": [
@@ -27,8 +27,8 @@
    0.3978830143986917
   ],
   "uncertainties": [
-   NaN,
-   NaN
+   null,
+   null
   ]
  },
  "one-density, each alone": {
@@ -43,7 +43,7 @@
    0.0070532753485058495
   ]
  },
- "three-densities, collisions": {
+ "three-densities, self-broadening": {
   "chi_square": 4807.983527858943,
   "degrees_of_freedom": 1493,
   "widths": [
@@ -87,7 +87,7 @@
    0.007655062149171948
   ]
  },
- "without-collisions, foreign gas": {
+ "without-self-broadening, foreign gas": {
   "chi_square": 11654.184109229294,
   "degrees_of_freedom": 1493,
   "widths": [

@@ -14,7 +14,7 @@ Twinfit is clearly ahead in one case of seven, a line that broadens with pressur
 
 **Figure 2.** *Correct models that are rejected. Each point is the share of 400 simulated experiments with a correct model in which a test at its nominal 5% (dashed) finds something. The seventh test, a trend along the experimental parameter, has no nominal level. Rates below 0.35% are drawn at this value.*
 
-Twinfit rejects 5 to 9% of the correct models at a nominal 5% (Fig. 2). Once the seven comparisons are allowed for, the excess is significant for Rabi flopping alone. Before that correction p is 0.0005 for Rabi flopping and 0.02 for the correlated noise. When neighboring points share their noise, the binned residuals, the runs test and the correlation of neighbors reject 87, 98 and 100% of the correct models. Twinfit was told of the correlation, and whitening the residuals first repairs those tests too, so this is not counted as an advantage.
+Twinfit rejects 5 to 9% of the correct models at a nominal 5% (Fig. 2). Once the seven comparisons are allowed for, the excess is significant for Rabi flopping alone. Before that correction p is 0.0005 for Rabi flopping and 0.02 for the correlated noise. If the noise of neighboring samples is correlated, the binned residuals, the runs test and the correlation of neighbors reject 87, 98 and 100% of the correct models. Twinfit had received the correlation, and these tests also have the right rate if the residuals are whitened first. The difference is therefore not counted as an advantage.
 
 ## Simulated experiments
 

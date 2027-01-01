@@ -13,7 +13,7 @@ import hashlib
 import re
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 VERSIONS = {
     "0.1.0": {"digest": "69ad600bd6aad534a20f9a0359ec408ce36a4217659708365b25195c5c5e56be"},
@@ -36,6 +36,7 @@ VERSIONS = {
     "0.2.11": {"digest": "b9fe9ab6d0eea253750facdf772105cef0ad99fc6cce4f7af93d988569390f07"},
     "0.2.12": {"digest": "b43f60f600a4340ca9cb6c73ef0a9af23a2c8f0c432e257e93c9ac0db3af3830"},
     "1.0.0": {"digest": "0a200a8aac5452c19d33c4c7eb219320050e26ed148d19210f0b2c3fba232cec"},
+    "1.0.1": {"digest": "c6826f229d2f67b167fe1e6544458013158d419e68e7c69c4ae9a24bd9424228"},
 }
 
 FILES = (".py", ".md", ".json", ".toml", ".txt", ".csv")

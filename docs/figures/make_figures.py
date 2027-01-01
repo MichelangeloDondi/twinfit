@@ -178,7 +178,7 @@ def procedure():
             (
                 "one width, one center",
                 "residuals by chance alone",
-                "measured residuals",
+                "residuals of the data",
                 "center shifts with power",
             ),
         )
@@ -194,7 +194,7 @@ def procedure():
                 ax.text(
                     0.04,
                     0.9,
-                    f"power {powers[k]:g}",
+                    f"$P = {powers[k]:g}$",
                     transform=ax.transAxes,
                     fontsize=14.5,
                     va="top",
@@ -324,7 +324,7 @@ def determined():
             0.6, 0.4, "+", color="white" if name == "a" else style.INK, ms=13, mew=2.2, zorder=5
         )
         ax.set(
-            xlabel="width at zero density",
+            xlabel="width at zero density (arb. units)",
             xlim=(grid0[0], grid0[-1]),
             ylim=(grid1[0], grid1[-1]),
             xticks=[0.5, 0.6, 0.7],
@@ -339,7 +339,7 @@ def determined():
                 float(grid0[inside[1]].max()),
             ]
         }
-    axes[0].set_ylabel("width per unit density")
+    axes[0].set_ylabel("width per unit density (arb. units)")
     style.save(fig, OUT / "determined.png")
     return held
 
@@ -351,7 +351,9 @@ def results():
     """The three results of the first page, read from the tables of the studies in validation/."""
     tables = ROOT / "validation"
     # beside the pages in the public repository, or one folder up where the pages are written
-    toy = tables / "toy" if (tables / "toy").is_dir() else ROOT.parent / "toy"
+    toy = tables / "toy"
+    if not (toy / "pointing.json").is_file():
+        toy = ROOT.parent / "toy"
     cases = json.loads((toy / "pointing.json").read_text())["cases"]
     chosen = json.loads((toy / "chosen.json").read_text())["summary"]
     tests = json.loads((tables / "standard-tests" / "confirm.json").read_text())
@@ -383,32 +385,30 @@ def results():
                 "share": r["1.0.0"]["place"][0],
                 "standard_error": r["1.0.0"]["place"][1],
                 "of": r["realizations"],
+                "first": r["1.0.0"]["the places given"]["the first of the report"][0],
+                "at random": r["1.0.0"]["the places given"]["at random"],
             }
             for r in json.loads(again.read_text())
             if r["term"] and not r["half size"]
         }
     order = sorted(found, key=lambda k: found[k]["share"])
-    a.axvspan(25, 50, color=style.PALE, lw=0)
-    a.text(37.5, -0.72, "random", ha="center", va="center", fontsize=14.5, color="#555555")
     for y, k in enumerate(order):
-        a.errorbar(
-            100 * found[k]["share"],
-            y,
-            xerr=100 * found[k]["standard_error"],
-            fmt="o",
-            ms=9,
-            color=style.BLUE,
-            lw=1.6,
-            clip_on=False,
-            zorder=3,
-        )
+        if "at random" in found[k]:  # a random choice of as many places as the report gives
+            a.plot(100 * found[k]["at random"], y, "|", color=style.GRAY, ms=19, mew=3.0, zorder=1)
+        a.plot(100 * found[k]["share"], y, "o", ms=9, color=style.BLUE, clip_on=False, zorder=3)
+    for y, mark, words in (
+        (-0.95, {"marker": "o", "color": style.BLUE, "ms": 9}, "Twinfit"),
+        (-1.5, {"marker": "|", "color": style.GRAY, "ms": 15, "mew": 3.0}, "random choice"),
+    ):
+        a.plot(8, y, ls="", **mark)
+        a.text(16, y, words, va="center", fontsize=14.5)
     a.set(
         xlim=(0, 107),
-        ylim=(-1.05, 3.5),
+        ylim=(-1.9, 3.5),
         yticks=range(4),
         yticklabels=[names[k] for k in order],
         xticks=[0, 50, 100],
-        xlabel="right location first (%)",
+        xlabel="right location named (%)",
     )
 
     said = {
@@ -421,36 +421,17 @@ def results():
         "ramsey": "Ramsey fringes",
     }
     rank = sorted(said, key=lambda k: tests[k]["difference"])
+    errors = [100 * v["standard_error"] for v in found.values()]  # of (a), then those of (b)
     for y, k in enumerate(rank):
         ours, best = 100 * tests[k]["power_twinfit"], 100 * max(tests[k]["power_rivals"].values())
         clear = tests[k]["interval"][0] > 1e-9
         if clear:  # the difference whose interval stays above zero
             b.axhspan(y - 0.42, y + 0.42, color=style.PALE, lw=0, zorder=0)
-        # the standard error of a rate over the realizations with the effect, the two rows a little apart
-        error = lambda rate: math.sqrt(rate * (100.0 - rate) / tests[k]["effects"])  # noqa: E731, B023
-        b.errorbar(
-            best,
-            y - 0.13,
-            xerr=error(best),
-            fmt="o",
-            mfc="white",
-            mec=style.INK,
-            ecolor=style.INK,
-            mew=1.4,
-            elinewidth=1.4,
-            ms=8,
-            zorder=2,
-        )
-        b.errorbar(
-            ours,
-            y + 0.13,
-            xerr=error(ours),
-            fmt="o",
-            color=style.BLUE,
-            elinewidth=1.6,
-            ms=8,
-            zorder=3,
-        )
+        # the two rows stand a little apart
+        b.plot(best, y - 0.13, "o", mfc="white", mec=style.INK, mew=1.4, ms=8, zorder=2)
+        b.plot(ours, y + 0.13, "o", color=style.BLUE, ms=8, zorder=3)
+        # the standard error of a rate over the realizations with the effect
+        errors += [math.sqrt(r * (100.0 - r) / tests[k]["effects"]) for r in (best, ours)]
     b.plot([], [], "o", color=style.BLUE, ms=9, label="Twinfit")
     b.plot([], [], "o", mfc="white", mec=style.INK, mew=1.4, ms=9, label="best of seven tests")
     b.legend(
@@ -497,12 +478,16 @@ def results():
         fig.text(x0, 0.848, f"({n})", va="bottom")
     style.save(fig, OUT / "results.png")
     n = sum(v["of"] for v in found.values())
+    mean = lambda q: sum(v[q] * v["of"] for v in found.values()) / n  # noqa: E731
     return {
-        "located_first_pooled": sum(v["share"] * v["of"] for v in found.values()) / n,
+        "located_pooled": mean("share"),
+        "located_first_pooled": mean("first"),
+        "located_at_random": mean("at random"),
         "of": n,
         "all_four_kept": chosen["reached_the_fifth"],
         "selections": chosen["draws"],
         "absent_term_refused": chosen["refused_the_absent"],
+        "largest_standard_error_in_percent": max(errors),
     }
 
 

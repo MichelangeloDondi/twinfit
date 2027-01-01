@@ -65,21 +65,11 @@ def drawn(report: dict):
             ax.barh(
                 at, max(value, 0.0), height=0.66, color=style.ORANGE if value > line else style.SOFT
             )
-            ax.text(
-                max(value, 0.0) + 0.012 * top,
-                at,
-                f"{round(value, 1) + 0.0:.1f}".replace("-", "\u2212"),
-                va="center",
-                fontsize=12.5,
-                color=style.INK if value > line else style.GRAY,
-                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8},
-                zorder=4,
-            )
+            if value > line:
+                ax.text(value + 0.012 * top, at, f"{value:.1f}", va="center", fontsize=14)
         ax.axvline(line, color=style.INK, lw=1.2, ls=(0, (5, 3)))
-        ax.text(
-            line + 0.012 * top, y - 0.55, f"critical value {line:.1f}", fontsize=12.5, va="center"
-        )
-        ax.set(xlim=(0, 1.16 * top), xlabel="excess over the simulations", ylim=(y - 0.15, -0.6))
+        ax.text(line + 0.02 * top, 2.5, f"critical value {line:.1f}", fontsize=14, va="center")
+        ax.set(xlim=(0, 1.16 * top), xlabel="excess $E$", ylim=(y - 0.35, -0.6))
         ax.tick_params(axis="y", length=0)
         style.letter(ax, "ab"[kind == "synthetic"])
     axes[0].set(yticks=[at for *_, at in rows], yticklabels=[named(q, a) for q, a, _ in rows])
@@ -92,5 +82,6 @@ if __name__ == "__main__":
         if len(sys.argv) == 3
         else (HERE / "recorded_report.json", OUT)
     )
-    style.save(drawn(json.loads(numbers.read_text())), out, dpi=130)
+    # the folder of the recorded spectra holds no vector figure
+    style.save(drawn(json.loads(numbers.read_text())), out, dpi=130, vector=False)
     print(out)

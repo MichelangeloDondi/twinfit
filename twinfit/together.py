@@ -568,6 +568,18 @@ class _Set:
         return float(self.got.shared[len(self.got.shared) - len(self.keys) + self.keys.index(k)])
 
 
+def _held(s: _Set, slope: np.ndarray) -> list:
+    """The places of the sizes that stand at a bound beyond which chi square would fall. `slope`: by
+    how much it falls where each grows."""
+    if not s.problem.bounded:
+        return []
+    at = np.asarray(s.got.shared, dtype=float)
+    lo, hi = (np.asarray(b, dtype=float) for b in s.problem.bounds_shared)
+    near = 1e-6 * np.where(np.isfinite(hi - lo), hi - lo, 0.0)
+    out = (at <= lo + near) & (slope < 0.0) | (at >= hi - near) & (slope > 0.0)
+    return [int(j) for j in np.flatnonzero(out)]
+
+
 def _counts(v: _Set | None, w: _Set | None) -> bool:
     """Whether of two fits of one set the first counts: the lower one, and of two that stand as low
     the one that has ended."""
@@ -1632,33 +1644,35 @@ def _smallest_set(
             read = [columns(now, bases, q, out_of) for q in (*SHARES, *([None] if alone else []))]
             values = {k: now.value(k) for k in now.keys}
             base_now, tries = now.got.shared[:n0], []
-            u = _span(A)
-            rest = r - u @ (u.T @ r)
             cuts = np.cumsum([0] + [q.x.size for q in now.problem.records])
-            # the model as it stands, and without each of its terms
-            ways = [(0.0, now.keys, values, u, rest)]
+            # the model as it stands, and without each of its terms: what each leaves, the place of
+            # the one that is out, the terms and their sizes
+            leave = [(r, None, now.keys, values)]
             for k in [k for k in now.keys if k not in aside]:
-                keep = [j for j in range(A.shape[1]) if j != n0 + now.keys.index(k)]
+                out = n0 + now.keys.index(k)
                 less = tuple(q for q in now.keys if q != k)
                 try:
-                    gone = curves(look.built(less), now.got.shared[keep], now.got.own)
+                    gone = curves(look.built(less), np.delete(now.got.shared, out), now.got.own)
                 except (ValueError, ArithmeticError):
                     continue
                 miss = np.concatenate([rec.y / rec.sd for rec in now.problem.records]) - gone
                 miss = np.concatenate(
                     [miss[a:b] - v @ (v.T @ miss[a:b]) for a, b, v in zip(cuts, cuts[1:], bases)]
                 )
-                w = _span(A[:, keep])
-                miss = miss - w @ (w.T @ miss)
-                ways.append(
-                    (
-                        pays - (float(miss @ miss) - float(rest @ rest)),
-                        less,
-                        {q: v for q, v in values.items() if q != k},
-                        w,
-                        miss,
-                    )
-                )
+                leave.append((miss, out, less, {q: v for q, v in values.items() if q != k}))
+            # a size that its bound holds leaves on the curves what it may not take. Read as if it
+            # could go on, a term that takes that in its place promises too little, 3 of chi square
+            # where it took 23, so the look is made with these sizes fixed too
+            ways, held = [], _held(now, A.T @ r)
+            for still in ([], held) if held else ([],):
+                for miss, out, keys, start in leave:
+                    u = _span(np.delete(A, still + [out] * (out is not None), axis=1))
+                    rest = miss - u @ (u.T @ miss)
+                    left = float(rest @ rest)
+                    if out is None:
+                        now_left = left
+                    gain = 0.0 if out is None else pays - (left - now_left)
+                    ways.append((gain, keys, start, u, rest))
             for gain, keys, start, basis, left in ways:
                 if keys != now.keys:
                     tries.append((gain + changed(now.keys) - changed(keys), keys, start))
@@ -1945,13 +1959,14 @@ def _smallest_set(
             return None
         rest, read, box = first_order
         table, more = all_of_them, lambda n: min(max(n - len(w.keys), 0), MORE)
+        # looked through as far as the limit that a declared correlation raises, and one limit beyond
         sets = _ranked(
             rest,
             read,
             [(0.0, 0.0) if k in gone else q for k, q in zip(table.keys, box)],
             [pays * (n - more(n)) for n in range(len(table.keys) + 1)],
             0.0,
-            w.got.chi2 + pays * len(w.keys) + 2.0 * near,
+            w.got.chi2 + pays * len(w.keys) + (1.0 + sums_vary(whole)) * near,
         )
         if not sets:
             return None
@@ -2358,6 +2373,17 @@ def _smallest_set(
             A = _reduced([derivatives(table.problem, i, at, table.got.own[i]) for i in count])[1]
             return limit(near, _ways(A[:, places]))
 
+        def as_a_set(gone: tuple, less: float) -> float:
+            """How much worse all the others together are than the best set. They are a set like any
+            other, and its fit among the sets can have stopped before its end."""
+            return apart(
+                float(table.got.chi2) + less,
+                len(table.keys) - len(gone),
+                float(now.got.chi2),
+                len(now.keys),
+                pays,
+            )
+
         for _ in range(3):
             needs = {(k,): near for k in single} | {tuple(g): needs_of(tuple(g)) for g, _ in one_of}
             rises = {g: rise(g, c) for g, c in needs.items()}
@@ -2370,12 +2396,13 @@ def _smallest_set(
             rows[k]["rises_in_the_whole_table"] = less
             rows[k]["margin"] = min(
                 math.inf if rows[k]["margin"] is None else rows[k]["margin"],
-                0.0 if less is None else less,
+                0.0 if less is None else min(less, as_a_set((k,), less)),
             )
-        for g, m in list(one_of):
+        for g, found in list(one_of):
             less = rises[tuple(g)]
-            if less is None or less < needs[tuple(g)]:
-                one_of.remove((g, m))
+            m = found if less is None else min(found, as_a_set(tuple(g), less))
+            if less is None or less < needs[tuple(g)] or m < near:
+                one_of.remove((g, found))
                 refused.append((g, m, less))
             else:
                 holds[g] = min(m / near, less / needs[tuple(g)])
@@ -2461,6 +2488,21 @@ def _smallest_set(
         n: [float(v), float(b) if math.isfinite(b) else None]
         for n, v, b in zip(now.problem.shared, now.got.shared, now.got.sd)
     }
+    # the best set of the terms of the model alone, by its own fit: among the sets of a longer list
+    # that were fitted it can be missing
+    if first_order is not None and say:
+        rest, read, box = first_order
+        only = [q if k in inside else (0.0, 0.0) for k, q in zip(all_of_them.keys, box)]
+        for _, js in _ranked(rest, read, only, [pays * n for n in range(len(box) + 1)], 0.0)[:1]:
+            keys = tuple(all_of_them.keys[j] for j in js)
+            v = look.fitted(
+                keys,
+                all_of_them.got.shared[:n0],
+                {k: all_of_them.value(k) for k in keys},
+                all_of_them.got.own,
+            )
+            if _counts(v, look.kept.get(frozenset(keys))):
+                look.kept[frozenset(keys)] = v
     ends_of_all = [v for v in look.kept.values() if v is not None and v.ended]
     lowest_of_all = min((v for v in ends_of_all if over(v) <= 0.0), key=costs, default=now)
     without_new = min(

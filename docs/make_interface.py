@@ -29,7 +29,12 @@ CHAPTERS = {
     "Terms": lambda name: ".mechanisms." in name,
 }
 INTRO = {
-    "Terms": "A file in `terms/` assigns one of these terms to `term`. The functions return a `Mechanism`. "
+    "Terms": "![The effect of twelve terms on one line](figures/terms.png)\n\n"
+    "**Figure 1.** *Effect of each term on a calculated Lorentzian line of width 1, before (dashed) "
+    "and after (blue). The sizes are chosen large to be visible. For `bent` the line stands away from "
+    "the middle of the abscissa. For `along` the line is shown at the lowest (light) and at the "
+    "highest (dark) of three settings.*\n\n"
+    "A file in `terms/` assigns one of these terms to `term`. The functions return a `Mechanism`. "
     "Their parameters `ground` and `theory` are those of `Mechanism` and are not repeated below."
 }
 

@@ -955,7 +955,7 @@ def told(cold: list, written: list) -> str:
 # error, all from gallery.json
 SAID = {
     "pedestal": (
-        "Gas cell, a broad pedestal",
+        "Broad pedestal of lines from a gas cell",
         "Absorption lines at five pressures were simulated with a pedestal six times wider than the "
         "Gaussian line and with 4% of its area. The residuals of the Gaussian model deviate in the "
         "wings and the flanks of the line. A scan of the width of a pedestal gives the lowest χ² at a "
@@ -964,7 +964,7 @@ SAID = {
         "A line width that changes with the pressure is rejected.",
     ),
     "satellite": (
-        "Gas cell, weak satellites",
+        "Weak satellites of lines from a gas cell",
         "Each line has a second component 12 MHz above it, with 8% of its area. The residuals of the "
         "single Gaussian line deviate most in the asymmetry. A scan of the distance gives a component "
         "at 12.0 MHz, and the reduced χ² decreases from {first} to {do}. The fitted area is "
@@ -973,7 +973,7 @@ SAID = {
         "width that is wrong by 29%.",
     ),
     "saturation": (
-        "Fluorescence, a saturated transition",
+        "Saturated transition in fluorescence",
         "The width of the line grows with the power P as w₀(1 + P/Pₛ)^½, with w₀ = 1 MHz and "
         "Pₛ = 50 mW. With one common width the residuals in the core and the flanks change with the "
         "power. This law, with both constants as shared parameters, decreases the reduced χ² from "
@@ -1008,7 +1008,7 @@ SAID = {
         "A pedestal under the lines is rejected.",
     ),
     "clock": (
-        "Atomic clock, a light shift",
+        "Light shift of an atomic clock",
         "The center of the resonance shifts by 0.025 Hz per microwatt of probe power, from 0.12 Hz at "
         "zero power. With one common center the residuals in the core and the asymmetry change with "
         "the power. A center proportional to the power decreases the reduced χ² from {first} to {do}. "
@@ -1018,7 +1018,7 @@ SAID = {
         "zero power.",
     ),
     "gel": (
-        "Gel electrophoresis, a tail",
+        "Tail of the bands in gel electrophoresis",
         "Each band has a tail on the side of slower migration, three times wider than the band and of "
         "relative size 0.15. The residuals of the Gaussian band deviate in the asymmetry and the "
         "flanks. A scan of the width of the tail gives a factor of 3.03, and the reduced χ² decreases "
@@ -1035,7 +1035,7 @@ SAID = {
         "A curved baseline leaves a reduced χ² of {dont}.",
     ),
     "fringes": (
-        "Interferometer, a nonlinear scan",
+        "Nonlinear scan of an interferometer",
         "The displacement of the mirror has a quadratic term of 0.003, so the phase of the fringes "
         "drifts from the model. The report gives a correlation between neighboring samples and the "
         "asymmetry, the signature of a smooth ripple. The quadratic term decreases the reduced χ² "
@@ -1063,14 +1063,9 @@ def page(kept: dict) -> str:
         "from the stated one. `python -m twinfit example NAME DIR` writes the data, the first model "
         "and the description of an example into the folder DIR, without the true values.",
         "",
-        "Fig. 1 shows the residuals of the first models. In the corrected models every fitted parameter "
-        "agrees with its true value within two standard errors, while the first models are wrong by "
-        "up to 200 (Fig. 2). The excess, the critical value and the other terms are defined in the "
-        "[tutorial](TUTORIAL.md).",
-        "",
         f"![The residuals of the first model of each of the eleven examples]({FIGURES}all.png)",
         "",
-        "**Figure 1.** *Residuals of the first model of each example, with one curve in each row and the "
+        "**Figure 1.** *Residuals of the first model of each simulated example, with one curve in each row and the "
         "lowest setting at the bottom. The scale of each panel is given by its largest residual.*",
         "",
         "![The deviation of every fitted parameter from its true value, with the first model and with "
@@ -1079,6 +1074,11 @@ def page(kept: dict) -> str:
         "**Figure 2.** *Deviation of the fitted parameters from their true values in units of their "
         "standard errors, with the first model (orange) and with the corrected model (blue). The gray band "
         "marks two standard errors. The axis is linear inside the band and logarithmic outside.*",
+        "",
+        "Fig. 1 shows the residuals of the first models. In the corrected models every fitted parameter "
+        "agrees with its true value within two standard errors, while the first models are wrong by "
+        "up to 200 (Fig. 2). The excess, the critical value and the other terms are defined in the "
+        "[tutorial](TUTORIAL.md).",
         "",
         "The program below each title writes the example. Panels (a) to (c) of each figure show the "
         "curves with the first model, its residuals in units of their standard error, and the residuals "

@@ -1,0 +1,115 @@
+{
+ "rising": {
+  "chi_square": 3050.204086893861,
+  "degrees_of_freedom": 2986,
+  "describes_the_spectra": true,
+  "values": {
+   "self-broadening": [
+    0.09498590647986227,
+    0.004507886080232023
+   ],
+   "broadening by a foreign gas": [
+    0.2856057806234986,
+    0.005765564467014904
+   ]
+  },
+  "called_needed": [
+   "self-broadening",
+   "broadening by a foreign gas"
+  ],
+  "one_of": []
+ },
+ "rising-drift": {
+  "chi_square": 3050.2040868938416,
+  "degrees_of_freedom": 2986,
+  "describes_the_spectra": true,
+  "values": {
+   "broadening by a foreign gas": [
+    0.3948395741311121,
+    0.0026189517026237426
+   ],
+   "a drift of the frequency axis": [
+    2.0729484323733516,
+    0.09836360343343728
+   ]
+  },
+  "called_needed": [
+   "broadening by a foreign gas"
+  ],
+  "one_of": [
+   [
+    "self-broadening",
+    "a drift of the frequency axis"
+   ]
+  ]
+ },
+ "balanced": {
+  "chi_square": 3493.8666382407564,
+  "degrees_of_freedom": 2987,
+  "describes_the_spectra": false,
+  "values": {
+   "broadening by a foreign gas": [
+    0.3950854491799493,
+    0.002619156139754917
+   ]
+  },
+  "called_needed": [],
+  "one_of": []
+ },
+ "balanced-drift": {
+  "chi_square": 3050.2040868938416,
+  "degrees_of_freedom": 2986,
+  "describes_the_spectra": true,
+  "values": {
+   "broadening by a foreign gas": [
+    0.3948395741311121,
+    0.0026189517026237426
+   ],
+   "a drift of the frequency axis": [
+    2.0729484323733516,
+    0.09836360343343728
+   ]
+  },
+  "called_needed": [
+   "broadening by a foreign gas",
+   "a drift of the frequency axis"
+  ],
+  "one_of": []
+ },
+ "rising, each alone": {
+  "widths": [
+   3.8107206348487406,
+   3.854615604224202,
+   3.868466496941346,
+   3.9166170726896863,
+   3.9471872854976007,
+   3.9715123230561185
+  ],
+  "uncertainties": [
+   0.006318855656785013,
+   0.006381883422042338,
+   0.006378459073901902,
+   0.006451282846263409,
+   0.006468877181713537,
+   0.006489837547404178
+  ]
+ },
+ "balanced, each alone": {
+  "widths": [
+   3.8107206348487406,
+   3.854615604224202,
+   3.868466496941346,
+   3.9166170726896863,
+   3.9471872854976007,
+   3.9715123230561185
+  ],
+  "uncertainties": [
+   0.006318855656785013,
+   0.006381883422042338,
+   0.006378459073901902,
+   0.006451282846263409,
+   0.006468877181713537,
+   0.006489837547404178
+  ]
+ }
+}

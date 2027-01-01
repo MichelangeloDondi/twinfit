@@ -1,7 +1,7 @@
 {
- "what": "The tables of the toy hold the digests that the code of 0.2.7 computes. 0.2.8 and 1.0.0 changed the files below, and the counts were not made again on them: their tables, their kept rows and their digests stay as they were at 0.2.7, and the number of release that a table carries is the release that reads it. A digest reads each file below as its code of 0.2.7 while the file holds exactly the bytes whose sha256 is `now`: `changes` turn those bytes back into the bytes whose sha256 is `then`, each giving the lines of the file now, counted from 0, and the lines they were. `new` names the modules that 1.0.0 added, which no count runs and which a digest leaves out while they hold exactly the bytes whose sha256 is `now`. Any other change of a file makes every count that runs it stale. `evidence` lists what was made again on the code of 0.2.8 as it stood on 16 December 2026, with this declaration taken out, and how many of its rows were equal to the kept rows of 0.2.7. 33 rows of the gallery_count, 3 draws of each of the 11 projects, 33 equal. 100 rows of the draws (2 with natural_width and collisions free), its 100 draws, 100 equal. 100 rows of the draws (5 with collisions and gas_width and laser_noise and transit free), its 100 draws, 1 equal. The values of the others moved by 2.8e-05 of themselves at most and their standard deviations by 2.2e-08: the laser-noise width, bounded from 0.01 to 5, stands at its lower bound during the search, where the step of a derivative stays inside the bounds since 0.2.8: 96 derivatives were taken there in the first 6 draws. The 100 fits are those that the code of 15 December 2026 made, to the last digit. Every fit tells as before, with the same share that holds the truth, the same number ended and the same pass. 100 rows of the draws (1), its 100 draws, 100 equal. 100 rows of the draws (2), its 100 draws, 100 equal. 100 rows of the draws (2 with nothing free), its 100 draws, 100 equal. 100 rows of the draws (3), its 100 draws, 100 equal. 100 rows of the draws (4), its 100 draws, 100 equal. 100 rows of the draws (5), its 100 draws, 100 equal. No row of the pointing, power, chosen, scoreboard or scale counts was made again.",
+ "what": "The tables of the toy hold the digests that the code of 0.2.7 computes. 0.2.8 and 1.0.0 changed the files below, and the counts were not made again on them, nor on 1.0.1: their tables, their kept rows and their digests stay as they were at 0.2.7, and the number of release that a table carries is the release that reads it. A digest reads each file below as its code of 0.2.7 while the file holds exactly the bytes whose sha256 is `now`: `changes` turn those bytes back into the bytes whose sha256 is `then`, each giving the lines of the file now, counted from 0, and the lines they were. `new` names the modules that 1.0.0 added, which no count runs and which a digest leaves out while they hold exactly the bytes whose sha256 is `now`. Any other change of a file makes every count that runs it stale. `evidence` lists what was made again on the code of 0.2.8 as it stood on 16 December 2026, with this declaration taken out, and how many of its rows were equal to the kept rows of 0.2.7. 33 rows of the gallery_count, 3 draws of each of the 11 projects, 33 equal. 100 rows of the draws (2 with natural_width and collisions free), its 100 draws, 100 equal. 100 rows of the draws (5 with collisions and gas_width and laser_noise and transit free), its 100 draws, 1 equal. The values of the others moved by 2.8e-05 of themselves at most and their standard deviations by 2.2e-08: the laser-noise width, bounded from 0.01 to 5, stands at its lower bound during the search, where the step of a derivative stays inside the bounds since 0.2.8: 96 derivatives were taken there in the first 6 draws. The 100 fits are those that the code of 15 December 2026 made, to the last digit. Every fit tells as before, with the same share that holds the truth, the same number ended and the same pass. 100 rows of the draws (1), its 100 draws, 100 equal. 100 rows of the draws (2), its 100 draws, 100 equal. 100 rows of the draws (2 with nothing free), its 100 draws, 100 equal. 100 rows of the draws (3), its 100 draws, 100 equal. 100 rows of the draws (4), its 100 draws, 100 equal. 100 rows of the draws (5), its 100 draws, 100 equal. No row of the pointing, power, chosen, scoreboard or scale counts was made again.",
  "digests_of": "0.2.7",
- "carried_to": "1.0.0",
+ "carried_to": "1.0.1",
  "evidence": [
   {
    "count": "gallery_count",
@@ -95,11 +95,11 @@
   },
   "twinfit/compare.py": {
    "why": "The candidates of an iteration, each fitted alone.",
-   "now": "2d807314cb7d39d3a64b6bb836bbd1359b8958d74b199773701dc16f7190dce0"
+   "now": "13d9bfc510c5c2cbb5e43831994fed5257ffcb23dacd006efedec07a62b1a68f"
   },
   "twinfit/together.py": {
    "why": "The search for the smallest set of causes that describes the curves.",
-   "now": "16ca488d5044e4805f7526e97f512789b092f1864a4da60e8c39db9cbef5e890"
+   "now": "4b8d68192f8ab7fed752ed0011169d6670820fc0a3ae91610c1065f153ea75a2"
   },
   "twinfit/matters.py": {
    "why": "Each term of the model left out in its turn.",
@@ -7469,7 +7469,7 @@
   },
   "twinfit/examples/gallery.py": {
    "why": "The page of the worked examples is in the terms of the literature: the sentences of the page, the words of what to do and of what not to do, which a term file carries as its `why`, and the critical value of a report under that name. Since 0.2.13 the page shows a figure of each example and folds its numbers under it. No line that writes a project, runs a fit or reads a number changed. No count was made again on it. The first models name the center of a line `center`. The curves and the fits are the same. Its page has one figure and one paragraph for each example. Since 1.0.0 the code and the models that it writes are laid out in lines of at most 100 characters. Each of these programs is the same: its syntax tree did not change by it.",
-   "now": "aca876a757e901cdb4df466679616d0715881de5ccec51f853cad1287ef327c3",
+   "now": "8b442dd2b74c385221ad7f5260c2077826818d083070917d5ec829e69ae01e56",
    "then": "145e832675877e536f40ebbf2138cb03d83983e6c7a32026f96d3211f22225df",
    "changes": [
     {
@@ -28171,7 +28171,7 @@
   },
   "twinfit/tutorial.py": {
    "why": "The sentence of the tutorial on the scan of a second component reads its rows as they are: the fits that do not end, and those that end with a bar above the size of the term. The fit at the nearest distance now ends. The tutorial writes a page and enters no count. A bar that is not a number is not read as a bar above the size. The prose that it writes, the captions of its slides and the rules of the page for agents are in the terms of the literature, with the list of the terms that the page defines before their use: no command of the tutorial and no number changed. The regular expression by which it reads the rate of false positives from the manual follows the sentence of the manual: the three numbers that it reads are the same. Since 0.2.11 its section on agents is said in other words. Since 0.2.13 what to read is a list and two tables of reference are folded. No count was made again on it. Since 1.0.0 it writes a shorter tutorial. Since 1.0.0 the code is laid out in lines of at most 100 characters, but for some long strings, and some comments are shorter. The program is the same: its syntax tree did not change by it.",
-   "now": "8b581f820df93402f06cb6046d11dd913d0a75cd53b0da0ea1d4218015ca1634",
+   "now": "f4f37175a6f7b9cd043638b1daa4d9118ac34c4df94737a5c0ca55fe2afb9967",
    "then": "e7a2b720a149aca865f28c8b816526a5499e55e3ed00c6c1479872ff532363de",
    "changes": [
     {
@@ -29141,7 +29141,7 @@
     {
      "lines": [
       100,
-      109
+      102
      ],
      "were": [
       "[output]                         # who reads the output of the loop: both by default\n",
@@ -29150,8 +29150,8 @@
     },
     {
      "lines": [
-      110,
-      116
+      103,
+      107
      ],
      "were": [
       "[literature]                     # a search of the literature by an agent, which `python -m twinfit literature DIR` briefs\n",
@@ -29163,8 +29163,8 @@
     },
     {
      "lines": [
-      117,
-      124
+      108,
+      139
      ],
      "were": [
       "[addenda.ansatz.resolution]      # a key of the dictionary HELD of model.py, or a setting that every curve gives at this value\n",
@@ -29174,8 +29174,8 @@
     },
     {
      "lines": [
-      125,
-      138
+      140,
+      140
      ],
      "were": [
       "[addenda.lever.quieter]          # noise, samples, span or repeats: with a factor\n",
@@ -29186,8 +29186,8 @@
     },
     {
      "lines": [
-      139,
-      145
+      141,
+      144
      ],
      "were": [
       "[addenda.lever.hotter]           # covariate: new values of one setting\n",
@@ -29199,8 +29199,8 @@
     },
     {
      "lines": [
-      146,
-      340
+      145,
+      392
      ],
      "were": [
       "[addenda.lever.resolution]       # characterization: an ansatz measured better, its uncertainty times the factor\n",
@@ -29212,8 +29212,8 @@
     },
     {
      "lines": [
-      343,
-      343
+      395,
+      395
      ],
      "were": [
       "def _reads_as_a_description(folder: Path) -> bool:\n",
@@ -29409,8 +29409,8 @@
     },
     {
      "lines": [
-      344,
-      346
+      396,
+      398
      ],
      "were": [
       "    if argv[1:2] == [\"--check-words\"]:          # the words of the tutorial and of the guide, each defined before its use: seconds, where --check takes minutes\n",
@@ -29426,8 +29426,8 @@
     },
     {
      "lines": [
-      347,
-      359
+      399,
+      411
      ],
      "were": [
       "    with tempfile.TemporaryDirectory() as tmp:\n",
@@ -29453,8 +29453,8 @@
     },
     {
      "lines": [
-      360,
-      364
+      412,
+      416
      ],
      "were": [
       "    PAGE.write_text(page)\n",

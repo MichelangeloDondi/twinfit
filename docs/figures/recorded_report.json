@@ -1,28 +1,658 @@
 {
  "what": "the report of twinfit 1.0.0 on the eight recorded spectra under the model of five terms, and on one synthetic realization of the same model. No sample of a spectrum is here.",
- "sets": 30,
+ "sets": 100,
  "recorded": {
   "chi square per degree of freedom": 1.068,
-  "critical value": 4.115,
+  "critical value": 2.77,
   "first": {
-   "where": "the flanks",
+   "where": "the core",
    "shape": null,
    "what": null,
-   "changes along": "the flanks along P",
+   "changes along": "the core along P",
    "seen by": "each curve predicted by the fit of the others",
-   "noise": null
+   "noise": "a noise with heavy tails"
   },
   "answers": [
    {
     "question": "seen by",
     "answer": "each curve predicted by the fit of the others",
-    "excess": 28.555
+    "excess": 20.15
    },
    {
     "question": "seen by",
     "answer": "the chi functions in windows of the residual's value: every cost of the residual in every band of its value",
-    "excess": 19.74
+    "excess": 14.6
    },
+   {
+    "question": "seen by",
+    "answer": "the chi functions in cells of position and of the residual's value: every cost in every band of the residual's value, place by place",
+    "excess": 11.486
+   },
+   {
+    "question": "changes along",
+    "answer": "the core along P",
+    "excess": 8.636
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: fractional powers of the distance",
+    "excess": 7.449
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: negative orders of the distance",
+    "excess": 7.43
+   },
+   {
+    "question": "seen by",
+    "answer": "the exponential of the value: power kernels 0 to 8",
+    "excess": 7.227
+   },
+   {
+    "question": "changes along",
+    "answer": "the flanks along P",
+    "excess": 6.949
+   },
+   {
+    "question": "seen by",
+    "answer": "the square of the value: power kernels 0 to 8",
+    "excess": 6.753
+   },
+   {
+    "question": "seen by",
+    "answer": "the square root of the value: power kernels 0 to 8",
+    "excess": 6.053
+   },
+   {
+    "question": "seen by",
+    "answer": "Hermite functions about the centre: orders 3 to 8",
+    "excess": 5.862
+   },
+   {
+    "question": "seen by",
+    "answer": "the logarithm of the value: power kernels 0 to 8",
+    "excess": 5.754
+   },
+   {
+    "question": "seen by",
+    "answer": "ratios of moments of the distance: orders 0.5 to 4 over order 0",
+    "excess": 5.471
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: inverse and logarithmic kernels",
+    "excess": 5.225
+   },
+   {
+    "question": "seen by",
+    "answer": "moments of the derivative: powers 0 to 8",
+    "excess": 5.028
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: powers 0 to 8",
+    "excess": 4.888
+   },
+   {
+    "question": "seen by",
+    "answer": "the two sides added: pairs of intervals, the centre held",
+    "excess": 4.881
+   },
+   {
+    "question": "seen by",
+    "answer": "moments of the running integral: powers 0 to 8",
+    "excess": 4.852
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: exponential and Gaussian kernels",
+    "excess": 4.831
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: powers 0 to 4",
+    "excess": 4.828
+   },
+   {
+    "question": "seen by",
+    "answer": "the reciprocal of the value: power kernels 0 to 8",
+    "excess": 4.588
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: cosines and sines",
+    "excess": 4.515
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 4",
+    "excess": 4.245
+   },
+   {
+    "question": "seen by",
+    "answer": "windows along the abscissa: pairs of intervals, the two sides added and subtracted",
+    "excess": 4.118
+   },
+   {
+    "question": "seen by",
+    "answer": "the running sum of the residuals: its largest excursion along each curve",
+    "excess": 3.721
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 3",
+    "excess": 3.689
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the exponential of half the residual, the side above",
+    "excess": 3.556
+   },
+   {
+    "question": "seen by",
+    "answer": "windows along the value: bands between levels of the height, each side",
+    "excess": 3.412
+   },
+   {
+    "question": "seen by",
+    "answer": "the abscissa against the value: the crossings of nine levels, each side",
+    "excess": 3.266
+   },
+   {
+    "question": "noise",
+    "answer": "a noise with heavy tails",
+    "excess": 3.168
+   },
+   {
+    "question": "seen by",
+    "answer": "every sample: the fit",
+    "excess": 2.638
+   },
+   {
+    "question": "noise",
+    "answer": "a noise skewed to one side",
+    "excess": 2.219
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the exponential of half the residual, the side below",
+    "excess": 2.104
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 1.5",
+    "excess": 2.097
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function of Huber",
+    "excess": 2.011
+   },
+   {
+    "question": "what",
+    "answer": "glitches",
+    "excess": 1.61
+   },
+   {
+    "question": "seen by",
+    "answer": "the two sides subtracted: pairs of intervals",
+    "excess": 1.551
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 1",
+    "excess": 1.524
+   },
+   {
+    "question": "where",
+    "answer": "the core",
+    "excess": 1.512
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the logarithm of one and the square",
+    "excess": 1.375
+   },
+   {
+    "question": "changes along",
+    "answer": "the core along T",
+    "excess": 1.3
+   },
+   {
+    "question": "changes along",
+    "answer": "the flanks along T",
+    "excess": 1.166
+   },
+   {
+    "question": "changes along",
+    "answer": "the wings along P",
+    "excess": 0.813
+   },
+   {
+    "question": "what",
+    "answer": "a noise correlated from sample to sample",
+    "excess": 0.779
+   },
+   {
+    "question": "seen by",
+    "answer": "the plane of position and residual value: intervals of position by bands of value",
+    "excess": 0.765
+   },
+   {
+    "question": "shape",
+    "answer": "a periodic structure along the abscissa",
+    "excess": 0.729
+   },
+   {
+    "question": "seen by",
+    "answer": "the records together: every record added in bins of the abscissa",
+    "excess": 0.606
+   },
+   {
+    "question": "changes along",
+    "answer": "the asymmetry along P",
+    "excess": 0.578
+   },
+   {
+    "question": "shape",
+    "answer": "a periodic structure fixed to the abscissa, in phase from curve to curve",
+    "excess": 0.544
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi functions in windows of position: every cost of the residual in every smooth window, about the centres or fixed to the abscissa",
+    "excess": 0.28
+   },
+   {
+    "question": "seen by",
+    "answer": "the fit under every chi function: how far each shared parameter moves from the fit by the square, in the spread that a right model gives",
+    "excess": 0.231
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi functions in cells of position and of the curve's level: every cost in every place where the curve stands at a height",
+    "excess": 0.218
+   },
+   {
+    "question": "where",
+    "answer": "the flanks",
+    "excess": 0.165
+   },
+   {
+    "question": "changes along",
+    "answer": "the asymmetry along T",
+    "excess": 0.164
+   },
+   {
+    "question": "changes along",
+    "answer": "the wings along T",
+    "excess": 0.124
+   },
+   {
+    "question": "shape",
+    "answer": "a structure in one place and at one scale, a wavelet of the residuals",
+    "excess": 0.111
+   },
+   {
+    "question": "shape",
+    "answer": "a slow trend over the span of each curve",
+    "excess": 0.082
+   },
+   {
+    "question": "shape",
+    "answer": "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+    "excess": 0.025
+   },
+   {
+    "question": "where",
+    "answer": "the wings",
+    "excess": 0.008
+   },
+   {
+    "question": "shape",
+    "answer": "a periodic structure on one side of the curves",
+    "excess": -0.312
+   },
+   {
+    "question": "where",
+    "answer": "the asymmetry",
+    "excess": -0.491
+   },
+   {
+    "question": "what",
+    "answer": "a noise that grows with the signal",
+    "excess": -0.493
+   }
+  ]
+ },
+ "synthetic": {
+  "chi square per degree of freedom": 0.996,
+  "critical value": 3.078,
+  "first": {
+   "where": null,
+   "shape": null,
+   "what": null,
+   "changes along": null,
+   "seen by": null,
+   "noise": null
+  },
+  "answers": [
+   {
+    "question": "seen by",
+    "answer": "the chi functions in cells of position and of the curve's level: every cost in every place where the curve stands at a height",
+    "excess": 2.099
+   },
+   {
+    "question": "where",
+    "answer": "the core",
+    "excess": 1.593
+   },
+   {
+    "question": "shape",
+    "answer": "a periodic structure along the abscissa",
+    "excess": 1.334
+   },
+   {
+    "question": "changes along",
+    "answer": "the flanks along T",
+    "excess": 1.324
+   },
+   {
+    "question": "where",
+    "answer": "the wings",
+    "excess": 0.947
+   },
+   {
+    "question": "what",
+    "answer": "a noise that grows with the signal",
+    "excess": 0.862
+   },
+   {
+    "question": "what",
+    "answer": "glitches",
+    "excess": 0.771
+   },
+   {
+    "question": "seen by",
+    "answer": "the fit under every chi function: how far each shared parameter moves from the fit by the square, in the spread that a right model gives",
+    "excess": 0.693
+   },
+   {
+    "question": "shape",
+    "answer": "a periodic structure fixed to the abscissa, in phase from curve to curve",
+    "excess": 0.617
+   },
+   {
+    "question": "what",
+    "answer": "a noise correlated from sample to sample",
+    "excess": 0.47
+   },
+   {
+    "question": "shape",
+    "answer": "a slow trend over the span of each curve",
+    "excess": 0.45
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi functions in windows of position: every cost of the residual in every smooth window, about the centres or fixed to the abscissa",
+    "excess": 0.447
+   },
+   {
+    "question": "changes along",
+    "answer": "the core along P",
+    "excess": 0.419
+   },
+   {
+    "question": "where",
+    "answer": "the flanks",
+    "excess": 0.395
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: inverse and logarithmic kernels",
+    "excess": 0.369
+   },
+   {
+    "question": "seen by",
+    "answer": "ratios of moments of the distance: orders 0.5 to 4 over order 0",
+    "excess": 0.346
+   },
+   {
+    "question": "seen by",
+    "answer": "the running sum of the residuals: its largest excursion along each curve",
+    "excess": 0.301
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: exponential and Gaussian kernels",
+    "excess": 0.297
+   },
+   {
+    "question": "changes along",
+    "answer": "the asymmetry along P",
+    "excess": 0.287
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: powers 0 to 4",
+    "excess": 0.25
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: fractional powers of the distance",
+    "excess": 0.242
+   },
+   {
+    "question": "shape",
+    "answer": "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+    "excess": 0.204
+   },
+   {
+    "question": "shape",
+    "answer": "a structure in one place and at one scale, a wavelet of the residuals",
+    "excess": 0.185
+   },
+   {
+    "question": "seen by",
+    "answer": "the plane of position and residual value: intervals of position by bands of value",
+    "excess": 0.142
+   },
+   {
+    "question": "changes along",
+    "answer": "the core along T",
+    "excess": 0.141
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: negative orders of the distance",
+    "excess": 0.12
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi functions in windows of the residual's value: every cost of the residual in every band of its value",
+    "excess": 0.077
+   },
+   {
+    "question": "seen by",
+    "answer": "the square of the value: power kernels 0 to 8",
+    "excess": 0.048
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the exponential of half the residual, the side above",
+    "excess": 0.037
+   },
+   {
+    "question": "where",
+    "answer": "the asymmetry",
+    "excess": 0.023
+   },
+   {
+    "question": "seen by",
+    "answer": "moments of the derivative: powers 0 to 8",
+    "excess": -0.046
+   },
+   {
+    "question": "seen by",
+    "answer": "the exponential of the value: power kernels 0 to 8",
+    "excess": -0.084
+   },
+   {
+    "question": "changes along",
+    "answer": "the flanks along P",
+    "excess": -0.097
+   },
+   {
+    "question": "seen by",
+    "answer": "Hermite functions about the centre: orders 3 to 8",
+    "excess": -0.1
+   },
+   {
+    "question": "changes along",
+    "answer": "the wings along P",
+    "excess": -0.102
+   },
+   {
+    "question": "shape",
+    "answer": "a periodic structure on one side of the curves",
+    "excess": -0.139
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the logarithm of one and the square",
+    "excess": -0.148
+   },
+   {
+    "question": "seen by",
+    "answer": "the records together: every record added in bins of the abscissa",
+    "excess": -0.162
+   },
+   {
+    "question": "changes along",
+    "answer": "the wings along T",
+    "excess": -0.163
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 1",
+    "excess": -0.165
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 3",
+    "excess": -0.181
+   },
+   {
+    "question": "noise",
+    "answer": "a noise with heavy tails",
+    "excess": -0.202
+   },
+   {
+    "question": "seen by",
+    "answer": "moments of the running integral: powers 0 to 8",
+    "excess": -0.215
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 1.5",
+    "excess": -0.231
+   },
+   {
+    "question": "seen by",
+    "answer": "every sample: the fit",
+    "excess": -0.231
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 4",
+    "excess": -0.239
+   },
+   {
+    "question": "seen by",
+    "answer": "the abscissa against the value: the crossings of nine levels, each side",
+    "excess": -0.24
+   },
+   {
+    "question": "changes along",
+    "answer": "the asymmetry along T",
+    "excess": -0.24
+   },
+   {
+    "question": "seen by",
+    "answer": "windows along the value: bands between levels of the height, each side",
+    "excess": -0.241
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function of Huber",
+    "excess": -0.271
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi functions in cells of position and of the residual's value: every cost in every band of the residual's value, place by place",
+    "excess": -0.282
+   },
+   {
+    "question": "seen by",
+    "answer": "the square root of the value: power kernels 0 to 8",
+    "excess": -0.297
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: powers 0 to 8",
+    "excess": -0.298
+   },
+   {
+    "question": "seen by",
+    "answer": "the two sides subtracted: pairs of intervals",
+    "excess": -0.311
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: cosines and sines",
+    "excess": -0.342
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the exponential of half the residual, the side below",
+    "excess": -0.379
+   },
+   {
+    "question": "seen by",
+    "answer": "the logarithm of the value: power kernels 0 to 8",
+    "excess": -0.417
+   },
+   {
+    "question": "seen by",
+    "answer": "each curve predicted by the fit of the others",
+    "excess": -0.417
+   },
+   {
+    "question": "seen by",
+    "answer": "the two sides added: pairs of intervals, the centre held",
+    "excess": -0.573
+   },
+   {
+    "question": "noise",
+    "answer": "a noise skewed to one side",
+    "excess": -0.601
+   },
+   {
+    "question": "seen by",
+    "answer": "the reciprocal of the value: power kernels 0 to 8",
+    "excess": -0.659
+   },
+   {
+    "question": "seen by",
+    "answer": "windows along the abscissa: pairs of intervals, the two sides added and subtracted",
+    "excess": -0.789
+   }
+  ]
+ },
+ "with fewer simulated sets": {
+  "sets": 30,
+  "critical value": 4.115,
+  "changes along": [
    {
     "question": "changes along",
     "answer": "the flanks along P",
@@ -32,628 +662,480 @@
     "question": "changes along",
     "answer": "the core along P",
     "excess": 9.258
+   }
+  ]
+ },
+ "with a drift of the laser in the simulated sets": {
+  "what": "the same report with a random walk of the laser frequency in every simulated spectrum, of the same size in all of them",
+  "sets": 100,
+  "critical value": 3.036,
+  "excess of the core along P": 2.0847,
+  "excess of the flanks along P": 1.2009,
+  "change of the frequency in 60 ms in MHz": 0.055,
+  "sets with a core along P at least as large": 2,
+  "sets with any statistic as large as the core along P": 18,
+  "answers": [
+   {
+    "question": "seen by",
+    "answer": "the chi functions in windows of the residual's value: every cost of the residual in every band of its value",
+    "excess": 13.685
    },
    {
     "question": "seen by",
     "answer": "the chi functions in cells of position and of the residual's value: every cost in every band of the residual's value, place by place",
-    "excess": 8.955
-   },
-   {
-    "question": "seen by",
-    "answer": "the two sides added: pairs of intervals, the centre held",
-    "excess": 8.536
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: negative orders of the distance",
-    "excess": 8.004
-   },
-   {
-    "question": "seen by",
-    "answer": "the logarithm of the value: power kernels 0 to 8",
-    "excess": 6.426
-   },
-   {
-    "question": "seen by",
-    "answer": "Hermite functions about the centre: orders 3 to 8",
-    "excess": 6.38
-   },
-   {
-    "question": "seen by",
-    "answer": "the square root of the value: power kernels 0 to 8",
-    "excess": 6.353
-   },
-   {
-    "question": "seen by",
-    "answer": "the square of the value: power kernels 0 to 8",
-    "excess": 5.709
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: fractional powers of the distance",
-    "excess": 5.632
-   },
-   {
-    "question": "seen by",
-    "answer": "the reciprocal of the value: power kernels 0 to 8",
-    "excess": 5.371
-   },
-   {
-    "question": "seen by",
-    "answer": "the exponential of the value: power kernels 0 to 8",
-    "excess": 5.358
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: exponential and Gaussian kernels",
-    "excess": 5.086
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: inverse and logarithmic kernels",
-    "excess": 4.969
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: cosines and sines",
-    "excess": 4.846
-   },
-   {
-    "question": "seen by",
-    "answer": "moments of the running integral: powers 0 to 8",
-    "excess": 4.479
-   },
-   {
-    "question": "seen by",
-    "answer": "ratios of moments of the distance: orders 0.5 to 4 over order 0",
-    "excess": 4.249
+    "excess": 9.332
    },
    {
     "question": "seen by",
     "answer": "the chi function: the residual to the power 4",
-    "excess": 4.246
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: powers 0 to 8",
-    "excess": 4.196
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: powers 0 to 4",
-    "excess": 4.092
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the exponential of half the residual, the side above",
-    "excess": 3.955
-   },
-   {
-    "question": "seen by",
-    "answer": "the abscissa against the value: the crossings of nine levels, each side",
-    "excess": 3.939
-   },
-   {
-    "question": "seen by",
-    "answer": "windows along the abscissa: pairs of intervals, the two sides added and subtracted",
-    "excess": 3.78
-   },
-   {
-    "question": "seen by",
-    "answer": "moments of the derivative: powers 0 to 8",
-    "excess": 3.745
+    "excess": 3.363
    },
    {
     "question": "noise",
     "answer": "a noise with heavy tails",
-    "excess": 3.721
+    "excess": 3.083
    },
    {
     "question": "seen by",
-    "answer": "the running sum of the residuals: its largest excursion along each curve",
-    "excess": 3.631
+    "answer": "the chi function: the exponential of half the residual, the side above",
+    "excess": 2.906
    },
    {
     "question": "seen by",
     "answer": "the chi function: the residual to the power 3",
-    "excess": 3.575
-   },
-   {
-    "question": "seen by",
-    "answer": "every sample: the fit",
-    "excess": 2.993
-   },
-   {
-    "question": "seen by",
-    "answer": "windows along the value: bands between levels of the height, each side",
-    "excess": 2.806
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function of Huber",
-    "excess": 2.55
+    "excess": 2.576
    },
    {
     "question": "noise",
     "answer": "a noise skewed to one side",
-    "excess": 2.508
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the residual to the power 1.5",
-    "excess": 2.478
-   },
-   {
-    "question": "what",
-    "answer": "glitches",
-    "excess": 2.195
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the exponential of half the residual, the side below",
-    "excess": 2.07
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the residual to the power 1",
-    "excess": 1.943
-   },
-   {
-    "question": "changes along",
-    "answer": "the flanks along T",
-    "excess": 1.832
-   },
-   {
-    "question": "where",
-    "answer": "the core",
-    "excess": 1.738
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the logarithm of one and the square",
-    "excess": 1.696
-   },
-   {
-    "question": "changes along",
-    "answer": "the core along T",
-    "excess": 1.513
-   },
-   {
-    "question": "changes along",
-    "answer": "the asymmetry along P",
-    "excess": 1.46
-   },
-   {
-    "question": "seen by",
-    "answer": "the two sides subtracted: pairs of intervals",
-    "excess": 1.457
-   },
-   {
-    "question": "shape",
-    "answer": "a periodic structure along the abscissa",
-    "excess": 1.114
-   },
-   {
-    "question": "what",
-    "answer": "a noise correlated from sample to sample",
-    "excess": 1.007
-   },
-   {
-    "question": "changes along",
-    "answer": "the wings along P",
-    "excess": 0.767
-   },
-   {
-    "question": "seen by",
-    "answer": "the plane of position and residual value: intervals of position by bands of value",
-    "excess": 0.659
-   },
-   {
-    "question": "seen by",
-    "answer": "the records together: every record added in bins of the abscissa",
-    "excess": 0.629
-   },
-   {
-    "question": "shape",
-    "answer": "a periodic structure fixed to the abscissa, in phase from curve to curve",
-    "excess": 0.608
-   },
-   {
-    "question": "seen by",
-    "answer": "the fit under every chi function: how far each shared parameter moves from the fit by the square, in the spread that a right model gives",
-    "excess": 0.501
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi functions in windows of position: every cost of the residual in every smooth window, about the centres or fixed to the abscissa",
-    "excess": 0.316
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi functions in cells of position and of the curve's level: every cost in every place where the curve stands at a height",
-    "excess": 0.207
-   },
-   {
-    "question": "where",
-    "answer": "the flanks",
-    "excess": 0.13
-   },
-   {
-    "question": "shape",
-    "answer": "a slow trend over the span of each curve",
-    "excess": 0.103
-   },
-   {
-    "question": "shape",
-    "answer": "a structure in one place and at one scale, a wavelet of the residuals",
-    "excess": 0.099
-   },
-   {
-    "question": "changes along",
-    "answer": "the asymmetry along T",
-    "excess": 0.098
-   },
-   {
-    "question": "changes along",
-    "answer": "the wings along T",
-    "excess": 0.057
-   },
-   {
-    "question": "shape",
-    "answer": "a part in quadrature with the line, the Hilbert transform of the fitted curve",
-    "excess": 0.0
-   },
-   {
-    "question": "where",
-    "answer": "the wings",
-    "excess": -0.044
-   },
-   {
-    "question": "what",
-    "answer": "a noise that grows with the signal",
-    "excess": -0.247
-   },
-   {
-    "question": "where",
-    "answer": "the asymmetry",
-    "excess": -0.395
-   },
-   {
-    "question": "shape",
-    "answer": "a periodic structure on one side of the curves",
-    "excess": -0.565
-   }
-  ]
- },
- "synthetic": {
-  "chi square per degree of freedom": 0.996,
-  "critical value": 3.378,
-  "first": {
-   "where": "the core",
-   "shape": null,
-   "what": null,
-   "changes along": null,
-   "seen by": null,
-   "noise": null
-  },
-  "answers": [
-   {
-    "question": "where",
-    "answer": "the core",
-    "excess": 3.615
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi functions in cells of position and of the curve's level: every cost in every place where the curve stands at a height",
-    "excess": 2.236
-   },
-   {
-    "question": "shape",
-    "answer": "a periodic structure along the abscissa",
-    "excess": 1.967
-   },
-   {
-    "question": "what",
-    "answer": "a noise that grows with the signal",
-    "excess": 1.004
-   },
-   {
-    "question": "shape",
-    "answer": "a periodic structure fixed to the abscissa, in phase from curve to curve",
-    "excess": 1.0
-   },
-   {
-    "question": "changes along",
-    "answer": "the flanks along T",
-    "excess": 0.896
-   },
-   {
-    "question": "where",
-    "answer": "the wings",
-    "excess": 0.773
-   },
-   {
-    "question": "where",
-    "answer": "the flanks",
-    "excess": 0.733
-   },
-   {
-    "question": "seen by",
-    "answer": "the running sum of the residuals: its largest excursion along each curve",
-    "excess": 0.705
-   },
-   {
-    "question": "what",
-    "answer": "glitches",
-    "excess": 0.634
-   },
-   {
-    "question": "what",
-    "answer": "a noise correlated from sample to sample",
-    "excess": 0.613
-   },
-   {
-    "question": "seen by",
-    "answer": "the fit under every chi function: how far each shared parameter moves from the fit by the square, in the spread that a right model gives",
-    "excess": 0.602
-   },
-   {
-    "question": "shape",
-    "answer": "a slow trend over the span of each curve",
-    "excess": 0.501
-   },
-   {
-    "question": "seen by",
-    "answer": "ratios of moments of the distance: orders 0.5 to 4 over order 0",
-    "excess": 0.463
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi functions in windows of position: every cost of the residual in every smooth window, about the centres or fixed to the abscissa",
-    "excess": 0.437
+    "excess": 2.332
    },
    {
     "question": "changes along",
     "answer": "the core along P",
-    "excess": 0.371
+    "excess": 2.085
    },
    {
     "question": "seen by",
-    "answer": "moments: inverse and logarithmic kernels",
-    "excess": 0.316
+    "answer": "every sample: the fit",
+    "excess": 1.905
+   },
+   {
+    "question": "what",
+    "answer": "glitches",
+    "excess": 1.691
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 1.5",
+    "excess": 1.551
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function of Huber",
+    "excess": 1.466
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the exponential of half the residual, the side below",
+    "excess": 1.336
+   },
+   {
+    "question": "seen by",
+    "answer": "moments of the derivative: powers 0 to 8",
+    "excess": 1.232
+   },
+   {
+    "question": "changes along",
+    "answer": "the flanks along P",
+    "excess": 1.201
+   },
+   {
+    "question": "seen by",
+    "answer": "each curve predicted by the fit of the others",
+    "excess": 1.147
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the residual to the power 1",
+    "excess": 1.088
    },
    {
     "question": "seen by",
     "answer": "moments: powers 0 to 4",
-    "excess": 0.298
+    "excess": 0.984
    },
    {
     "question": "seen by",
-    "answer": "moments: exponential and Gaussian kernels",
-    "excess": 0.287
+    "answer": "moments of the running integral: powers 0 to 8",
+    "excess": 0.973
+   },
+   {
+    "question": "seen by",
+    "answer": "the chi function: the logarithm of one and the square",
+    "excess": 0.966
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: powers 0 to 8",
+    "excess": 0.947
+   },
+   {
+    "question": "seen by",
+    "answer": "windows along the abscissa: pairs of intervals, the two sides added and subtracted",
+    "excess": 0.912
+   },
+   {
+    "question": "seen by",
+    "answer": "the square of the value: power kernels 0 to 8",
+    "excess": 0.886
+   },
+   {
+    "question": "seen by",
+    "answer": "the exponential of the value: power kernels 0 to 8",
+    "excess": 0.883
+   },
+   {
+    "question": "seen by",
+    "answer": "the square root of the value: power kernels 0 to 8",
+    "excess": 0.877
+   },
+   {
+    "question": "what",
+    "answer": "a noise correlated from sample to sample",
+    "excess": 0.842
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: negative orders of the distance",
+    "excess": 0.84
+   },
+   {
+    "question": "seen by",
+    "answer": "the two sides added: pairs of intervals, the centre held",
+    "excess": 0.817
+   },
+   {
+    "question": "seen by",
+    "answer": "the abscissa against the value: the crossings of nine levels, each side",
+    "excess": 0.811
    },
    {
     "question": "seen by",
     "answer": "moments: fractional powers of the distance",
-    "excess": 0.268
-   },
-   {
-    "question": "shape",
-    "answer": "a part in quadrature with the line, the Hilbert transform of the fitted curve",
-    "excess": 0.234
-   },
-   {
-    "question": "shape",
-    "answer": "a structure in one place and at one scale, a wavelet of the residuals",
-    "excess": 0.229
+    "excess": 0.809
    },
    {
     "question": "seen by",
-    "answer": "the chi functions in windows of the residual's value: every cost of the residual in every band of its value",
-    "excess": 0.214
+    "answer": "moments: exponential and Gaussian kernels",
+    "excess": 0.806
+   },
+   {
+    "question": "seen by",
+    "answer": "ratios of moments of the distance: orders 0.5 to 4 over order 0",
+    "excess": 0.801
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: inverse and logarithmic kernels",
+    "excess": 0.777
+   },
+   {
+    "question": "seen by",
+    "answer": "the logarithm of the value: power kernels 0 to 8",
+    "excess": 0.77
+   },
+   {
+    "question": "seen by",
+    "answer": "moments: cosines and sines",
+    "excess": 0.766
+   },
+   {
+    "question": "seen by",
+    "answer": "Hermite functions about the centre: orders 3 to 8",
+    "excess": 0.703
+   },
+   {
+    "question": "where",
+    "answer": "the core",
+    "excess": 0.684
+   },
+   {
+    "question": "changes along",
+    "answer": "the wings along P",
+    "excess": 0.678
+   },
+   {
+    "question": "seen by",
+    "answer": "the running sum of the residuals: its largest excursion along each curve",
+    "excess": 0.667
+   },
+   {
+    "question": "seen by",
+    "answer": "the reciprocal of the value: power kernels 0 to 8",
+    "excess": 0.616
+   },
+   {
+    "question": "shape",
+    "answer": "a periodic structure along the abscissa",
+    "excess": 0.585
+   },
+   {
+    "question": "shape",
+    "answer": "a periodic structure fixed to the abscissa, in phase from curve to curve",
+    "excess": 0.546
+   },
+   {
+    "question": "seen by",
+    "answer": "windows along the value: bands between levels of the height, each side",
+    "excess": 0.468
+   },
+   {
+    "question": "seen by",
+    "answer": "the plane of position and residual value: intervals of position by bands of value",
+    "excess": 0.464
+   },
+   {
+    "question": "seen by",
+    "answer": "the records together: every record added in bins of the abscissa",
+    "excess": 0.217
+   },
+   {
+    "question": "changes along",
+    "answer": "the flanks along T",
+    "excess": 0.208
    },
    {
     "question": "changes along",
     "answer": "the asymmetry along P",
+    "excess": 0.205
+   },
+   {
+    "question": "seen by",
+    "answer": "the fit under every chi function: how far each shared parameter moves from the fit by the square, in the spread that a right model gives",
+    "excess": 0.189
+   },
+   {
+    "question": "seen by",
+    "answer": "the two sides subtracted: pairs of intervals",
     "excess": 0.181
    },
    {
     "question": "changes along",
     "answer": "the core along T",
-    "excess": 0.178
+    "excess": 0.112
    },
    {
     "question": "seen by",
-    "answer": "the chi function: the exponential of half the residual, the side above",
-    "excess": 0.101
-   },
-   {
-    "question": "where",
-    "answer": "the asymmetry",
-    "excess": 0.051
+    "answer": "the chi functions in windows of position: every cost of the residual in every smooth window, about the centres or fixed to the abscissa",
+    "excess": 0.1
    },
    {
     "question": "seen by",
-    "answer": "the square of the value: power kernels 0 to 8",
-    "excess": -0.025
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: negative orders of the distance",
-    "excess": -0.071
-   },
-   {
-    "question": "seen by",
-    "answer": "moments of the derivative: powers 0 to 8",
-    "excess": -0.074
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the logarithm of one and the square",
-    "excess": -0.077
-   },
-   {
-    "question": "seen by",
-    "answer": "the records together: every record added in bins of the abscissa",
-    "excess": -0.089
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the residual to the power 1",
-    "excess": -0.098
-   },
-   {
-    "question": "changes along",
-    "answer": "the asymmetry along T",
-    "excess": -0.101
-   },
-   {
-    "question": "seen by",
-    "answer": "the exponential of the value: power kernels 0 to 8",
-    "excess": -0.115
-   },
-   {
-    "question": "seen by",
-    "answer": "every sample: the fit",
-    "excess": -0.12
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the residual to the power 3",
-    "excess": -0.126
-   },
-   {
-    "question": "changes along",
-    "answer": "the flanks along P",
-    "excess": -0.13
-   },
-   {
-    "question": "seen by",
-    "answer": "the chi function: the residual to the power 1.5",
-    "excess": -0.15
-   },
-   {
-    "question": "shape",
-    "answer": "a periodic structure on one side of the curves",
-    "excess": -0.15
+    "answer": "the chi functions in cells of position and of the curve's level: every cost in every place where the curve stands at a height",
+    "excess": 0.072
    },
    {
     "question": "changes along",
     "answer": "the wings along T",
-    "excess": -0.168
+    "excess": 0.069
    },
    {
-    "question": "seen by",
-    "answer": "the plane of position and residual value: intervals of position by bands of value",
-    "excess": -0.18
+    "question": "shape",
+    "answer": "a structure in one place and at one scale, a wavelet of the residuals",
+    "excess": 0.003
    },
    {
-    "question": "seen by",
-    "answer": "the chi function of Huber",
-    "excess": -0.183
+    "question": "shape",
+    "answer": "a slow trend over the span of each curve",
+    "excess": -0.023
+   },
+   {
+    "question": "where",
+    "answer": "the flanks",
+    "excess": -0.036
    },
    {
     "question": "changes along",
-    "answer": "the wings along P",
-    "excess": -0.186
+    "answer": "the asymmetry along T",
+    "excess": -0.059
    },
    {
-    "question": "seen by",
-    "answer": "the chi function: the residual to the power 4",
-    "excess": -0.188
+    "question": "where",
+    "answer": "the wings",
+    "excess": -0.063
    },
    {
-    "question": "seen by",
-    "answer": "the abscissa against the value: the crossings of nine levels, each side",
-    "excess": -0.213
+    "question": "shape",
+    "answer": "a part in quadrature with the line, the Hilbert transform of the fitted curve",
+    "excess": -0.09
    },
    {
-    "question": "seen by",
-    "answer": "the chi functions in cells of position and of the residual's value: every cost in every band of the residual's value, place by place",
-    "excess": -0.281
+    "question": "shape",
+    "answer": "a periodic structure on one side of the curves",
+    "excess": -0.269
    },
    {
-    "question": "seen by",
-    "answer": "the two sides subtracted: pairs of intervals",
-    "excess": -0.292
+    "question": "what",
+    "answer": "a noise that grows with the signal",
+    "excess": -0.387
    },
    {
-    "question": "seen by",
-    "answer": "the chi function: the exponential of half the residual, the side below",
-    "excess": -0.323
-   },
-   {
-    "question": "seen by",
-    "answer": "the square root of the value: power kernels 0 to 8",
-    "excess": -0.327
-   },
-   {
-    "question": "noise",
-    "answer": "a noise with heavy tails",
-    "excess": -0.359
-   },
-   {
-    "question": "seen by",
-    "answer": "the logarithm of the value: power kernels 0 to 8",
-    "excess": -0.375
-   },
-   {
-    "question": "seen by",
-    "answer": "Hermite functions about the centre: orders 3 to 8",
-    "excess": -0.401
-   },
-   {
-    "question": "seen by",
-    "answer": "each curve predicted by the fit of the others",
-    "excess": -0.415
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: cosines and sines",
-    "excess": -0.499
-   },
-   {
-    "question": "seen by",
-    "answer": "moments: powers 0 to 8",
-    "excess": -0.509
-   },
-   {
-    "question": "seen by",
-    "answer": "moments of the running integral: powers 0 to 8",
-    "excess": -0.517
-   },
-   {
-    "question": "noise",
-    "answer": "a noise skewed to one side",
-    "excess": -0.541
-   },
-   {
-    "question": "seen by",
-    "answer": "windows along the value: bands between levels of the height, each side",
-    "excess": -0.567
-   },
-   {
-    "question": "seen by",
-    "answer": "the reciprocal of the value: power kernels 0 to 8",
-    "excess": -0.7
-   },
-   {
-    "question": "seen by",
-    "answer": "the two sides added: pairs of intervals, the centre held",
-    "excess": -0.965
-   },
-   {
-    "question": "seen by",
-    "answer": "windows along the abscissa: pairs of intervals, the two sides added and subtracted",
-    "excess": -1.285
+    "question": "where",
+    "answer": "the asymmetry",
+    "excess": -0.474
    }
   ]
  },
- "with a drift of the laser in the simulated sets": {
-  "what": "the slow part of the noise of a simulated set is the slope of the line times an AR(1) wandering of the frequency of coefficient 0.97, for each spectrum as large as the sums of 64 of its neighboring residuals allow",
-  "sets": 100,
-  "critical value": 2.92,
-  "largest change along a setting": "the core along P",
-  "excess": 3.44
+ "full width of all recordings of this line at 130 degrees": {
+  "what": "the full width at half maximum of the five recordings at each power, each fitted alone with its Lorentzian width free and the laser noise and the transit time of the joint fit. The joint fit uses the first of the five. The slope is that of a straight line through all recordings of a hyperfine line, with their noise, the scatter that the walk gives and the scatter between them in its standard error",
+  "power in mW": [
+   25,
+   75,
+   125,
+   175,
+   225
+  ],
+  "widths in MHz": [
+   [
+    5.3719,
+    5.5596,
+    5.532,
+    5.3735,
+    5.3831
+   ],
+   [
+    5.5058,
+    5.4388,
+    5.5349,
+    5.4145,
+    5.5621
+   ],
+   [
+    5.3946,
+    5.4251,
+    5.4649,
+    5.3773,
+    5.4286
+   ],
+   [
+    5.3795,
+    5.4431,
+    5.3849,
+    5.3901,
+    5.488
+   ],
+   [
+    5.3076,
+    5.3878,
+    5.3462,
+    5.3356,
+    5.363
+   ]
+  ],
+  "mean in MHz": [
+   5.44402,
+   5.49122,
+   5.41811,
+   5.41712,
+   5.34802
+  ],
+  "standard error of the mean in MHz": [
+   0.04184,
+   0.02809,
+   0.01511,
+   0.02107,
+   0.01342
+  ],
+  "standard deviation from the walk in MHz": 0.0364,
+  "width of the joint fit in MHz": 5.363,
+  "slope in MHz per 100 mW": {
+   "the line of the page, 993.4192 nm": [
+    -0.07392,
+    0.01647
+   ],
+   "993.4121 nm": [
+    -0.08582,
+    0.02093
+   ],
+   "993.4154 nm": [
+    -0.03475,
+    0.02396
+   ],
+   "993.4207 nm": [
+    -0.01626,
+    0.01782
+   ]
+  },
+  "slope if the scan rate changes steadily from the ruler before to the one after, in MHz per 100 mW": {
+   "the line of the page, 993.4192 nm": [
+    -0.0631,
+    0.0165
+   ],
+   "993.4121 nm": [
+    -0.0719,
+    0.0209
+   ],
+   "993.4154 nm": [
+    -0.0367,
+    0.024
+   ],
+   "993.4207 nm": [
+    -0.0554,
+    0.0178
+   ]
+  },
+  "spacing of the ruler after over before the series": {
+   "the line of the page, 993.4192 nm": 1.00403,
+   "993.4121 nm": 1.00516,
+   "993.4154 nm": 0.99929,
+   "993.4207 nm": 0.98574
+  },
+  "width at 225 less that at 75 mW for a response that grows by 8% up to the strongest signal, in MHz": -0.143,
+  "the four lines together": {
+   "what": "the slopes of the four lines taken together: the mean, its standard error and chi square for three degrees of freedom, and chi square if each slope is proportional to the signal of its line, as for a detector whose response grows with the signal",
+   "signal of each line at 225 mW in V": {
+    "the line of the page, 993.4192 nm": 4.27,
+    "993.4121 nm": 0.98,
+    "993.4154 nm": 2.61,
+    "993.4207 nm": 1.91
+   },
+   "mean slope": [
+    -0.05342,
+    0.0096,
+    8.901
+   ],
+   "mean slope if the scan rate changes steadily": [
+    -0.05849,
+    0.0096,
+    1.344
+   ],
+   "chi square of slopes that follow the signal": 11.901,
+   "the same if the scan rate changes steadily": 9.011
+  },
+  "calculated width with the light shift and the saturation": {
+   "what": "the full width at half maximum of the line, integrated with the optical Bloch equations along the paths of the atoms through the focus, with the optical pumping, for a waist of 43 micrometers, the self-broadening and the foreign gas of the model and its laser noise. The program is not in the repository",
+   "width in MHz": [
+    5.3652,
+    5.3824,
+    5.4158,
+    5.4641,
+    5.5256
+   ],
+   "with the light shift alone": [
+    5.3634,
+    5.3661,
+    5.3717,
+    5.3801,
+    5.3912
+   ],
+   "with the saturation alone": [
+    5.3648,
+    5.3792,
+    5.4072,
+    5.4472,
+    5.4979
+   ]
+  }
  }
 }

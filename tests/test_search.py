@@ -451,3 +451,35 @@ def test_a_shift_is_found_on_its_own_side_of_zero(seed):
     assert out["whole"]
     assert needed(out) == {f"cause {k}" for k in best}
     assert out["chi_square"] == pytest.approx(least[best], abs=1e-3)
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_two_causes_that_replace_a_third_are_found_when_one_is_at_its_bound(seed):
+    """One cause is there, and two others together do the same. Each of the two alone stops at the
+    bound of its size, and the second then differs from the first by 3% of its change. With the size
+    of the first read as free the second promised next to nothing beside it, and twelve small causes
+    were tried before it. So the causes that replace the one that is there were not named."""
+    r, x, size = np.random.default_rng(seed), np.linspace(-1.0, 1.0, 400), 30.0 * SD
+    bumps = [np.exp(-0.5 * ((x - c) / 0.05) ** 2) for c in np.linspace(-0.9, 0.9, 14)]
+    u = np.linalg.qr(np.column_stack([np.ones(x.size), *bumps]))[0][:, 1:]
+    second_half = math.sqrt(1.0 - 0.03**2) * u[:, 0] + 0.03 * u[:, 1]
+    columns = {"present": u[:, 0] + second_half, "first half": u[:, 0], "second half": second_half}
+    columns |= {f"small {j}": u[:, j] for j in range(2, 14)}
+    y = 1.0 + size * columns["present"] + SD * r.normal(size=x.size)
+    y += 2.2 * SD * u[:, 2:].sum(axis=1)  # each small cause is worth less than its parameter
+
+    def term(name):
+        def wrap(model, problem, n):
+            return lambda x, shared, own, design: (
+                model(x, shared[:n], own, design) + shared[n] * columns[name]
+            )
+
+        most = size if name.endswith("half") else 10.0 * size
+        return Mechanism(name, "shape", f"size of {name}", 0.3 * size, wrap, 0.0, most)
+
+    problem = level_of([Record(x, y, SD)])
+    out = smallest_set(problem, [], problem, fit(problem), [(k, term(k)) for k in columns])
+    groups = [set(group["keys"]) for group in out["one_of"]]
+    assert out["every_set"] is None  # more causes than are ranked
+    assert {"present", "first half"} in groups and {"present", "second half"} in groups
+    assert any({"first half", "second half"} <= set(v["keys"]) for v in out["as_good"])

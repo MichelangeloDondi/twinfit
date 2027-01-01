@@ -2,39 +2,39 @@
 
 Eleven simulated experiments from different fields show what Twinfit reports when a model is incomplete. In each of them the first model lacks one effect, or the noise differs from the stated one. `python -m twinfit example NAME DIR` writes the data, the first model and the description of an example into the folder DIR, without the true values.
 
-Fig. 1 shows the residuals of the first models. In the corrected models every fitted parameter agrees with its true value within two standard errors, while the first models are wrong by up to 200 (Fig. 2). The excess, the critical value and the other terms are defined in the [tutorial](TUTORIAL.md).
-
 ![The residuals of the first model of each of the eleven examples](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/all.png)
 
-**Figure 1.** *Residuals of the first model of each example, with one curve in each row and the lowest setting at the bottom. The scale of each panel is given by its largest residual.*
+**Figure 1.** *Residuals of the first model of each simulated example, with one curve in each row and the lowest setting at the bottom. The scale of each panel is given by its largest residual.*
 
 ![The deviation of every fitted parameter from its true value, with the first model and with the corrected model](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/recovered.png)
 
 **Figure 2.** *Deviation of the fitted parameters from their true values in units of their standard errors, with the first model (orange) and with the corrected model (blue). The gray band marks two standard errors. The axis is linear inside the band and logarithmic outside.*
 
+Fig. 1 shows the residuals of the first models. In the corrected models every fitted parameter agrees with its true value within two standard errors, while the first models are wrong by up to 200 (Fig. 2). The excess, the critical value and the other terms are defined in the [tutorial](TUTORIAL.md).
+
 The program below each title writes the example. Panels (a) to (c) of each figure show the curves with the first model, its residuals in units of their standard error, and the residuals of the corrected model.
 
-## Gas cell, a broad pedestal
+## Broad pedestal of lines from a gas cell
 
 `python -m twinfit example pedestal DIR`
 
-![Gas cell, a broad pedestal: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/pedestal.png)
+![Broad pedestal of lines from a gas cell: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/pedestal.png)
 
 Absorption lines at five pressures were simulated with a pedestal six times wider than the Gaussian line and with 4% of its area. The residuals of the Gaussian model deviate in the wings and the flanks of the line. A scan of the width of a pedestal gives the lowest χ² at a factor of 6, and the reduced χ² decreases from 1.124 to 0.9936. The fitted area is 0.0418 ± 0.0018. A line width that changes with the pressure is rejected.
 
-## Gas cell, weak satellites
+## Weak satellites of lines from a gas cell
 
 `python -m twinfit example satellite DIR`
 
-![Gas cell, weak satellites: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/satellite.png)
+![Weak satellites of lines from a gas cell: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/satellite.png)
 
 Each line has a second component 12 MHz above it, with 8% of its area. The residuals of the single Gaussian line deviate most in the asymmetry. A scan of the distance gives a component at 12.0 MHz, and the reduced χ² decreases from 38.05 to 0.9948. The fitted area is 0.08004 ± 0.00021. A line broadened by a kernel with exponential wings leaves a reduced χ² of 28.6 and a width that is wrong by 29%.
 
-## Fluorescence, a saturated transition
+## Saturated transition in fluorescence
 
 `python -m twinfit example saturation DIR`
 
-![Fluorescence, a saturated transition: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/saturation.png)
+![Saturated transition in fluorescence: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/saturation.png)
 
 The width of the line grows with the power P as w₀(1 + P/Pₛ)^½, with w₀ = 1 MHz and Pₛ = 50 mW. With one common width the residuals in the core and the flanks change with the power. This law, with both constants as shared parameters, decreases the reduced χ² from 12.57 to 1.15 and gives w₀ = 0.9969 ± 0.0028 MHz and Pₛ = 49.36 ± 0.42 mW. The report of this model then finds the three outliers that were simulated in one of the curves. A width proportional to the power leaves 1.217, and the flanks still change with the power.
 
@@ -156,11 +156,11 @@ def center(shared, own, design):
 
 The model of these emission lines is complete, and the noise is the square root of the counts. With a constant noise the report gives a noise that increases with the signal as the largest deviation. With the noise of a counter (`python -m twinfit counts`) the reduced χ² decreases from 4.509 to 0.9841. The half width is 1.5009 ± 0.0032 GHz for a true value of 1.5 GHz. A pedestal under the lines is rejected.
 
-## Atomic clock, a light shift
+## Light shift of an atomic clock
 
 `python -m twinfit example clock DIR`
 
-![Atomic clock, a light shift: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/clock.png)
+![Light shift of an atomic clock: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/clock.png)
 
 The center of the resonance shifts by 0.025 Hz per microwatt of probe power, from 0.12 Hz at zero power. With one common center the residuals in the core and the asymmetry change with the power. A center proportional to the power decreases the reduced χ² from 31.81 to 0.9721. The frequency at zero power is 0.12000 ± 0.00038 Hz and the shift 0.025051 ± 0.000058 Hz/µW, to which the calibration of the power adds 0.00050 Hz/µW. A free center for each curve fits equally well, but no parameter then gives the frequency at zero power.
 
@@ -207,11 +207,11 @@ def start_own(record):
 
 </details>
 
-## Gel electrophoresis, a tail
+## Tail of the bands in gel electrophoresis
 
 `python -m twinfit example gel DIR`
 
-![Gel electrophoresis, a tail: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/gel.png)
+![Tail of the bands in gel electrophoresis: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/gel.png)
 
 Each band has a tail on the side of slower migration, three times wider than the band and of relative size 0.15. The residuals of the Gaussian band deviate in the asymmetry and the flanks. A scan of the width of the tail gives a factor of 3.03, and the reduced χ² decreases from 7.304 to 0.9994. The fitted size is 0.14918 ± 0.00086. A pedestal on both sides leaves a reduced χ² of 5.371 and the asymmetry.
 
@@ -277,11 +277,11 @@ def center(shared, own, design):
 
 </details>
 
-## Interferometer, a nonlinear scan
+## Nonlinear scan of an interferometer
 
 `python -m twinfit example fringes DIR`
 
-![Interferometer, a nonlinear scan: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/fringes.png)
+![Nonlinear scan of an interferometer: the curves, the residuals of the first model and those with the missing term](https://raw.githubusercontent.com/MichelangeloDondi/twinfit/main/docs/figures/examples/fringes.png)
 
 The displacement of the mirror has a quadratic term of 0.003, so the phase of the fringes drifts from the model. The report gives a correlation between neighboring samples and the asymmetry, the signature of a smooth ripple. The quadratic term decreases the reduced χ² from 2.425 to 1.008 and is fitted as 0.003001 ± 0.000057. A scale of the displacement that changes with the wavelength is rejected.
 

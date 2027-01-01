@@ -812,11 +812,12 @@ def _together_said(t: dict | None, ended: list) -> list:
                 else f"{_and(sure)} are needed: without any one of them {any_set} of the {compared} "
                 "causes describes the curves as well, and neither do all the others together."
             )
-            + " A cause that is not on the list may replace "
+            + " A cause that is not on the list, such as an error of the calibration, may replace "
             + ("it." if len(sure) == 1 else "them.")
             if others
             else f"Without {sure[0]} the model does not describe the curves as well. It is the only cause "
-            f"that was {compared}, and one that is not on the list may replace it."
+            f"that was {compared}. One that is not on the list, such as an error of the calibration, "
+            "may replace it."
         )
     lines += [
         f"One of {_and([rows[k]['name'] for k in g['keys']])} is needed: if "

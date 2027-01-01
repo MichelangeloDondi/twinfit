@@ -1,10 +1,11 @@
-"""What version 1 keeps: the names, the commands and the files of `interface.json` stay, and a later
+"""Names kept in version 1: the names, the commands and the files of `interface.json` stay, and a later
 version 1.x can only add to them. A name that goes away, or a parameter that changes its place,
 fails here and asks for version 2."""
 
 import importlib
 import inspect
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -276,3 +277,12 @@ def test_the_page_of_the_interface_is_what_the_code_gives():
     assert done.returncode == 0, done.stdout + done.stderr
     page = (program.parent / "INTERFACE.md").read_text(encoding="utf-8")
     assert all(page.count(f"\n### `{name}`\n") == 1 for name in KEPT["python"])
+
+
+def test_the_page_of_a_version_links_to_the_files_of_this_version():
+    """The page that PyPI keeps for a version shows the figures and the pages of its own tag, and
+    not those of a later one."""
+    page = (Path(twinfit.__file__).parent / "PAGE.md").read_text(encoding="utf-8")
+    at = re.findall(r"MichelangeloDondi/twinfit/(?:blob/|tree/)?(main|v\d[\w.]*)/", page)
+    assert len(at) > 20 and set(at) == {f"v{twinfit.__version__}"}
+    assert f"version {twinfit.__version__} (" in page

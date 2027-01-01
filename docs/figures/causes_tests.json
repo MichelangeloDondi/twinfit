@@ -5,20 +5,20 @@
    "spectra": 60,
    "effects that the spectrum shows": 365,
    "named alone": 300,
-   "one of a group": 56,
+   "one of a group": 57,
    "absent effect named": 0
   },
   "0.01": {
    "spectra": 72,
    "effects that the spectrum shows": 294,
-   "named alone": 190,
-   "one of a group": 72,
+   "named alone": 191,
+   "one of a group": 75,
    "absent effect named": 0
   },
   "0.1": {
    "spectra": 72,
    "effects that the spectrum shows": 150,
-   "named alone": 129,
+   "named alone": 127,
    "one of a group": 16,
    "absent effect named": 0
   },

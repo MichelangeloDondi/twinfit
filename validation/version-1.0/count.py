@@ -65,16 +65,33 @@ def leading(q: dict) -> list:
     return ranked[:2]
 
 
-def placed(rows: list, *places: str) -> list:
-    """The share of the rows whose first place, alone or tied, is one of these, and its standard
-    error."""
-    right = [
-        r["first"].get("where") in places
-        or bool(set(places) & set((r.get("tied") or {}).get("where", [])))
-        for r in rows
-    ]
+def given(row: dict) -> set:
+    """The places that a report gives: the first one and those that it does not tell from it."""
+    return {row["first"].get("where"), *((row.get("tied") or {}).get("where") or [])} - {None}
+
+
+def share(right: list) -> list:
+    """The share of the true ones and its standard error."""
     s = sum(right) / len(right)
     return [round(s, 4), round((s * (1 - s) / len(right)) ** 0.5, 4)]
+
+
+def placed(rows: list, *places: str) -> list:
+    """The share of the rows whose first place, alone or tied, is one of these."""
+    return share([bool(given(r) & set(places)) for r in rows])
+
+
+def as_given(rows: list, place: str) -> dict:
+    """What stands behind the rate of `placed`: how often the place is the first of its report and
+    how often the only one, how many places the reports give, and how often as many of the four
+    places drawn at random would hold it."""
+    sizes = [len(given(r)) for r in rows]
+    return {
+        "the first of the report": share([r["first"].get("where") == place for r in rows]),
+        "the only one": share([given(r) == {place} for r in rows]),
+        "at random": round(sum(sizes) / (4 * len(rows)), 4),
+        "reports with 0, 1, 2, 3 and 4 places": [sizes.count(k) for k in range(5)],
+    }
 
 
 def rates(root: Path = ROOT, home: Path = HERE) -> list:
@@ -113,6 +130,12 @@ def rates(root: Path = ROOT, home: Path = HERE) -> list:
                         said[label]["one of the two first places"] = placed(
                             [rows[k] for k in both], *two[case[5]]
                         )
+                        said[label]["the places given"] = as_given(
+                            [rows[k] for k in both],
+                            without[case[5]]
+                            if label == "1.0.0"
+                            else pointing.EXPECTED[case[5]]["where"],
+                        )
                 out.append(
                     {
                         "case": case[0],
@@ -136,6 +159,33 @@ def rates(root: Path = ROOT, home: Path = HERE) -> list:
                     }
                 )
     return out
+
+
+def pooled(found: list, version: str) -> dict:
+    """The location over the four terms at their full size, a rate for all the realizations."""
+    of = [r for r in found if r["term"] and not r["half size"]]
+    n = sum(r["realizations"] for r in of)
+    mean = lambda q: sum(r["realizations"] * q(r[version]) for r in of) / n  # noqa: E731
+    given = lambda q: lambda r: r["the places given"][q]  # noqa: E731
+    out = {
+        "realizations": n,
+        "among the places given": mean(lambda r: r["place"][0]),
+        "the first of the report": mean(lambda r: given("the first of the report")(r)[0]),
+        "the only one": mean(lambda r: given("the only one")(r)[0]),
+        "at random": mean(given("at random")),
+        "reports with 0, 1, 2, 3 and 4 places": [
+            sum(
+                r[version]["the places given"]["reports with 0, 1, 2, 3 and 4 places"][k]
+                for r in of
+            )
+            for k in range(5)
+        ],
+    }
+    if version == "1.0.0":
+        out["among them the place of the first study"] = mean(
+            lambda r: r["the place of the first study"][0]
+        )
+    return {k: round(v, 4) if isinstance(v, float) else v for k, v in out.items()}
 
 
 def simulations_of(case: tuple, home: Path, const: dict, config: dict) -> list:
@@ -251,10 +301,22 @@ if __name__ == "__main__":
             print(
                 f"  version {version}: "
                 + ", ".join(
-                    f"{q.replace('_', ' ').replace('the twin', 'chance')} {100 * s:.1f} ± "
-                    f"{100 * e:.1f}%"
-                    for q, (s, e) in r[label].items()
+                    f"{q.replace('_', ' ').replace('the twin', 'chance')} {100 * v[0]:.1f} ± "
+                    f"{100 * v[1]:.1f}%"
+                    for q, v in r[label].items()
+                    if q != "the places given"
                 )
             )
+            if "the places given" in r[label]:
+                g = r[label]["the places given"]
+                print(
+                    f"    the first of the report {100 * g['the first of the report'][0]:.1f}%, the "
+                    f"only one {100 * g['the only one'][0]:.1f}%, at random "
+                    f"{100 * g['at random']:.1f}%, reports with 0, 1, 2, 3 and 4 places: "
+                    f"{g['reports with 0, 1, 2, 3 and 4 places']}"
+                )
+    if len([r for r in found if r["term"] and not r["half size"]]) == 4:
+        for label in ("0.1.3", "1.0.0"):
+            print(f"the location over the four terms, version {label}: {pooled(found, label)}")
     if "--write" in sys.argv:
         (HERE / "rates.json").write_text(json.dumps(found, indent=1) + "\n")

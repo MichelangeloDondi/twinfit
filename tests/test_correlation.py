@@ -335,7 +335,10 @@ def test_the_page_of_the_causes_quotes_the_count_with_a_declared_correlation():
     )
     page = (home / "docs" / "CAUSES.md").read_text(encoding="utf-8")
     named = f"named in {known['an absent cause named']} at the limit for independent samples"
-    assert f"{named} and in {known['still named at the higher limit']} at the higher one" in page
+    last = (
+        f"in {known['still named at the higher limit']} at the limit for the declared correlation"
+    )
+    assert f"{named} and {last}" in page
     assert known["still named at the higher limit"] == read["still named at the higher limit"]
     said = f"from {first:.0f}% to {kept:.0f}% if ρ is known and to {kept_if_read:.0f}% if it is"
     assert said in page
